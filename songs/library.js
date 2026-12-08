@@ -120,6 +120,72 @@ d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D
 `
   });
 
+  add({
+    id: 'neside-i-zafer',
+    group: 'Marşlar',
+    title: 'Neşide-i Zafer Marşı',
+    tip: 'Hicazkâr makamında bir marş: çatal parmaklı Re♭ çok sık geçer. Re♭–Mi ve Sol♭–La arasındaki geniş aralıkları önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Neşide-i Zafer Marşı
+C:Leyla Saz (1850–1936)
+M:2/4
+L:1/16
+Q:1/4=83
+K:F
+% Kaynak: Leyla Saz'ın (Leyla Hanım) el yazması 1. si bemol klarnet partisi, Millî Savunma Bakanlığı Müzik Arşivi
+% (MSBMA 53); yayımlandığı yer: E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology
+% Journal IX/1 (2026), s. 85-108, Nota 3. Güftesi Fehime Nüzhet'indir; burada sözsüz ezgisi var.
+% Klarnet partisi Sol kararlı, fa diyez donanımıyla yazılıdır (Hicazkâr karakterinde); burada bir tam ton pes,
+% gerçek sesle Fa kararlı ve si bemol donanımıyla yazıldı.
+% Kayıtta bölümler dakikada yaklaşık 83 vuruş, 9. bölüm hızlanır (yaklaşık 110-115); burada tek hız: ♩=83.
+% Sıra, YouTube EAHMcyyxmTo kaydındaki (Kara Kuvvetleri Bando ve Armoni Mızıkası) gibi: giriş · 1.-8. bölüm ·
+% 9. bölüm 2 kez; sonra partideki başa dönüşle aynı sıra bir kez daha.
+% Klarnet ezgiyi bu oktavda çalar; bando onu üst oktavda da çaldığı için burada alt oktav yazıldı.
+% Kayıtta 4. ve 8. bölümün ilk ölçüsündeki son onaltılık Re'yi bando Mi♭ çalıyor; burada partideki Re korundu.
+% Notalar kayıtla ölçü ölçü karşılaştırıldı.
+% Giriş
+!f!f4 f3f | f4 (e_dcB) | (A3_G) (GAGF) | F8 |
+% 1. bölüm
+!p!f4 f4 | (fgfe) f4 | f4 g2_a2 | (gf)(fe) f4 | f4 g2_a2 | (g3f) (efge) | f6(e2 | fgfe f4) |
+% 2. bölüm
+f4 f4 | (fgfe) f4 | f4 (g_agf) | (efe_d) c4 | (c4 _d2gf) | e3_d (dedc) | c6(B2 | cBAB c4) |
+% 3. bölüm
+(e3f) f4 | (a_g)(gf) (f3e) | e3_d d2(dc) | (fe_dc) B4 | c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+% 4. bölüm
+c3_d _e3=d | ._e2.e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 | c4 (e_dcB) | (A3_G) (GAGF) | F6(f_e) | (_ed)(d^c) d4 |
+% 5. bölüm
+(^c3d) d4 | (d3_e) (e3d) | (d3^c) (c2d2) | (^cBA^G) A4 | (A4 B2^c2) | (d2^cd) (_efed) | d6(_e2 | f_ede f4) |
+% 6. bölüm
+(_e3f) .f2.f2 | (f2b2) (b3_a) | _a3g g2(gf) | (f_edc) B4 | (c3d) _e2((3gfe) | (_e3d) (dedc) | c6(B2 | cBAB c4) |
+% 7. bölüm
+(e3f) f4 | (a_g)(gf) (f3e) | (e3_d) (d2dc) | (fe_dc) B4 | c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+% 8. bölüm
+(c3_d) (_e3=d) | _e2e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 | c4 (e_dcB) | (A3_G) (GAGF) | F6(c_d) | (cBA_G) F4 |:
+% 9. bölüm (hızlı)
+z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 | z2(c_d) (e2f2) | (_g2fe) (_dcB2) | z2(c_d) (cB)(BA) | (A_G)(GF) F4 :|
+% Giriş (baştan)
+!f!f4 f3f | f4 (e_dcB) | (A3_G) (GAGF) | F8 |
+% 1. bölüm
+!p!f4 f4 | (fgfe) f4 | f4 g2_a2 | (gf)(fe) f4 | f4 g2_a2 | (g3f) (efge) | f6(e2 | fgfe f4) |
+% 2. bölüm
+f4 f4 | (fgfe) f4 | f4 (g_agf) | (efe_d) c4 | (c4 _d2gf) | e3_d (dedc) | c6(B2 | cBAB c4) |
+% 3. bölüm
+(e3f) f4 | (a_g)(gf) (f3e) | e3_d d2(dc) | (fe_dc) B4 | c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+% 4. bölüm
+c3_d _e3=d | ._e2.e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 | c4 (e_dcB) | (A3_G) (GAGF) | F6(f_e) | (_ed)(d^c) d4 |
+% 5. bölüm
+(^c3d) d4 | (d3_e) (e3d) | (d3^c) (c2d2) | (^cBA^G) A4 | (A4 B2^c2) | (d2^cd) (_efed) | d6(_e2 | f_ede f4) |
+% 6. bölüm
+(_e3f) .f2.f2 | (f2b2) (b3_a) | _a3g g2(gf) | (f_edc) B4 | (c3d) _e2((3gfe) | (_e3d) (dedc) | c6(B2 | cBAB c4) |
+% 7. bölüm
+(e3f) f4 | (a_g)(gf) (f3e) | (e3_d) (d2dc) | (fe_dc) B4 | c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+% 8. bölüm
+(c3_d) (_e3=d) | _e2e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 | c4 (e_dcB) | (A3_G) (GAGF) | F6(c_d) | (cBA_G) F4 |:
+% 9. bölüm (hızlı)
+z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 | z2(c_d) (e2f2) | (_g2fe) (_dcB2) | z2(c_d) (cB)(BA) | (A_G)(GF) F4 :|
+`
+  });
+
   // A path for beginners: each step adds one or two notes or one skill, in the order the fingers learn
   // them on the alto: left hand first (Mi, Re, Do, Fa, Sol), then the right hand (La, Sol, Fa), the forked
   // Si♭, the F major scale, slurs, dotted march rhythm, the pinched thumb and the notes of İzmir Marşı.
@@ -416,8 +482,150 @@ G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !
 `
   });
 
-  // Pieces written for the alto recorder (Händel's Op. 1 sonatas, Marcello) and, later, famous melodies that
-  // suit it. Notes come from public-domain editions, never from memory; each tune names its source.
+  // Famous melodies that suit the alto, easiest first, then pieces written for it (Händel's Op. 1 sonatas,
+  // Marcello). Notes come from public-domain editions, never from memory; each tune names its source.
+  add({
+    id: 'brahms-ninni',
+    group: 'Klasik eserler',
+    title: 'Brahms · Ninni (Wiegenlied)',
+    tip: 'Ninni gibi yumuşak ve bağlı çal: az nefes ver, dili "du" diye hafif kullan; en pes Fa\'da bütün delikleri sıkıca kapat.',
+    abc: String.raw`X:1
+T:Brahms · Ninni (Wiegenlied)
+C:Johannes Brahms (1833–1897) · Op. 49 No. 4
+M:3/4
+L:1/8
+Q:1/4=63
+K:F
+% Kaynak: Mutopia Project, "Wiegenlied" Op. 49 No. 4, ses ve piyano; Indiana Üniversitesi'ndeki eski baskıdan,
+% lisans: Public Domain (https://www.mutopiaproject.org/ftp/BrahmsJ/O49/Wiegenlied/).
+% Şarkının ezgisi; piyanonun girişi ve eşliği yok. İki kıtanın ezgisi aynı, burada bir kez.
+% Asıl ton mi bemol majör; alto flüte oturması için bir tam ton tiz, fa majöre aktarıldı.
+% Süs notaları kaynaktaki gibi. Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+!p!AA | c3 A A2 | c2 z2 (Ac) | f2 e3 d | (d2 c2) (GA) | B2 G2 (GA) | B2 z2 (GB) | (ed) c2 e2 |
+f2 z2 FF | f4 dB | c4 AF | B2 c2 d2 | {A}c4 FF | f4 dB | c4 AF | (B2 {cB}A2) G2 | F4 z2 |]
+`
+  });
+
+  add({
+    id: 'greensleeves',
+    group: 'Klasik eserler',
+    title: 'Greensleeves',
+    tip: 'Do♯ ile Si♮ çatal parmaklı notalar; Do♯–Si–Do♯ geçişini önce tek başına yavaş çalış. Nakaratın başındaki tiz Do, Si ve La notalarında başparmak deliği yarım açık kalsın.',
+    abc: String.raw`X:1
+T:Greensleeves
+C:Geleneksel İngiliz ezgisi (16. yüzyıl)
+M:3/4
+L:1/8
+Q:1/4=108
+K:Dm
+% Kaynak: Mutopia Project, "Greensleeves" (Traditional), akordeon için sade düzenleme; dizen Ralf Axel Gehlert,
+% lisans: Public Domain (https://www.mutopiaproject.org/ftp/Traditional/GreensleevesAcc/).
+% Sağ elin ezgisi (kıta ve nakarat); bas ve akorlar yok. Asıl ton la minör; alto flüte oturması için dörtlü tiz,
+% re minöre aktarıldı. Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+d2 | f4 g2 | a3 b a2 | g4 e2 | c3 d e2 | f4 d2 | d3 ^c d2 | e4 ^c2 | A4 d2 |
+f4 g2 | a3 b a2 | g4 e2 | c3 d e2 | f3 e d2 | ^c3 =B ^c2 | d6 | d6 |
+c'6 | c'3 =b a2 | g4 e2 | c3 d e2 | f4 d2 | d3 ^c d2 | e4 ^c2 | A6 |
+c'6 | c'3 =b a2 | g4 e2 | c3 d e2 | f3 e d2 | ^c3 =B ^c2 | d6 | d6 |]
+`
+  });
+
+  add({
+    id: 'mozart-nachtmusik',
+    group: 'Klasik eserler',
+    title: 'Mozart · Eine kleine Nachtmusik',
+    tip: 'Açılıştaki Do–Sol sıçramalarını kısa ve net bir "tu" ile çal. Otuz ikilik dönüşleri önce tek başına ve yavaş çalış.',
+    abc: String.raw`X:1
+T:Mozart · Eine kleine Nachtmusik
+C:Wolfgang Amadeus Mozart (1756–1791) · Serenat K. 525, 1. bölüm
+M:4/4
+L:1/16
+Q:1/4=132
+K:C
+% Kaynak: Mutopia Project, "Eine kleine Nachtmusik (1st movement)" KV 525, yaylı dörtlü; IMSLP'deki baskıdan,
+% lisans: Public Domain (https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/).
+% 1. kemanın açılış teması (1-10. ölçüler); akorların yalnız üst sesi. Asıl ton sol majör; alto flütte rahat
+% çalınsın diye beşli pes, do majöre aktarıldı. 6. ve 8. ölçüdeki dönüş otuz ikilik notalarla yazıldı;
+% 9-10. ölçüdeki apojyatürler süs notası. Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+!f!c4 z2 G2 c4 z2 G2 | c2G2 c2e2 g4 z4 | f4 z2 d2 f4 z2 d2 | f2d2 B2d2 G4 z4 |
+c2 z2 c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 | (d2 c2) c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 |
+.c2 .c2 {c}(B2 AB) .c2 .c2 {e}(d2 cd) | .e2 .e2 {g}(f2 ef) g4 z4 |]
+`
+  });
+
+  add({
+    id: 'petzold-menuet',
+    group: 'Klasik eserler',
+    title: 'Petzold · Menuet (BWV Anh. 114)',
+    tip: 'Sekizlikleri dille eşit "tu-tu" diye ayır. İkinci bölümün başındaki tiz Mi, Do ve Re notalarında başparmak deliği hep yarım açık kalsın, nefesi biraz artır.',
+    abc: String.raw`X:1
+T:Petzold · Menuet (BWV Anh. 114)
+C:Christian Petzold (1677–1733) · Anna Magdalena Bach'ın defteri, BWV Anh. 114
+M:3/4
+L:1/8
+Q:1/4=112
+K:C
+% Kaynak: Mutopia Project, "Menuet in G" BWV Anh. 114, klavsen; Bach-Gesellschaft baskısından, dizen Allen Garvin,
+% lisans: Public Domain (https://www.mutopiaproject.org/ftp/BachJS/BWVAnh114/anna-magdalena-04/).
+% Uzun süre J. S. Bach'ın sanıldı; bugün Christian Petzold'un olduğu biliniyor. Sağ elin ezgisi; sol el yok.
+% Asıl ton sol majör; alto flüte oturması için dörtlü tiz, do majöre aktarıldı (en tiz nota Mi6, iki kez).
+% Mordanlar ve süs notası kaynaktaki gibi. Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|: g2 cdef | g2 c2 c2 | a2 !mordent!fgab | c'2 c2 c2 | !mordent!f2 gfed | e2 fedc | B2 cdec | {e}d6 |
+g2 cdef | g2 c2 c2 | a2 !mordent!fgab | c'2 c2 c2 | !mordent!f2 gfed | e2 fedc | d2 edcB | c6 :|
+|: e'2 c'd'e'c' | d'2 gabg | c'2 abc'g | ^f2 e^f d2 | de^fgab | c'2 b2 a2 | b2 d2 ^f2 | g6 |
+g2 cB c2 | a2 cB c2 | g2 f2 e2 | dcBc d2 | GABcde | f2 !pralltriller!e2 d2 | eg c2 B2 | c6 :|
+`
+  });
+
+  add({
+    id: 'bach-air',
+    group: 'Klasik eserler',
+    title: 'Bach · Air (BWV 1068)',
+    tip: 'Uzun notalarda nefesi sonuna kadar eşit ver ki ses düşmesin. Otuz ikilik notaları önce yarı hızda çalış.',
+    abc: String.raw`X:1
+T:Bach · Air (BWV 1068)
+C:Johann Sebastian Bach (1685–1750) · 3. Orkestra Süiti BWV 1068
+M:4/4
+L:1/16
+Q:1/4=56
+K:C
+% Kaynak: Mutopia Project, "Air ('on the G string')" BWV 1068, flüt ve gitar; Bach-Gesellschaft baskısından yeni
+% uyarlama, dizen Mike Blackstock, lisans: Public Domain (https://www.mutopiaproject.org/ftp/BachJS/BWV1068/bach_air_bmv_1068/).
+% Flüt partisinin ezgisi (asılda keman); gitar eşliği yok. Asıl ton re majör; alto flüte oturması için bir tam ton
+% pes, do majöre aktarıldı. Süs notaları (küçük notalar) yazıldığı gibi; triller yalnız işaretli.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|: !p!e16- | e2 af {e}dc Bc B4 {A}G4 | g8- g e(_BA) (d^c) gf | f8- f d(AG) (cB) (fe) |
+e6 (^fg) c2 c/d/ e-e d(dc) | BA A/B/ c-c2 BA G8 :|
+|: B4-B c/B/A/B/ G g6 _B2 | A2 a2-a gfe f4-f/ e/d/c/ BA | ^GA B3c d3e f4 e2 | dcBA (Bc/d/) c2 A8 |
+c4-c edc a4-a2 g^f | e/d/g G2 (A3B/c/) B3A G4 | c6 (ed) d6 (fe) | e6 (gf) f8 |
+G4-G Bdf fd e4-e f/g/ | c4-c eg_b a6 c2 | Bd f4 A2G2 d e/f/-f e2d | c/B/A2B (c2TB) c c8 :|
+`
+  });
+
+  add({
+    id: 'beethoven-fur-elise',
+    group: 'Klasik eserler',
+    title: 'Beethoven · Für Elise',
+    tip: 'Açılıştaki La–Sol♯ gidiş gelişi en zor yer: başparmak yarım açıktan tam açığa, parmaklarla aynı anda geçsin. Önce çok yavaş çal.',
+    abc: String.raw`X:1
+T:Beethoven · Für Elise
+C:Ludwig van Beethoven (1770–1827) · Bagatel WoO 59
+M:3/8
+L:1/16
+Q:3/8=48
+K:Dm
+% Kaynak: Mutopia Project, "Für Elise" WoO 59, piyano; Breitkopf & Härtel 1888 baskısından, dizen Stelios Samelis,
+% lisans: Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931).
+% Rondonun ünlü A bölümü (1-22. ölçüler), sağ elin ezgisi; sol elin eşliği yok.
+% Asıl ton la minör; alto flüte oturması için dörtlü tiz, re minöre aktarıldı.
+% İkinci bölümde bir kez geçen tiz La (asılda Mi6, re minörde La6) flütün aralığı dışında: o iki nota
+% (La5–La6) bir oktav pes yazıldı (La4–La5). Son ölçüdeki geçiş akorları yerine Re ile bitirildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|: !pp!a^g | a^gae=gf | d2 zFAd | e2 zA^ce | f2 zAa^g | a^gae=gf | d2 zFAd | e2 zAfe |1 d4 :|2 d2 zefg |
+|: a3cba | g3Bag | f3Agf | e2 zAaz | zAaz z^g | a2 z^ga^g | a^gae=gf | d2 zFAd | e2 zA^ce |
+f2 zAa^g | a^gae=gf | d2 zFAd | e2 zAfe |1 d2 zefg :|2 d6 |]
+`
+  });
+
   add({
     id: 'handel-hwv369-larghetto',
     group: 'Klasik eserler',
