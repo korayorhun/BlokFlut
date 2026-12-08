@@ -1,6 +1,6 @@
 # BlokFlüt
 
-Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İlk şarkı **İzmir Marşı**.
+Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde **İzmir Marşı** ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var: ilk sesten (Mi) başlayıp sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Her adımın başlığının altında kısa bir çalışma notu durur.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
@@ -22,7 +22,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 
 ## Kullanım
 
-1. Üstten şarkıyı seç. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: dolu delik kapalı, boş delik açık. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
+1. Üstten şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: dolu delik kapalı, boş delik açık. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
 2. → ve ← ile notaları tek tek gez; her adımda nota çalar.
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.

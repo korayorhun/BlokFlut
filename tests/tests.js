@@ -140,6 +140,28 @@
     check('score: labels still land on their notes', /"\^Sol"\s*g /.test(BF.score.prepare(TEMPO, {}).text), BF.score.prepare(TEMPO, {}).text);
   });
 
+  // ------------------------------------------------------------------ library
+  // Every built-in song, not only İzmir: a new march must fit the recorder once the app picks its octave,
+  // draw the notes it plays, name every written note and survive transposing.
+  await test('library', () => {
+    const paper = document.createElement('div');
+    document.body.appendChild(paper);
+    for (const song of BF.library.songs) {
+      const midis = noteMidis(BF.score.parse(song.abc));
+      const p = BF.score.prepare(song.abc, {});
+      const played = midis.map((m) => m + p.shift);
+      check('library: ' + song.id + ' has notes', midis.length > 0, 'none');
+      check('library: ' + song.id + ' fits the alto recorder', played.every((m) => N.fingering(m)), JSON.stringify(p.range));
+      const tl = BF.score.render(paper, p.text, { width: 900 });
+      eq('library: ' + song.id + ' drawn as parsed', noteMidis(tl), played);
+      const written = new Set(tl.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
+      eq('library: ' + song.id + ' every written note named', paper.querySelectorAll('.abcjs-annotation').length, written);
+      const up = BF.score.prepare(song.abc, { transpose: 2, autoOctave: false, names: false });
+      eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(BF.score.parse(up.text)), midis.map((m) => m + 2));
+    }
+    paper.remove();
+  });
+
   // ------------------------------------------------------------------ player (fake clock)
   class FakeEngine {
     constructor() { this.t = 0; this.notes = []; this.clicks = []; }
@@ -480,6 +502,7 @@
     eq('app: songs listed', d.querySelectorAll('#songSelect option').length, BF.library.songs.length);
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
     eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 455);
+    check('app: no tip for a march', d.getElementById('songTip').hidden, d.getElementById('songTip').textContent);
     check('app: upright recorder on wide screens', !!d.querySelector('#flute svg.recorder-vertical'), 'no vertical recorder');
     eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['Sol', 'İlk nota']);
     eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Fa♯', 'Sol', 'La', 'Si♭', 'Do', 'Do♯', 'Re', 'Mi♭', 'ince Fa♯', 'ince Sol', 'ince La', 'ince Si♭', 'ince Do']);
@@ -522,13 +545,16 @@
     check('app: listed under my notes', [...d.querySelectorAll('#songSelect optgroup')].some((g) => g.label === 'Benim notalarım'), 'no group');
     eq('app: still no script errors', w.__bfErrors, []);
 
-    const fd = await loadFrame('../index.html?test&theme=dark#/alistirma-1', 390, 760);
+    const fd = await loadFrame('../index.html?test&theme=dark#/adim-01', 390, 760);
     await wait(300);
     const dd = fd.contentDocument;
     const bg = fd.contentWindow.getComputedStyle(dd.body).backgroundColor;
     const rgb = bg.match(/\d+/g).map(Number);
     check('app: dark theme background', rgb[0] + rgb[1] + rgb[2] < 150, bg);
     check('app: recorder lies down on phones', !!dd.querySelector('#flute svg.recorder-horizontal'), 'no horizontal recorder');
+    const tip = dd.getElementById('songTip');
+    check('app: first step shows its tip', !tip.hidden && /başparmak/i.test(tip.textContent) && tip.getBoundingClientRect().height > 0, tip.textContent);
+    eq('app: beginner steps listed in order', [...dd.querySelectorAll('#songSelect optgroup')].find((g) => g.label === 'Adım adım').querySelectorAll('option').length, 16);
     eq('app: phone frame has no errors', fd.contentWindow.__bfErrors, []);
   });
 

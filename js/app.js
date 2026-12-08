@@ -267,6 +267,9 @@
     bits.push(tl.measures.length + ' ölçü');
     if (tl.range) bits.push(rangeText(tl));
     $('songMeta').textContent = bits.join(' · ');
+    const tip = $('songTip');
+    tip.textContent = s.tip || '';
+    tip.hidden = !s.tip;
   }
 
   function buildSongNotes() {
