@@ -4,5 +4,5 @@
  */
 (function (root) {
   'use strict';
-  (root.BF = root.BF || {}).VERSION = '1.0.0';
+  (root.BF = root.BF || {}).VERSION = '1.1.0';
 })(typeof self !== 'undefined' ? self : globalThis);

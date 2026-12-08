@@ -67,37 +67,55 @@
     const tl = BF.score.parse(izmir);
     izmirTl = tl;
     const midis = noteMidis(tl);
-    eq('score: İzmir note count', midis.length, 92);
-    eq('score: İzmir measures', tl.measures.length, 16);
-    near('score: İzmir length in whole notes', tl.endW, 16, 1e-6);
-    eq('score: İzmir range', tl.range, { min: 68, max: 81 });
-    eq('score: first note A4', [midis[0], tl.events[0].letter], [69, 5]);
-    eq('score: tempo', [tl.info.bpm, tl.info.beatW], [112, 0.25]);
-    near('score: ms per whole', tl.info.msPerWhole, 60000 / 112 / 0.25, 1e-6);
-    const gs = tl.events.filter((e) => e.midi === 68);
-    check('score: G#4 spelled Sol♯', gs.length > 0 && gs.every((e) => N.noteName(e.midi, e.letter) === 'Sol♯'), JSON.stringify(gs.map((e) => e.letter)));
-    eq('score: beats', [tl.beatW, tl.beatsPerMeasure, tl.pickupW], [0.25, 4, 0]);
+    // İzmir Marşı as the band plays it: intro, verse twice, refrain, trio twice, interlude, trio, verse
+    // twice, refrain. Repeats are played out, so measures count every bar as it sounds.
+    eq('score: İzmir note count', midis.length, 310);
+    eq('score: İzmir measures', tl.measures.length, 174);
+    near('score: İzmir length in whole notes', tl.endW, 87, 1e-6);
+    eq('score: İzmir range', tl.range, { min: 66, max: 81 });
+    const first = tl.events.find((e) => e.kind === 'note');
+    eq('score: intro rests, then the D5 pickup', [tl.events[0].kind, first.midi, first.letter, first.measure], ['rest', 74, 1, 6]);
+    eq('score: tempo', [tl.info.bpm, tl.info.beatW], [114, 0.25]);
+    near('score: ms per whole', tl.info.msPerWhole, 60000 / 114 / 0.25, 1e-6);
+    const spelled = (midi, name) => {
+      const xs = tl.events.filter((e) => e.kind === 'note' && e.midi === midi);
+      check('score: ' + name + ' spelled', xs.length > 0 && xs.every((e) => N.noteName(e.midi, e.letter) === name), JSON.stringify(xs.map((e) => e.letter)));
+    };
+    spelled(66, 'Fa♯');
+    spelled(70, 'Si♭');
+    spelled(73, 'Do♯');
+    spelled(75, 'Mi♭');
+    eq('score: beats', [tl.beatW, tl.beatsPerMeasure, tl.pickupW], [0.25, 2, 0]);
+    near('score: second verse starts after the first ending', tl.measures[22].startW, 22 * 0.5, 1e-9);
     eq('score: best octave for C3–C4', BF.score.bestOctave([48, 52, 55, 60]), 2);
     eq('score: best octave keeps İzmir', BF.score.bestOctave(midis), 0);
 
     const p0 = BF.score.prepare(izmir, {});
     eq('prepare: no shift for İzmir', [p0.shift, p0.autoOctave], [0, 0]);
-    check('prepare: names inserted', p0.text.includes('"^La"A2') && p0.text.includes('"^Sol♯"^G'), p0.text.slice(0, 300));
-    check('prepare: header fields hidden, lyrics kept', !/^T:/m.test(p0.text) && !/^Q:/m.test(p0.text) && /^w:/m.test(p0.text) && /^K:Am/m.test(p0.text), p0.text.slice(0, 200));
+    check('prepare: names inserted', p0.text.includes('"^Re"d') && p0.text.includes('"^Fa♯"^F') && p0.text.includes('"^Do♯"^c'), p0.text.slice(0, 300));
+    check('prepare: header fields hidden', !/^T:/m.test(p0.text) && !/^Q:/m.test(p0.text) && /^K:Gm/m.test(p0.text), p0.text.slice(0, 200));
+    const sung = 'X:1\nT:Şarkı\nM:4/4\nL:1/4\nK:C\nC D E F | G4 |]\nw: Do re mi fa sol\n';
+    check('prepare: lyrics kept', /^w:/m.test(BF.score.prepare(sung, {}).text), 'no w: line');
     const p1 = BF.score.prepare(izmir, { transpose: -12 });
     eq('prepare: octave down is undone by auto octave', [p1.shift, p1.autoOctave], [0, 1]);
     const p2 = BF.score.prepare(izmir, { transpose: 5 });
-    eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 73, max: 86 }, 'Dm']);
+    eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 71, max: 86 }, 'Cm']);
     const p3 = BF.score.prepare(izmir, { transpose: -12, autoOctave: false });
-    eq('prepare: manual octave kept without auto', [p3.shift, p3.range.min], [-12, 56]);
+    eq('prepare: manual octave kept without auto', [p3.shift, p3.range.min], [-12, 54]);
     check('prepare: names off', !BF.score.prepare(izmir, { names: false }).text.includes('"^'), 'annotation found');
 
     const tlr = BF.score.render(document.getElementById('paper'), p0.text, { width: 900 });
     eq('render: same notes as parse', noteMidis(tlr), midis);
-    eq('render: one label per note', document.querySelectorAll('#paper .abcjs-annotation').length, 92);
+    // Repeated bars are drawn once, so labels match the written notes, not the 310 played ones.
+    const written = new Set(tlr.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
+    eq('render: one label per written note', [document.querySelectorAll('#paper .abcjs-annotation').length, written], [214, 214]);
     check('render: every event has SVG elements', tlr.events.every((e) => e.els.length > 0), 'missing els');
-    check('render: element lookup', tlr.byElement.size >= tlr.events.length, String(tlr.byElement.size));
-    check('render: lyrics drawn', document.querySelectorAll('#paper .abcjs-lyric').length > 40, 'few lyrics');
+    check('render: element lookup', tlr.events.every((e) => e.els.every((x) => tlr.byElement.has(x))), String(tlr.byElement.size));
+    const lyricPaper = document.createElement('div');
+    document.body.appendChild(lyricPaper);
+    BF.score.render(lyricPaper, BF.score.prepare(sung, {}).text, { width: 600 });
+    eq('render: lyrics drawn', lyricPaper.querySelectorAll('.abcjs-lyric').length, 5);
+    lyricPaper.remove();
 
     const tie = BF.score.parse('X:1\nM:4/4\nL:1/4\nK:C\nc2- c2 | z2 d2 |]\n');
     eq('score: tie and rest kinds', tie.events.map((e) => e.kind), ['note', 'tie', 'rest', 'note']);
@@ -453,29 +471,32 @@
     eq('app: no script errors', w.__bfErrors, []);
     eq('app: songs listed', d.querySelectorAll('#songSelect option').length, BF.library.songs.length);
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
-    eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 92);
+    eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 214);
     check('app: upright recorder on wide screens', !!d.querySelector('#flute svg.recorder-vertical'), 'no vertical recorder');
-    eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['La', 'İlk nota']);
-    eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Sol♯', 'La', 'Si', 'Do', 'Re', 'Mi', 'ince Fa', 'ince Sol', 'ince La']);
-    check('app: metadata', /La minör · 4\/4 · 16 ölçü · Sol♯4–La5/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
-    eq('app: speed shown', d.getElementById('speedOut').textContent, '%70 · ♩ 78');
+    eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['Re', 'İlk nota']);
+    eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Fa♯', 'Sol', 'La', 'Si♭', 'Do', 'Do♯', 'Re', 'Mi♭', 'ince Fa♯', 'ince Sol', 'ince La']);
+    check('app: metadata', /Sol minör · 2\/4 · 174 ölçü · Fa♯4–La5/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
+    eq('app: speed shown', d.getElementById('speedOut').textContent, '%70 · ♩ 80');
 
     app.stepNote(1);
-    eq('app: step shows A4', [d.getElementById('nowName').textContent, d.querySelectorAll('#flute .rec-hole.is-on').length, d.querySelectorAll('#flute .rec-hole.is-half').length], ['La', 6, 0]);
+    // The intro is rests, so the first step lands on the D5 pickup.
+    eq('app: step shows D5', [d.getElementById('nowName').textContent, d.querySelectorAll('#flute .rec-hole.is-on').length, d.querySelectorAll('#flute .rec-hole.is-half').length], ['Re', 3, 0]);
     check('app: current note highlighted', d.querySelectorAll('#score .bf-on').length > 0, 'no highlight');
     await wait(450); // the address is updated 400 ms after the last move
     eq('app: deep link follows', w.location.hash, '#/izmir-marsi/1');
-    for (let i = 1; i < 26; i++) app.stepNote(1);
+    const cursorMidi = () => app.state.tl.events[app.state.cursor].midi;
+    for (let i = 0; i < 400 && cursorMidi() !== 81; i++) app.stepNote(1);
     eq('app: A5 needs the thumb pinched', [d.getElementById('nowName').textContent, d.querySelectorAll('#flute .rec-hole.is-half').length, d.querySelectorAll('#flute .rec-cover-half.show').length], ['La', 1, 1]);
     check('app: thumb tip shown', /tırnağınla/.test(d.getElementById('nowTips').textContent), d.getElementById('nowTips').textContent);
 
     app.shiftTone(2);
-    eq('app: transposed to B minor', [app.state.prep.shift, app.state.prep.info.key, d.getElementById('toneBadge').textContent], [2, 'Bm', 'Ton +2']);
+    eq('app: transposed to A minor', [app.state.prep.shift, app.state.prep.info.key, d.getElementById('toneBadge').textContent], [2, 'Am', 'Ton +2']);
     eq('app: position kept after transposing', d.getElementById('nowName').textContent, 'Si');
     app.shiftTone(-2);
 
+    const bar = app.state.tl.events[app.state.cursor].measure;
     app.toggleLoop();
-    eq('app: loop starts at the current bar', [app.player.loop.on, app.player.loop.from, app.player.loop.to], [true, 5, 6]);
+    eq('app: loop starts at the current bar', [app.player.loop.on, app.player.loop.from, app.player.loop.to], [true, bar, bar + 1]);
     app.toggleLoop();
 
     app.openSong('frere-jacques');

@@ -18,22 +18,40 @@
     title: 'İzmir Marşı',
     abc: String.raw`X:1
 T:İzmir Marşı
-C:Geleneksel
-M:4/4
+C:Geleneksel · bando düzenlemesi
+M:2/4
 L:1/8
-Q:1/4=112
-K:Am
-% Alto (Fa) blok flüt için La minör; ses aralığı Sol♯4 – La5.
-% Kaynaklarla karşılaştırıldı: kolaynota.com (La minör), kemancilar.net (keman, 2/4), flutnotalari.com (Re minör).
-% Biçim: 1. kıta A A B B', 2. kıta A A B B' (16 ölçü, tekrar işareti kullanmadan yazıldı).
-A2 ee eeee | fedf e4 | A2 ee eeee | fedf e4 |
-w: İz-mi-rin dağ-la-rın-da çi-çek-ler a-çar İz-mi-rin dağ-la-rın-da çi-çek-ler a-çar
-e2 a2 gfed | edcB c4 | c2 e2 dcBA | cBA^G A4 |
-w: Al-tın gü-neş or-da sır-ma-lar sa-çar Al-tın gü-neş or-da sır-ma-lar sa-çar
-A2 ee eeee | fedf e4 | A2 ee eeee | fedf e4 |
-w: Bo-zul-muş düş-man-lar hep yel gi-bi ka-çar Bo-zul-muş düş-man-lar hep yel gi-bi ka-çar
-e2 a2 gfed | edcB c4 | c2 e2 dcBA | cBA^G A4 |]
-w: Ya-şa Mus-ta-fa Ke-mal Pa-şa ya-şa A-dın ya-zı-la-cak mü-cev-her ta-şa
+Q:1/4=114
+K:Gm
+% Videodaki bando kaydından çıkarıldı: "İzmir Marşı", Türk Askeri Yürüyüşleri (YouTube e8mmkJxWZ4s).
+% Her bölümün kayıttaki tekrarları karşılaştırıldı; süslemeler tekrardan tekrara biraz değişir, en sık çalınanı yazıldı.
+% Ton ve hız kayıttaki gibi: Sol minör, dakikada 114 vuruş. Sıra da kayıttaki gibi:
+% giriş · kıta 2 kez · nakarat · trio 2 kez · bando arası · trio · geçiş · kıta 2 kez · nakarat.
+% Kıtanın ilk notası kayıtta pes Re (Re4); alto flütte en pes nota Fa4 olduğu için bir oktav tizden (Re5) yazıldı.
+% Giriş (bando)
+z4 | z4 | z4 | z4 | z4 | z3 d |:
+% Kıta: "İzmir'in dağlarında çiçekler açar / Altın güneş orda sırmalar saçar"
+G4 | d4 | d2 B2 | G4 | ^F3 G | A4 | c2 B2 | A4 |
+G4 | A4 | d2 ^c B | A4 | A2 B A | G3/A/ B A- | A d ^F2 |1 G3 d :|2 G4 |
+% Nakarat
+B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c2 | A4 | c d ^F2 | G4 |
+B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c/d/c/B/ | A4 | c d ^F2 | G4 | z4 | z4 |:
+% Trio
+d/g3/- g2- | g3 g- | g a3/ g3/ | d/g/ a3/ g3/ | d/^f3/- ^f2- | ^f4 | ^f a g ^f | e g ^f e |
+d/e3/- e2- | e4- | e d/e/ ^f/g3/ | ^f/e/^f/e/ d2 | d e d2 | c d c2 | B/A/B/c/ d c | A/G3/- G2 :|
+% Bando arası
+z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 | z4 |
+% Trio
+d/g3/- g2- | g3 g- | g a3/ g3/ | d/g/ a3/ g3/ | d/^f3/- ^f2- | ^f4 | ^f a g ^f | e g ^f e |
+d/e3/- e2- | e4- | e d/e/ ^f/g3/ | ^f/e/^f/e/ d2 | d e d2 | c d c2 | B/A/B/c/ d c | A/G3/- G2 |
+% Geçiş (bando)
+z4 | z4 | z4 | z4 | z4 | z3 d |:
+% Kıta
+G4 | d4 | d2 B2 | G4 | ^F3 G | A4 | c2 B2 | A4 |
+G4 | A4 | d2 ^c B | A4 | A2 B A | G3/A/ B A- | A d ^F2 |1 G3 d :|2 G4 |
+% Nakarat
+B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c2 | A4 | c d ^F2 | G4 |
+B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c/d/c/B/ | A4 | c d ^F2 | G4 |]
 `
   });
 

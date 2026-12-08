@@ -255,7 +255,14 @@
   function render(el, text, options) {
     const o = Object.assign({ width: 0 }, options);
     const width = Math.max(300, o.width || el.clientWidth || 720);
-    const perLine = width < 560 ? 2 : width < 880 ? 3 : 4;
+    // Bars of two beats or fewer (2/4, 6/8) leave lines half empty at the usual count, so they get half
+    // as many again; a long march in 2/4 would otherwise need twice the scrolling.
+    const meter = /^M:\s*(\d+)\/(\d+)/m.exec(text);
+    const num = meter ? Number(meter[1]) : 4;
+    const den = meter ? Number(meter[2]) : 4;
+    const short = (num * 4) / den <= 2 || (num === 6 && den === 8);
+    const base = width < 560 ? 2 : width < 880 ? 3 : 4;
+    const perLine = short ? Math.floor(base * 1.5) : base;
     const tunes = ABCJS.renderAbc(el, text, {
       add_classes: true,
       responsive: 'resize',
