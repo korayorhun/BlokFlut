@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1f24" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Alto blok flüt için nota, parmak pozisyonu ve hız ayarıyla adım adım çalışma uygulaması.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlokFlüt">
+<title>BlokFlüt</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.4v11.2a.9.9 0 0 1-1.4.74l-7.7-5.6a.9.9 0 0 1 0-1.48l7.7-5.6A.9.9 0 0 1 18 6.4z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9.3 3.5h5.4l3.8 17H5.5z"/><path d="M12 16l5.2-9"/><path d="M7.2 16.5h9.6"/></g></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5V10a4 4 0 0 1 4-4h11"/><path d="M16 3l3 3-3 3"/><path d="M20 12.5V14a4 4 0 0 1-4 4H5"/><path d="M8 21l-3-3 3-3"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/></g><circle cx="12" cy="17" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="5.5" r="1.9"/><circle cx="7" cy="12" r="1.9"/><circle cx="7" cy="18.5" r="1.9"/><circle cx="17" cy="5.5" r="1.9"/><circle cx="17" cy="12" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="18.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="8.7" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="15.3" r="1.9"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 4h4M6.5 7l1 13h9l1-13"/></g></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" title="BlokFlüt"><img src="img/icon.svg" alt="" width="30" height="30"><span>BlokFlüt</span></a>
+    <div class="song-pick">
+      <label for="songSelect" class="sr-only">Şarkı</label>
+      <select id="songSelect"></select>
+    </div>
+    <nav class="top-actions" aria-label="Araçlar">
+      <button class="btn" id="btnAdd" type="button" title="Yeni nota ekle: ABC, MusicXML, MIDI ya da Do-Re-Mi"><svg><use href="#i-plus"/></svg><span>Nota ekle</span></button>
+      <button class="btn" id="btnChart" type="button" title="Bütün notaların parmak pozisyonları"><svg><use href="#i-grid"/></svg><span>Parmak tablosu</span></button>
+      <button class="btn btn-accent" id="btnInstall" type="button" hidden title="Uygulama olarak yükle"><svg><use href="#i-install"/></svg><span>Yükle</span></button>
+      <button class="icon-btn" id="btnHelp" type="button" title="Yardım (?)" aria-label="Yardım"><svg><use href="#i-help"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <section class="flute-panel" aria-label="Parmak pozisyonu">
+      <div class="flute" id="flute"></div>
+      <div class="now" aria-live="polite">
+        <div class="now-label" id="nowLabel">İlk nota</div>
+        <div class="now-name" id="nowName">—</div>
+        <div class="now-sub" id="nowSub"></div>
+        <ul class="now-tips" id="nowTips"></ul>
+        <div class="heard" id="heard" hidden>
+          <div class="now-label">Duyulan</div>
+          <div class="heard-note" id="heardNote">—</div>
+          <div class="tuner" aria-hidden="true"><span class="tuner-mid"></span><span class="tuner-needle" id="tunerNeedle"></span></div>
+        </div>
+        <div class="next">
+          <div class="now-label">Sıradaki</div>
+          <div class="next-notes" id="nextNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="score-panel" aria-label="Nota">
+      <div class="score-head">
+        <div class="song-title">
+          <h1 id="songTitle">—</h1>
+          <div class="song-meta" id="songMeta"></div>
+        </div>
+        <div class="score-badges">
+          <button class="chip" id="toneBadge" type="button" hidden title="Ton ayarı"></button>
+          <button class="icon-btn small" id="btnDownload" type="button" title="Notayı ABC dosyası olarak indir" aria-label="ABC olarak indir"><svg><use href="#i-download"/></svg></button>
+        </div>
+      </div>
+      <div class="score-scroll" id="scoreScroll">
+        <div class="score" id="score"></div>
+      </div>
+      <div class="count-overlay" id="countOverlay" hidden></div>
+      <div class="song-notes">
+        <span class="song-notes-label">Bu şarkıdaki notalar</span>
+        <div class="song-notes-list" id="songNotes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="transport">
+    <div class="tp-group tp-main">
+      <button class="icon-btn" id="btnFirst" type="button" title="Başa dön (Home)" aria-label="Başa dön"><svg><use href="#i-first"/></svg></button>
+      <button class="icon-btn" id="btnPrev" type="button" title="Önceki nota (←)" aria-label="Önceki nota"><svg><use href="#i-prev"/></svg></button>
+      <button class="play" id="btnPlay" type="button" title="Çal / durdur (Boşluk)" aria-label="Çal"><svg><use href="#i-play"/></svg></button>
+      <button class="icon-btn" id="btnNext" type="button" title="Sonraki nota (→)" aria-label="Sonraki nota"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="tp-group tp-speed">
+      <label for="speed" class="tp-label">Hız</label>
+      <button class="icon-btn small" id="btnSlower" type="button" title="Yavaşlat (−)" aria-label="Yavaşlat">−</button>
+      <input type="range" id="speed" min="30" max="150" step="5" value="70" aria-describedby="speedOut">
+      <button class="icon-btn small" id="btnFaster" type="button" title="Hızlandır (+)" aria-label="Hızlandır">+</button>
+      <output id="speedOut" class="tp-out"></output>
+    </div>
+    <div class="tp-group tp-toggles">
+      <button class="toggle" id="btnMetro" type="button" aria-pressed="false" title="Metronom (M)"><svg><use href="#i-metro"/></svg><span>Metronom</span></button>
+      <button class="toggle" id="btnLoop" type="button" aria-pressed="false" title="Döngü: seçili ölçüleri tekrarla (L)"><svg><use href="#i-loop"/></svg><span>Döngü</span></button>
+      <span class="loop-range" id="loopRange" hidden>
+        <input type="number" id="loopFrom" min="1" value="1" inputmode="numeric" aria-label="Döngünün ilk ölçüsü">
+        <span aria-hidden="true">–</span>
+        <input type="number" id="loopTo" min="1" value="2" inputmode="numeric" aria-label="Döngünün son ölçüsü">
+      </span>
+      <button class="toggle" id="btnListen" type="button" aria-pressed="false" title="Dinleyerek ilerle: ekrandaki notayı çalınca sıradakine geçer (mikrofon)"><svg><use href="#i-mic"/></svg><span>Dinle</span></button>
+    </div>
+    <div class="tp-group tp-end">
+      <span class="tp-pos" id="posOut"></span>
+      <button class="icon-btn" id="btnSettings" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="settings" title="Ayarlar"><svg><use href="#i-sliders"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<div class="popover" id="settings" hidden role="dialog" aria-label="Ayarlar">
+  <div class="pop-head"><h2>Ayarlar</h2><button class="icon-btn small" id="settingsClose" type="button" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></div>
+  <label class="check"><input type="checkbox" id="optCountIn"> Başlamadan önce bir ölçü say</label>
+  <label class="check"><input type="checkbox" id="optAccel"> Döngüde her turda %5 hızlan (en çok %100)</label>
+  <label class="check"><input type="checkbox" id="optNames"> Notaların üstünde adlarını göster</label>
+  <div class="set-block">
+    <div class="set-title">Ton</div>
+    <div class="stepper-row">
+      <span class="stepper"><button type="button" id="toneDown" aria-label="Yarım ses pes">−</button><output id="toneOut">0</output><button type="button" id="toneUp" aria-label="Yarım ses tiz">+</button></span>
+      <span class="muted">yarım ses</span>
+      <span class="stepper"><button type="button" id="octDown">− oktav</button><button type="button" id="octUp">+ oktav</button></span>
+    </div>
+    <label class="check"><input type="checkbox" id="optAutoOct"> Alto flüt aralığına otomatik oktav uydur</label>
+    <div class="set-note" id="toneInfo"></div>
+  </div>
+  <div class="set-block">
+    <div class="set-title">Ses düzeyi</div>
+    <label class="slider"><span>Melodi</span><input type="range" id="volMelody" min="0" max="100" step="5"></label>
+    <label class="slider"><span>Metronom</span><input type="range" id="volMetro" min="0" max="100" step="5"></label>
+  </div>
+  <div class="set-block">
+    <div class="set-title">Tema</div>
+    <div class="seg" role="radiogroup" aria-label="Tema">
+      <label><input type="radio" name="theme" value="auto"><span>Otomatik</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Açık</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Koyu</span></label>
+    </div>
+  </div>
+  <div class="set-foot">BlokFlüt <span id="verOut"></span> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">GitHub</a> · MIT lisansı</div>
+</div>
+
+<dialog id="dlgAdd" class="dlg dlg-wide" aria-labelledby="addTitle">
+  <form method="dialog" class="dlg-head"><h2 id="addTitle">Nota ekle</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
+  <div class="dlg-body">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="paste">Yapıştır ya da yaz</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="file">Dosyadan</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="mine">Eklediklerim</button>
+    </div>
+    <label class="field add-name"><span>Adı</span><input id="addName" type="text" placeholder="Örnek: Ankara'nın Taşına Bak" autocomplete="off"></label>
+    <div class="tab-panel" data-panel="paste">
+      <label class="field"><span>Nota</span>
+        <textarea id="addText" rows="7" spellcheck="false" placeholder="Do-Re-Mi ile:  Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4&#10;ya da ABC notası (X:, M:, K: satırlarıyla) buraya yapıştır."></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field small"><span>Ölçü</span><select id="addMeter"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
+        <label class="field small"><span>Tempo (♩)</span><input id="addBpm" type="number" min="30" max="240" value="90"></label>
+        <span class="detect" id="addDetect"></span>
+      </div>
+      <details class="hint">
+        <summary>Do-Re-Mi yazımı nasıl?</summary>
+        <ul>
+          <li>Notalar: <code>Do Re Mi Fa Sol La Si</code>. Diyez <code>Sol#</code>, bemol <code>Sib</code>.</li>
+          <li>Yalın adlar okul flütünün kalın oktavıdır (<code>Do</code> = Do5). <code>ince Do</code> ya da <code>Do'</code> bir oktav yukarı; <code>La4</code> gibi rakam oktavı doğrudan verir.</li>
+          <li>Süre vuruş cinsinden: <code>Mi:2</code> iki vuruş, <code>Mi:0.5</code> yarım vuruş. Yazmazsan bir vuruş.</li>
+          <li><code>|</code> ölçü çizgisi, <code>sus</code> sus işareti. Parantez içindekiler (söz gibi) atlanır.</li>
+          <li>Örnek: <code>Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4</code></li>
+        </ul>
+      </details>
+    </div>
+    <div class="tab-panel" data-panel="file" hidden>
+      <label class="drop" id="drop">
+        <input type="file" id="addFile" accept=".abc,.txt,.xml,.musicxml,.mxl,.mid,.midi">
+        <strong>Dosya seç</strong> ya da buraya sürükle
+        <small>ABC · MusicXML (.musicxml, .xml, .mxl) · MIDI (.mid) · metin (.txt)</small>
+      </label>
+      <p class="muted">İpucu: MuseScore'da <em>Dışa aktar → MusicXML</em> en temiz sonucu verir. Çok sesli notalarda ilk partinin üst sesi alınır; MIDI 16'lık nota ızgarasına oturtulur.</p>
+    </div>
+    <div class="tab-panel" data-panel="mine" hidden>
+      <ul class="mine-list" id="mineList"></ul>
+    </div>
+    <div class="error" id="addError" role="alert"></div>
+    <div class="preview" id="addPreview"></div>
+  </div>
+  <div class="dlg-foot" id="addFoot">
+    <button class="btn btn-accent" id="addSave" type="button" disabled>Ekle ve aç</button>
+  </div>
+</dialog>
+
+<dialog id="dlgChart" class="dlg dlg-wide" aria-labelledby="chartTitle">
+  <form method="dialog" class="dlg-head"><h2 id="chartTitle">Alto blok flüt parmak tablosu</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
+  <div class="dlg-body">
+    <div class="chart-bar">
+      <label class="check"><input type="checkbox" id="chartOnlySong"> Yalnız bu şarkının notaları</label>
+      <span class="muted">Barok parmak sistemi · bir notaya dokun, sesini duy</span>
+    </div>
+    <div class="chart-grid" id="chartGrid"></div>
+    <p class="muted small">Dolu delik kapalı, boş delik açık. 0 başparmaktır (arkadaki delik). Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak. 6 ve 7 ikiz deliktir; yarım gösterilince yalnız büyük delik kapanır.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgHelp" class="dlg dlg-wide" aria-labelledby="helpTitle">
+  <form method="dialog" class="dlg-head"><h2 id="helpTitle">BlokFlüt nasıl kullanılır?</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
+  <div class="dlg-body help">
+    <section>
+      <h3>Çalışma düzeni</h3>
+      <ol>
+        <li>Üstten şarkıyı seç. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: <b>dolu delik kapalı</b>.</li>
+        <li><b>→</b> ve <b>←</b> ile notaları tek tek gez; her adımda nota çalar, böylece sesini ve parmağını öğrenirsin.</li>
+        <li>Hızı düşür (%50–70), <b>Metronom</b>'u aç ve <b>Çal</b>'a bas. Uygulama bir ölçü sayar, sonra başlar.</li>
+        <li>Zorlandığın yerde dur ve <b>Döngü</b>'yü aç: o ölçüler tekrar tekrar çalar. Ayarlardan “her turda %5 hızlan”ı seçersen tempo kendiliğinden artar.</li>
+        <li><b>Dinle</b> (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer. Kendi hızında, hatasız çalmayı böyle pekiştirirsin.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>Alto blok flüt</h3>
+      <ul>
+        <li>Sol el üstte, sağ el altta. 0 numaralı delik arkadadır, sol başparmakla kapanır.</li>
+        <li>Delikleri parmak uçlarıyla değil, parmağın yumuşak etli kısmıyla tam kapat; hava kaçarsa ses çatlar.</li>
+        <li>Yumuşak üfle ve her notayı dilinle “du” diyerek başlat. İnce notalarda biraz daha hızlı üfle ama sertleşme.</li>
+        <li>Uygulama <b>barok</b> (İngiliz) parmak sistemini kullanır; flütlerin çoğu böyledir. Flütünde “German” yazıyorsa bazı notalar farklıdır.</li>
+        <li>Alto Fa flüttür: en kalın notası Fa'dır. Notalar duyulduğu gibi yazılır.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Ton ve oktav</h3>
+      <p>Dinlediğin kayıt başka tondaysa Ayarlar → <b>Ton</b>'dan yarım ses kaydır. Nota alto flütün aralığına sığmıyorsa uygulama onu kendiliğinden bir oktav kaydırır (kapatılabilir).</p>
+    </section>
+    <section>
+      <h3>Yeni nota ekleme</h3>
+      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin. Eklediklerin bu cihazda saklanır, “Eklediklerim” sekmesinden indirip silebilirsin.</p>
+    </section>
+    <section id="helpInstall">
+      <h3>Kurulum ve güncelleme</h3>
+      <ul>
+        <li><b>Bilgisayar (Edge, Chrome):</b> üstteki <b>Yükle</b> düğmesine ya da adres çubuğundaki yükle simgesine bas. BlokFlüt Başlat menüsüne eklenir, kendi penceresinde açılır.</li>
+        <li><b>Android:</b> Chrome menüsü (⋮) → <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>.</li>
+        <li><b>iPhone, iPad:</b> Safari'de Paylaş → <b>Ana Ekrana Ekle</b>.</li>
+        <li>Yüklendikten sonra internetsiz de çalışır. Yeni sürümler açılışta kendiliğinden iner; bir şey yapman gerekmez.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Kısayollar</h3>
+      <table class="keys">
+        <tr><td><kbd>Boşluk</kbd></td><td>Çal / durdur</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Önceki / sonraki nota</td></tr>
+        <tr><td><kbd>Home</kbd></td><td>Başa dön</td></tr>
+        <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Hızı %5 artır / azalt</td></tr>
+        <tr><td><kbd>M</kbd> · <kbd>L</kbd> · <kbd>N</kbd></td><td>Metronom · döngü · nota adları</td></tr>
+        <tr><td>Notaya tıkla</td><td>Oraya git (çalarken oradan devam eder)</td></tr>
+      </table>
+    </section>
+    <p class="muted small">BlokFlüt açık kaynaklıdır (MIT). Nota çizimi: abcjs (MIT). <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">github.com/korayorhun/BlokFlut</a></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/abcjs-basic-min.js"></script>
+<script src="js/version.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/score.js"></script>
+<script src="js/player.js"></script>
+<script src="js/importers.js"></script>
+<script src="js/pitch.js"></script>
+<script src="songs/library.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a8af0"/>
+      <stop offset="1" stop-color="#1a4a9c"/>
+    </linearGradient>
+    <linearGradient id="bf-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a26b2d"/>
+      <stop offset="0.35" stop-color="#f5d8a3"/>
+      <stop offset="0.7" stop-color="#d59b56"/>
+      <stop offset="1" stop-color="#94602a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bf-bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.92">
+    <path d="M16.5 11v14"/>
+    <path d="M16.5 11c3.2 1 5.6 3 6.2 6.6"/>
+  </g>
+  <ellipse cx="13.6" cy="25.4" rx="3.6" ry="2.7" transform="rotate(-22 13.6 25.4)" fill="#ffffff" opacity="0.92"/>
+  <g transform="rotate(38 32 32)">
+    <path d="M28.6 5.6Q32 3 35.4 5.6L36.2 17H27.8Z" fill="url(#bf-wood)"/>
+    <rect x="27" y="16.4" width="10" height="3.3" rx="1" fill="#6b4220"/>
+    <path d="M27.8 19.7H36.2L35.4 50H28.6Z" fill="url(#bf-wood)"/>
+    <rect x="27.4" y="48.8" width="9.2" height="2.7" rx="1" fill="#6b4220"/>
+    <path d="M28.6 51.5H35.4L37.7 59.6H26.3Z" fill="url(#bf-wood)"/>
+    <rect x="30" y="10.4" width="4" height="3.1" rx="0.6" fill="#3a220e"/>
+    <circle cx="32" cy="25" r="1.7" fill="#3a220e"/>
+    <circle cx="32" cy="30.2" r="1.7" fill="#3a220e"/>
+    <circle cx="32" cy="35.4" r="1.7" fill="#3a220e"/>
+    <circle cx="32" cy="41.2" r="1.6" fill="#3a220e"/>
+    <circle cx="32" cy="45.8" r="1.6" fill="#3a220e"/>
+  </g>
+</svg>

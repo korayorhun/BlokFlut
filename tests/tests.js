@@ -1,0 +1,540 @@
+/*
+ * BlokFlüt tests. Open tests/index.html through a local web server (see tests/run.ps1); the report is
+ * written to <pre id="out"> and ends with "RESULT: PASS" or "RESULT: FAIL".
+ */
+(async function () {
+  'use strict';
+  const BF = window.BF;
+  const N = BF.notes;
+  const results = [];
+  const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail: ok ? '' : detail || '' });
+  const eq = (name, got, want) => {
+    const a = JSON.stringify(got);
+    const b = JSON.stringify(want);
+    check(name, a === b, 'got ' + a + ', want ' + b);
+  };
+  const near = (name, got, want, tol) => check(name, Math.abs(got - want) <= tol, 'got ' + got + ', want ' + want + ' ±' + tol);
+  const out = document.getElementById('out');
+  async function test(group, fn) {
+    // Progress stays visible if a group never finishes (the runner then shows where it stopped).
+    const failedSoFar = results.filter((r) => !r.ok).map((r) => 'FAIL ' + r.name + '\n     ' + r.detail);
+    out.textContent = ['running… ' + group + ' (' + results.length + ' checks so far)'].concat(failedSoFar).join('\n');
+    try { await fn(); } catch (e) { check(group + ': threw', false, e && e.stack || String(e)); }
+  }
+  const izmir = BF.library.songs.find((s) => s.id === 'izmir-marsi').abc;
+  const noteMidis = (tl) => tl.events.filter((e) => e.kind === 'note').map((e) => e.midi);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /**
+   * Awaits work done off the main thread (offline audio rendering). The headless runner uses virtual
+   * time, which jumps to its end when no timer is pending; short timers plus a little real work per
+   * round keep the page alive and give the other thread real time to finish.
+   */
+  async function settle(promise, rounds = 400) {
+    let done = false;
+    let value;
+    let error;
+    promise.then((v) => { done = true; value = v; }, (e) => { done = true; error = e; });
+    for (let i = 0; !done; i++) {
+      if (i >= rounds) throw new Error('settle: gave up waiting');
+      let x = 0;
+      for (let k = 0; k < 3e5; k++) x += Math.sqrt(k);
+      await wait(x < 0 ? 1 : 5);
+    }
+    if (error) throw error;
+    return value;
+  }
+
+  // ------------------------------------------------------------------ notes
+  await test('notes', () => {
+    eq('notes: G#4 written as Sol♯', N.noteName(68, 4), 'Sol♯');
+    eq('notes: Ab4 written as La♭', N.noteName(68, 5), 'La♭');
+    eq('notes: default sharp spelling', N.noteName(70), 'La♯');
+    eq('notes: flat spelling', N.noteName(70, null, true), 'Si♭');
+    eq('notes: sci names', [N.sciName(60), N.sciName(69), N.sciName(72), N.sciName(91)], ['C4', 'A4', 'C5', 'G6']);
+    eq('notes: Cb5 octave', N.sciName(71, 0), 'C♭5');
+    const keys = Object.keys(N.FINGERINGS).map(Number);
+    eq('notes: fingering table covers F4–G6', [Math.min(...keys), Math.max(...keys), keys.length], [65, 91, 27]);
+    check('notes: fingering strings are well formed', keys.every((k) => /^[xoh]{8}$/.test(N.FINGERINGS[k])), 'bad string');
+    eq('notes: A4 fingering', N.fingering(69), 'xxxxxxoo');
+    eq('notes: A5 needs a pinched thumb', N.fingering(81)[0], 'h');
+    check('notes: out-of-range tip', /kalın/.test(N.tips(60)[0]), N.tips(60)[0]);
+  });
+
+  // ------------------------------------------------------------------ score
+  let izmirTl = null;
+  await test('score', () => {
+    const tl = BF.score.parse(izmir);
+    izmirTl = tl;
+    const midis = noteMidis(tl);
+    eq('score: İzmir note count', midis.length, 92);
+    eq('score: İzmir measures', tl.measures.length, 16);
+    near('score: İzmir length in whole notes', tl.endW, 16, 1e-6);
+    eq('score: İzmir range', tl.range, { min: 68, max: 81 });
+    eq('score: first note A4', [midis[0], tl.events[0].letter], [69, 5]);
+    eq('score: tempo', [tl.info.bpm, tl.info.beatW], [112, 0.25]);
+    near('score: ms per whole', tl.info.msPerWhole, 60000 / 112 / 0.25, 1e-6);
+    const gs = tl.events.filter((e) => e.midi === 68);
+    check('score: G#4 spelled Sol♯', gs.length > 0 && gs.every((e) => N.noteName(e.midi, e.letter) === 'Sol♯'), JSON.stringify(gs.map((e) => e.letter)));
+    eq('score: beats', [tl.beatW, tl.beatsPerMeasure, tl.pickupW], [0.25, 4, 0]);
+    eq('score: best octave for C3–C4', BF.score.bestOctave([48, 52, 55, 60]), 2);
+    eq('score: best octave keeps İzmir', BF.score.bestOctave(midis), 0);
+
+    const p0 = BF.score.prepare(izmir, {});
+    eq('prepare: no shift for İzmir', [p0.shift, p0.autoOctave], [0, 0]);
+    check('prepare: names inserted', p0.text.includes('"^La"A2') && p0.text.includes('"^Sol♯"^G'), p0.text.slice(0, 300));
+    check('prepare: header fields hidden, lyrics kept', !/^T:/m.test(p0.text) && !/^Q:/m.test(p0.text) && /^w:/m.test(p0.text) && /^K:Am/m.test(p0.text), p0.text.slice(0, 200));
+    const p1 = BF.score.prepare(izmir, { transpose: -12 });
+    eq('prepare: octave down is undone by auto octave', [p1.shift, p1.autoOctave], [0, 1]);
+    const p2 = BF.score.prepare(izmir, { transpose: 5 });
+    eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 73, max: 86 }, 'Dm']);
+    const p3 = BF.score.prepare(izmir, { transpose: -12, autoOctave: false });
+    eq('prepare: manual octave kept without auto', [p3.shift, p3.range.min], [-12, 56]);
+    check('prepare: names off', !BF.score.prepare(izmir, { names: false }).text.includes('"^'), 'annotation found');
+
+    const tlr = BF.score.render(document.getElementById('paper'), p0.text, { width: 900 });
+    eq('render: same notes as parse', noteMidis(tlr), midis);
+    eq('render: one label per note', document.querySelectorAll('#paper .abcjs-annotation').length, 92);
+    check('render: every event has SVG elements', tlr.events.every((e) => e.els.length > 0), 'missing els');
+    check('render: element lookup', tlr.byElement.size >= tlr.events.length, String(tlr.byElement.size));
+    check('render: lyrics drawn', document.querySelectorAll('#paper .abcjs-lyric').length > 40, 'few lyrics');
+
+    const tie = BF.score.parse('X:1\nM:4/4\nL:1/4\nK:C\nc2- c2 | z2 d2 |]\n');
+    eq('score: tie and rest kinds', tie.events.map((e) => e.kind), ['note', 'tie', 'rest', 'note']);
+    eq('score: tied note lasts a whole', tie.events[0].durW, 1);
+    eq('score: tie continuation keeps the pitch', tie.events[1].midi, 72);
+    const rep = BF.score.parse('X:1\nM:3/4\nL:1/4\nK:C\nG |: c d e | f2 g |1 e3 :|2 c3 |]\n');
+    eq('score: repeats unrolled', noteMidis(rep), [67, 72, 74, 76, 77, 79, 76, 72, 74, 76, 77, 79, 72]);
+    eq('score: played-order measures', rep.measures.length, 7);
+    eq('score: pickup', rep.pickupW, 0.25);
+    const TEMPO = "X:1\nM:4/4\nL:1/4\nQ:1/4=100\nK:C\nc d e f | [Q:1/4=60] g a b c' |\nQ:1/4=200\nd' c' b a |]\n";
+    const tt = BF.score.parse(TEMPO);
+    eq('score: tempo changes inside the tune keep note values', [tt.endW, tt.events[4].startW, tt.events[8].startW, tt.info.bpm], [3, 1, 2, 100]);
+    // abcjs counts the blanks after a bar line as part of the next note, so the label may sit before them.
+    check('score: labels still land on their notes', /"\^Sol"\s*g /.test(BF.score.prepare(TEMPO, {}).text), BF.score.prepare(TEMPO, {}).text);
+  });
+
+  // ------------------------------------------------------------------ player (fake clock)
+  class FakeEngine {
+    constructor() { this.t = 0; this.notes = []; this.clicks = []; }
+    now() { return this.t; }
+    latency() { return 0; }
+    playNote(midi, when, dur) { const v = { midi, start: when, dur }; this.notes.push(v); return v; }
+    click(when, accent) { this.clicks.push({ start: when, accent }); }
+    cancelFrom(t) {
+      this.notes = this.notes.filter((n) => n.start < t - 0.001);
+      this.clicks = this.clicks.filter((c) => c.start < t - 0.001);
+    }
+    releaseAll() {}
+  }
+  function makePlayer(abc) {
+    const tl = BF.score.parse(abc);
+    const log = { events: [], states: [], counts: [] };
+    const p = new BF.Player({
+      onEvent: (i) => log.events.push(i),
+      onState: (s) => log.states.push(s),
+      onCount: (n) => log.counts.push(n)
+    });
+    const eng = new FakeEngine();
+    p.autoTick = false;
+    p.setEngine(eng);
+    p.load(tl, tl.info.msPerWhole);
+    p.countIn = false;
+    return { p, eng, log, tl };
+  }
+  function runUntil(ctx, tEnd, at) {
+    for (let t = ctx.eng.t; t <= tEnd + 1e-9; t += 0.025) {
+      ctx.eng.t = t;
+      if (at) at(t);
+      ctx.p.tick();
+      ctx.p.frame();
+    }
+  }
+  const SIMPLE = 'X:1\nM:4/4\nL:1/4\nQ:1/4=120\nK:C\nc d e f | g4 |]\n';
+
+  await test('player', () => {
+    let c = makePlayer(SIMPLE);
+    c.p.play();
+    runUntil(c, 5);
+    eq('player: notes in order', c.eng.notes.map((n) => n.midi), [72, 74, 76, 77, 79]);
+    const starts = c.eng.notes.map((n) => Math.round(n.start * 1000) / 1000);
+    eq('player: note times at 120 bpm', starts, [0.08, 0.58, 1.08, 1.58, 2.08]);
+    near('player: quarter sounds 90 %', c.eng.notes[0].dur, 0.45, 1e-9);
+    near('player: whole note length', c.eng.notes[4].dur, 1.8, 1e-9);
+    eq('player: events reported', c.log.events, [0, 1, 2, 3, 4]);
+    eq('player: ends by itself', [c.p.playing, c.log.states[c.log.states.length - 1], c.p.pos], [false, 'ended', 0]);
+
+    c = makePlayer(SIMPLE);
+    c.p.countIn = true;
+    c.p.play();
+    runUntil(c, 3);
+    eq('count-in: four ticks, first accented', [c.eng.clicks.length, c.eng.clicks[0].accent, c.eng.clicks[1].accent], [4, true, false]);
+    near('count-in: music starts after one bar', c.eng.notes[0].start, 2.08, 1e-9);
+    eq('count-in: counts shown', c.log.counts, [4, 3, 2, 1]);
+
+    c = makePlayer(SIMPLE);
+    c.p.setMetronome(true);
+    c.p.play();
+    runUntil(c, 5);
+    eq('metronome: a tick per beat', c.eng.clicks.length, 8);
+    eq('metronome: accents on bar lines', c.eng.clicks.map((k) => k.accent), [true, false, false, false, true, false, false, false]);
+
+    c = makePlayer(SIMPLE);
+    c.p.setSpeed(0.5);
+    c.p.setLoop({ on: true, from: 1, to: 1, accel: true });
+    c.p.play();
+    runUntil(c, 30);
+    check('loop: never leaves the bar', c.eng.notes.every((n) => n.midi !== 79), 'measure 2 played');
+    check('loop: repeats', c.eng.notes.length >= 20, String(c.eng.notes.length));
+    check('loop: speeds up each round, capped at 100 %', c.p.speed > 0.7 && c.p.speed <= 1, String(c.p.speed));
+    const firstGap = c.eng.notes[1].start - c.eng.notes[0].start;
+    near('loop: first round at 50 %', firstGap, 1, 1e-6);
+    c.p.pause();
+
+    c = makePlayer(SIMPLE);
+    c.p.play();
+    runUntil(c, 0.7);
+    c.p.setSpeed(0.5);
+    runUntil(c, 4);
+    const e = c.eng.notes.find((n) => n.midi === 76);
+    near('speed change: re-anchored mid-note', e.start, 0.705 + (0.5 - (0.705 - 0.08) / 2) * 4, 1e-6);
+    eq('speed change: nothing doubled', c.eng.notes.map((n) => n.midi), [72, 74, 76, 77, 79]);
+
+    c = makePlayer(SIMPLE);
+    c.p.play();
+    runUntil(c, 1.2);
+    c.p.pause();
+    eq('pause: resumes from the note on screen', [c.p.cursor, c.p.pos], [2, 0.5]);
+    c.eng.notes = [];
+    c.p.play({ countIn: false });
+    runUntil(c, 1.3);
+    eq('resume: starts with that note', c.eng.notes[0] && c.eng.notes[0].midi, 76);
+    c.p.pause();
+
+    c = makePlayer(SIMPLE);
+    const steps = [c.p.step(1), c.p.step(1), c.p.step(-1), c.p.step(-1), c.p.step(-1)];
+    eq('step: moves note by note and stops at the ends', steps, [0, 1, 0, 0, 0]);
+    eq('step: plays each note', c.eng.notes.map((n) => n.midi), [72, 74, 72, 72, 72]);
+
+    const beats = BF.player.buildBeats(BF.score.parse('X:1\nM:3/4\nL:1/4\nK:C\nG | c d e | f3 |]\n').measures, 0.25, 0.25);
+    eq('beats: pickup counted from the bar line', beats.map((b) => [b.w, b.accent]), [[0, false], [0.25, true], [0.5, false], [0.75, false], [1, true], [1.25, false], [1.5, false]]);
+  });
+
+  // ------------------------------------------------------------------ importers
+  const XML = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <work><work-title>Deneme</work-title></work>
+  <part-list><score-part id="P1"><part-name>Flüt</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>6</divisions><key><fifths>0</fifths><mode>minor</mode></key><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+      <direction><sound tempo="100"/></direction>
+      <note><pitch><step>A</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><lyric><syllabic>begin</syllabic><text>İz</text></lyric></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>eighth</type><lyric><syllabic>end</syllabic><text>mir</text></lyric></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>eighth</type></note>
+      <note><rest/><duration>6</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>G</step><alter>1</alter><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><tie type="start"/><notations><tied type="start"/></notations></note>
+      <backup><duration>24</duration></backup>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>24</duration><voice>2</voice><type>whole</type></note>
+    </measure>
+    <measure number="2">
+      <note><pitch><step>G</step><alter>1</alter><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><tie type="stop"/><notations><tied type="stop"/></notations></note>
+      <note><pitch><step>A</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type></note>
+      <note><chord/><pitch><step>E</step><octave>5</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type></note>
+      <note><pitch><step>B</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><notations><tuplet type="start"/></notations></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><notations><tuplet type="stop"/></notations></note>
+      <barline location="right"><bar-style>light-heavy</bar-style></barline>
+    </measure>
+  </part>
+</score-partwise>`;
+  const XML_MIDIS = [69, 76, 76, 68, 69, 76, 71, 72, 74];
+
+  function checkXmlResult(prefix, r) {
+    const tl = BF.score.parse(r.abc);
+    eq(prefix + ': melody (first voice, top of chord)', noteMidis(tl), XML_MIDIS);
+    eq(prefix + ': key, meter, tempo', [/^K:Am$/m.test(r.abc), /^M:4\/4$/m.test(r.abc), /^Q:1\/4=100$/m.test(r.abc)], [true, true, true]);
+    near(prefix + ': length', tl.endW, 2, 1e-6);
+    const g = tl.events.find((e) => e.midi === 68 && e.kind === 'note');
+    near(prefix + ': tied G♯ lasts a half', g.durW, 0.5, 1e-9);
+    eq(prefix + ': G♯ spelled', N.noteName(g.midi, g.letter), 'Sol♯');
+    const trip = tl.events.filter((e) => e.kind === 'note').slice(-3).map((e) => Math.round(e.durW * 1200) / 1200);
+    eq(prefix + ': triplet', trip, [1 / 12, 1 / 12, 1 / 12].map((x) => Math.round(x * 1200) / 1200));
+    check(prefix + ': lyrics', /^w:.*İz-mir/m.test(r.abc), r.abc);
+    eq(prefix + ': title', r.title, 'Deneme');
+  }
+
+  function crc32(bytes) {
+    let c;
+    const table = [];
+    for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; table[n] = c >>> 0; }
+    let crc = 0xffffffff;
+    for (const b of bytes) crc = table[(crc ^ b) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  async function deflateRaw(bytes) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async function makeZip(files) {
+    const enc = new TextEncoder();
+    const locals = [];
+    const centrals = [];
+    let offset = 0;
+    for (const [name, text] of files) {
+      const raw = enc.encode(text);
+      const data = await deflateRaw(raw);
+      const nameBytes = enc.encode(name);
+      const crc = crc32(raw);
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(8, 8, true);
+      local.setUint32(14, crc, true); local.setUint32(18, data.length, true); local.setUint32(22, raw.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      const central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014b50, true); central.setUint16(4, 20, true); central.setUint16(6, 20, true); central.setUint16(10, 8, true);
+      central.setUint32(16, crc, true); central.setUint32(20, data.length, true); central.setUint32(24, raw.length, true);
+      central.setUint16(28, nameBytes.length, true); central.setUint32(42, offset, true);
+      locals.push(new Uint8Array(local.buffer), nameBytes, data);
+      centrals.push(new Uint8Array(central.buffer), nameBytes);
+      offset += 30 + nameBytes.length + data.length;
+    }
+    const cdSize = centrals.reduce((s, b) => s + b.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+    return new Blob([...locals, ...centrals, new Uint8Array(end.buffer)]).arrayBuffer();
+  }
+
+  function makeMidi() {
+    const bytes = [];
+    const u32 = (v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+    const u16 = (v) => [(v >>> 8) & 255, v & 255];
+    const vlq = (v) => { const out = [v & 0x7f]; while ((v >>= 7)) out.unshift((v & 0x7f) | 0x80); return out; };
+    const track = (events) => { const body = events.flat(); return [...'MTrk'].map((c) => c.charCodeAt(0)).concat(u32(body.length), body); };
+    const q = 480;
+    const t0 = track([
+      [0, 0xff, 0x51, 3, 0x07, 0xa1, 0x20],
+      [0, 0xff, 0x58, 4, 3, 2, 24, 8],
+      [0, 0xff, 0x03, 5, 72, 97, 98, 101, 114],
+      [0, 0xff, 0x2f, 0]
+    ]);
+    // C5 quarter, D5 quarter; then E5 half with a lower C4 under it (dropped); rest; G5 quarter.
+    const t1 = track([
+      [0, 0x90, 72, 90], vlq(q), [0x80, 72, 0],
+      [0, 0x90, 74, 90], vlq(q - 10), [0x80, 74, 0],
+      vlq(10), [0x90, 76, 90], [0, 0x90, 60, 90], vlq(2 * q), [0x80, 76, 0], [0, 0x80, 60, 0],
+      vlq(q), [0x90, 79, 90], vlq(q), [0x80, 79, 0],
+      [0, 0xff, 0x2f, 0]
+    ].map((x) => (Array.isArray(x) ? x : [x])));
+    bytes.push(...[...'MThd'].map((c) => c.charCodeAt(0)), ...u32(6), ...u16(1), ...u16(2), ...u16(q), ...t0, ...t1);
+    return new Uint8Array(bytes).buffer;
+  }
+
+  await test('importers', async () => {
+    const I = BF.importers;
+    let r = I.fromSolfege('Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4', {});
+    let tl = BF.score.parse(r.abc);
+    eq('solfège: pitches', noteMidis(tl), [72, 74, 76, 77, 79, 79, 81, 81, 81, 81, 79]);
+    eq('solfège: bars', tl.measures.length, 4);
+    near('solfège: length', tl.endW, 4, 1e-9);
+    r = I.fromSolfege('ince Do  Do\'  La4  Sol#  Sib  Mi diyez  İNCE re', {});
+    eq('solfège: octaves and accidentals', noteMidis(BF.score.parse(r.abc)), [84, 84, 69, 80, 82, 77, 86]);
+    r = I.fromSolfege('Merhaba La (söz burada) Si', {});
+    eq('solfège: unknown words reported', r.skipped, ['Merhaba']);
+    r = I.fromSolfege('Do Re Mi Fa Sol La Si ince Do', { meter: '4/4' });
+    eq('solfège: automatic bar lines', BF.score.parse(r.abc).measures.length, 2);
+    r = I.fromSolfege('Do:3 Re:2', { meter: '4/4' });
+    tl = BF.score.parse(r.abc);
+    eq('solfège: notes tied across the bar', tl.events.map((e) => e.kind), ['note', 'note', 'tie']);
+    let threw = false;
+    try { I.fromSolfege('merhaba dünya', {}); } catch (e) { threw = true; }
+    check('solfège: no notes → error', threw, 'no error');
+
+    const abc = I.fromText('T:Test\nK:C\nCDE|', {});
+    eq('text: ABC detected and completed', [abc.kind, /^X:1/m.test(abc.abc)], ['abc', true]);
+    eq('text: solfège detected', I.fromText('La Si Do', {}).kind, 'solfege');
+
+    checkXmlResult('MusicXML', I.fromMusicXml(XML, 'x'));
+    const zip = await makeZip([
+      ['META-INF/container.xml', '<?xml version="1.0"?><container><rootfiles><rootfile full-path="score.xml"/></rootfiles></container>'],
+      ['score.xml', XML]
+    ]);
+    checkXmlResult('MXL', await I.fromMxl(zip, 'x'));
+    const fileR = await I.fromFile(new File([zip], 'deneme.mxl'));
+    eq('file: .mxl detected by content', fileR.kind, 'mxl');
+
+    const midi = await I.fromFile(new File([makeMidi()], 'parca.mid'));
+    tl = BF.score.parse(midi.abc);
+    eq('MIDI: melody (highest line, quantized)', noteMidis(tl), [72, 74, 76, 79]);
+    eq('MIDI: meter, tempo, title', [/^M:3\/4$/m.test(midi.abc), /^Q:1\/4=120$/m.test(midi.abc), midi.title], [true, true, 'Haber']);
+    // C D | E(half, tied over the bar) | rest | G: G starts on the fifth quarter.
+    near('MIDI: rest kept', tl.events.find((e) => e.midi === 79).startW, 1.25, 1e-9);
+
+    eq('writer: length suffixes', [I.lengthSuffix(1), I.lengthSuffix(2), I.lengthSuffix(0.5), I.lengthSuffix(1.5), I.lengthSuffix(0.25)], ['', '2', '/2', '3/2', '/4']);
+    eq('writer: split 5/16', I.splitDuration(5 / 16), [0.25, 0.0625]);
+    eq('writer: minor leading tone', [I.spellInKey(68, 0, true), I.spellInKey(73, -1, true)], [{ letter: 4, alter: 1 }, { letter: 0, alter: 1 }]);
+  });
+
+  // ------------------------------------------------------------------ pitch detection
+  await test('pitch', async () => {
+    const sr = 48000;
+    for (const f of [349.23, 440, 659.26, 880, 1174.66, 1567.98]) {
+      const buf = new Float32Array(2048);
+      for (let i = 0; i < buf.length; i++) {
+        const t = i / sr;
+        buf[i] = 0.5 * Math.sin(2 * Math.PI * f * t) + 0.08 * Math.sin(4 * Math.PI * f * t) + 0.05 * Math.sin(6 * Math.PI * f * t) + 0.01 * (Math.random() - 0.5);
+      }
+      const r = BF.pitch.yin(buf, sr);
+      const cents = r ? 1200 * Math.log2(r.freq / f) : 999;
+      check('YIN: ' + f + ' Hz within 5 cents', Math.abs(cents) < 5, 'cents ' + cents.toFixed(2));
+    }
+    check('YIN: silence gives nothing', BF.pitch.yin(new Float32Array(2048), sr) === null, 'detected');
+    const ctx = new OfflineAudioContext(1, sr, sr);
+    const eng = new BF.audio.AudioEngine(ctx);
+    eng.playNote(69, 0.05, 0.5);
+    const rendered = await settle(ctx.startRendering());
+    const data = rendered.getChannelData(0);
+    const win = data.slice(Math.round(0.3 * sr), Math.round(0.3 * sr) + 2048);
+    const r = BF.pitch.yin(win, sr);
+    const cents = r ? 1200 * Math.log2(r.freq / 440) : 999;
+    check('synth: A4 note is in tune', Math.abs(cents) < 10, 'cents ' + cents.toFixed(2));
+    let peak = 0;
+    for (const x of data) peak = Math.max(peak, Math.abs(x));
+    check('synth: audible and not clipping', peak > 0.05 && peak < 1, 'peak ' + peak);
+    near('synth: silent after the release', Math.max(...data.slice(Math.round(0.8 * sr), Math.round(0.85 * sr)).map(Math.abs)), 0, 0.02);
+  });
+
+  // ------------------------------------------------------------------ release files
+  async function swAssets() {
+    const sw = await (await fetch('../sw.js', { cache: 'no-store' })).text();
+    return JSON.parse('[' + /const ASSETS = \[([\s\S]*?)\];/.exec(sw)[1].replace(/'/g, '"') + ']');
+  }
+
+  await test('release', async () => {
+    const html = await (await fetch('../index.html', { cache: 'no-store' })).text();
+    const assets = await swAssets();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const refs = [...doc.querySelectorAll('script[src], link[href]')].map((x) => x.getAttribute('src') || x.getAttribute('href'));
+    const missing = refs.filter((u) => !assets.includes(u));
+    eq('service worker caches every file the page loads', missing, []);
+    const manifest = await (await fetch('../manifest.webmanifest')).json();
+    const iconMissing = manifest.icons.map((i) => i.src).filter((u) => !assets.includes(u));
+    eq('service worker caches the manifest icons', iconMissing, []);
+    const bad = [];
+    for (const a of assets) {
+      const res = await fetch('../' + (a === './' ? '' : a), { cache: 'no-store' });
+      if (!res.ok) bad.push(a + ' ' + res.status);
+    }
+    eq('every cached file exists', bad, []);
+    check('version is set', /^\d+\.\d+\.\d+$/.test(BF.VERSION), BF.VERSION);
+  });
+
+  // ------------------------------------------------------------------ the app itself
+  function loadFrame(src, width, height) {
+    return new Promise((resolve, reject) => {
+      const f = document.createElement('iframe');
+      f.width = width;
+      f.height = height;
+      f.src = src;
+      const timer = setTimeout(() => reject(new Error('frame timeout: ' + src)), 15000);
+      f.onload = () => { clearTimeout(timer); resolve(f); };
+      document.getElementById('frames').appendChild(f);
+    });
+  }
+
+  await test('app', async () => {
+    const f = await loadFrame('../index.html?test#/izmir-marsi', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    check('app: started', !!app, 'no BF.app');
+    eq('app: no script errors', w.__bfErrors, []);
+    eq('app: songs listed', d.querySelectorAll('#songSelect option').length, BF.library.songs.length);
+    eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
+    eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 92);
+    check('app: upright recorder on wide screens', !!d.querySelector('#flute svg.recorder-vertical'), 'no vertical recorder');
+    eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['La', 'İlk nota']);
+    eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Sol♯', 'La', 'Si', 'Do', 'Re', 'Mi', 'ince Fa', 'ince Sol', 'ince La']);
+    check('app: metadata', /La minör · 4\/4 · 16 ölçü · Sol♯4–La5/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
+    eq('app: speed shown', d.getElementById('speedOut').textContent, '%70 · ♩ 78');
+
+    app.stepNote(1);
+    eq('app: step shows A4', [d.getElementById('nowName').textContent, d.querySelectorAll('#flute .rec-hole.is-on').length, d.querySelectorAll('#flute .rec-hole.is-half').length], ['La', 6, 0]);
+    check('app: current note highlighted', d.querySelectorAll('#score .bf-on').length > 0, 'no highlight');
+    await wait(450); // the address is updated 400 ms after the last move
+    eq('app: deep link follows', w.location.hash, '#/izmir-marsi/1');
+    for (let i = 1; i < 26; i++) app.stepNote(1);
+    eq('app: A5 needs the thumb pinched', [d.getElementById('nowName').textContent, d.querySelectorAll('#flute .rec-hole.is-half').length, d.querySelectorAll('#flute .rec-cover-half.show').length], ['La', 1, 1]);
+    check('app: thumb tip shown', /tırnağınla/.test(d.getElementById('nowTips').textContent), d.getElementById('nowTips').textContent);
+
+    app.shiftTone(2);
+    eq('app: transposed to B minor', [app.state.prep.shift, app.state.prep.info.key, d.getElementById('toneBadge').textContent], [2, 'Bm', 'Ton +2']);
+    eq('app: position kept after transposing', d.getElementById('nowName').textContent, 'Si');
+    app.shiftTone(-2);
+
+    app.toggleLoop();
+    eq('app: loop starts at the current bar', [app.player.loop.on, app.player.loop.from, app.player.loop.to], [true, 5, 6]);
+    app.toggleLoop();
+
+    app.openSong('frere-jacques');
+    eq('app: another song', [app.state.song.id, app.player.notes.length], ['frere-jacques', 32]);
+
+    app.openAdd();
+    d.getElementById('addName').value = 'Deneme şarkısı';
+    d.getElementById('addText').value = 'Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4';
+    app.convertText();
+    check('app: preview of typed notes', d.querySelectorAll('#addPreview svg').length === 1 && !d.getElementById('addSave').disabled, d.getElementById('addError').textContent);
+    app.saveAdd();
+    eq('app: added song opens', [app.state.song.title, app.state.song.user, app.player.notes.length], ['Deneme şarkısı', true, 11]);
+    check('app: listed under my notes', [...d.querySelectorAll('#songSelect optgroup')].some((g) => g.label === 'Benim notalarım'), 'no group');
+    eq('app: still no script errors', w.__bfErrors, []);
+
+    const fd = await loadFrame('../index.html?test&theme=dark#/alistirma-1', 390, 760);
+    await wait(300);
+    const dd = fd.contentDocument;
+    const bg = fd.contentWindow.getComputedStyle(dd.body).backgroundColor;
+    const rgb = bg.match(/\d+/g).map(Number);
+    check('app: dark theme background', rgb[0] + rgb[1] + rgb[2] < 150, bg);
+    check('app: recorder lies down on phones', !!dd.querySelector('#flute svg.recorder-horizontal'), 'no horizontal recorder');
+    eq('app: phone frame has no errors', fd.contentWindow.__bfErrors, []);
+  });
+
+  // ------------------------------------------------------------------ service worker (only with ?sw)
+  // Installs the real service worker, checks the offline cache, then removes both again, so a normal
+  // browser profile is left as it was. Run it against the published site after each release.
+  if (new URLSearchParams(location.search).has('sw')) {
+    // Service worker and Cache Storage calls run outside the page, so the whole group goes through settle().
+    await test('sw', () => settle((async () => {
+      const reg = await navigator.serviceWorker.register('../sw.js', { scope: '../', updateViaCache: 'none' });
+      const worker = reg.installing || reg.waiting || reg.active;
+      await new Promise((resolve, reject) => {
+        if (worker.state === 'activated') { resolve(); return; }
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'activated') resolve();
+          else if (worker.state === 'redundant') reject(new Error('the service worker failed to install'));
+        });
+      });
+      const name = 'blokflut-' + BF.VERSION;
+      const names = await caches.keys();
+      check('sw: cache named after the version', names.includes(name), names.join(', '));
+      const cache = await caches.open(name);
+      const missing = [];
+      for (const a of await swAssets()) {
+        const url = new URL('../' + (a === './' ? '' : a), location.href).href;
+        if (!(await cache.match(url, { ignoreSearch: true }))) missing.push(a);
+      }
+      eq('sw: every file cached for offline use', missing, []);
+      await reg.unregister();
+      await caches.delete(name);
+    })(), 3000));
+  }
+
+  // ------------------------------------------------------------------ report
+  const failed = results.filter((r) => !r.ok);
+  const lines = results.map((r) => (r.ok ? 'PASS ' : 'FAIL ') + r.name + (r.ok ? '' : '\n     ' + r.detail));
+  lines.push('', failed.length ? `RESULT: FAIL (${failed.length} of ${results.length})` : `RESULT: PASS (${results.length} checks)`);
+  document.getElementById('out').textContent = lines.join('\n');
+  document.title = failed.length ? 'FAIL' : 'PASS';
+})();

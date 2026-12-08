@@ -1,0 +1,1165 @@
+/*
+ * BlokFlüt — application: wires the score, the recorder drawing, the player and the dialogs together,
+ * keeps settings in localStorage and makes the app installable and self-updating (service worker).
+ *
+ * URL parameters: #/<song id>/<note number> opens a song at a note; ?theme=light|dark forces a theme;
+ * ?nosw skips the service worker; ?test keeps settings in memory and skips the service worker (tests).
+ */
+(function () {
+  'use strict';
+  const BF = window.BF;
+  const N = BF.notes;
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const TEST = params.has('test');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  window.__bfErrors = window.__bfErrors || [];
+  window.addEventListener('error', (e) => window.__bfErrors.push(String(e.message)));
+  window.addEventListener('unhandledrejection', (e) => window.__bfErrors.push(String(e.reason && e.reason.message || e.reason)));
+
+  // ------------------------------------------------------------------ settings and storage
+
+  const SETTINGS_KEY = 'blokflut.settings.v1';
+  const SONGS_KEY = 'blokflut.songs.v1';
+  const DEFAULTS = {
+    theme: 'auto', speed: 0.7, metronome: false, countIn: true, accel: false,
+    names: true, autoOctave: true, melody: 0.8, click: 0.6, lastSong: 'izmir-marsi', songs: {}
+  };
+  const memoryStore = {};
+
+  function readJson(key, fallback) {
+    try {
+      const raw = TEST ? memoryStore[key] : localStorage.getItem(key);
+      const v = raw ? JSON.parse(raw) : null;
+      return v == null ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, value) {
+    const raw = JSON.stringify(value);
+    if (TEST) { memoryStore[key] = raw; return; }
+    try { localStorage.setItem(key, raw); } catch (e) { /* storage full or blocked: keep working for this visit */ }
+  }
+
+  const settings = Object.assign({}, DEFAULTS, readJson(SETTINGS_KEY, {}));
+  if (!settings.songs || typeof settings.songs !== 'object') settings.songs = {};
+  let saveTimer = 0;
+  function saveSettings() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => writeJson(SETTINGS_KEY, settings), 200);
+  }
+  function prefs(id) {
+    if (!settings.songs[id]) settings.songs[id] = { transpose: 0, loop: false, from: 0, to: 0 };
+    return settings.songs[id];
+  }
+
+  function userSongs() { return readJson(SONGS_KEY, []).filter((s) => s && s.id && s.abc); }
+  function setUserSongs(list) { writeJson(SONGS_KEY, list); }
+  function allSongs() {
+    return BF.library.songs.concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
+  }
+  function findSong(id) { return allSongs().find((s) => s.id === id) || null; }
+
+  // ------------------------------------------------------------------ state
+
+  const state = {
+    song: null, prep: null, tl: null, cursor: -1, lit: [], lastLine: null, nowEv: null,
+    needsRender: false, renderedWidth: 0, listen: null, installEvt: null, updateReady: null,
+    preview: null, resizeTimer: 0, hashTimer: 0
+  };
+  let flute = null;
+  const player = new BF.Player({ onEvent: showEvent, onCount: showCount, onState: onPlayerState, onLoop: onLoopWrap });
+
+  function ensureAudio() {
+    const eng = BF.audio.get();
+    if (eng && player.engine !== eng) {
+      player.setEngine(eng);
+      eng.setMelodyLevel(settings.melody);
+      eng.setClickLevel(settings.click);
+    }
+    return eng;
+  }
+
+  // ------------------------------------------------------------------ helpers
+
+  const solOct = (m, letter) => N.noteName(m, letter) + N.spell(m, letter).octave;
+  function niceName(m, letter) {
+    const reg = N.inRange(m) ? N.registerLabel(m) : '';
+    return (reg && reg !== 'kalın' ? reg + ' ' : '') + N.noteName(m, letter);
+  }
+  function beats(w) {
+    const b = Math.round((w / (state.tl ? state.tl.beatW : 0.25)) * 4) / 4;
+    const whole = Math.floor(b);
+    const frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((b - whole) * 100) / 100] || '';
+    return (whole ? whole : '') + frac || '0';
+  }
+  function keyName(k) {
+    const m = /^([A-G])([#b]?)\s*([A-Za-z]*)/.exec(k || '');
+    if (!m) return '';
+    const acc = m[2] === '#' ? '♯' : m[2] === 'b' ? '♭' : '';
+    const mode = m[3].toLowerCase();
+    let modeName = 'majör';
+    if (/^(maj|ion)/.test(mode) || mode === '') modeName = 'majör';
+    else if (/^mix/.test(mode)) modeName = 'miksolidyen';
+    else if (/^dor/.test(mode)) modeName = 'dorian';
+    else if (/^phr/.test(mode)) modeName = 'frigyen';
+    else if (/^lyd/.test(mode)) modeName = 'lidyen';
+    else if (/^loc/.test(mode)) modeName = 'lokriyen';
+    else if (/^(m|min|aeo)/.test(mode)) modeName = 'minör';
+    return N.SOLFEGE['CDEFGAB'.indexOf(m[1])] + acc + ' ' + modeName;
+  }
+  function tempoText(speed) {
+    const info = state.prep && state.prep.info;
+    if (!info) return '';
+    const sym = { 0.375: '♩.', 0.25: '♩', 0.125: '♪' }[info.beatW];
+    if (sym) return sym + ' ' + Math.round(info.bpm * speed);
+    return '♩ ' + Math.round(info.bpm * info.beatW / 0.25 * speed);
+  }
+  function el(tag, cls, text) {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text != null) x.textContent = text;
+    return x;
+  }
+  function iconButton(icon, label, onClick) {
+    const b = el('button', 'icon-btn small');
+    b.type = 'button';
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = `<svg><use href="${icon}"/></svg>`;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  let toastTimer = 0;
+  function toast(message, action) {
+    const t = $('toast');
+    t.textContent = '';
+    t.appendChild(el('span', '', message));
+    if (action) {
+      const b = el('button', 'btn btn-accent small', action.label);
+      b.type = 'button';
+      b.addEventListener('click', () => { hideToast(); action.run(); });
+      t.appendChild(b);
+    }
+    t.hidden = false;
+    requestAnimationFrame(() => t.classList.add('show'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, action ? 15000 : 3200);
+  }
+  function hideToast() {
+    const t = $('toast');
+    t.classList.remove('show');
+    setTimeout(() => { if (!t.classList.contains('show')) t.hidden = true; }, 220);
+  }
+
+  // ------------------------------------------------------------------ theme
+
+  const mqDark = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    const t = params.get('theme') || settings.theme;
+    const theme = t === 'light' || t === 'dark' ? t : 'auto';
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === 'dark' || (theme === 'auto' && mqDark.matches);
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute('content', dark ? '#1b1f24' : '#f3eee4');
+    for (const r of document.querySelectorAll('input[name="theme"]')) r.checked = r.value === settings.theme;
+  }
+
+  // ------------------------------------------------------------------ songs
+
+  function fillSongSelect() {
+    const sel = $('songSelect');
+    sel.textContent = '';
+    const groups = new Map();
+    for (const s of allSongs()) {
+      if (!groups.has(s.group)) groups.set(s.group, []);
+      groups.get(s.group).push(s);
+    }
+    for (const [name, list] of groups) {
+      const og = document.createElement('optgroup');
+      og.label = name;
+      for (const s of list) og.appendChild(new Option(s.title, s.id));
+      sel.appendChild(og);
+    }
+    if (state.song) sel.value = state.song.id;
+  }
+
+  function openSong(id, options) {
+    const o = options || {};
+    const song = findSong(id) || BF.library.songs[0];
+    if (player.playing) player.pause();
+    state.song = song;
+    state.lastLine = null;
+    settings.lastSong = song.id;
+    saveSettings();
+    $('songSelect').value = song.id;
+    $('scoreScroll').scrollTop = 0;
+    rebuild({ resetPos: true });
+    if (o.noteNo) gotoNoteNo(o.noteNo);
+    updateHash();
+  }
+
+  /** Re-prepares the current song (after a transposition or name setting changed) and redraws it. */
+  function rebuild(options) {
+    const p = prefs(state.song.id);
+    try {
+      state.prep = BF.score.prepare(state.song.abc, { transpose: p.transpose, autoOctave: settings.autoOctave, names: settings.names });
+    } catch (err) {
+      state.prep = null;
+      state.tl = null;
+      $('score').innerHTML = '';
+      $('score').appendChild(el('div', 'score-error', 'Bu nota okunamadı: ' + err.message));
+      return;
+    }
+    if (state.prep.warning) toast(state.prep.warning);
+    renderScore(options);
+  }
+
+  /** Draws the prepared song; keeps the current note unless options.resetPos. */
+  function renderScore(options) {
+    const o = options || {};
+    if (!state.prep) return;
+    const keepCursor = o.resetPos ? -1 : player.cursor;
+    const width = $('scoreScroll').clientWidth;
+    state.renderedWidth = width;
+    state.needsRender = false;
+    state.lit = [];
+    const tl = BF.score.render($('score'), state.prep.text, { width });
+    state.tl = tl;
+    player.load(tl, state.prep.info.msPerWhole);
+    applyLoop();
+    updateHeader();
+    buildSongNotes();
+    updateSpeedUi();
+    updateToneUi();
+    if (keepCursor >= 0 && keepCursor < tl.events.length) {
+      player.cursor = keepCursor;
+      player.pos = tl.events[keepCursor].startW;
+      showEvent(keepCursor);
+    } else {
+      showEvent(-1);
+    }
+  }
+
+  function updateHeader() {
+    const s = state.song;
+    const p = state.prep;
+    const tl = state.tl;
+    const title = s.title || p.info.title || 'Adsız';
+    $('songTitle').textContent = title;
+    document.title = title + ' · BlokFlüt';
+    const bits = [];
+    if (p.info.composer) bits.push(p.info.composer);
+    const k = keyName(p.info.key);
+    if (k) bits.push(k);
+    bits.push(p.info.meter.num + '/' + p.info.meter.den);
+    bits.push(tl.measures.length + ' ölçü');
+    if (tl.range) bits.push(solOct(tl.range.min) + '–' + solOct(tl.range.max));
+    $('songMeta').textContent = bits.join(' · ');
+  }
+
+  function buildSongNotes() {
+    const box = $('songNotes');
+    box.textContent = '';
+    const seen = new Map();
+    for (const e of state.tl.events) if (e.kind === 'note' && !seen.has(e.midi)) seen.set(e.midi, e);
+    for (const e of Array.from(seen.values()).sort((a, b) => a.midi - b.midi)) {
+      const f = N.fingering(e.midi);
+      const b = el('button', 'sn' + (f ? '' : ' out'));
+      b.type = 'button';
+      b.dataset.midi = e.midi;
+      b.title = solOct(e.midi, e.letter) + (f ? ' · ' + N.registerLabel(e.midi) : ' · alto aralığı dışında') + ' — dokun, dinle';
+      b.innerHTML = BF.recorder.mini(f);
+      b.appendChild(el('span', '', niceName(e.midi, e.letter)));
+      b.addEventListener('click', () => previewNote(e.midi, e.letter));
+      box.appendChild(b);
+    }
+  }
+
+  // ------------------------------------------------------------------ current note view
+
+  function showEvent(i) {
+    const tl = state.tl;
+    if (!tl) return;
+    state.cursor = i;
+    for (const x of state.lit) x.classList.remove('bf-on');
+    state.lit = [];
+    const e = i >= 0 ? tl.events[i] : null;
+    if (e) {
+      for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
+      followLine(e);
+      if (player.playing) hideCount();
+    }
+    let nowEv = null;
+    let label;
+    let ghost = false;
+    if (!e) {
+      nowEv = tl.events.find((x) => x.kind === 'note') || null;
+      label = 'İlk nota';
+      ghost = true;
+    } else if (e.kind === 'rest') {
+      nowEv = tl.events.slice(i + 1).find((x) => x.kind === 'note') || null;
+      label = nowEv ? 'Sus · sonra bu' : 'Sus';
+      ghost = true;
+    } else {
+      nowEv = e;
+      label = state.listen ? 'Şimdi bunu çal' : e.kind === 'tie' ? 'Uzat' : player.playing ? 'Şimdi' : 'Bu nota';
+    }
+    state.nowEv = nowEv;
+    renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
+    renderNext(nowEv ? nowEv.index : i);
+    updatePos(e);
+    if (!player.playing) scheduleHash();
+  }
+
+  function renderNow(ev, o) {
+    $('nowLabel').textContent = o.label || '';
+    const tips = $('nowTips');
+    tips.textContent = '';
+    if (!ev) {
+      flute.setFingering(null);
+      $('nowName').textContent = '—';
+      $('nowName').classList.remove('out');
+      $('nowSub').textContent = '';
+      markSongNote(null);
+      return;
+    }
+    const f = N.fingering(ev.midi);
+    flute.setFingering(f, { ghost: o.ghost });
+    $('nowName').textContent = N.noteName(ev.midi, ev.letter);
+    $('nowName').classList.toggle('out', !f);
+    const sub = [solOct(ev.midi, ev.letter), f ? N.registerLabel(ev.midi) : 'alto aralığı dışında'];
+    if (o.dur) sub.push(beats(o.dur) + ' vuruş');
+    $('nowSub').textContent = sub.join(' · ');
+    for (const t of N.tips(ev.midi)) tips.appendChild(el('li', '', t));
+    markSongNote(ev.midi);
+  }
+
+  function renderNext(fromIndex) {
+    const box = $('nextNotes');
+    box.textContent = '';
+    const evs = state.tl.events;
+    let n = 0;
+    for (let j = fromIndex + 1; j < evs.length && n < 3; j++) {
+      const e = evs[j];
+      if (e.kind !== 'note') continue;
+      const d = el('div', 'nn');
+      d.title = solOct(e.midi, e.letter);
+      d.innerHTML = BF.recorder.mini(N.fingering(e.midi));
+      d.appendChild(el('b', '', N.noteName(e.midi, e.letter)));
+      box.appendChild(d);
+      n++;
+    }
+    if (!n) box.appendChild(el('span', 'muted small', 'Son nota'));
+  }
+
+  function markSongNote(midi) {
+    for (const b of $('songNotes').children) b.classList.toggle('active', midi != null && Number(b.dataset.midi) === midi);
+  }
+
+  function updatePos(e) {
+    const total = state.tl.measures.length;
+    const m = e ? e.measure : 1;
+    let text = 'Ölçü ' + m + '/' + total;
+    if (player.playing && player.loop.on) text += ' · tur ' + (player.loopCount + 1);
+    $('posOut').textContent = text;
+  }
+
+  function followLine(e) {
+    if (!e.els.length) return;
+    const box = $('scoreScroll');
+    const staff = e.line != null ? $('score').querySelector('.abcjs-staff.abcjs-l' + e.line) : null;
+    const r = (staff || e.els[0]).getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const top = r.top - b.top;
+    const bottom = r.bottom - b.top;
+    if (e.line === state.lastLine && top >= 0 && bottom <= b.height) return;
+    state.lastLine = e.line;
+    if (top < b.height * 0.12 || bottom > b.height * 0.82) {
+      box.scrollTo({ top: box.scrollTop + top - b.height * 0.25, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function showCount(n) {
+    const o = $('countOverlay');
+    o.textContent = String(n);
+    o.hidden = false;
+  }
+  function hideCount() { $('countOverlay').hidden = true; }
+
+  /** Shows a note on the recorder and plays it without moving the position. */
+  function previewNote(midi, letter) {
+    const eng = ensureAudio();
+    renderNow({ midi, letter, index: -1 }, { label: 'Deneme', ghost: false });
+    if (eng) eng.playNote(midi, eng.now() + 0.02, 0.9);
+  }
+
+  // ------------------------------------------------------------------ transport
+
+  let raf = 0;
+  function startFrames() {
+    if (raf) return;
+    const loop = () => {
+      player.frame();
+      raf = player.playing ? requestAnimationFrame(loop) : 0;
+    };
+    raf = requestAnimationFrame(loop);
+  }
+
+  function onPlayerState(s) {
+    const playing = s === 'playing';
+    const btn = $('btnPlay');
+    btn.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
+    btn.setAttribute('aria-label', playing ? 'Durdur' : 'Çal');
+    document.body.classList.toggle('is-playing', playing);
+    keepAwake(playing);
+    if (playing) { startFrames(); return; }
+    hideCount();
+    if (s === 'ended') {
+      showEvent(-1);
+      toast('Bitti! Yeniden çalmak için Boşluk tuşuna bas.');
+    }
+    if (state.needsRender) renderScore();
+    updateHash();
+  }
+
+  function onLoopWrap(speed) {
+    settings.speed = speed;
+    updateSpeedUi();
+    saveSettings();
+  }
+
+  function togglePlay() {
+    if (!state.tl) return;
+    if (!ensureAudio()) { toast('Bu tarayıcı ses çalamıyor.'); return; }
+    if (state.listen) stopListen();
+    player.toggle();
+  }
+
+  function stepNote(dir) {
+    if (!state.tl) return;
+    ensureAudio();
+    player.step(dir, { silent: !!state.listen });
+  }
+
+  function rewind() {
+    if (!state.tl) return;
+    ensureAudio();
+    player.rewind();
+    $('scoreScroll').scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  function setSpeedPct(pct) {
+    const v = clamp(Math.round(pct / 5) * 5, 30, 150);
+    settings.speed = v / 100;
+    player.setSpeed(settings.speed);
+    updateSpeedUi();
+    saveSettings();
+  }
+
+  function updateSpeedUi() {
+    const pct = Math.round(settings.speed * 100);
+    $('speed').value = pct;
+    const out = $('speedOut');
+    out.textContent = '%' + pct;
+    // The tempo part is hidden on phones (CSS .tp-bpm), where the percentage alone has to fit.
+    if (state.prep) out.appendChild(el('span', 'tp-bpm', ' · ' + tempoText(settings.speed)));
+  }
+
+  function toggleMetro() {
+    settings.metronome = !settings.metronome;
+    player.setMetronome(settings.metronome);
+    $('btnMetro').setAttribute('aria-pressed', String(settings.metronome));
+    saveSettings();
+  }
+
+  function currentMeasure() {
+    const e = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
+    return e ? e.measure : player.measureAt(player.pos);
+  }
+
+  function toggleLoop() {
+    if (!state.tl) return;
+    const p = prefs(state.song.id);
+    p.loop = !p.loop;
+    const total = state.tl.measures.length;
+    if (p.loop && (!p.from || !p.to || p.to > total)) {
+      p.from = currentMeasure();
+      p.to = Math.min(total, p.from + 1);
+    }
+    applyLoop();
+    saveSettings();
+    toast(p.loop ? `Döngü: ${p.from}–${p.to}. ölçüler tekrar edecek.` : 'Döngü kapandı.');
+  }
+
+  function applyLoop() {
+    if (!state.tl) return;
+    const p = prefs(state.song.id);
+    const total = state.tl.measures.length;
+    if (p.from) p.from = clamp(p.from, 1, total);
+    if (p.to) p.to = clamp(p.to, p.from || 1, total);
+    $('loopFrom').max = String(total);
+    $('loopTo').max = String(total);
+    $('loopFrom').value = p.from || 1;
+    $('loopTo').value = p.to || 1;
+    $('loopRange').hidden = !p.loop;
+    $('btnLoop').setAttribute('aria-pressed', String(!!p.loop));
+    player.setLoop({ on: !!p.loop, from: p.from || 1, to: p.to || 1, accel: settings.accel });
+  }
+
+  function onLoopInput() {
+    const p = prefs(state.song.id);
+    const total = state.tl.measures.length;
+    let from = parseInt($('loopFrom').value, 10) || 1;
+    let to = parseInt($('loopTo').value, 10) || from;
+    from = clamp(from, 1, total);
+    to = clamp(to, 1, total);
+    if (to < from) [from, to] = [to, from];
+    p.from = from;
+    p.to = to;
+    applyLoop();
+    saveSettings();
+  }
+
+  // ------------------------------------------------------------------ microphone ("listen and advance")
+
+  async function toggleListen() {
+    if (state.listen) { stopListen(); return; }
+    const eng = ensureAudio();
+    if (!eng || !state.tl) return;
+    const listener = new BF.pitch.Listener(onPitch);
+    try {
+      await listener.start(eng.ctx);
+    } catch (err) {
+      toast('Mikrofon açılamadı. Tarayıcıda mikrofon iznini ver ve yeniden dene.');
+      return;
+    }
+    if (player.playing) player.pause();
+    state.listen = { listener, hits: 0, needOnset: false, peak: 0 };
+    $('btnListen').setAttribute('aria-pressed', 'true');
+    $('heard').hidden = false;
+    const cur = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
+    if (!cur || cur.kind !== 'note') player.step(1, { silent: true });
+    else showEvent(state.cursor);
+    toast('Dinliyorum: gösterilen notayı çal; doğru çalınca sıradakine geçerim.');
+  }
+
+  function stopListen() {
+    if (!state.listen) return;
+    state.listen.listener.stop();
+    state.listen = null;
+    $('btnListen').setAttribute('aria-pressed', 'false');
+    $('heard').hidden = true;
+    if (state.cursor >= -1) showEvent(state.cursor);
+  }
+
+  function onPitch(p, rms) {
+    const st = state.listen;
+    if (!st) return;
+    const note = $('heardNote');
+    const needle = $('tunerNeedle');
+    const target = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
+    if (p) {
+      note.textContent = N.noteName(p.midi) + ' ' + (p.cents > 0 ? '+' : '') + p.cents + ' sent';
+      needle.style.left = clamp(50 + p.cents * 0.9, 3, 97) + '%';
+    } else {
+      note.textContent = '—';
+      needle.style.left = '50%';
+    }
+    const right = !!(p && target && p.midi === target.midi && Math.abs(p.cents) <= 45);
+    note.classList.toggle('ok', right);
+    if (!target || target.kind !== 'note') return;
+    // A repeated note needs a fresh attack: wait for silence, a dip in loudness or another pitch first.
+    st.peak = Math.max(rms || 0, st.peak * 0.88);
+    if (st.needOnset) {
+      if (!p || p.midi !== target.midi || (rms || 0) < st.peak * 0.55) st.needOnset = false;
+      st.hits = 0;
+      return;
+    }
+    st.hits = right ? st.hits + 1 : 0;
+    if (st.hits >= 3) advanceListen(target);
+  }
+
+  function advanceListen(target) {
+    const st = state.listen;
+    st.hits = 0;
+    const notes = player.notes;
+    const now = $('nowName').parentElement;
+    now.classList.add('flash');
+    setTimeout(() => now.classList.remove('flash'), 260);
+    if (target.index === notes[notes.length - 1]) {
+      toast('Tebrikler, şarkının sonuna geldin! Baştan başlıyorum.');
+      player.seek(notes[0]);
+      st.needOnset = true;
+      return;
+    }
+    const idx = player.step(1, { silent: true });
+    const next = state.tl.events[idx];
+    st.needOnset = !!(next && next.midi === target.midi);
+  }
+
+  // ------------------------------------------------------------------ settings popover
+
+  function updateToneUi() {
+    const p = prefs(state.song.id);
+    $('toneOut').textContent = (p.transpose > 0 ? '+' : '') + p.transpose;
+    $('optAutoOct').checked = settings.autoOctave;
+    const prep = state.prep;
+    const parts = [];
+    if (prep) {
+      const k = keyName(prep.info.key);
+      if (k) parts.push('Çalınan ton: ' + k + '.');
+      if (prep.autoOctave) parts.push(`Alto aralığına sığsın diye ${prep.autoOctave > 0 ? 'bir oktav yukarı' : 'bir oktav aşağı'} alındı.`);
+      if (prep.range && (!N.inRange(prep.range.min) || !N.inRange(prep.range.max))) parts.push('Bazı notalar alto flütün aralığı dışında kalıyor.');
+    }
+    $('toneInfo').textContent = parts.join(' ');
+    const badge = $('toneBadge');
+    const bits = [];
+    if (p.transpose) bits.push('Ton ' + (p.transpose > 0 ? '+' : '') + p.transpose);
+    if (prep && prep.autoOctave) bits.push((prep.autoOctave > 0 ? '+' : '−') + '1 oktav');
+    badge.hidden = !bits.length;
+    badge.textContent = bits.join(' · ');
+  }
+
+  function shiftTone(semitones, manualOctave) {
+    const p = prefs(state.song.id);
+    p.transpose = clamp(p.transpose + semitones, -24, 24);
+    if (manualOctave && settings.autoOctave) {
+      settings.autoOctave = false;
+      toast('Oktavı elle değiştirdiğin için otomatik oktav kapandı.');
+    }
+    saveSettings();
+    rebuild();
+  }
+
+  function openSettings(open) {
+    const pop = $('settings');
+    const show = open == null ? pop.hidden : open;
+    pop.hidden = !show;
+    $('btnSettings').setAttribute('aria-expanded', String(show));
+    if (show) updateToneUi();
+  }
+
+  // ------------------------------------------------------------------ add-notes dialog
+
+  let previewTimer = 0;
+  function openAdd(tab) {
+    $('addText').value = '';
+    $('addName').value = '';
+    $('addFile').value = '';
+    $('addDetect').textContent = '';
+    setPreview(null);
+    showTab(tab || 'paste');
+    $('dlgAdd').showModal();
+  }
+
+  function showTab(name) {
+    for (const b of document.querySelectorAll('#dlgAdd [role="tab"]')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    for (const p of document.querySelectorAll('#dlgAdd .tab-panel')) p.hidden = p.dataset.panel !== name;
+    const mine = name === 'mine';
+    $('addFoot').hidden = mine;
+    document.querySelector('#dlgAdd .add-name').hidden = mine;
+    $('addPreview').hidden = mine;
+    $('addError').hidden = mine;
+    if (mine) renderMine();
+  }
+
+  function convertText() {
+    const text = $('addText').value;
+    if (!text.trim()) { $('addDetect').textContent = ''; setPreview(null); return; }
+    try {
+      const r = BF.importers.fromText(text, {
+        title: $('addName').value.trim() || 'Benim notam',
+        meter: $('addMeter').value,
+        bpm: Number($('addBpm').value) || 90
+      });
+      let d = r.kind === 'abc' ? 'ABC notası olarak okundu' : 'Do-Re-Mi olarak okundu';
+      if (r.skipped && r.skipped.length) d += ' · anlaşılmayan: ' + r.skipped.slice(0, 4).join(', ') + (r.skipped.length > 4 ? '…' : '');
+      $('addDetect').textContent = d;
+      setPreview(r);
+    } catch (err) {
+      $('addDetect').textContent = '';
+      setPreview(null, err.message);
+    }
+  }
+
+  function setPreview(r, error) {
+    state.preview = null;
+    $('addError').textContent = error || '';
+    const box = $('addPreview');
+    box.textContent = '';
+    $('addSave').disabled = true;
+    if (!r) return;
+    try {
+      const tl = BF.score.parse(r.abc);
+      const count = tl.events.filter((e) => e.kind === 'note').length;
+      if (!count) throw new Error('Bu notada çalınacak nota bulunamadı.');
+      const info = [count + ' nota', tl.measures.length + ' ölçü'];
+      if (tl.range) info.push(solOct(tl.range.min) + '–' + solOct(tl.range.max));
+      box.appendChild(el('div', 'preview-info', 'Önizleme: ' + info.join(' · ')));
+      const holder = el('div');
+      box.appendChild(holder);
+      // Wrapped to the box width: a single scaled-down line is unreadable on a phone.
+      const width = Math.max(280, box.clientWidth ? box.clientWidth - 8 : 700);
+      ABCJS.renderAbc(holder, BF.score.stripHeader(r.abc), {
+        responsive: 'resize',
+        add_classes: true,
+        staffwidth: Math.min(700, width),
+        wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: width < 520 ? 2 : 4 }
+      });
+      state.preview = r;
+      $('addSave').disabled = false;
+    } catch (err) {
+      box.textContent = '';
+      $('addError').textContent = err.message || String(err);
+    }
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    $('addDetect').textContent = '';
+    setPreview(null);
+    try {
+      const r = await BF.importers.fromFile(file, { meter: $('addMeter').value, bpm: Number($('addBpm').value) || 90 });
+      if (!$('addName').value.trim()) $('addName').value = r.title || '';
+      setPreview(r);
+    } catch (err) {
+      setPreview(null, err.message || String(err));
+    }
+  }
+
+  function saveAdd() {
+    const r = state.preview;
+    if (!r) return;
+    const title = $('addName').value.trim() || r.title || 'Benim notam';
+    let abc = r.abc;
+    abc = /^T:.*$/m.test(abc) ? abc.replace(/^T:.*$/m, 'T:' + title) : abc.replace(/^X:.*$/m, (x) => x + '\nT:' + title);
+    const song = { id: 'n' + Date.now().toString(36), title, abc, created: new Date().toISOString() };
+    const list = userSongs();
+    list.push(song);
+    setUserSongs(list);
+    fillSongSelect();
+    $('dlgAdd').close();
+    openSong(song.id);
+    toast('“' + title + '” eklendi. “Benim notalarım” altında duruyor.');
+  }
+
+  function downloadAbc(song) {
+    const blob = new Blob([song.abc], { type: 'text/vnd.abc;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (song.title || song.id).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.abc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function renderMine() {
+    const ul = $('mineList');
+    ul.textContent = '';
+    const list = userSongs();
+    if (!list.length) {
+      ul.appendChild(el('li', 'empty', 'Henüz nota eklemedin. “Yapıştır ya da yaz” ya da “Dosyadan” ile başlayabilirsin.'));
+      return;
+    }
+    for (const s of list) {
+      const li = el('li');
+      li.appendChild(el('span', '', s.title));
+      const open = el('button', 'btn small', 'Aç');
+      open.type = 'button';
+      open.addEventListener('click', () => { $('dlgAdd').close(); openSong(s.id); });
+      li.appendChild(open);
+      li.appendChild(iconButton('#i-download', 'ABC olarak indir', () => downloadAbc(s)));
+      const del = iconButton('#i-trash', 'Sil', () => {
+        if (!del.classList.contains('confirm')) {
+          del.classList.add('confirm');
+          del.title = 'Silmek için yeniden bas';
+          toast('“' + s.title + '” silinsin mi? Onaylamak için çöp kutusuna yeniden bas.');
+          setTimeout(() => del.classList.remove('confirm'), 4000);
+          return;
+        }
+        setUserSongs(userSongs().filter((x) => x.id !== s.id));
+        delete settings.songs[s.id];
+        saveSettings();
+        fillSongSelect();
+        if (state.song && state.song.id === s.id) openSong(BF.library.songs[0].id);
+        renderMine();
+        toast('“' + s.title + '” silindi.');
+      });
+      li.appendChild(del);
+      ul.appendChild(li);
+    }
+  }
+
+  // ------------------------------------------------------------------ fingering chart
+
+  function buildChart() {
+    const grid = $('chartGrid');
+    grid.textContent = '';
+    const inSong = new Map();
+    if (state.tl) for (const e of state.tl.events) if (e.kind === 'note' && !inSong.has(e.midi)) inSong.set(e.midi, e.letter);
+    const only = $('chartOnlySong').checked;
+    for (let m = N.ALTO.min; m <= N.ALTO.max; m++) {
+      if (only && !inSong.has(m)) continue;
+      const letter = inSong.has(m) ? inSong.get(m) : null;
+      const sharp = N.noteName(m, letter);
+      const flat = N.noteName(m, null, true);
+      const cell = el('button', 'chart-cell' + (inSong.has(m) ? ' in-song' : ''));
+      cell.type = 'button';
+      cell.title = 'Dokun, dinle';
+      cell.innerHTML = BF.recorder.mini(N.fingering(m));
+      cell.appendChild(el('b', '', sharp));
+      cell.appendChild(el('small', '', N.sciName(m, letter) + (letter == null && flat !== sharp ? ' · ' + flat : '')));
+      cell.addEventListener('click', () => previewNote(m, letter));
+      grid.appendChild(cell);
+    }
+    if (!grid.children.length) grid.appendChild(el('p', 'muted', 'Bu şarkıda alto aralığında nota yok.'));
+  }
+
+  // ------------------------------------------------------------------ deep links
+
+  function parseHash() {
+    const m = /^#\/([^/]+)(?:\/(\d+))?/.exec(location.hash);
+    return m ? { id: decodeURIComponent(m[1]), noteNo: m[2] ? Number(m[2]) : 0 } : null;
+  }
+  function noteNo() {
+    const k = player.notes.indexOf(state.cursor);
+    return k >= 0 ? k + 1 : 0;
+  }
+  function gotoNoteNo(n) {
+    const idx = player.notes[clamp(n, 1, player.notes.length) - 1];
+    if (idx != null) player.seek(idx);
+  }
+  function updateHash() {
+    if (!state.song) return;
+    const n = noteNo();
+    const h = '#/' + encodeURIComponent(state.song.id) + (n ? '/' + n : '');
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+  function scheduleHash() {
+    clearTimeout(state.hashTimer);
+    state.hashTimer = setTimeout(updateHash, 400);
+  }
+
+  // ------------------------------------------------------------------ screen wake lock
+
+  let wakeLock = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wakeLock && navigator.wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!on && wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+      }
+    } catch (e) { /* refused (battery saver, hidden tab): the screen may dim, nothing else breaks */ }
+  }
+
+  // ------------------------------------------------------------------ install and updates (PWA)
+
+  function setupPwa() {
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !standalone) $('btnInstall').hidden = false;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.installEvt = e;
+      $('btnInstall').hidden = false;
+    });
+    window.addEventListener('appinstalled', () => {
+      state.installEvt = null;
+      $('btnInstall').hidden = true;
+      toast('BlokFlüt yüklendi. Başlat menüsünden ya da ana ekrandan açabilirsin.');
+    });
+    $('btnInstall').addEventListener('click', async () => {
+      const e = state.installEvt;
+      if (!e) { openHelp('helpInstall'); return; }
+      e.prompt();
+      try { await e.userChoice; } catch (err) { /* dismissed */ }
+      state.installEvt = null;
+      $('btnInstall').hidden = true;
+    });
+
+    if (TEST || params.has('nosw') || location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
+    const startedAt = Date.now();
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      const watch = (w) => {
+        if (!w) return;
+        w.addEventListener('statechange', () => {
+          if (w.state === 'installed' && navigator.serviceWorker.controller) updateReady(w, startedAt);
+        });
+      };
+      if (reg.waiting && navigator.serviceWorker.controller) updateReady(reg.waiting, startedAt);
+      watch(reg.installing);
+      reg.addEventListener('updatefound', () => watch(reg.installing));
+      setInterval(() => reg.update().catch(() => {}), 6 * 3600 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    }).catch(() => { /* no offline copy; the app still works online */ });
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading) return;
+      reloading = true;
+      location.reload();
+    });
+  }
+
+  /**
+   * A new version finished downloading. Right after start-up nobody is in the middle of anything, so
+   * switch at once (like an app that updated itself before opening); later, offer a button and
+   * otherwise let it take over at the next launch.
+   */
+  function updateReady(worker, startedAt) {
+    state.updateReady = worker;
+    if (Date.now() - startedAt < 10000 && !player.playing && player.cursor < 0) { applyUpdate(); return; }
+    toast('BlokFlüt\'un yeni sürümü hazır.', { label: 'Yenile', run: applyUpdate });
+  }
+
+  function applyUpdate() {
+    const w = state.updateReady;
+    if (!w) return;
+    if (player.playing) player.pause();
+    state.updateReady = null;
+    updateHash();
+    writeJson(SETTINGS_KEY, settings);
+    w.postMessage({ type: 'SKIP_WAITING' });
+  }
+
+  // ------------------------------------------------------------------ dialogs
+
+  function openHelp(sectionId) {
+    $('dlgHelp').showModal();
+    if (sectionId && $(sectionId)) $(sectionId).scrollIntoView({ block: 'start' });
+  }
+
+  function openChart() {
+    $('chartOnlySong').checked = false;
+    buildChart();
+    $('dlgChart').showModal();
+  }
+
+  // ------------------------------------------------------------------ wiring
+
+  function bind() {
+    $('songSelect').addEventListener('change', (e) => openSong(e.target.value));
+    $('btnAdd').addEventListener('click', () => openAdd());
+    $('btnChart').addEventListener('click', openChart);
+    $('btnHelp').addEventListener('click', () => openHelp());
+    $('btnDownload').addEventListener('click', () => state.song && downloadAbc(state.song));
+    $('toneBadge').addEventListener('click', () => openSettings(true));
+
+    $('btnPlay').addEventListener('click', togglePlay);
+    $('btnFirst').addEventListener('click', rewind);
+    $('btnPrev').addEventListener('click', () => stepNote(-1));
+    $('btnNext').addEventListener('click', () => stepNote(1));
+    $('speed').addEventListener('input', (e) => setSpeedPct(Number(e.target.value)));
+    $('btnSlower').addEventListener('click', () => setSpeedPct(settings.speed * 100 - 5));
+    $('btnFaster').addEventListener('click', () => setSpeedPct(settings.speed * 100 + 5));
+    $('btnMetro').addEventListener('click', toggleMetro);
+    $('btnLoop').addEventListener('click', toggleLoop);
+    $('loopFrom').addEventListener('change', onLoopInput);
+    $('loopTo').addEventListener('change', onLoopInput);
+    $('btnListen').addEventListener('click', toggleListen);
+    $('btnSettings').addEventListener('click', () => openSettings());
+    $('settingsClose').addEventListener('click', () => openSettings(false));
+    // Clicking transport buttons must not move keyboard focus onto them, or Space would press the
+    // focused button instead of play/pause.
+    for (const b of document.querySelectorAll('.transport button, .top-actions button')) {
+      b.addEventListener('mousedown', (e) => e.preventDefault());
+    }
+
+    $('score').addEventListener('click', onScoreClick);
+
+    $('optCountIn').addEventListener('change', (e) => { settings.countIn = e.target.checked; player.countIn = settings.countIn; saveSettings(); });
+    $('optAccel').addEventListener('change', (e) => { settings.accel = e.target.checked; applyLoop(); saveSettings(); });
+    $('optNames').addEventListener('change', (e) => { settings.names = e.target.checked; saveSettings(); rebuild(); });
+    $('optAutoOct').addEventListener('change', (e) => { settings.autoOctave = e.target.checked; saveSettings(); rebuild(); });
+    $('toneDown').addEventListener('click', () => shiftTone(-1));
+    $('toneUp').addEventListener('click', () => shiftTone(1));
+    $('octDown').addEventListener('click', () => shiftTone(-12, true));
+    $('octUp').addEventListener('click', () => shiftTone(12, true));
+    $('volMelody').addEventListener('input', (e) => {
+      settings.melody = Number(e.target.value) / 100;
+      const eng = BF.audio.peek();
+      if (eng) eng.setMelodyLevel(settings.melody);
+      saveSettings();
+    });
+    $('volMetro').addEventListener('input', (e) => {
+      settings.click = Number(e.target.value) / 100;
+      const eng = BF.audio.peek();
+      if (eng) eng.setClickLevel(settings.click);
+      saveSettings();
+    });
+    for (const r of document.querySelectorAll('input[name="theme"]')) {
+      r.addEventListener('change', () => { settings.theme = r.value; saveSettings(); applyTheme(); });
+    }
+    mqDark.addEventListener('change', applyTheme);
+    document.addEventListener('pointerdown', (e) => {
+      const pop = $('settings');
+      if (!pop.hidden && !pop.contains(e.target) && !$('btnSettings').contains(e.target) && !$('toneBadge').contains(e.target)) openSettings(false);
+    });
+
+    for (const b of document.querySelectorAll('#dlgAdd [role="tab"]')) b.addEventListener('click', () => showTab(b.dataset.tab));
+    const schedulePreview = () => { clearTimeout(previewTimer); previewTimer = setTimeout(convertText, 350); };
+    $('addText').addEventListener('input', schedulePreview);
+    $('addMeter').addEventListener('change', schedulePreview);
+    $('addBpm').addEventListener('input', schedulePreview);
+    $('addName').addEventListener('input', () => { if ($('addText').value.trim()) schedulePreview(); });
+    $('addFile').addEventListener('change', (e) => handleFile(e.target.files[0]));
+    const drop = $('drop');
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('over');
+      handleFile(e.dataTransfer.files[0]);
+    });
+    $('addSave').addEventListener('click', saveAdd);
+    $('chartOnlySong').addEventListener('change', buildChart);
+
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('visibilitychange', () => {
+      // Background tabs throttle timers, which would make playback stutter: pause instead.
+      if (document.visibilityState === 'hidden' && player.playing) player.pause();
+    });
+    window.addEventListener('hashchange', () => {
+      const h = parseHash();
+      if (!h) return;
+      if (!state.song || h.id !== state.song.id) { if (findSong(h.id)) openSong(h.id, { noteNo: h.noteNo }); } else if (h.noteNo) gotoNoteNo(h.noteNo);
+    });
+
+    const mqNarrow = matchMedia('(max-width: 760px)');
+    mqNarrow.addEventListener('change', () => flute.setOrientation(mqNarrow.matches ? 'horizontal' : 'vertical'));
+    new ResizeObserver(() => {
+      clearTimeout(state.resizeTimer);
+      state.resizeTimer = setTimeout(() => {
+        const w = $('scoreScroll').clientWidth;
+        if (!state.prep || Math.abs(w - state.renderedWidth) < 40) return;
+        if (player.playing) { state.needsRender = true; return; }
+        renderScore();
+      }, 180);
+    }).observe($('scoreScroll'));
+  }
+
+  function onScoreClick(ev) {
+    const tl = state.tl;
+    if (!tl) return;
+    let node = ev.target;
+    while (node && node !== ev.currentTarget && !tl.byElement.has(node)) node = node.parentNode;
+    let idx = node && node !== ev.currentTarget ? tl.byElement.get(node) : -1;
+    if (idx < 0) {
+      // Missed the note head: take the nearest note within a finger's width.
+      let best = 30;
+      for (const e of tl.events) {
+        if (!e.els[0]) continue;
+        const r = e.els[0].getBoundingClientRect();
+        const dx = Math.max(r.left - ev.clientX, 0, ev.clientX - r.right);
+        const dy = Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom);
+        const d = Math.hypot(dx, dy);
+        if (d < best) { best = d; idx = e.index; }
+      }
+    }
+    if (idx < 0) return;
+    ensureAudio();
+    const was = player.playing;
+    player.seek(idx);
+    if (!was && !state.listen) player.sound(idx);
+  }
+
+  function onKey(e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const t = e.target;
+    const tag = t.tagName;
+    const textLike = (tag === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes(t.type)) || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable;
+    if (textLike) return;
+    const onRange = tag === 'INPUT' && t.type === 'range';
+    switch (e.key) {
+      case ' ':
+        if (tag === 'BUTTON') return;
+        e.preventDefault();
+        togglePlay();
+        break;
+      case 'ArrowRight':
+        if (onRange) return;
+        e.preventDefault();
+        stepNote(1);
+        break;
+      case 'ArrowLeft':
+        if (onRange) return;
+        e.preventDefault();
+        stepNote(-1);
+        break;
+      case 'Home':
+        e.preventDefault();
+        rewind();
+        break;
+      case '+':
+      case '=':
+        setSpeedPct(settings.speed * 100 + 5);
+        break;
+      case '-':
+        setSpeedPct(settings.speed * 100 - 5);
+        break;
+      case 'm':
+      case 'M':
+        toggleMetro();
+        break;
+      case 'l':
+      case 'L':
+        toggleLoop();
+        break;
+      case 'n':
+      case 'N':
+        settings.names = !settings.names;
+        $('optNames').checked = settings.names;
+        saveSettings();
+        rebuild();
+        break;
+      case '?':
+        openHelp();
+        break;
+      case 'Escape':
+        openSettings(false);
+        break;
+      default:
+    }
+  }
+
+  function restoreControls() {
+    $('optCountIn').checked = settings.countIn;
+    $('optAccel').checked = settings.accel;
+    $('optNames').checked = settings.names;
+    $('optAutoOct').checked = settings.autoOctave;
+    $('volMelody').value = Math.round(settings.melody * 100);
+    $('volMetro').value = Math.round(settings.click * 100);
+    $('btnMetro').setAttribute('aria-pressed', String(settings.metronome));
+    $('verOut').textContent = BF.VERSION || '';
+    player.countIn = settings.countIn;
+    player.setMetronome(settings.metronome);
+    player.setSpeed(settings.speed);
+  }
+
+  function init() {
+    applyTheme();
+    flute = BF.recorder.create($('flute'), { orientation: matchMedia('(max-width: 760px)').matches ? 'horizontal' : 'vertical' });
+    fillSongSelect();
+    restoreControls();
+    bind();
+    setupPwa();
+    const h = parseHash();
+    openSong(h && findSong(h.id) ? h.id : settings.lastSong, { noteNo: h && h.noteNo });
+  }
+
+  init();
+
+  BF.app = {
+    player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
+    toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone
+  };
+})();

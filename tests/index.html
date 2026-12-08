@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BlokFlüt tests</title>
+<style>
+  :root { --bg: #f7f5f0; --ink: #1f1d1a; --ok: #1e7d46; --bad: #c0392b; --line: #ddd5c6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15181c; --ink: #e8e3d9; --ok: #46cf86; --bad: #ff7d6e; --line: #333a42; } }
+  body { margin: 0; padding: 16px 20px; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+  pre { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  .frames { display: flex; gap: 12px; flex-wrap: wrap; }
+  iframe { border: 1px solid var(--line); background: var(--bg); }
+  #paper { position: absolute; left: -10000px; top: 0; width: 900px; }
+</style>
+</head>
+<body>
+<h1>BlokFlüt tests</h1>
+<pre id="out">running…</pre>
+<div id="paper"></div>
+<div class="frames" id="frames"></div>
+<script src="../vendor/abcjs-basic-min.js"></script>
+<script src="../js/version.js"></script>
+<script src="../js/notes.js"></script>
+<script src="../js/recorder.js"></script>
+<script src="../js/audio.js"></script>
+<script src="../js/score.js"></script>
+<script src="../js/player.js"></script>
+<script src="../js/importers.js"></script>
+<script src="../js/pitch.js"></script>
+<script src="../songs/library.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>
