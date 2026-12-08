@@ -44,7 +44,8 @@
       bpm = compound ? 66 : 100;
       beatW = compound ? 0.375 : 1 / (meter.den || 4);
     }
-    const key = /^K:\s*([^\s%]+)/m.exec(abc);
+    // The mode may follow the root after a blank ("K:D phr"); without it a modal tune would be named major.
+    const key = /^K:\s*([A-G][#b]?)\s*(maj|min|ion|dor|phr|lyd|mix|aeo|loc|m(?![a-z]))?/im.exec(abc);
     return {
       title: meta.title || '',
       composer: meta.composer || '',
@@ -52,7 +53,7 @@
       bpm,
       beatW,
       msPerWhole: 60000 / bpm / beatW,
-      key: key ? key[1] : ''
+      key: key ? key[1] + (key[2] || '') : ''
     };
   }
 
@@ -255,6 +256,59 @@
     return text;
   }
 
+  /** The first sounding event of every written note, in the order the notes are written. */
+  function writtenNotes(tl) {
+    const seen = new Map();
+    for (const e of tl.events) {
+      if (e.kind === 'note' && e.startChar >= 0 && !seen.has(e.startChar)) seen.set(e.startChar, e);
+    }
+    return Array.from(seen.values()).sort((a, b) => a.startChar - b.startChar);
+  }
+
+  const NATURAL_SEMITONE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const ACCIDENTAL_FOR = { '-2': '__', '-1': '_', 0: '=', 1: '^', 2: '^^' };
+  // What may stand between a note's startChar and its pitch: blanks, decorations, annotations, a grace
+  // group, slur or tuplet openers. The pitch itself comes last: accidentals, letter, octave marks.
+  const NOTE_AT = /^((?:\s+|![^!\n]*!|\+[^+\n]*\+|"[^"\n]*"|\{[^}\n]*\}|[.~HLMOPSTuv]|\((?:\d(?::\d*){0,2})?)*)([\^=_]*)([A-Ga-g])([,']*)/;
+
+  /**
+   * abcjs 6.7.3 strTranspose spells every note for the new key signature but ignores accidentals written
+   * earlier in the same bar: "_b2 … =b c'" in C major, moved up a tone, becomes "=c'2 … c' d'", and the
+   * second c' then inherits the natural instead of sounding C♯. The untransposed timeline says what every
+   * written note must sound after the shift, so the first wrong note of each bar gets an explicit
+   * accidental; that can put later notes of the bar right or wrong, hence a few rounds.
+   */
+  function repairAccidentals(text, base, shifted, shift) {
+    const want = writtenNotes(base).map((e) => e.midi + shift);
+    let tl = shifted;
+    for (let round = 0; round < 6; round++) {
+      const have = writtenNotes(tl);
+      if (have.length !== want.length) return text;
+      const firstWrong = new Map();
+      have.forEach((e, i) => {
+        if (e.midi !== want[i] && !firstWrong.has(e.measure)) firstWrong.set(e.measure, { at: e.startChar, midi: want[i] });
+      });
+      if (!firstWrong.size) return text;
+      // Edit from the end so earlier offsets stay valid.
+      const fixes = Array.from(firstWrong.values()).sort((a, b) => b.at - a.at);
+      let changed = false;
+      for (const f of fixes) {
+        const m = NOTE_AT.exec(text.slice(f.at));
+        if (!m) continue;
+        const octave = (m[4].match(/'/g) || []).length - (m[4].match(/,/g) || []).length;
+        const natural = (m[3] === m[3].toUpperCase() ? 60 : 72) + NATURAL_SEMITONE[m[3].toUpperCase()] + 12 * octave;
+        const acc = ACCIDENTAL_FOR[f.midi - natural];
+        if (acc == null || acc === m[2]) continue;
+        const pos = f.at + m[1].length;
+        text = text.slice(0, pos) + acc + text.slice(pos + m[2].length);
+        changed = true;
+      }
+      if (!changed) return text;
+      tl = timeline(parseTunes(text)[0]);
+    }
+    return text;
+  }
+
   /**
    * Prepares a song for display: transposes (user shift + automatic octave), labels notes and drops
    * header lines the app shows itself. Returns { text, shift, autoOctave, info, base }.
@@ -280,7 +334,14 @@
         warning = 'Ton değiştirilemedi; nota yazıldığı gibi gösteriliyor.';
       }
     }
-    const shifted = timeline(parseTunes(text)[0]);
+    let shifted = timeline(parseTunes(text)[0]);
+    if (shift) {
+      const fixed = repairAccidentals(text, base, shifted, shift);
+      if (fixed !== text) {
+        text = fixed;
+        shifted = timeline(parseTunes(text)[0]);
+      }
+    }
     songInfo.key = info(shifted.tune, text).key;
     if (o.names) text = annotate(text, shifted);
     return {

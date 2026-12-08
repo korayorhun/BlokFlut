@@ -108,6 +108,12 @@
     const pg = BF.score.prepare(graced, { transpose: 2, names: false });
     eq('prepare: grace notes survive transposing', [pg.text.includes('{e=f^g}a4'), pg.text.includes('{^g}a8'), noteMidis(BF.score.parse(pg.text))], [true, true, [81, 80, 77, 81]]);
     eq('prepare: transposed İzmir keeps its notes', noteMidis(BF.score.parse(p2.text.replace(/"\^[^"]*"/g, ''))).length, midis.length);
+    // abcjs 6.7.3 also spells moved notes for the new key alone: "=b" after "_b" in one bar became a plain c',
+    // which then inherited the natural of the first note; prepare writes the sharp out.
+    const carried = "X:1\nM:4/4\nL:1/8\nK:C\n_b2 a2 =b c'2 b |]\n";
+    const pc = BF.score.prepare(carried, { transpose: 2, autoOctave: false, names: false });
+    eq('prepare: accidentals carried through a bar survive transposing', noteMidis(BF.score.parse(pc.text)), [84, 83, 85, 86, 85]);
+    eq('score: a modal key keeps its mode', [BF.score.parse('X:1\nK:D phr\nD E F G |]\n').info.key, BF.score.parse(izmir).info.key], ['Dphr', 'Gm']);
     const p3 = BF.score.prepare(izmir, { transpose: -12, autoOctave: false });
     eq('prepare: manual octave kept without auto', [p3.shift, p3.range.min], [-12, 54]);
     check('prepare: names off', !BF.score.prepare(izmir, { names: false }).text.includes('"^'), 'annotation found');
@@ -534,6 +540,13 @@
 
     app.openSong('frere-jacques');
     eq('app: another song', [app.state.song.id, app.player.notes.length], ['frere-jacques', 32]);
+    app.openSong('amalimiz-efkarimiz');
+    // Written at the cornet's octave (D4–E♭5); the app lifts it an octave for the recorder and names the Hicaz-like mode.
+    eq('app: Amalimiz an octave up', [app.state.prep.shift, app.state.tl.range], [12, { min: 74, max: 87 }]);
+    check('app: Amalimiz key named', /Re frigyen/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
+    app.openSong('handel-hwv369-siciliana');
+    // Händel wrote it for the alto recorder, so it stays in its own key and octave.
+    eq('app: Siciliana in its own key', [app.state.prep.shift, d.getElementById('songTitle').textContent], [0, 'Händel · Siciliana (HWV 369)']);
 
     app.openAdd();
     d.getElementById('addName').value = 'Deneme şarkısı';

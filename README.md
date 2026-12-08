@@ -1,6 +1,6 @@
 # BlokFlüt
 
-Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde **İzmir Marşı** ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var: ilk sesten (Mi) başlayıp sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Her adımın başlığının altında kısa bir çalışma notu durur.
+Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde marşlar (**İzmir Marşı**, **Amalimiz Efkarımız**), alto flüt için yazılmış **klasik eserler** (Händel'in blok flüt sonatlarından bölümler, Marcello'nun Ciaccona'sı) ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var: ilk sesten (Mi) başlayıp sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Her adımın başlığının altında kısa bir çalışma notu durur.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
@@ -83,4 +83,4 @@ python -m http.server 8765 --bind 127.0.0.1
 
 [MIT](LICENSE.txt) © 2026 Koray Orhun.
 
-Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). İzmir Marşı geleneksel bir eserdir; Neşeye Övgü (Beethoven) ve Frère Jacques kamu malıdır.
+Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). Uygulamadaki bütün notalar kamu malı eserlerdir: bestecileri 70 yıldan uzun süre önce öldü ya da ezgi anonimdir. Her şarkının kaynağı ABC'sindeki yorumlarda yazar. Marşlar Millî Savunma Bakanlığı Müzik Arşivi'nin özgün partilerinden, Händel ve Marcello'nun notaları Mutopia Project dizgilerinden (Björn Sothmann, CC BY-SA 3.0; yalnız kamu malı eserin notaları) alındı. Telifi süren eserler eklenmez; onlar için **Nota ekle** kullanılır, eklenen nota yalnız o cihazda kalır.

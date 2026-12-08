@@ -60,6 +60,66 @@ G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !
 `
   });
 
+  add({
+    id: 'amalimiz-efkarimiz',
+    group: 'Marşlar',
+    title: 'Amalimiz Efkarımız',
+    tip: 'Hicaz makamında bir marş: Mi♭ ile Fa♯ arasındaki geniş aralığı temiz çal. Hızlı son bölümü önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Amalimiz Efkarımız
+C:Rıfat Bey (1820–1888)
+M:4/4
+L:1/16
+Q:1/4=70
+K:D phr
+% Kaynak: Rıfat Bey'in 1. si bemol trompet (kornet) partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 55);
+% yayımlandığı yer: E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal
+% IX/1 (2026), s. 85-108, Nota 4. Namık Kemal'in Vatan Şarkısı'nın ("Âmâlimiz efkârımız ikbâl-i vatandır") bando
+% marşıdır; burada sözsüz ezgisi var.
+% Trompet partisi mi kararlı yazılıdır (Hicaz ailesinden Sûzidil); burada bir tam ton pes, gerçek sesle Re kararlı
+% yazıldı: Re frigyen anahtarı, Fa♯ ve Do♯ ile.
+% Partinin son bölümü ¢ ve hızlıdır; burada süreleri yarıya indi, her 4/4 ölçüde partinin iki ¢ ölçüsü var.
+% Kayıtta ağır bölümler dakikada yaklaşık 70, hızlı bölüm 163 vuruş; burada tek hız: ♩=70 (hızlı bölüm ♩=140 gibi).
+% Sıra, YouTube 6JEWcP-zC3U kaydındaki (Kara Kuvvetleri Bando ve Armoni Mızıkası) gibi: giriş · 1. bölüm ·
+% 2. bölüm 2 kez · 3. bölüm · 2. bölüm 2 kez · 4. bölüm (hızlı) 2 kez; sonra baştan aynı sıra bir kez daha.
+% Kornet ezgiyi bu oktavda çalar; bando onu üst oktavda da çaldığı için burada alt oktav yazıldı.
+% Kayıtta 2. bölümün 3. ölçüsündeki uzun Re'yi üst sesler Si♭ olarak çalıyor; burada partideki Re korundu.
+% Notalar kayıtla ölçü ölçü karşılaştırıldı.
+% Giriş
+D3^F AGFE D3F AGFE | D2{^c}d2 D2{^c}d2 D2z2 ^c4 |
+% 1. bölüm
+d7^c d4 A4 | B7A G4 ^F4 | G4 A4 B4 ^c4 | d4 ^c3e d2z2 D4 |:
+% 2. bölüm
+d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+% 3. bölüm
+A4 =B3c A4 c4 | =B3A G3^F =E4 _E4 | D4 D3D =E3G ^F3A | G4 G3G G4 G4 |
+A4 B3A G4 A4 | B3c d3A B4 A4 | B4 ^c4 d4 ^c3e | d4 D3D D4 D4 |:
+% 2. bölüm
+d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+% 4. bölüm (hızlı)
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 |
+% Giriş (baştan)
+D3^F AGFE D3F AGFE | D2{^c}d2 D2{^c}d2 D2z2 ^c4 |
+% 1. bölüm
+d7^c d4 A4 | B7A G4 ^F4 | G4 A4 B4 ^c4 | d4 ^c3e d2z2 D4 |:
+% 2. bölüm
+d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+% 3. bölüm
+A4 =B3c A4 c4 | =B3A G3^F =E4 _E4 | D4 D3D =E3G ^F3A | G4 G3G G4 G4 |
+A4 B3A G4 A4 | B3c d3A B4 A4 | B4 ^c4 d4 ^c3e | d4 D3D D4 D4 |:
+% 2. bölüm
+d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+% 4. bölüm (hızlı)
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 |]
+`
+  });
+
   // A path for beginners: each step adds one or two notes or one skill, in the order the fingers learn
   // them on the alto: left hand first (Mi, Re, Do, Fa, Sol), then the right hand (La, Sol, Fa), the forked
   // Si♭, the F major scale, slurs, dotted march rhythm, the pinched thumb and the notes of İzmir Marşı.
@@ -356,6 +416,259 @@ G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !
 `
   });
 
+  // Pieces written for the alto recorder (Händel's Op. 1 sonatas, Marcello) and, later, famous melodies that
+  // suit it. Notes come from public-domain editions, never from memory; each tune names its source.
+  add({
+    id: 'handel-hwv369-larghetto',
+    group: 'Klasik eserler',
+    title: 'Händel · Larghetto (HWV 369)',
+    tip: 'Uzun notalarda nefesi eşit ver; dörtlükleri şarkı söyler gibi birbirine bağla, nefesi cümle sonlarında al.',
+    abc: String.raw`X:1
+T:Händel · Larghetto (HWV 369)
+C:G. F. Händel (1685–1759)
+M:3/4
+L:1/16
+Q:1/4=80
+K:F
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Fa majör Sonat (HWV 369), 1. bölüm, Larghetto.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1397); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+z4 A4 B4 | c12- | c4 c4 d4 | e8 f4 |
+g4 a4 f4 | b4 g4 c'4 | a6 g2 f4 | z2 d2 G4 A3B |
+A4 A4 B4 | c12- | c4 c4 d4 | e8 f4 |
+g4 a4 f4 | d8 e4 | f4 d6 c2 | c12 |
+z4 a4 g4 | e3d c4 z4 | z4 c'4 a4 | b6 a2 b2g2 |
+a6 g2 a2f2 | g6 f2 g2e2 | f4 b4 a4 | g4 f4 e4 |
+f2g2 e6 d2 | d4 b3a b4 | c4 a3g a4 | B2a2 Tg3f Tf3e |
+e4 c4 c4 | c4 d2c2 B2A2 | G4 a4 a4 | a12- |
+a3g f4 b4- | b6 g2 a4 | g2f2 e6 f2 | A4 A4 A4 |
+f4 A4 d4 | c6 d2 B4 | A2G2 G6 F2 | F4 f4 e3d |
+c12 | z4 a4 g2c2 | f2A2 =B6 c2 | c12 |]
+`
+  });
+
+  add({
+    id: 'handel-hwv369-siciliana',
+    group: 'Klasik eserler',
+    title: 'Händel · Siciliana (HWV 369)',
+    tip: 'Vuruşu noktalı dörtlükte say; "uzun-kısa-orta" figürünü bir ninni gibi sallanarak, yumuşak çal.',
+    abc: String.raw`X:1
+T:Händel · Siciliana (HWV 369)
+C:G. F. Händel (1685–1759)
+M:12/8
+L:1/16
+Q:3/8=40
+K:Dm
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Fa majör Sonat (HWV 369), 3. bölüm, Siciliana (re minör).
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1397); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% 12/8: vuruş noktalı dörtlük. Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+d3ed2 a4d2 d4^c2 z4 z2 | f3gf2 c'4f2 f4e2 z2 z2 a2 | d4^c2 d3fe2 c6 d4e2 | f2e2g2 f3ed2 d6 z2 z2 g2 |
+a2g2b2 a3gf2 f6 z4 z2 | g3ag2 A4g2 g4f2 z2 z2 a2 | b6- b4e2 a6- a4d2 | g6- g3ba2 Tf3ed2 z2 z2 a2 |
+e2f2g2 f3ed2 d4g2 g2^f2c'2 | c'2b2d2 d2^c2a2 d'4f2 Tg6 | a24 |]
+`
+  });
+
+  add({
+    id: 'handel-hwv360-larghetto',
+    group: 'Klasik eserler',
+    title: 'Händel · Larghetto (HWV 360)',
+    tip: 'Otuz ikilikleri hızlı değil yumuşak çal; önce yarı hızda dörtlük vuruşa oturt, sonra hızlan.',
+    abc: String.raw`X:1
+T:Händel · Larghetto (HWV 360)
+C:G. F. Händel (1685–1759)
+M:4/4
+L:1/16
+Q:1/4=60
+K:Gm
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Sol minör Sonat (HWV 360), 1. bölüm, Larghetto.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1395); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+g6 ba a6 c'b | b2ag T^f3g a2d2 z2 a2 | b2ag f3e d2cB f4 | z2 ed d4 z2 cB B2f2 |
+gabc d2c3/2B/ B4 z4 | d6 =ef e2^fg f2g2 | a2d2 z2 a2 b3a gf=ed | ^c2A2 z2 a2 g/a/ba2 z2 f2 |
+g2f2 z2 a2 b2d2 g4- | g2a2 f2=e2 f3g/e/ e3d | d4 z4 d'6 f2 | e2c'2 d2=b2 c'6 e2 |
+d2b2 c2a2 b2d2 g4 | z2 =e2 a4 z2 a2 d'2c'2 | b2a2 c'2b2 a2g2 ^f2g2 | a2d2 z2 d2 c/d/ed2 z2 d2 |
+g2^f2 c'4- c'2d'2 b2a2 | b3c'/a/ a3g g2b3/2g/ e4- | e2d3/2c/ d4- d2g2 c3d | d16 |]
+`
+  });
+
+  add({
+    id: 'handel-hwv360-andante',
+    group: 'Klasik eserler',
+    title: 'Händel · Andante (HWV 360)',
+    tip: 'Bağlı notalar senkop yapar: bağın üstünden dil kullanmadan geç, yürüyen eşit bir hızda kal.',
+    abc: String.raw`X:1
+T:Händel · Andante (HWV 360)
+C:G. F. Händel (1685–1759)
+M:3/4
+L:1/16
+Q:1/4=100
+K:Gm
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Sol minör Sonat (HWV 360), 2. bölüm, Andante.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1395); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% İki yarı da tekrarlanır (kaynaktaki tekrar işaretleri). Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+d4 g6 a2 | ^f8 g4 | a6 c'2 b2a2 | b6 a2 g4 |
+z4 d4 d4- | d2g2 gfe2 edc2 | c4 c4 c4- | c2f2 fed2 dcB2 |
+B4 b4 b4- | b2e'2 e'd'c'2 c'ba2 | a4 a4 a4- | a2d'2 d'c'b2 bag2 |
+g4 g4 g4- | g2c'2 c'ba2 ag^f2 | ^f3g Tg6 fg | a3d abc'2 c'ba2 |
+bag2 gf=e2 e3b | agf2 f=ed2 d3a | gf=e2 ed^c2 c3g | f=ed2 gfe2 agf2 |
+bab2 gaf2 =efd2 | ^c4 a6 a2 | d'4 g6 g2 | g6 a2 f3=e |
+f3d' f4 =e3d | d4 a6 a2 | d4 g6 B2 | A6 g2 f3=e |
+f=ed2 ^c6 d2 | d12 ::
+f4 b6 c'2 | a8 b4 | c4 d4 e4 | d6 =e2 f4 |
+g4 a4 b3c' | a6 g2 f4 | z4 f4 f4 | f6 g2 e2d2 |
+e3_a e4 d3c | c4 e4 e4 | c'6 ba b2ag | fge2 d4 c3B |
+B3b bag2 gf=e2 | =e3c' c'ba2 ag^f2 | ^f3d' d'c'b2 bag2 | gfe2 edc2 cBA2 |
+A3c' c'ba2 ag^f2 | ^f=ed2 dcB2 cBA2 | B3d A3d G3g | ^f3d g3d a3d |
+b3d a3d g3a | ^f4 d'6 d'2 | g4 c'6 c'2 | d6 c'2 b2a2 |
+bag2 ^f6 g2 | g4 d6 d2 | G4 c6 c2 | a6 g^f g3A |
+B3c B4 A3G | G12 :|
+`
+  });
+
+  add({
+    id: 'handel-hwv365-larghetto',
+    group: 'Klasik eserler',
+    title: 'Händel · Larghetto (HWV 365)',
+    tip: 'Süslü otuz ikilik geçitleri önce tek tek, yavaş çalış; Si\'nin çatal parmağına önceden hazırlan.',
+    abc: String.raw`X:1
+T:Händel · Larghetto (HWV 365)
+C:G. F. Händel (1685–1759)
+M:4/4
+L:1/16
+Q:1/4=50
+K:C
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Do majör Sonat (HWV 365), 1. bölüm, Larghetto.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1396); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+c4- cegb c'4- c'bc'g | a2cd B3c d4 z4 | c4- cegb c'4- c'bc'g | a2cd B3c d4 z2 ge |
+f3/2d/e3/2f/ G2f2 f3/2d/e2- e3/2f/d3/2c/ | B3/2G/c3/2f/ e2d3/2c/ c4 z2 c'3/2a/ | _b3/2g/a3/2b/ c2b2 b3/2g/a2- a2g3/2f/ | e2de/f/ B3c c2e2 g4- |
+g2^fa c'2c'2 c'ab2 z2 b2- | b2ab/c'/ a3g ^f3/2e/d2 d4- | d2ed c3B B2A2 d'4- | d'2c'b a2g2 c'2^f2 g4- |
+g2ab/c'/ ^f3g g2d2 b4- | b3/2^g/a3/2b/ d2d2 Td2c2 c'4- | c'3/2^d/e3/2^f/ B2a2 Ta2g2 _b4- | _b3/2^c/d3/2e/ A2g2 Tg2f2 _a4- |
+_a2g2 g2f2 e2dc f4 | _b3/2e/f3/2d/ e3f f4 f4- | f2ed e2g^f g2G2 d4- | dGce f2e3/2d/ e2c2 c'4- |
+c'3/2c/f3/2a/ _b2a3/2g/ a2c'=b c'2ba | g2f/e/d/c/ e2d3/2c/ c3/2c'/b3/2a/ g4 | z cB3/2A/ G4 z gf3/2e/ d2g2 | c2c'a ^f3g g8 |]
+`
+  });
+
+  add({
+    id: 'handel-hwv365-gavot',
+    group: 'Klasik eserler',
+    title: 'Händel · Gavot (HWV 365)',
+    tip: 'Yarım ölçülük ön vuruşla başlar: ön vuruşu hafif çal, vurguyu ölçü başına ver.',
+    abc: String.raw`X:1
+T:Händel · Gavot (HWV 365)
+C:G. F. Händel (1685–1759)
+M:2/2
+L:1/16
+Q:1/2=80
+K:C
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Do majör Sonat (HWV 365), 4. bölüm, A tempo di Gavotta.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1396); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Yarım ölçülük ön vuruşla başlar; üç bölüm de tekrarlanır (kaynaktaki tekrar işaretleri).
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+c2d2 e2f2 | g4 c'4 b4 a4 | g4 c4 B4 A4 | G4 c4 f4 e2f2 |
+d8 ::
+g2e2 c2G2 | A2c2 d2A2 B2d2 e2B2 | c2e2 f2a2 g2e2 f2d2 | e2c2 d2B2 c2e2 d2c2 |
+B8 c'6 g2 | a2f2 g2e2 f2d2 e2c2 | f2d2 e2f2 G2B2 d2f2 | e2c2 d2A2 B6 c2 |
+c8 ::
+A2B2 c2d2 | e4 a4 ^g4 a4 | b4 e4 d4 c2B2 | c2B2 c2d2 d6 cd |
+e8 c'2e2 d2c2 | d2c'2 b2a2 b2d2 c2B2 | c2b2 a2^g2 a2e2 a2=g2 | f2e2 d2c2 d2c2 B2A2 |
+^g2a2 a3g/a/ b2e2 d'2b2 | c'2a2 b2c'2 ^g6 a2 | a8 d2a2 b2c'2 | b2g2 a2b2 d4 ^f4 |
+g6 a2 b2g2 ^f2e2 | c'2e2 ^d2e2 b2e2 d2e2 | c'2e2 ^d2e2 b2e2 d2e2 | c'2a2 b2g2 a2^f2 g2e2 |
+^d2B2 d2^f2 a2c'2 b2f2 | g2^d2 e2^f2 B4 d4 | e8 c2d2 e2f2 | g4 c'4 b4 a4 |
+g4 c4 B4 A4 | G4 c4 f4 e2f2 | d8 g2e2 c2G2 | A2c2 d2A2 B2d2 e2B2 |
+c2e2 f2a2 g2e2 f2d2 | e2c2 d2B2 c2e2 d2c2 | B4 A2G2 c'6 g2 | a2f2 g2e2 f2d2 e2c2 |
+f2d2 e2f2 G2B2 d2f2 | e2c2 d2A2 B6 c2 | c8 c'6 g2 | a2f2 g2e2 f2d2 e2c2 |
+f2d2 e2f2 G2B2 d2f2 | e2c2 d2A2 B6 c2 | Hc8 :|
+`
+  });
+
+  add({
+    id: 'marcello-ciaccona',
+    group: 'Klasik eserler',
+    title: 'Marcello · Ciaccona',
+    tip: 'Aynı dört ölçülük bas üzerinde çeşitlemeler: her dört ölçüyü ayrı çalış, üçlemelerde notaları eşit dağıt.',
+    abc: String.raw`X:1
+T:Marcello · Ciaccona
+C:Benedetto Marcello (1686–1739)
+M:3/4
+L:1/16
+Q:1/4=100
+K:F
+% Alto blok flüt (flauto dolce) ve sürekli bas için yazılmış bir çakona: dört ölçülük bir bas üzerinde çeşitlemeler.
+% Kaynak: Gieddes Samling I,51 (el yazması; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2007, CC BY-SA 3.0, "Op. 2, No. 13" adıyla
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1168); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Triller T ile gösterildi. Noktalı sekizlik, onaltılık ve sekizlikten oluşan tek üçlemede ilk nota bağlı iki nota
+% olarak yazıldı (aynı süre; abcjs eşit olmayan üçlemeyi başka türlü yanlış zamanlıyor).
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+z4 f4 f4 | f4 e4 e4 | d4 A4 A4 | B4 c4 c4 |
+F4 f3g a3b | c'4 c4 e4 | f4 F3G A3B | c2d2 G6 F2 |
+F4 f3g a3f | g4 c3d e3c | f4 f3g a3f | g2a2 g6 f2 |
+f4 a3b c'3d' | g4 g3a b3c' | f4 f3g a3b | c'2f2 g6 f2 |
+f4 a4 z2 f2 | g4 c'4 z2 c2 | f4 b4 z2 d2 | e2f2 e6 f2 |
+f2fg a2f2 a2f2 | z2 cd e2c2 e2c2 | z2 de f2d2 f2d2 | g4 c6 B2 |
+A4 fgfg a2f2 | g4 cdcd e2c2 | f4 FGFG A2F2 | c2d2 G6 F2 |
+F4 f6 f2 | Tf4 e6 e2 | Te4 d6 d2 | d4 c3d c3B |
+A4 f6 f2 | g4 g6 g2 | a4 a6 b2 | b2c'2 g4 c'4 |
+a4 f4 d'4 | z4 g4 c'4 | z4 f4 b4- | b2a2 g6 f2 |
+f4 d'e'd'e' d'e'd'e' | d'4 c'd'c'd' c'd'c'd' | c'4 bc'bc' bc'bc' | b2a2 g2c2 c'2b2 |
+a2f4 a4 gf | c'2c4 e4 dc | f2F4 A4 GF | c2d2 c6 B2 |
+A2fg a4 z2 a2 | g2ef g4 z2 g2 | f2de f4 z2 f2 | e2f2 c4 e4 |
+f4 z2 fg abc'd' | g4 z2 ef gabc' | f4 z2 de fgab | e2f2 g6 f2 |
+fgag fgag fagf | g4 c4 e4 | fgag fgag fgab | c'2c2 Tc6 de |
+f2c2 f2c2 f2c2 | z2 c2 g2c2 g2c2 | z2 d2 a2d2 a2d2 | e2f2 f4 e4 |
+f2fg _a2=a2 b2=b2 | c'2ef g2g2 _a2=a2 | b2de f2g2 a2=b2 | c'2d'2 g6 f2 |
+f2d'4 a4 d'2 | z2 c'4 g4 c'2 | z2 b4 f4 b2 | e2f2 f2ed cBAG |
+F4 f6 f2 | f4 e6 e2 | e4 d6 d2 | G2AB c2B2 A2G2 |
+Afed cBAG F2f2 | z c'ba gfed c2c'2 | z FGA Bcde fgab | c'2d'2 c'6 b2 |
+agfe f4 z2 a2 | gfed e4 z2 g2 | fedc d4 z2 d2 | e2f2 g6 fg |
+a4 a6 a2 | g4 g6 g2 | f4 f6 f2 | e2d2 c2dc BABc |
+A2f4 ag f2f2 | g2g4 ba g2g2 | a2a4 c'b a2=b2 | c'2c'2 c2b4 ag |
+afaf afaf a4 | z ege gege g4 | z dfd fdfd fgab | c'2ba g3f edcB |
+Acfc Acfc AcfA | Gcec Gcec Gcec | dfaf dfaf dfaf | e2f2 Tc6 e2 |
+(3f2c'2b2 (3a2g2f2 (3a2g2f2 | (3c'2g2f2 (3e2d2c2 (3e2d2c2 | (3f2a2g2 (3f2e2d2 (3f2e2d2 | (3e2f2g2 (3c2e2g2 (3B2e2g2 |
+(3A2F2G2 (3A2B2c2 (3d2e2f2 | (3g2G2A2 (3B2c2d2 (3e2f2g2 | (3a2d2e2 (3f2g2a2 (3b2c'2d'2 | (3e2d2c2 B6 c2 |
+(3A2f2g2 (3a2g2f2 (3a2g2f2 | (3c'2c2d2 (3e2d2c2 (3e2d2c2 | (3f2F2G2 (3A2G2F2 (3A2G2F2 | c2d2 (3G2A2B2 (3c2d2B2 |
+A4 f6 f2 | f4 e6 e2 | e4 d6 d2 | g4 c3d c3B |
+A4 F4 f4 | z4 c4 c'4 | z4 d4 d'4 | c'4 c'6 b2 |
+(3a2c'2a2 (3f2c'2a2 (3f2c'2a2 | (3g2g2e2 (3c2g2e2 (3c2g2e2 | (3f2a2f2 (3d2a2f2 (3d2a2f2 | (3g2a2b2 (3c'2c2d2 (3e2f2g2 |
+(3f2c2f2 (3f2c2f2 fgaf | (3g2c2g2 (3g2c2g2 gabg | (3a2f2a2 (3a2f2a2 (3:2:4a2-agf2 | c'2f2 g6 f2 |
+(3f2c2A2 (3F2A2c2 (3f2a2f2 | (3g2g2e2 (3c2e2g2 (3c'2g2e2 | (3f2a2f2 (3d2f2a2 (3d'2a2f2 | (3e2f2g2 (3g2f2e2 (3g2f2e2 |
+f4 _e6 e2 | _e4 d6 d2 | d4 c6 c2 | g4 c6 B2 |
+AFGA Bcde fgfg | z cde fgab c'd'c'd' | z def gabc' d'e'd'e' | e2f2 Tg6 fe |
+fcfa fcfa fcfa | gceg eceg eceg | fdfa fdfa fdfa | e2f2 e6 f2 |
+f2ag f2f2 f2f2 | f2ag f2f2 f2f2 | f2ag f2f2 f2f2 | b2a2 g6 f2 |
+fFGA Bcde fgfg | fFGA Bcde fgfg | fFGA Bcde fgfg | f2f2 f6 e2 |
+f2_a4 f2 a2gf | g2g4 e2 g2fe | f2f4 d2 f2ed | e2f2 c6 e2 |
+f4 c6 c2 | c4 c6 c2 | f4 F3G A3B | c2d2 G8 |
+F12 |]
+`
+  });
+
   add({
     id: 'nese-ye-ovgu',
     group: 'Melodiler',
@@ -390,5 +703,5 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
 `
   });
 
-  BF.library = { songs, add, groups: ['Marşlar', 'Adım adım', 'Melodiler'] };
+  BF.library = { songs, add, groups: ['Marşlar', 'Adım adım', 'Klasik eserler', 'Melodiler'] };
 })(typeof window !== 'undefined' ? window : globalThis);
