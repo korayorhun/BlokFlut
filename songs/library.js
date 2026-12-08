@@ -186,6 +186,64 @@ z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 | z2(c_d) (e2f2) | (_g2fe) (_
 `
   });
 
+  add({
+    id: 'alay-marsi',
+    group: 'Marşlar',
+    title: 'Alay Marşı',
+    tip: 'Noktalı ritmi canlı çal: kısa notayı uzun tutma, bir sonraki vuruşa yasla. B bölümü tiz Do ve Re\'ye çıkar; başparmak deliğini yarım aç ve bu geçişleri önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Alay Marşı
+C:Rıfat Bey (1820–1888)
+M:2/4
+L:1/16
+Q:1/4=116
+K:F
+% Kaynak: Rıfat Bey'in 1. si bemol trompet (kornet) partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 149);
+% yayımlandığı yer: E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal
+% IX/1 (2026), s. 85-108, Nota 5. "Annem beni yetiştirdi" sözleriyle başlayan marşın sözsüz ezgisi.
+% Partide besteci "Miralay Rafet Bey" diye yazılı; makaleye göre bu yanlıştır, marş Rıfat Bey'indir.
+% Trompet partisi sol majörde yazılıdır; burada bir tam ton pes, bandonun çaldığı gerçek tonda, fa majörde yazıldı.
+% Sıra, YouTube 7JzEjn4E3Gs kaydındaki (Kara Kuvvetleri Bando ve Armoni Mızıkası) gibi: giriş · A · B 2 kez ·
+% C 2 kez · B 2 kez · D · B; sonra baştan aynı sıra bir kez daha. Hız kayıttaki gibi dakikada yaklaşık 116 vuruş.
+% Bando ezgiyi iki oktavda çalar; burada alt oktav yazıldı. Yalnız B bölümü ile D bölümünün son dört ölçüsü üst
+% oktavda: alt oktavda bu ölçüler flütün en pes sesi Fa'nın altına, Do'ya iner.
+% Kayıtta C bölümünün 7. ölçüsündeki onaltılık koşu bandonun akorları altında pek duyulmuyor; partideki notalar korundu.
+% Notalar kayıtla ölçü ölçü karşılaştırıldı.
+% Giriş
+F4 A3d | c2A2 FGAB | c2z2 !>!e4 | f2z2 z4 ||
+% A bölümü
+F4 F4 | ABAG A4 | c3d B4 | A3G F4 | c4 c4 | d3c e3d | c3A B3G | A4 z4 |
+F4 F4 | ABAG A4 | c3d B4 | A3G F4 | c4 c4 | d3c e3d | c3A B3G | c8 |:
+% B bölümü
+c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 :|
+% C bölümü
+|: e4 e4 | e4 e4 | g3f e3d | c3B A4 | d4 d4 | c3d e3d | cdcB AGAB | c8 :|
+% B bölümü
+|: c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 :|
+% D bölümü
+e4 g4 | fgfe d4 | e4 f4 | efed c4 | c4 B4 | A4 c4 | F3G A3G | F4 z4 |
+d3c B3A | G8 | c3B A3G | F4 z4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 ||
+% B bölümü (son)
+c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f2f2 f2z2 ||
+% Giriş (baştan)
+F4 A3d | c2A2 FGAB | c2z2 !>!e4 | f2z2 z4 ||
+% A bölümü
+F4 F4 | ABAG A4 | c3d B4 | A3G F4 | c4 c4 | d3c e3d | c3A B3G | A4 z4 |
+F4 F4 | ABAG A4 | c3d B4 | A3G F4 | c4 c4 | d3c e3d | c3A B3G | c8 |:
+% B bölümü
+c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 :|
+% C bölümü
+|: e4 e4 | e4 e4 | g3f e3d | c3B A4 | d4 d4 | c3d e3d | cdcB AGAB | c8 :|
+% B bölümü
+|: c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 :|
+% D bölümü
+e4 g4 | fgfe d4 | e4 f4 | efed c4 | c4 B4 | A4 c4 | F3G A3G | F4 z4 |
+d3c B3A | G8 | c3B A3G | F4 z4 | a3g g3f | e3d c4 | f3g a3g | f4 z4 ||
+% B bölümü (son)
+c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f2f2 f2z2 |]
+`
+  });
+
   // A path for beginners: each step adds one or two notes or one skill, in the order the fingers learn
   // them on the alto: left hand first (Mi, Re, Do, Fa, Sol), then the right hand (La, Sol, Fa), the forked
   // Si♭, the F major scale, slurs, dotted march rhythm, the pinched thumb and the notes of İzmir Marşı.
