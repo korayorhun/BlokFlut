@@ -18,42 +18,44 @@
     title: 'İzmir Marşı',
     abc: String.raw`X:1
 T:İzmir Marşı
-C:Geleneksel · bando düzenlemesi
+C:Mehmet Ali Bey (1825–1895)
 M:2/4
-L:1/8
+L:1/16
 Q:1/4=114
 K:Gm
-% Videodaki bando kaydından çıkarıldı: "İzmir Marşı", Türk Askeri Yürüyüşleri (YouTube e8mmkJxWZ4s). Sözsüz bir bando marşıdır.
-% Bando çok sesli çalar; her yerde ezgiyi taşıyan ses yazıldı. Bölümlerin kayıttaki tekrarları karşılaştırıldı;
-% süslemeler tekrardan tekrara biraz değişir, en sık çalınanı yazıldı.
-% Ton ve hız kayıttaki gibi: Sol minör, dakikada 114 vuruş. Sıra da kayıttaki gibi:
-% giriş · 1. bölüm 2 kez · 2. bölüm · trio 2 kez · bando arası · trio · geçiş · 1. bölüm 2 kez · 2. bölüm.
-% 1. bölümün ilk notası kayıtta pes Re (Re4); alto flütte en pes nota Fa4 olduğu için bir oktav tizden (Re5) yazıldı.
+% Kaynak: Mehmet Ali Bey'in el yazması 1. si bemol klarnet partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 40);
+% yayımlandığı yer: E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal
+% IX/1 (2026), s. 85-108, Nota 2. Sözsüz bir bando marşıdır.
+% Klarnet partisi la minörde yazılıdır; burada bir tam ton pes, marşın gerçek tonu sol minörde yazıldı.
+% Partinin ¢ ölçüleri burada 2/4 ölçüleridir (süreler yarıya indi); hız kayıttaki gibi dakikada 114 vuruş.
+% Sıra, YouTube e8mmkJxWZ4s kaydındaki gibi: giriş · 1. bölüm 2 kez · 2. bölüm 2 kez · trioya geçiş · trio 2 kez ·
+% D bölümü (bando arası) · trio · giriş · 1. bölüm 2 kez · 2. bölüm 2 kez. Partideki E bölümü kayıtta çalınmıyor.
+% Trionun son dört ölçüsünü klarnet bir oktav tizden çalar; bando ezgiyi iki oktavda çaldığı için burada alt oktav yazıldı.
+% Notalar kayıtla ölçü ölçü karşılaştırıldı.
 % Giriş
-g3/^f3/e/d/ | d3 e | d c3/B/ A | z2 ^f2 | g2 z2 | z3 d |:
+!f!{de^f}g4 ^f3e | d6 de | (ed)(dc) (cB)(BA) | G2 z2 !>!^f4 | !>!g2 z2 z4 | z8 |:
 % 1. bölüm
-G4 | d4 | d2 B2 | G4 | ^F3 G | A4 | c2 B2 | A4 |
-G4 | A4 | d2 ^c B | A4 | A2 B A | G3/A/ B A- | A d ^F2 |1 G3 d :|2 G4 |
+G4- G(AB^c | d8) | (ed^cB) (=cBAG) | G6 (3GAG | ^F6 G2 | (A6 c2) | (c3B) (B3A) | A4- A(d^FA) |
+G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !>!^F3A | G2 G2 G2 z2 :|
 % 2. bölüm
-B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c2 | A4 | c d ^F2 | G4 |
-B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c/d/c/B/ | A4 | c d ^F2 | G4 | z4 | z4 |:
+|: (B3A) (B3A) | G6 (3GAG | (^F3G) (A3c) | (B3A) G2 z2 | (d3c) (cdcB) | A6 AB | c2 d2 !>!^F3A | G2 G2 G2 z2 :|
+z8 | z8 |:
 % Trio
-d/g3/- g2- | g3 g- | g a3/ g3/ | d/g/ a3/ g3/ | d/^f3/- ^f2- | ^f4 | ^f a g ^f | e g ^f e |
-d/e3/- e2- | e4- | e d/e/ ^f/g3/ | ^f/e/^f/e/ d2 | d e d2 | c d c2 | B/A/B/c/ d c | A/G3/- G2 :|
-% Bando arası
-z b3- | b3 a | g/^f/ b3- | b3 a | g ^f/e3/ d- | d4- | d/^f e3/ d- | d4- |
-d b3- | b3 a | g/^f/ b3- | b3 a | g/^f/ a3 | g ^f g2 | g/e d/e d | d2 c/B/ A |
+!p!{^f}g8 | {^f}g4 {^f}g4 | (gaga g3)d | (gaga g3)d | ^f4 ^f4 | ^f4 ^f4 | (^fa)(ag) (g^f)(^fe) | (eg)(g^f) (^fe)(ed) |
+!>!e4 !>!e4 | !>!e4 !>!e4 | (de^fg ag^fe) | (^fed^c d4) | (de)(ed) (d3c) | (cd)(dc) (c3B) | (AB)ce (dc)BA | G2 G2 G2 z2 :|
+% D bölümü (bando arası)
+!f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | (^fe)(ed) (dcBc) | (d6 ^f2) | (^fe)(ed) (dcBc) | d6 z2 |
+!f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | a6 g2 | (^fag^f) (eg^fe) | (d^fed) (cedc) | (BdcB) (AcBA) |
 % Trio
-d/g3/- g2- | g3 g- | g a3/ g3/ | d/g/ a3/ g3/ | d/^f3/- ^f2- | ^f4 | ^f a g ^f | e g ^f e |
-d/e3/- e2- | e4- | e d/e/ ^f/g3/ | ^f/e/^f/e/ d2 | d e d2 | c d c2 | B/A/B/c/ d c | A/G3/- G2 |
-% Geçiş (girişin aynısı)
-g3/^f3/e/d/ | d3 e | d c3/B/ A | z2 ^f2 | g2 z2 | z3 d |:
+!p!{^f}g8 | {^f}g4 {^f}g4 | (gaga g3)d | (gaga g3)d | ^f4 ^f4 | ^f4 ^f4 | (^fa)(ag) (g^f)(^fe) | (eg)(g^f) (^fe)(ed) |
+!>!e4 !>!e4 | !>!e4 !>!e4 | (de^fg ag^fe) | (^fed^c d4) | (de)(ed) (d3c) | (cd)(dc) (c3B) | (AB)ce (dc)BA | G2 G2 G2 z2 |
+% Giriş (geçiş)
+!f!{de^f}g4 ^f3e | d6 de | (ed)(dc) (cB)(BA) | G2 z2 !>!^f4 | !>!g2 z2 z4 | z8 |:
 % 1. bölüm
-G4 | d4 | d2 B2 | G4 | ^F3 G | A4 | c2 B2 | A4 |
-G4 | A4 | d2 ^c B | A4 | A2 B A | G3/A/ B A- | A d ^F2 |1 G3 d :|2 G4 |
+G4- G(AB^c | d8) | (ed^cB) (=cBAG) | G6 (3GAG | ^F6 G2 | (A6 c2) | (c3B) (B3A) | A4- A(d^FA) |
+G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !>!^F3A | G2 G2 G2 z2 :|
 % 2. bölüm
-B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c2 | A4 | c d ^F2 | G4 |
-B2 B2 | G4 | ^F2 A2 | B A G2 | d2 c/d/c/B/ | A4 | c d ^F2 | G4 |]
+|: (B3A) (B3A) | G6 (3GAG | (^F3G) (A3c) | (B3A) G2 z2 | (d3c) (cdcB) | A6 AB | c2 d2 !>!^F3A | G2 G2 G2 z2 :|
 `
   });
 

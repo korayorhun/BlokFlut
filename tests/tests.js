@@ -67,13 +67,13 @@
     const tl = BF.score.parse(izmir);
     izmirTl = tl;
     const midis = noteMidis(tl);
-    // İzmir Marşı as the band plays it: intro, first strain twice, second strain, trio twice, interlude,
-    // trio, transition, first strain twice, second strain. Repeats are played out, so measures count
-    // every bar as it sounds.
-    eq('score: İzmir note count', midis.length, 368);
+    // İzmir Marşı from Mehmet Ali Bey's clarinet part, in the order the band plays it: intro, first strain
+    // twice, second strain twice, two bars rest, trio twice, D section, trio, intro, first strain twice,
+    // second strain twice. Repeats are played out, so measures count every bar as it sounds.
+    eq('score: İzmir note count', midis.length, 716);
     eq('score: İzmir measures', tl.measures.length, 174);
     near('score: İzmir length in whole notes', tl.endW, 87, 1e-6);
-    eq('score: İzmir range', tl.range, { min: 66, max: 82 });
+    eq('score: İzmir range', tl.range, { min: 66, max: 84 });
     const first = tl.events[0];
     eq('score: the intro opens on G5', [first.kind, first.midi, first.letter, first.measure], ['note', 79, 4, 1]);
     eq('score: tempo', [tl.info.bpm, tl.info.beatW], [114, 0.25]);
@@ -87,8 +87,9 @@
     spelled(73, 'Do♯');
     spelled(75, 'Mi♭');
     spelled(82, 'Si♭');
+    spelled(84, 'Do');
     eq('score: beats', [tl.beatW, tl.beatsPerMeasure, tl.pickupW], [0.25, 2, 0]);
-    near('score: second verse starts after the first ending', tl.measures[22].startW, 22 * 0.5, 1e-9);
+    near('score: first strain repeats from bar 23', tl.measures[22].startW, 22 * 0.5, 1e-9);
     eq('score: best octave for C3–C4', BF.score.bestOctave([48, 52, 55, 60]), 2);
     eq('score: best octave keeps İzmir', BF.score.bestOctave(midis), 0);
 
@@ -101,16 +102,21 @@
     const p1 = BF.score.prepare(izmir, { transpose: -12 });
     eq('prepare: octave down is undone by auto octave', [p1.shift, p1.autoOctave], [0, 1]);
     const p2 = BF.score.prepare(izmir, { transpose: 5 });
-    eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 71, max: 87 }, 'Cm']);
+    eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 71, max: 89 }, 'Cm']);
+    // abcjs 6.7.3 drops the "}" of a grace group ending in an accidental when it transposes; prepare puts it back.
+    const graced = 'X:1\nM:2/4\nL:1/16\nK:Gm\n{de^f}g4 ^f3e | {^f}g8 |]\n';
+    const pg = BF.score.prepare(graced, { transpose: 2, names: false });
+    eq('prepare: grace notes survive transposing', [pg.text.includes('{e=f^g}a4'), pg.text.includes('{^g}a8'), noteMidis(BF.score.parse(pg.text))], [true, true, [81, 80, 77, 81]]);
+    eq('prepare: transposed İzmir keeps its notes', noteMidis(BF.score.parse(p2.text.replace(/"\^[^"]*"/g, ''))).length, midis.length);
     const p3 = BF.score.prepare(izmir, { transpose: -12, autoOctave: false });
     eq('prepare: manual octave kept without auto', [p3.shift, p3.range.min], [-12, 54]);
     check('prepare: names off', !BF.score.prepare(izmir, { names: false }).text.includes('"^'), 'annotation found');
 
     const tlr = BF.score.render(document.getElementById('paper'), p0.text, { width: 900 });
     eq('render: same notes as parse', noteMidis(tlr), midis);
-    // Repeated bars are drawn once, so labels match the written notes, not the 368 played ones.
+    // Repeated bars are drawn once, so labels match the written notes, not the 716 played ones.
     const written = new Set(tlr.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
-    eq('render: one label per written note', [document.querySelectorAll('#paper .abcjs-annotation').length, written], [272, 272]);
+    eq('render: one label per written note', [document.querySelectorAll('#paper .abcjs-annotation').length, written], [455, 455]);
     check('render: every event has SVG elements', tlr.events.every((e) => e.els.length > 0), 'missing els');
     check('render: element lookup', tlr.events.every((e) => e.els.every((x) => tlr.byElement.has(x))), String(tlr.byElement.size));
     const lyricPaper = document.createElement('div');
@@ -473,11 +479,11 @@
     eq('app: no script errors', w.__bfErrors, []);
     eq('app: songs listed', d.querySelectorAll('#songSelect option').length, BF.library.songs.length);
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
-    eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 272);
+    eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 455);
     check('app: upright recorder on wide screens', !!d.querySelector('#flute svg.recorder-vertical'), 'no vertical recorder');
     eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['Sol', 'İlk nota']);
-    eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Fa♯', 'Sol', 'La', 'Si♭', 'Do', 'Do♯', 'Re', 'Mi♭', 'ince Fa♯', 'ince Sol', 'ince La', 'ince Si♭']);
-    check('app: metadata', /Sol minör · 2\/4 · 174 ölçü · Fa♯4–Si♭5/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
+    eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Fa♯', 'Sol', 'La', 'Si♭', 'Do', 'Do♯', 'Re', 'Mi♭', 'ince Fa♯', 'ince Sol', 'ince La', 'ince Si♭', 'ince Do']);
+    check('app: metadata', /Mehmet Ali Bey \(1825–1895\) · Sol minör · 2\/4 · 174 ölçü · Fa♯4–Do6/.test(d.getElementById('songMeta').textContent), d.getElementById('songMeta').textContent);
     eq('app: speed shown', d.getElementById('speedOut').textContent, '%70 · ♩ 80');
 
     app.stepNote(1);

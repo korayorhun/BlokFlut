@@ -213,6 +213,49 @@
   }
 
   /**
+   * Grace groups ("{...}") outside comments and quoted strings: start offset and note count. The count
+   * reads up to the next "}", so it is only meaningful for well-formed text.
+   */
+  function graceGroups(text) {
+    const groups = [];
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '%') { while (i < text.length && text[i] !== '\n') i++; continue; }
+      if (ch === '"') { i = text.indexOf('"', i + 1); if (i < 0) break; continue; }
+      if (ch !== '{') continue;
+      const close = text.indexOf('}', i);
+      const body = close < 0 ? '' : text.slice(i + 1, close);
+      groups.push({ at: i, notes: (body.match(/[A-Ga-g]/g) || []).length });
+    }
+    return groups;
+  }
+
+  /**
+   * abcjs 6.7.3 strTranspose drops the closing brace of a grace group whose last note is written with an
+   * accidental ("{^f}g" becomes "{^ga"), and the ornaments then play as real notes. Transposing keeps the
+   * groups in order and each group's notes in number, so the brace goes back after the same count of notes.
+   */
+  function repairGraces(original, transposed) {
+    const want = graceGroups(original);
+    if (!want.length) return transposed;
+    const have = graceGroups(transposed).map((g) => g.at);
+    if (have.length !== want.length) return transposed;
+    const NOTE = /^\s*\/?\s*[\^_=]*[A-Ga-g][,']*[\d/]*/;
+    let text = transposed;
+    for (let g = want.length - 1; g >= 0; g--) {
+      let p = have[g] + 1;
+      for (let n = 0; n < want[g].notes; n++) {
+        const m = NOTE.exec(text.slice(p));
+        if (!m) break;
+        p += m[0].length;
+      }
+      const rest = text.slice(p);
+      if (!/^\s*\}/.test(rest)) text = text.slice(0, p) + '}' + rest;
+    }
+    return text;
+  }
+
+  /**
    * Prepares a song for display: transposes (user shift + automatic octave), labels notes and drops
    * header lines the app shows itself. Returns { text, shift, autoOctave, info, base }.
    */
@@ -230,7 +273,7 @@
     let warning = null;
     if (shift) {
       try {
-        text = ABCJS.strTranspose(abc, tunes, shift);
+        text = repairGraces(abc, ABCJS.strTranspose(abc, tunes, shift));
       } catch (err) {
         text = abc;
         shift = 0;
