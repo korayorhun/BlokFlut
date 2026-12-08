@@ -86,6 +86,14 @@
   // ------------------------------------------------------------------ helpers
 
   const solOct = (m, letter) => N.noteName(m, letter) + N.spell(m, letter).octave;
+  /** Lowest–highest note as the score spells them, so a B♭ in a flat key is not shown as A♯. */
+  function rangeText(tl) {
+    const name = (m) => {
+      const e = tl.events.find((x) => x.kind === 'note' && x.midi === m);
+      return solOct(m, e ? e.letter : undefined);
+    };
+    return name(tl.range.min) + '–' + name(tl.range.max);
+  }
   function niceName(m, letter) {
     const reg = N.inRange(m) ? N.registerLabel(m) : '';
     return (reg && reg !== 'kalın' ? reg + ' ' : '') + N.noteName(m, letter);
@@ -257,7 +265,7 @@
     if (k) bits.push(k);
     bits.push(p.info.meter.num + '/' + p.info.meter.den);
     bits.push(tl.measures.length + ' ölçü');
-    if (tl.range) bits.push(solOct(tl.range.min) + '–' + solOct(tl.range.max));
+    if (tl.range) bits.push(rangeText(tl));
     $('songMeta').textContent = bits.join(' · ');
   }
 
@@ -698,7 +706,7 @@
       const count = tl.events.filter((e) => e.kind === 'note').length;
       if (!count) throw new Error('Bu notada çalınacak nota bulunamadı.');
       const info = [count + ' nota', tl.measures.length + ' ölçü'];
-      if (tl.range) info.push(solOct(tl.range.min) + '–' + solOct(tl.range.max));
+      if (tl.range) info.push(rangeText(tl));
       box.appendChild(el('div', 'preview-info', 'Önizleme: ' + info.join(' · ')));
       const holder = el('div');
       box.appendChild(holder);
