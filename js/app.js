@@ -742,12 +742,16 @@
     }
   }
 
+  /** Sets the tune's T: line to the title, adding one after X: when there is none. */
+  function withTitle(abc, title) {
+    return /^T:.*$/m.test(abc) ? abc.replace(/^T:.*$/m, 'T:' + title) : abc.replace(/^X:.*$/m, (x) => x + '\nT:' + title);
+  }
+
   function saveAdd() {
     const r = state.preview;
     if (!r) return;
     const title = $('addName').value.trim() || r.title || 'Benim notam';
-    let abc = r.abc;
-    abc = /^T:.*$/m.test(abc) ? abc.replace(/^T:.*$/m, 'T:' + title) : abc.replace(/^X:.*$/m, (x) => x + '\nT:' + title);
+    const abc = withTitle(r.abc, title);
     const song = { id: 'n' + Date.now().toString(36), title, abc, created: new Date().toISOString() };
     const list = userSongs();
     list.push(song);
@@ -789,26 +793,33 @@
     return [head].concat(tunes).join('\n\n') + '\n';
   }
 
-  /**
-   * Adds every tune of a multi-tune ABC text (a backup or any collection) to the user's songs. Each tune runs from
-   * its X: line to the next one; songs already there and tunes without playable notes are counted, not added.
-   */
-  function restoreAbc(text) {
+  /** Splits a multi-tune ABC text: each tune runs from its X: line to the next one; text before the first is dropped. */
+  function splitTunes(text) {
     const t = String(text || '').replace(/\r\n?/g, '\n');
     const starts = [];
     for (const m of t.matchAll(/^X:.*$/gm)) starts.push(m.index);
+    return starts.map((at, i) => t.slice(at, i + 1 < starts.length ? starts[i + 1] : t.length).trim() + '\n');
+  }
+
+  function tuneTitle(abc) { return ((/^T:(.*)$/m.exec(abc) || [])[1] || '').trim(); }
+
+  /**
+   * Adds songs ({ title, abc }) to the user's list. A song whose notes are already there (under any X: number) is
+   * counted as `same`, one without playable notes as `bad`; neither is added.
+   */
+  function appendSongs(songs) {
     const list = userSongs();
     const known = new Set(list.map((s) => sameAbc(s.abc)));
     const stamp = Date.now().toString(36);
     const result = { added: 0, same: 0, bad: 0 };
-    starts.forEach((at, i) => {
-      const abc = t.slice(at, i + 1 < starts.length ? starts[i + 1] : t.length).trim() + '\n';
+    songs.forEach((s, i) => {
+      const title = s.title || 'Benim notam';
+      const abc = withTitle(s.abc, title);
       const key = sameAbc(abc);
       if (known.has(key)) { result.same++; return; }
       let notes = 0;
       try { notes = BF.score.parse(abc).events.filter((e) => e.kind === 'note').length; } catch (e) { notes = 0; }
       if (!notes) { result.bad++; return; }
-      const title = ((/^T:(.*)$/m.exec(abc) || [])[1] || '').trim() || 'Benim notam';
       list.push({ id: 'n' + stamp + 'r' + i, title, abc, created: new Date().toISOString() });
       known.add(key);
       result.added++;
@@ -820,17 +831,79 @@
     return result;
   }
 
+  /** Adds every tune of a multi-tune ABC text: a backup, or any song collection. */
+  function restoreAbc(text) {
+    return appendSongs(splitTunes(text).map((abc) => ({ abc, title: tuneTitle(abc) })));
+  }
+
+  const NOTE_FILE = /\.(abc|txt|xml|musicxml|mxl|mid|midi)$/i;
+
+  /**
+   * Adds every note file of a chosen folder or multi-file selection at once. An ABC file may hold several tunes; the
+   * other formats go through the same importers as a single file. Files of other kinds (a PDF or a picture next to
+   * the notes) only count as `skipped`, so a whole folder can be chosen as it is.
+   */
+  async function importFiles(fileList) {
+    const files = Array.from(fileList || []);
+    const songs = [];
+    const failed = [];
+    let skipped = 0;
+    const options = { meter: $('addMeter').value, bpm: Number($('addBpm').value) || 90 };
+    for (const file of files) {
+      const name = file.name || '';
+      if (!NOTE_FILE.test(name)) { skipped++; continue; }
+      const base = name.replace(/\.[^.]+$/, '');
+      try {
+        if (/\.abc$/i.test(name)) {
+          const tunes = splitTunes(BF.importers.decodeText(new Uint8Array(await file.arrayBuffer())));
+          if (tunes.length) {
+            for (const abc of tunes) songs.push({ abc, title: tuneTitle(abc) || base });
+            continue;
+          }
+        }
+        const r = await BF.importers.fromFile(file, options);
+        // A MIDI file's own name is usually a track label such as "Piano"; the file name says more.
+        const title = r.kind === 'midi' || !r.title || r.title === 'Adsız' ? base : r.title;
+        songs.push({ abc: r.abc, title });
+      } catch (e) {
+        failed.push(name);
+      }
+    }
+    const result = appendSongs(songs);
+    result.bad += failed.length;
+    result.failed = failed;
+    result.skipped = skipped;
+    return result;
+  }
+
+  /** The toast after a restore or a multi-file import; `nothing` when no file held a note. */
+  function importSummary(r, nothing) {
+    const parts = [];
+    if (r.added) parts.push(r.added + ' nota eklendi.');
+    if (r.same) parts.push(r.same + ' nota zaten ekliydi.');
+    if (r.bad) {
+      const names = r.failed && r.failed.length ? ' (' + r.failed.slice(0, 3).join(', ') + (r.failed.length > 3 ? '…' : '') + ')' : '';
+      parts.push(r.bad + ' parça okunamadı' + names + '.');
+    }
+    if (r.skipped) parts.push(r.skipped + ' dosya nota dosyası değildi.');
+    return parts.length ? parts.join(' ') : nothing;
+  }
+
   async function restoreFile(file) {
     if (!file) return;
     let text = '';
-    try { text = await file.text(); } catch (e) { text = ''; }
+    try { text = BF.importers.decodeText(new Uint8Array(await file.arrayBuffer())); } catch (e) { text = ''; }
     const r = restoreAbc(text);
     renderMine();
-    const parts = [];
-    if (r.added) parts.push(r.added + ' nota yüklendi.');
-    if (r.same) parts.push(r.same + ' nota zaten ekliydi.');
-    if (r.bad) parts.push(r.bad + ' parça okunamadı.');
-    toast(parts.length ? parts.join(' ') : 'Bu dosyada yüklenecek nota bulunamadı.');
+    toast(importSummary(r, 'Bu dosyada yüklenecek nota bulunamadı.'));
+  }
+
+  async function bulkImport(files) {
+    $('addDetect').textContent = '';
+    setPreview(null);
+    const r = await importFiles(files);
+    showTab('mine');
+    toast(importSummary(r, 'Seçilenlerde nota dosyası bulunamadı.'));
   }
 
   function renderMine() {
@@ -1087,14 +1160,24 @@
     $('addMeter').addEventListener('change', schedulePreview);
     $('addBpm').addEventListener('input', schedulePreview);
     $('addName').addEventListener('input', () => { if ($('addText').value.trim()) schedulePreview(); });
-    $('addFile').addEventListener('change', (e) => handleFile(e.target.files[0]));
+    // One file keeps the preview and the name field; several files (or a folder) are all added at once.
+    const takeFiles = (files) => (files && files.length > 1 ? bulkImport(files) : handleFile(files && files[0]));
+    $('addFile').addEventListener('change', (e) => takeFiles(e.target.files));
     const drop = $('drop');
     drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
     drop.addEventListener('dragleave', () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => {
       e.preventDefault();
       drop.classList.remove('over');
-      handleFile(e.dataTransfer.files[0]);
+      takeFiles(e.dataTransfer.files);
+    });
+    // Folder picking needs webkitdirectory; where it is missing the row hides and several files can be chosen instead.
+    if (!('webkitdirectory' in document.createElement('input'))) $('folderRow').hidden = true;
+    $('addFolderBtn').addEventListener('click', () => $('addFolder').click());
+    $('addFolder').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      bulkImport(files);
     });
     $('addSave').addEventListener('click', saveAdd);
     $('mineBackup').addEventListener('click', () => {
@@ -1249,6 +1332,6 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc
+    backupAbc, restoreAbc, importFiles
   };
 })();

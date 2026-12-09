@@ -50,6 +50,7 @@ Parmak tablosu **barok (İngiliz)** sistemdir; alto flütlerin çoğu böyledir.
 - **Do-Re-Mi** yaz: `Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4`. `:2` iki vuruş, `|` ölçü çizgisi, `Sol#` diyez, `Sib` bemol, `ince Do` bir oktav yukarı.
 - **ABC** notası yapıştır.
 - **MusicXML** (`.musicxml`, `.xml`, `.mxl`) ya da **MIDI** (`.mid`) dosyası seç; ezgi (en üstteki ses) alınır.
+- **Klasörden yükle** ya da birden çok dosya seç: içindeki bütün nota dosyaları bir kerede eklenir, daha önce eklenenler atlanır, nota dosyası olmayanlar (PDF, resim) yok sayılır. Notalarını bilgisayarında bir klasörde tutabilir, yeni dosya koydukça klasörü yeniden seçebilirsin. Telefonda klasör yerine birden çok dosya seçilir.
 
 Eklediğin şarkılar yalnız o cihazda saklanır; **Eklediklerim** sekmesinden `.abc` dosyası olarak indirebilirsin. **Hepsini yedekle** bütün eklediklerini tek bir ABC dosyasına koyar; başka bir cihazda **Yedekten yükle** ile hepsi geri gelir (zaten ekli olanlar atlanır). Bu dosyayı kendi özel deponda saklayabilirsin. Bir şarkıyı herkese kalıcı eklemek için ABC'sini [songs/library.js](songs/library.js)'e ekleyip yeni sürüm yayınla.
 

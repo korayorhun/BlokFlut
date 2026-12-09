@@ -30,6 +30,7 @@
   <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/></g><circle cx="12" cy="17" r="1.15" fill="currentColor"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="5.5" r="1.9"/><circle cx="7" cy="12" r="1.9"/><circle cx="7" cy="18.5" r="1.9"/><circle cx="17" cy="5.5" r="1.9"/><circle cx="17" cy="12" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="18.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="8.7" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="15.3" r="1.9"/></g></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/></g></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></g></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 4h4M6.5 7l1 13h9l1-13"/></g></symbol>
@@ -186,15 +187,20 @@
     </div>
     <div class="tab-panel" data-panel="file" hidden>
       <label class="drop" id="drop">
-        <input type="file" id="addFile" accept=".abc,.txt,.xml,.musicxml,.mxl,.mid,.midi">
+        <input type="file" id="addFile" accept=".abc,.txt,.xml,.musicxml,.mxl,.mid,.midi" multiple>
         <strong>Dosya seç</strong> ya da buraya sürükle
-        <small>ABC · MusicXML (.musicxml, .xml, .mxl) · MIDI (.mid) · metin (.txt)</small>
+        <small>ABC · MusicXML (.musicxml, .xml, .mxl) · MIDI (.mid) · metin (.txt) · birden çok dosya da olur</small>
       </label>
+      <div class="btn-row" id="folderRow">
+        <button class="btn small" id="addFolderBtn" type="button"><svg><use href="#i-folder"/></svg><span>Klasörden yükle</span></button>
+        <input type="file" id="addFolder" webkitdirectory multiple hidden>
+      </div>
+      <p class="muted">Bir klasör ya da birden çok dosya seçersen hepsi bir kerede eklenir ve “Eklediklerim”de görünür; daha önce eklenmiş olanlar atlanır. Telefonda klasör yerine birden çok dosya seç.</p>
       <p class="muted">İpucu: MuseScore'da <em>Dışa aktar → MusicXML</em> en temiz sonucu verir. Çok sesli notalarda ilk partinin üst sesi alınır; MIDI 16'lık nota ızgarasına oturtulur.</p>
     </div>
     <div class="tab-panel" data-panel="mine" hidden>
       <ul class="mine-list" id="mineList"></ul>
-      <div class="mine-bar">
+      <div class="btn-row">
         <button class="btn small" id="mineBackup" type="button"><svg><use href="#i-download"/></svg><span>Hepsini yedekle</span></button>
         <button class="btn small" id="mineRestore" type="button">Yedekten yükle</button>
         <input type="file" id="mineRestoreFile" accept=".abc,.txt" hidden>
@@ -250,7 +256,7 @@
     </section>
     <section>
       <h3>Yeni nota ekleme</h3>
-      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin. Eklediklerin bu cihazda saklanır; “Eklediklerim” sekmesinden indirebilir, silebilir ya da hepsini tek dosyada yedekleyip başka bir cihaza yükleyebilirsin.</p>
+      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin; bir klasörü ya da birden çok dosyayı seçersen hepsi bir kerede eklenir. Eklediklerin bu cihazda saklanır; “Eklediklerim” sekmesinden indirebilir, silebilir ya da hepsini tek dosyada yedekleyip başka bir cihaza yükleyebilirsin.</p>
     </section>
     <section id="helpInstall">
       <h3>Kurulum ve güncelleme</h3>

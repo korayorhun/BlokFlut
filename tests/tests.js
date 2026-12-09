@@ -563,6 +563,18 @@
       [1, 1, 0, ['Deneme şarkısı', 'Yedekten gelen']]);
     eq('app: restore ignores text without tunes', app.restoreAbc('merhaba').added, 0);
     check('app: restored song listed', [...d.querySelectorAll('#songSelect option')].some((o) => o.textContent === 'Yedekten gelen'), 'not in the list');
+    // A folder as the user keeps it: a two-tune ABC file, a solfège text, a PDF that is not notes, and the backup again.
+    const folder = [
+      new w.File(['X:1\nT:Klasördeki ABC\nM:4/4\nL:1/4\nK:C\nC D E F | G4 |]\n\nX:2\nT:İkinci ezgi\nM:3/4\nL:1/4\nK:G\nG A B | d3 |]\n'], 'toplu.abc'),
+      new w.File(['Do Re Mi Fa | Sol:4'], 'okul şarkısı.txt'),
+      new w.File(['%PDF-1.4'], 'nota.pdf'),
+      new w.File([backup], 'yedek.abc')
+    ];
+    const imported = await app.importFiles(folder);
+    eq('app: folder import adds every note file', [imported.added, imported.same, imported.bad, imported.skipped, app.userSongs().map((s) => s.title)],
+      [3, 1, 0, 1, ['Deneme şarkısı', 'Yedekten gelen', 'Klasördeki ABC', 'İkinci ezgi', 'okul şarkısı']]);
+    const again = await app.importFiles(folder);
+    eq('app: choosing the folder again adds nothing twice', [again.added, again.same, app.userSongs().length], [0, 4, 5]);
     eq('app: still no script errors', w.__bfErrors, []);
 
     const fd = await loadFrame('../index.html?test&theme=dark#/adim-01', 390, 760);
