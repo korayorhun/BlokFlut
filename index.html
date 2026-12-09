@@ -194,6 +194,12 @@
     </div>
     <div class="tab-panel" data-panel="mine" hidden>
       <ul class="mine-list" id="mineList"></ul>
+      <div class="mine-bar">
+        <button class="btn small" id="mineBackup" type="button"><svg><use href="#i-download"/></svg><span>Hepsini yedekle</span></button>
+        <button class="btn small" id="mineRestore" type="button">Yedekten yükle</button>
+        <input type="file" id="mineRestoreFile" accept=".abc,.txt" hidden>
+      </div>
+      <p class="muted small">Yedek, eklediğin bütün notaları tek bir ABC dosyasında toplar. Başka bir cihazda “Yedekten yükle” ile hepsi geri gelir; zaten ekli olan nota ikinci kez eklenmez.</p>
     </div>
     <div class="error" id="addError" role="alert"></div>
     <div class="preview" id="addPreview"></div>
@@ -244,7 +250,7 @@
     </section>
     <section>
       <h3>Yeni nota ekleme</h3>
-      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin. Eklediklerin bu cihazda saklanır, “Eklediklerim” sekmesinden indirip silebilirsin.</p>
+      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin. Eklediklerin bu cihazda saklanır; “Eklediklerim” sekmesinden indirebilir, silebilir ya da hepsini tek dosyada yedekleyip başka bir cihaza yükleyebilirsin.</p>
     </section>
     <section id="helpInstall">
       <h3>Kurulum ve güncelleme</h3>

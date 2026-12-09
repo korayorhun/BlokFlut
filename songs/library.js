@@ -244,6 +244,47 @@ c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f2f2 f2z2 |]
 `
   });
 
+  add({
+    id: 'kacanik-marsi',
+    group: 'Marşlar',
+    title: 'Kaçanik Marşı (kısa)',
+    tip: 'Kısa sürüm: giriş, 1. bölüm ve trio. Kaydı bulunamadı, notalar yalnız partiyle karşılaştırıldı. Si♭ minörde Re♭ ve Mi♭ çatal parmaklı; tiz Mi♭ ve Fa\'yı önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Kaçanik Marşı (kısa)
+C:İbrahim Mehmet Ali (1874–1936)
+M:2/4
+L:1/16
+Q:1/4=112
+K:Bbm
+% Kaynak: İbrahim Mehmet Ali'nin (İbrahim Muharrem ve İbrahim Ethem adlarını da kullandı) el yazması mi bemol klarnet
+% partisi ve trompet partisinin girişi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 233); yayımlandığı yer: E. Demirtaş
+% ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal IX/1 (2026), s. 85-108, Nota 7 ve 8.
+% Klarnet partisi sol minörde (trio do majörde) yazılıdır; burada küçük üçlü tiz, marşın gerçek tonunda yazıldı:
+% si bemol minör, trio mi bemol majör. Trompet girişi bir tam ton pes, gerçek sesle yazıldı.
+% Kısa sürüm: yalnız ezgisi bu iki partide tam olan bölümler var: trompet girişi · 1. bölüm 2 kez · trio. 2. bölümde
+% klarnet eşlik çalar (ezgi yayımlanmamış bir partide), C bölümü iki partide de ezgisiz; trio girişi, trompet arası,
+% 6/8'lik bölüm ve Nim Sofyan bölümü de burada yok. Marş, partideki gibi trionun ilk bölümünde biter.
+% Partide 8va olan trio ölçüleri alt oktavda yazıldı.
+% Bu marşın kaydı bulunamadı: hız varsayımdır, notalar kayıtla değil partiyle ölçü ölçü karşılaştırıldı.
+% Giriş (trompet)
+B3F | B2F6- | F2z2 =d3B | =d2B6- | B2z2 F3B | =d8- | =d2z2 F3B | =d8- |
+=d2z2 z2FF | B2=d2 B2FF | B2F2 B2FF | B2=d2 B2FF | B2F2 B4 | F3F B3B | F3F B3B | F2FF F2F2 |
+B4 F4 | F3F B3B | F3F B3B | F2FF F2F2 | B2z2 z2(3fg=a |
+% 1. bölüm
+b4 d'c'd'e' | d'c'b4=ab | c'3d' e=deg | f=ef4ef | g2=ag f2=ef | =efd4ed | d'c'c'b b=aag | gff=e f_edc |
+B4 dcde | dcB4=AB | c3d e=deg | f=ef4ef | g3f g2fg | =abc'4ba | c'b=ag fedc | B2{c}B=A B2(3fg=a |
+% 1. bölüm (tekrar)
+b4 d'c'd'e' | d'c'b4=ab | c'3d' e=deg | f=ef4ef | g2=ag f2=ef | =efd4ed | d'c'c'b b=aag | gff=e f_edc |
+B4 dcde | dcB4=AB | c3d e=deg | f=ef4ef | g3f g2fg | =abc'4ba | c'b=ag fedc | B2{c}B=A B2z2 |
+K:Eb
+% Trio
+e8 | e3d e3f | g6e2 | B4 B3B | a8 | a3g f3e | g6^fg | g4 g3g |
+c'6b2 | b2fg a4 | (3a2e2f2 g4 | g2z^f g2za | g6f2 | f'e'c'd' f'3d' | c'8 | c'4 z4 |
+c'3b b4 | a8 | g3b b4 | g8 | g3f f3e | e3d d3c | c3B d3c | c3B B3c |
+c3B B4 | A8 | g3b b4 | g8 | g3f f3e | e3d d3c | c3B g2df | e2ee e2z2 |]
+`
+  });
+
   // A path for beginners: each step adds one or two notes or one skill, in the order the fingers learn
   // them on the alto: left hand first (Mi, Re, Do, Fa, Sol), then the right hand (La, Sol, Fa), the forked
   // Si♭, the F major scale, slurs, dotted march rhythm, the pinched thumb and the notes of İzmir Marşı.

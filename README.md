@@ -1,6 +1,6 @@
 # BlokFlüt
 
-Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde marşlar (**İzmir Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, **Alay Marşı**), **klasik eserler** (ünlü ezgiler: Brahms'ın Ninni'si, Greensleeves, Mozart'ın Eine kleine Nachtmusik'i, Petzold'un Menuet'i, Bach'ın Air'i, Beethoven'ın Für Elise'i; alto flüt için yazılanlar: Händel'in blok flüt sonatlarından bölümler, Marcello'nun Ciaccona'sı) ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var: ilk sesten (Mi) başlayıp sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Her adımın başlığının altında kısa bir çalışma notu durur.
+Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde marşlar (**İzmir Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, **Alay Marşı**, **Kaçanik Marşı** kısa sürümü), **klasik eserler** (ünlü ezgiler: Brahms'ın Ninni'si, Greensleeves, Mozart'ın Eine kleine Nachtmusik'i, Petzold'un Menuet'i, Bach'ın Air'i, Beethoven'ın Für Elise'i; alto flüt için yazılanlar: Händel'in blok flüt sonatlarından bölümler, Marcello'nun Ciaccona'sı) ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var: ilk sesten (Mi) başlayıp sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Her adımın başlığının altında kısa bir çalışma notu durur.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
@@ -51,7 +51,7 @@ Parmak tablosu **barok (İngiliz)** sistemdir; alto flütlerin çoğu böyledir.
 - **ABC** notası yapıştır.
 - **MusicXML** (`.musicxml`, `.xml`, `.mxl`) ya da **MIDI** (`.mid`) dosyası seç; ezgi (en üstteki ses) alınır.
 
-Eklediğin şarkılar yalnız o cihazda saklanır; **Eklediklerim** sekmesinden `.abc` dosyası olarak indirebilirsin. Bir şarkıyı herkese kalıcı eklemek için ABC'sini [songs/library.js](songs/library.js)'e ekleyip yeni sürüm yayınla.
+Eklediğin şarkılar yalnız o cihazda saklanır; **Eklediklerim** sekmesinden `.abc` dosyası olarak indirebilirsin. **Hepsini yedekle** bütün eklediklerini tek bir ABC dosyasına koyar; başka bir cihazda **Yedekten yükle** ile hepsi geri gelir (zaten ekli olanlar atlanır). Bu dosyayı kendi özel deponda saklayabilirsin. Bir şarkıyı herkese kalıcı eklemek için ABC'sini [songs/library.js](songs/library.js)'e ekleyip yeni sürüm yayınla.
 
 ## Geliştirme
 

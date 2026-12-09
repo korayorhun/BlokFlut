@@ -30,57 +30,79 @@ $candidates = @(
   "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
   "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe"
 )
-$browser = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-if (-not $browser) { throw 'Edge or Chrome was not found.' }
+$browsers = @($candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique)
+if (-not $browsers) { throw 'Edge or Chrome was not found.' }
 
-$profileDir = Join-Path $env:TEMP ('blokflut-headless-' + [guid]::NewGuid().ToString('N'))
-$outFile = "$profileDir.out.txt"
-$errFile = "$profileDir.err.txt"
-
-$browserArgs = @(
-  '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-  '--disable-extensions', '--hide-scrollbars', '--mute-audio',
-  '--autoplay-policy=no-user-gesture-required',
-  "--user-data-dir=`"$profileDir`"",
-  "--virtual-time-budget=$Budget",
-  "--window-size=$Size"
-)
-if ($Dark) { $browserArgs += @('--force-dark-mode', '--blink-settings=preferredColorScheme=0') }
 if ($Screenshot) {
   $shot = [IO.Path]::GetFullPath($Screenshot)
   New-Item -ItemType Directory -Force (Split-Path $shot) | Out-Null
-  $browserArgs += "--screenshot=`"$shot`""
-} else {
-  $browserArgs += '--dump-dom'
-}
-$browserArgs += "`"$Url`""
-
-$proc = Start-Process -FilePath $browser -ArgumentList $browserArgs -PassThru -NoNewWindow `
-  -RedirectStandardOutput $outFile -RedirectStandardError $errFile
-if (-not $proc.WaitForExit($TimeoutSec * 1000)) {
-  try { $proc.Kill($true) } catch { }
-  throw "Browser did not finish within $TimeoutSec s."
 }
 
-try {
+# Runs one browser on the page. Returns the dumped DOM (in screenshot mode: whether the file was written),
+# or $null when the browser wrote nothing.
+function Invoke-HeadlessBrowser([string]$browser) {
+  $profileDir = Join-Path $env:TEMP ('blokflut-headless-' + [guid]::NewGuid().ToString('N'))
+  $outFile = "$profileDir.out.txt"
+  $errFile = "$profileDir.err.txt"
+  $browserArgs = @(
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--disable-extensions', '--hide-scrollbars', '--mute-audio',
+    '--autoplay-policy=no-user-gesture-required',
+    "--user-data-dir=`"$profileDir`"",
+    "--virtual-time-budget=$Budget",
+    "--window-size=$Size"
+  )
+  if ($Dark) { $browserArgs += @('--force-dark-mode', '--blink-settings=preferredColorScheme=0') }
   if ($Screenshot) {
-    if (-not (Test-Path $shot)) { throw "Screenshot was not written: $shot" }
-    "Screenshot: $shot"
-    exit 0
+    Remove-Item $shot -ErrorAction SilentlyContinue
+    $browserArgs += "--screenshot=`"$shot`""
+  } else {
+    $browserArgs += '--dump-dom'
   }
-  $dom = Get-Content -Raw -Encoding UTF8 $outFile
-  $m = [regex]::Match($dom, '<pre id="out"[^>]*>([\s\S]*?)</pre>')
-  if (-not $m.Success) {
-    'No <pre id="out"> in the page. First 2000 characters of the DOM:'
-    $dom.Substring(0, [Math]::Min(2000, $dom.Length))
-    exit 1
+  $browserArgs += "`"$Url`""
+  try {
+    $proc = Start-Process -FilePath $browser -ArgumentList $browserArgs -PassThru -NoNewWindow `
+      -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+    if (-not $proc.WaitForExit($TimeoutSec * 1000)) {
+      try { $proc.Kill($true) } catch { }
+      throw "Browser did not finish within $TimeoutSec s."
+    }
+    if ($Screenshot) { return [bool](Test-Path $shot) }
+    $dom = Get-Content -Raw -Encoding UTF8 $outFile
+    if ([string]::IsNullOrEmpty($dom)) { return $null }
+    return $dom
+  } finally {
+    Start-Sleep -Milliseconds 300
+    Remove-Item -Recurse -Force $profileDir, $outFile, $errFile -ErrorAction SilentlyContinue
   }
-  $text = [System.Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
-  $text
-  if ($text -match 'RESULT: PASS') { exit 0 }
-  # A FAIL report, or a page that never finished (raise -Budget if a slow machine stops it early).
-  exit 1
-} finally {
-  Start-Sleep -Milliseconds 300
-  Remove-Item -Recurse -Force $profileDir, $outFile, $errFile -ErrorAction SilentlyContinue
 }
+
+# Edge 158 once quit within 50 ms in headless mode on one machine, writing nothing, while Chrome worked:
+# a browser that writes nothing hands over to the next one instead of failing the run.
+$dom = $null
+foreach ($browser in $browsers) {
+  $dom = Invoke-HeadlessBrowser $browser
+  if ($dom) { break }
+  Write-Host "$(Split-Path -Leaf $browser) wrote nothing; trying the next browser."
+}
+
+if ($Screenshot) {
+  if (-not $dom) { throw "Screenshot was not written: $shot" }
+  "Screenshot: $shot"
+  exit 0
+}
+if (-not $dom) {
+  'No browser wrote the page.'
+  exit 1
+}
+$m = [regex]::Match($dom, '<pre id="out"[^>]*>([\s\S]*?)</pre>')
+if (-not $m.Success) {
+  'No <pre id="out"> in the page. First 2000 characters of the DOM:'
+  $dom.Substring(0, [Math]::Min(2000, $dom.Length))
+  exit 1
+}
+$text = [System.Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+$text
+if ($text -match 'RESULT: PASS') { exit 0 }
+# A FAIL report, or a page that never finished (raise -Budget if a slow machine stops it early).
+exit 1

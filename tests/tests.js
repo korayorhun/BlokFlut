@@ -556,6 +556,13 @@
     app.saveAdd();
     eq('app: added song opens', [app.state.song.title, app.state.song.user, app.player.notes.length], ['Deneme şarkısı', true, 11]);
     check('app: listed under my notes', [...d.querySelectorAll('#songSelect optgroup')].some((g) => g.label === 'Benim notalarım'), 'no group');
+    const backup = app.backupAbc();
+    check('app: backup holds every added song', /^X:1$/m.test(backup) && backup.includes('T:Deneme şarkısı') && !/^X:2$/m.test(backup), backup.slice(0, 300));
+    const restored = app.restoreAbc(backup + '\nX:7\nT:Yedekten gelen\nM:4/4\nL:1/4\nK:C\nC D E F | G4 |]\n');
+    eq('app: restore adds new songs and skips copies', [restored.added, restored.same, restored.bad, app.userSongs().map((s) => s.title)],
+      [1, 1, 0, ['Deneme şarkısı', 'Yedekten gelen']]);
+    eq('app: restore ignores text without tunes', app.restoreAbc('merhaba').added, 0);
+    check('app: restored song listed', [...d.querySelectorAll('#songSelect option')].some((o) => o.textContent === 'Yedekten gelen'), 'not in the list');
     eq('app: still no script errors', w.__bfErrors, []);
 
     const fd = await loadFrame('../index.html?test&theme=dark#/adim-01', 390, 760);

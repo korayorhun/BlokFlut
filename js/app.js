@@ -758,20 +758,86 @@
     toast('“' + title + '” eklendi. “Benim notalarım” altında duruyor.');
   }
 
-  function downloadAbc(song) {
-    const blob = new Blob([song.abc], { type: 'text/vnd.abc;charset=utf-8' });
+  function downloadText(name, text) {
+    const blob = new Blob([text], { type: 'text/vnd.abc;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (song.title || song.id).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.abc';
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function downloadAbc(song) {
+    downloadText((song.title || song.id).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.abc', song.abc);
+  }
+
+  /** A song's ABC without its X: number, which a backup renumbers: equal keys mean the song is already there. */
+  function sameAbc(abc) {
+    return String(abc).replace(/\r\n?/g, '\n').replace(/^X:.*\n?/m, '').replace(/[ \t]+$/gm, '').trim();
+  }
+
+  /**
+   * Every added song in one multi-tune ABC file. Plain ABC rather than JSON so the backup also opens in other ABC
+   * tools, and so a song collection from elsewhere can be loaded the same way.
+   */
+  function backupAbc() {
+    const list = userSongs();
+    const head = '% BlokFlüt yedeği · ' + list.length + ' nota · ' + new Date().toISOString().slice(0, 10) +
+      '\n% Başka bir cihaza yüklemek için: Nota ekle → Eklediklerim → Yedekten yükle.';
+    const tunes = list.map((s, i) => 'X:' + (i + 1) + '\n' + sameAbc(s.abc));
+    return [head].concat(tunes).join('\n\n') + '\n';
+  }
+
+  /**
+   * Adds every tune of a multi-tune ABC text (a backup or any collection) to the user's songs. Each tune runs from
+   * its X: line to the next one; songs already there and tunes without playable notes are counted, not added.
+   */
+  function restoreAbc(text) {
+    const t = String(text || '').replace(/\r\n?/g, '\n');
+    const starts = [];
+    for (const m of t.matchAll(/^X:.*$/gm)) starts.push(m.index);
+    const list = userSongs();
+    const known = new Set(list.map((s) => sameAbc(s.abc)));
+    const stamp = Date.now().toString(36);
+    const result = { added: 0, same: 0, bad: 0 };
+    starts.forEach((at, i) => {
+      const abc = t.slice(at, i + 1 < starts.length ? starts[i + 1] : t.length).trim() + '\n';
+      const key = sameAbc(abc);
+      if (known.has(key)) { result.same++; return; }
+      let notes = 0;
+      try { notes = BF.score.parse(abc).events.filter((e) => e.kind === 'note').length; } catch (e) { notes = 0; }
+      if (!notes) { result.bad++; return; }
+      const title = ((/^T:(.*)$/m.exec(abc) || [])[1] || '').trim() || 'Benim notam';
+      list.push({ id: 'n' + stamp + 'r' + i, title, abc, created: new Date().toISOString() });
+      known.add(key);
+      result.added++;
+    });
+    if (result.added) {
+      setUserSongs(list);
+      fillSongSelect();
+    }
+    return result;
+  }
+
+  async function restoreFile(file) {
+    if (!file) return;
+    let text = '';
+    try { text = await file.text(); } catch (e) { text = ''; }
+    const r = restoreAbc(text);
+    renderMine();
+    const parts = [];
+    if (r.added) parts.push(r.added + ' nota yüklendi.');
+    if (r.same) parts.push(r.same + ' nota zaten ekliydi.');
+    if (r.bad) parts.push(r.bad + ' parça okunamadı.');
+    toast(parts.length ? parts.join(' ') : 'Bu dosyada yüklenecek nota bulunamadı.');
   }
 
   function renderMine() {
     const ul = $('mineList');
     ul.textContent = '';
     const list = userSongs();
+    $('mineBackup').disabled = !list.length;
     if (!list.length) {
       ul.appendChild(el('li', 'empty', 'Henüz nota eklemedin. “Yapıştır ya da yaz” ya da “Dosyadan” ile başlayabilirsin.'));
       return;
@@ -1031,6 +1097,17 @@
       handleFile(e.dataTransfer.files[0]);
     });
     $('addSave').addEventListener('click', saveAdd);
+    $('mineBackup').addEventListener('click', () => {
+      const n = userSongs().length;
+      if (!n) return;
+      downloadText('BlokFlut-notalarim-' + new Date().toISOString().slice(0, 10) + '.abc', backupAbc());
+      toast(n + ' nota tek dosyaya yedeklendi.');
+    });
+    $('mineRestore').addEventListener('click', () => $('mineRestoreFile').click());
+    $('mineRestoreFile').addEventListener('change', (e) => {
+      restoreFile(e.target.files[0]);
+      e.target.value = '';
+    });
     $('chartOnlySong').addEventListener('change', buildChart);
 
     document.addEventListener('keydown', onKey);
@@ -1171,6 +1248,7 @@
 
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
-    toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone
+    toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
+    backupAbc, restoreAbc
   };
 })();
