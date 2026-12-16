@@ -306,6 +306,19 @@
     eq('step: plays each note', c.eng.notes.map((n) => n.midi), [72, 74, 72, 72, 72]);
 
     const beats = BF.player.buildBeats(BF.score.parse('X:1\nM:3/4\nL:1/4\nK:C\nG | c d e | f3 |]\n').measures, 0.25, 0.25);
+    const aksak = 'X:1\nM:2+2+2+3/8\nL:1/8\nQ:1/4=120\nK:C\nc3 | d2 e2 f2 g3 | a9 |]\n';
+    c = makePlayer(aksak);
+    eq('aksak: beats of 2+2+2+3', [c.tl.uneven.at, c.tl.uneven.barW, c.tl.beatW, c.tl.beatsPerMeasure, c.tl.info.meter], [[0, 0.25, 0.5, 0.75], 1.125, 0.25, 4, { num: 9, den: 8 }]);
+    eq('aksak: the pickup is the last beat of a bar', c.p.beats.map((b) => [b.w, b.accent]), [[0, false],
+      [0.375, true], [0.625, false], [0.875, false], [1.125, false], [1.5, true], [1.75, false], [2, false], [2.25, false]]);
+    c.p.countIn = true;
+    c.p.play();
+    runUntil(c, 3);
+    eq('aksak: the count-in has the same beats', c.eng.clicks.map((k) => [Math.round(k.start * 1000) / 1000, k.accent]), [[0.08, true], [0.58, false], [1.08, false], [1.58, false]]);
+    near('aksak: music starts after the long beat', c.eng.notes[0].start, 2.33, 1e-9);
+    eq('aksak: counts shown', c.log.counts, [4, 3, 2, 1]);
+    eq('aksak: usual meters keep even beats', BF.score.parse(SIMPLE).uneven, null);
+
     eq('beats: pickup counted from the bar line', beats.map((b) => [b.w, b.accent]), [[0, false], [0.25, true], [0.5, false], [0.75, false], [1, true], [1.25, false], [1.5, false]]);
   });
 

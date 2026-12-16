@@ -254,6 +254,72 @@ w: Or-du-la-rın pek * çok za-man * ver-miş-ti-ler * dün-_ya-ya şan
   });
 
   add({
+    id: 'estergon-kalasi',
+    group: 'Marşlar',
+    title: 'Estergon Kal\'ası',
+    tip: 'Aksağı 2+2+2+3 say (metronom da böyle vurur), sondaki uzun vuruşu rahat bırak. Önce Mi–Re♯–Do–Si inişini çok yavaş çalış: Re♯\'te 2 açık, 3 ve 4 kapalı; Si\'de 4 açık, 5 ve 6 kapalıdır. Tiz La ve Si\'de başparmak deliği yarım açıktır.',
+    abc: String.raw`X:1
+T:Estergon Kal'ası
+C:Anonim · Rumeli serhat türküsü, mehter takımlarının da çaldığı ezgi
+M:2+2+2+3/8
+L:1/16
+Q:1/4=76
+K:Em
+% Kaynak: "Estergon Kal'ası, hicaz serhat türküsü, aksak", el yazısı tek sesli nota (yazan: "Everes");
+% B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
+% Ek 1, s. 153, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: söz ve ezgi anonim. M. Güneş (Türkbilig 21, 2011, s. 184) bunu anonim türküler arasında sayıyor:
+% https://dergipark.org.tr/tr/download/article-file/143221
+% F. Bayram (Avrasya Etüdleri 56, 2019, s. 205) da "aslen anonim olan Estergon Türküsü" diyor:
+% https://dergipark.org.tr/tr/download/article-file/879131
+% Ton: kaynakta karar sesi La (donanım Si bemol, Do diyez); burada büyük ikili tiz, karar sesi Si.
+% Usul: aksak, 2+2+2+3 sekizlik. "Davul" yazılı yerler (4., 18. ve 29. ölçü) burada sustur.
+% Bölüm başlarında kaynak sese sus, saza bir dörtlük nota yazıyor; burada sazın notası çalınır. Puandorglu seslere çıkan
+% kaydırma işareti yazılmadı.
+% 26. ölçü: "Tuna"nın ritmi kaynakta çelişkili (nokta da kısa kiriş de ilk notada); kısa–uzun alındı.
+% Bitiş: kaynakta son ölçünün sazı yeni kıtaya bağlar; burada ikinci geçişte yalnız ilk ses yazıldı, gerisi sustur.
+% Kontrol: her ölçü iki kez okundu, nota başları bir betikle ayrıca arandı. SymbTr derlemesindeki bağımsız yazımla ezgi aynı;
+% süslemeler ve saz bağlantıları ayrı. Orada "mü bre", "ma bre" ve "gezer" hecelerinde Fa diyezdir (burada Sol diyez olurdu).
+% Belirsiz: kaynakta hız yazmıyor, dörtlük = 76 varsayımdır.
+% Aranağme (saz)
+|: B4 ^G2A2 B2B2 !fermata!b6 | ba2b agga gfef e^dcB c2 |
+e4 e>^dcd c3B B6 | c4 z4 z4 z4 z2 |
+z4 ^G2A2 B4 b6 | ba2b agga gfef e^dcB cB |
+e2e2 e^dcd c3B B6 |1 B6 Bc BA^GA Bc^dB cA :|2 B6 fg fee^d e3B cd ||
+% "Estergon Kal'ası"
+e4 a2gf fee^d e6 | B4 c>^dcB BAA^G A4 z2 |
+w: * Es- ter _ gon _ _ _ Kal'- a- sı _ bre _ dil _ ber a- man
+^def^g a2=gf gfed edcBA2 | e8 e^dcd c4 BA |
+w: su _ _ _ ba- _ _ şı _ _ _ du- _ _ _ _ rak _ _ _ _ _ a- _
+A6 Bc BA^GA Bc^dB cA ||
+w: man
+% "Kemirir gönlümü"
+|: B4 ^G2A2 B4 b6 | ba2b agga gfef e>^dcB c2 |
+w: * Ke- mi- rir gön- lü- _ _ mü _ bre _ dil _ ber a- man _ _ _ _
+[1 e4 e>^dcd c3B B6 | c4 z4 z4 z4 z2 :|
+w: bir sin- _ _ _ si _ fi- râk
+[2 e4 e^dcd c3B B6 | B6 fg fee^d e3B cd ||
+w: bir sin- _ _ _ si _ fi- râk
+% "Gönül yâr peşinde"
+e4 a2gf fee^d e6 | B4 c2cB BAA^G A4 z2 |
+w: * Gö- nül _ yâr _ _ _ pe- şin- de bre _ dil _ ber a- man
+^def^g a2=gf gfed edcBA2 | e8 e>^dcd c4 BA |
+w: yâr _ _ _ on- _ _ dan _ _ _ ı- _ _ _ _ rak _ _ _ _ _ a- _
+A6 Bc BA^GA Bc^dB cA ||
+w: man
+% "Akma Tuna"
+|: B4 ^G2A2 BB3 !fermata!b6 | ba2b agga gfef e^dcB c2 |
+w: * Ak- ma Tu- na _ ak- _ _ ma _ bre _ şa- _ hin a- man _ _ _ _
+e4 e>^dcd c3B B6 | c4 z4 z4 z4 z2 |
+w: ben bir _ _ _ dert- _ li- yim
+z4 ^G2A2 B4 b6 | ba2b agga gfef e^dcB cB |
+w: yâr pe- şin- de a- man da ge- _ zer _ ko- _ _ _ şar _ _ _ _ _
+e2e2 e^dcd c3B B6 |1 B6 Bc BA^GA Bc^dB cA :|2 B6 z12 |]
+w: yan- dım ka- _ ra _ baht- _ lı- yım * * * * * * * * * * * * yım
+`
+  });
+
+  add({
     id: 'ey-sanli-ordu',
     group: 'Marşlar',
     title: 'Ey Şanlı Ordu',
@@ -782,14 +848,14 @@ K:C
 fefg fgfe | edef efed | dcde dedc | c2cc c2c2 :|
 % 1. dize, iki kez
 |: z2cc c2c2 | d2cd e4 | fgfe d2f2 | e3f edc2 |
-w: Si-vas-to-pol ö-nün-_de ya-_tan_ ge-mi-ler____
+w: Si-vas-to-pol ö-nün-_de ya-_tan * ge-mi-ler * * * *
 z2cc c2c2 | d2cd e4 | fgfe d2f2 | e3f edc2 |
-w: Si-vas-to-pol ö-nün-_de ya-_tan_ ge-mi-ler____
+w: Si-vas-to-pol ö-nün-_de ya-_tan * ge-mi-ler * * * *
 % 2. dize, iki kez; arada bir çalgı ölçüsü
 z2ff f2e2 | dccd e4 | c2ce dcBd | cdef gfg2 |
-w: A-tar ni-zam to-_pu-_nu yer gök_ i-_ni-_ler * * * * * *
+w: A-tar ni-zam to-_pu-_nu yer gök * i-_ni-_ler * * * * * *
 z2ff f2e2 | dccd e4 | c2ce dcBd | c4 z4 :|
-w: A-tar ni-zam to-_pu-_nu yer gök_ i-_ni-_ler
+w: A-tar ni-zam to-_pu-_nu yer gök * i-_ni-_ler
 `
   });
 
@@ -1178,6 +1244,34 @@ f4f2 !sfz!g4g2 | a4a2 !sfz!g4g2 | (f2e2)d2 (e2f2)e2 | d6 d4 :|
   });
 
   add({
+    id: 'boccherini-menuet',
+    group: 'Klasik · kolay',
+    title: 'Boccherini · Menuet (Op. 11 No. 5)',
+    tip: 'Dört on altılığı hafif çal, vurguyu peşinden gelen ölçü başına bırak; küçük çarpma notalarını önce atla, ezgi oturunca ekle. Fa♯\'te başparmak açık, 1 ve 2 kapalıdır.',
+    abc: String.raw`X:1
+T:Boccherini · Menuet (Op. 11 No. 5)
+C:Luigi Boccherini (1743–1805) · Yaylı Beşli, mi majör, Op. 11 No. 5 (G. 275), Menuet
+M:3/4
+L:1/8
+Q:1/4=92
+K:C
+% Kaynak: "Menuet, L. Boccherini", piyano baskısı, John Church & Co., Cincinnati, 1870-1884 arası, s. 3
+% (https://archive.org/details/gml-cinci-22-bocch-minue), telif süresi dolmuş baskı; düzenleyenin adı yazılı değil.
+% Menuet bölümünün tamamı, kaynaktaki tekrarlarla; triyo alınmadı.
+% Baskının tonu la majör; küçük üçlü tiz, do majöre aktarıldı. İkinci bölümde üstteki uzun mi sesi (burada sol) yazılmadı,
+% hareketli alt ses alındı. Trillerin bitiş notaları sonraki ölçünün başına çarpma olarak yazıldı.
+% 16. ölçünün son vuruşu baskıda iki düz sekizlik; iki bağımsız dizgideki noktalı ritim alındı (4, 17 ve 18. ölçülerdeki gibi).
+% Notalar baskıdan okundu ve CC0 lisanslı bir gitar dizgisiyle nota nota karşılaştırıldı (oktav dışında).
+% O dizgi 17. ölçüyü bir kez yazıyor; baskıda, birinci bölümün 5-6. ölçüleri gibi, iki kez var (17 ve 18).
+|: !p!(Pc'/b/c'/d'/) | .c'(c2e2g) | (gf)f2(Pf/e/f/g/) | .f(G2d2f) | (fe)e2!<(!(c'>a)!<)! |
+{c}(g^f).f.fc'>a | {c}(g^f).f.fc'>a | {d}.b.g.ec'{b}Ta2 | {ga}g2z2 :|
+|: _e>G | d.G.G.Gc>G | B.G.G.G_e>G | d.G.G.Gc>G | (BG)z2(Pc'/b/c'/d'/) |
+!>!.c'(c2e2g) | (gf)f2(Pf/e/f/g/) | !>!.f(G2d2f) | (fe)e2f>d |
+!<(!{F}(cB).B.Bf>d!<)! | cB.B.Bf>d | !>(!{G}.e.c.A.fTd2!>)! | {cd}c3z :|
+`
+  });
+
+  add({
     id: 'brahms-ninni',
     group: 'Klasik · kolay',
     title: 'Brahms · Ninni (Wiegenlied)',
@@ -1454,6 +1548,73 @@ K:C
 !f!c4 z2 G2 c4 z2 G2 | c2G2 c2e2 g4 z4 | f4 z2 d2 f4 z2 d2 | f2d2 B2d2 G4 z4 |
 c2 z2 c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 | (d2 c2) c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 |
 .c2 .c2 {c}(B2 AB) .c2 .c2 {e}(d2 cd) | .e2 .e2 {g}(f2 ef) g4 z4 |]
+`
+  });
+
+  add({
+    id: 'mozart-klarnet-adagio',
+    group: 'Klasik · kolay',
+    title: 'Mozart · Klarnet Konçertosu, Adagio (K. 622)',
+    tip: 'Uzun cümleleri tek nefeste, acele etmeden çal; solo yerler yumuşak, orkestra yerleri dolgun olsun. Tiz Do\'dan Fa\'ya inerken 1 ve 3. parmaklar kalkar, yarım açık duran başparmak deliği tam kapanır.',
+    abc: String.raw`X:1
+T:Mozart · Klarnet Konçertosu, Adagio (K. 622)
+C:Wolfgang Amadeus Mozart (1756–1791) · Klarnet konçertosu, la majör, K. 622, 2. bölüm, Adagio
+M:3/4
+L:1/16
+Q:1/4=46
+K:F
+% Kaynak: MuseScore, "Clarinet Concerto in A major K.622 - II. Adagio", orkestra partisyonu, lisans: CC0
+% (MuseScore 5486316; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% 1-32. ölçüler: ana tema. 1-8 ve 17-24. ölçüler klarnetin solosu, 9-16 ve 25-32. ölçüler aynı temayı gür çalan orkestra
+% (1. kemanın partisi; en son nota 1. flütten).
+% Özgün ton re majör. Burada klarnetçinin notasındaki gibi fa majör: duyulandan tam üç yarım ses tiz; oktav değişikliği yok.
+% Bağlar ve çarpmalar kaynaktaki gibi.
+% Notalar kaynakla nota nota karşılaştırıldı; solo, flüt ve piyano düzenlemesiyle (MuseScore 3499976, CC0), orkestra kısmı
+% Mutopia Project dizgisinin MIDI'siyle de (dizen M. Leménager, lisans: Public Domain,
+% https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1635).
+!p!(c4 f6a2) | (a2g2) f4 z4 | (c6 f2a2c'2) | (c'2b2) a4 z4 |
+g6(c'2a2c'2) | g6(c'2d2a2) | c8 ({e}d3c) | c4 z4 z4 |
+!f!(c4 f6a2) | (a2g2) f4 z4 | (c6 f2a2c'2) | (c'2b2) a4 z4 |
+(g6 c'2a2c'2) | (g6 c'2d2a2) | c8 ({e}d3c) | c2!p!(d2 c2B2A2G2) |
+(a6g2 f2e2) | d4 z4 z4 | (b6a2 g2f2) | e4 z4 z4 |
+(c'6b2 a2g2) | (f2b2)(b6a2) | (agbg) f4 ({a}g3f) | f4 z4 z4 |
+!f!(a6g2 f2e2) | d4 z4 z4 | (b6a2 g2f2) | e4 z4 z4 |
+(c'6b2 a2g2) | (f3b)(b6a2) | (gd'bg) f4 ({a}g3f) | !fermata!f4 z4 z4 |]
+`
+  });
+
+  add({
+    id: 'offenbach-barcarolle',
+    group: 'Klasik · kolay',
+    title: 'Offenbach · Barkarol (Hoffmann\'ın Masalları)',
+    tip: 'Suda sallanan bir kayık gibi: her ölçüde iki geniş vuruş say ve sesleri birbirine bağla. Do\'dan Si\'ye inerken sol el yerinde kalır, yalnız sağ el 5 ve 6\'yı kapatır.',
+    abc: String.raw`X:1
+T:Offenbach · Barkarol (Hoffmann'ın Masalları)
+C:Jacques Offenbach (1819–1880) · Les contes d'Hoffmann, 1881, "Belle nuit, ô nuit d'amour"
+M:6/8
+L:1/8
+Q:3/8=48
+K:G
+% Kaynak: "Les contes d'Hoffmann", piyano ve şan partisyonu, uyarlayan Auguste Bazille (1828–1891), Choudens, Paris 1907, s. 169-174
+% (https://archive.org/details/31761104096755), telif süresi dolmuş baskı.
+% Düetin tamamı, çalgıların girişi olmadan (58 ölçü). Nicklausse tek başına söylerken onun, ikisi birlikteyken üstteki Giulietta'nın partisi alındı;
+% 38. ölçü ve 39. ölçünün ilk yarısı Giulietta sustuğu için Nicklausse'den.
+% Asıl ton re majör; dörtlü tiz, sol majöre aktarıldı. Son sesin dört ölçü uzaması kaynaktaki gibidir.
+% Notalar baskıdan okundu ve bağımsız CC0 dizgilerle nota nota karşılaştırıldı.
+!p!B2cc2B | (BA)cc2B | (BA)cc2B | B3B2z |
+B2cc2B | (BA)cc2B | (BA)cc2B | B6 |
+d2ee2f | f2gg2f | f2e{ef}e2d | d3d2z |
+d2ee2f | f2gg2f | f2e{ef}e2d | d3-d2d |
+d2ee2=f | g6- | gde=fed | e3eze |
+e2^ff2g | a6- | aefgfe | d2zz3 |
+d3-(df)e | d2zz3 | d3-(df)e | d2zd3- |
+d6 | !pp!B2cc2B | (BA)cc2B | (BA)cc2B |
+B3B2z | B2cc2B | (BA)cc2B | (BA)cc2B |
+!sfz!!>(!d6!>)! | !p!zAB(cd)e | d3d3 | !<(!zde(fg)a!<)! |
+!f!b6- | !>(!bag(fg)e | d3-d2e!>)! | f3-f2f |
+g2z!pp!(dg2) | (da2-a3 | gb2)(dg2) | (da2-a3) |
+(gb2-b3) | !ppp!(gb2-b3) | (dg2-g3) | (Bd2-d3) |
+(d3B3) | G6- | G6- | G6- | G6- | G2z!fermata!z3 |]
 `
   });
 
@@ -2109,6 +2270,34 @@ a2)(3(gag) (^f2g2 | c2d2 e4- | e2)(3(ded) (B2g2 | f6)z2 |
   });
 
   add({
+    id: 'caykovski-eski-fransiz-sarkisi',
+    group: 'Klasik · orta',
+    title: 'Çaykovski · Eski Fransız Şarkısı (Op. 39 No. 16)',
+    tip: 'Sakin ve bağlı çal, nefesi her dört ölçünün sonunda al. Baştaki La–Re adımında 3, 4 ve 5. parmaklar birlikte kalkar; tiz La ve Si♭\'de başparmak deliği yarım açıktır.',
+    abc: String.raw`X:1
+T:Çaykovski · Eski Fransız Şarkısı (Op. 39 No. 16)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Çocuk Albümü, Op. 39, no. 16, "Старинная французская песенка"
+M:2/4
+L:1/8
+Q:1/4=76
+K:Dm
+% Kaynak: MuseScore, "Children's Album - P. I. Tchaikovsky Op. 39", piyano, lisans: CC0
+% (MuseScore 5329984; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Parçanın tamamı, sağ elin üst sesi. Kaynakta art arda iki kez yazılı ilk sekiz ölçü burada tekrar işaretiyle.
+% Özgün ton sol minör; pes re alto flüte sığsın diye re minöre, tam beşli (yedi yarım ses) yukarı aktarıldı.
+% Oktav değişikliği yok; bağlar ve nüanslar kaynaktaki gibi.
+% Notalar kaynakla ve Schirmer 1904 baskısından yapılmış Mutopia Project dizgisiyle (dizen David McNamara, lisans: Public
+% Domain, https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080) nota nota karşılaştırıldı.
+|: !p!(A | defg) | a3(a | gabg | a3)(a |
+gabg | a)(b/a/ gf) | e7/2d/ |1 d3 :|2 d4 ||
+!p!d2(de | f3)(f | g2) g2 | !<(!e3(e |
+a3)!<)!a | !mf!b(c'/b/ ag) | !>(!f2(ed | !>)!e3)!p!(A |
+defg) | a3(a | gabg | a3)(a |
+gabg | a)(b/a/ gf) | e7/2d/ | d4 |]
+`
+  });
+
+  add({
     id: 'caykovski-kucuk-kugular',
     group: 'Klasik · orta',
     title: 'Çaykovski · Küçük Kuğuların Dansı',
@@ -2140,6 +2329,43 @@ d2) !p!.f2 .f2 .f2 f3(e/f/) .g2.f2 | .e2 .g2 .g2 .g2 g3(f/g/) .a2.g2 | .f2 .a2 .
 a2 .a2 .d'2 .^c'2 !>!a8- | a2 .f2 .f2 .f2 f3(e/f/) .g2.f2 | .e2 .g2 .g2 .g2 g3(f/g/) .a2.g2 |
 .f2 .a2 .d'2 .^c'2 !>!a8- | a2 .a2 .d'2 .^c'2 !>!a8- | a2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 |
 d'2) a4 g4 f4 e2 | d2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 | d'2) a4 g4 f4 e2 | d2 !ff!.^c'2 d'4 z8 |]
+`
+  });
+
+  add({
+    id: 'caykovski-napoli-dansi',
+    group: 'Klasik · orta',
+    title: 'Çaykovski · Napoli Dansı (Kuğu Gölü)',
+    tip: 'İlk yarıda dilini kısa ve hafif vur, vurgulu uzun notaları sonuna kadar taşı; ikinci yarıda on altılıklar eşit aksın. Sık gelen Sol–Fa♯–Mi inişinde önce 1 kapanır, sonra başparmak kapanırken 2 kalkar; bunu yavaş çalış.',
+    abc: String.raw`X:1
+T:Çaykovski · Napoli Dansı (Kuğu Gölü)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Kuğu Gölü balesi, Op. 20, 3. perde, "Danse napolitaine"; piyano için Çocuk Albümü, Op. 39, no. 18
+M:2/4
+L:1/16
+Q:1/4=96
+K:G
+% Kaynak: Mutopia Project, "Le Lac des Cygnes – Danse Napolitaine", trompet, tef ve piyano düzenlemesi, dizen Laurence Sardain,
+% lisans: Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=896).
+% Trompet partisinin tamamı; baştaki bir ölçülük eşlik yok.
+% Kaynakta mi♭ majör; pes mi♭ alto flüte sığsın diye sol majöre, tam dört yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% Bağlar, noktalar ve vurgular kaynaktaki gibi; ölçü çizgisini aşan uzun notalar piyano biçimindeki gibi bağlı.
+% İkinci kısım (f) asıl eserde belirgin daha hızlıdır; burada tek tempo var.
+% Notalar kaynakla ve bestecinin piyano biçimiyle (MuseScore 5329984, "Children's Album", CC0, PDMX arşivinden:
+% https://zenodo.org/records/15571083) nota nota karşılaştırıldı; yalnız son iki ölçüde piyano bir oktav tizdedir.
+!p!z2.d.e (gf).e.d | .f2z2 !>!f4- | f2.e.f (gf).e.f | .e2z2 !>!d4- |
+d2.d.d (ed).c.B | .d2z2 !>!c4- | c2.c.c (dc).B.A | .B2z2 !>!G4- |
+G8- | G2z2 z4 | z2.d.e (gf).e.d | .f2z2 !>!f4- |
+f2.e.f (gf).e.f | .e2z2 !>!d4- | d2.d.d (ed).c.B | .d2z2 !>!c4- |
+c2.c.c (dc).B.A | !>!G8- | G4 G3(G | .e2)z2 !>!e4- |
+e2.f.g (ag).f.e | .e2z2 !>!d4- | d2(^cd)(cd).f.e | .d2z2 !>!c4- |
+c2(Bc)(Bc).e.d | !>!G8- | G4 G3(G | .e2)z2 !>!e4- |
+e2.f.g (ag).f.e | .e2z2 !>!d4- | d2(^cd)(cd).f.e | .d2z2 !>!c4- |
+c2(Bc)(Bc).e.d | !>!G8- | G6 !f!(g2 | .e2)(g2 .e2)(g2 |
+.e2).g2 (agfe) | (ed).d.d (ed).d.d | (ed).d.d (edcB) | (dc).c.c (dc).c.c |
+(dc).c.c (dcBA | .G)(GAB cdef | .g2)z2 z2(g2 | .e2)(g2 .e2)(g2 |
+.e2).g2 (agfe) | (ed).d.d (ed).d.d | (ed).d.d (edcB) | (dc).c.c (dc).c.c |
+(dc).c.c (dcBA | .G)(GAB cdef | .g)(GAB cdef | .g2)z2 !>!.g2z2 |
+!>!.G2z2 !fermata!z4 |]
 `
   });
 
@@ -2227,6 +2453,36 @@ g2^fa c'2c'2 c'ab2 z2 b2- | b2ab/c'/ a3g ^f3/2e/d2 d4- | d2ed c3B B2A2 d'4- | d'
 g2ab/c'/ ^f3g g2d2 b4- | b3/2^g/a3/2b/ d2d2 Td2c2 c'4- | c'3/2^d/e3/2^f/ B2a2 Ta2g2 _b4- | _b3/2^c/d3/2e/ A2g2 Tg2f2 _a4- |
 _a2g2 g2f2 e2dc f4 | _b3/2e/f3/2d/ e3f f4 f4- | f2ed e2g^f g2G2 d4- | dGce f2e3/2d/ e2c2 c'4- |
 c'3/2c/f3/2a/ _b2a3/2g/ a2c'=b c'2ba | g2f/e/d/c/ e2d3/2c/ c3/2c'/b3/2a/ g4 | z cB3/2A/ G4 z gf3/2e/ d2g2 | c2c'a ^f3g g8 |]
+`
+  });
+
+  add({
+    id: 'mozart-papageno',
+    group: 'Klasik · orta',
+    title: 'Mozart · Papageno\'nun Şarkısı (Sihirli Flüt)',
+    tip: 'Neşeli ve kısa dille çal; hızlı Fa–Sol–La–Si♭–Do çıkışı kuşçu Papageno\'nun pan flütüdür. Sol\'den tiz La\'ya geçerken 1, 3, 4 ve 5 birlikte kapanır, başparmak deliği yarıya kadar örtülür; bunu önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Mozart · Papageno'nun Şarkısı (Sihirli Flüt)
+C:Wolfgang Amadeus Mozart (1756–1791) · "Der Vogelfänger bin ich ja", Sihirli Flüt operası, K. 620, 1. perde, no. 2
+M:2/4
+L:1/16
+Q:1/4=66
+K:F
+% Kaynak 1: MuseScore, "Arie des Papageno", piyano, lisans: Public Domain
+% (MuseScore 825076; dosya PDMX arşivinden: https://zenodo.org/records/15571083). Orada do majör ve iki kat uzun nota
+% değerleriyle (4/4) yazılı; burada özgün 2/4 yazım. 8-10. ölçülerdeki orkestra yankısı o düzenlemede yok.
+% Kaynak 2: MuseScore, "Der Vogelfänger bin ich ja", orkestra partisyonu (mi♭ majöre aktarılmış), lisans: CC0 (MuseScore 5964736,
+% aynı arşiv; arşiv bu dosyanın iki lisans alanını çelişkili diye işaretlemiş). Yankı, noktalı ritimler ve çarpma oradan.
+% Bir kıtanın tamamı, tekrarlı; giriş müziği aynı ezgi olduğu için alınmadı. Papageno'nun ezgisi (4. ve 20. ölçülerde kemanların
+% süslü biçimiyle), sustuğu yerlerde pan flüt (hızlı çıkışlar), obua ve kemanlar. 1. kaynaktan beş, 2. kaynaktan
+% iki yarım ses yukarı, fa majöre aktarıldı (operada sol majör). Oktav değişikliği yok.
+% Notalar iki kaynakla nota nota karşılaştırıldı.
+|: !p!(ag | .f2).f2 (gfef | .g2).a2 .g2(ge) | c3c c'3c' | .a2.g2 .f2(fa) |
+(gfef) (gfef) | .g2.a2 .g2zg | c'3c' g3g | .e2.d2 .c2!f!g2 |
+c'3c' g3g | .e2.d2 .c2!p!(ce) | .g2.g2 (agfg) | .a2.g2 .f2.c'2 |
+{c'}e3e (gfef) | .g2.a2 !fermata!g2(e2 | .f2)(f/g/a/b/ .c'2)(e2 | .f2)(f/g/a/b/ .c'2)(fg) |
+a3a (baga) | .b2.c'2 .d'2(bg) | e3e (fede) | (fa)(ge) .f2(f/g/a/b/ |
+.c'2)(e2 .f2)(f/g/a/b/ | .c'2)(e2 .f2)!f!(fc) | (A3c) (cB)(AG) | .F2.A2 .F2 :|
 `
   });
 

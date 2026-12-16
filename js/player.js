@@ -20,19 +20,30 @@
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  function buildBeats(measures, beatW, pickupW) {
+  /**
+   * Where the beats of one measure fall. They are `beatW` apart unless `uneven` ({ at, barW }, see BF.score) places
+   * them, as in 2+2+2+3/8. A pickup measure is the end of a bar: its beats count backwards from the bar line.
+   */
+  function beatsOf(m, beatW, uneven, pickup) {
     const beats = [];
-    measures.forEach((m, i) => {
-      const len = m.endW - m.startW;
-      if (len <= EPS || beatW <= EPS) return;
-      if (i === 0 && pickupW > EPS && Math.abs(len - pickupW) < 1e-3) {
-        // A pickup measure counts its beats backwards from the first full bar.
-        for (let k = 1; m.endW - k * beatW > m.startW - EPS; k++) beats.push({ w: m.endW - k * beatW, accent: false });
-        return;
-      }
+    if (m.endW - m.startW <= EPS || beatW <= EPS) return beats;
+    if (uneven) {
+      const bar = pickup ? m.endW - uneven.barW : m.startW;
+      uneven.at.forEach((at, k) => {
+        const w = bar + at;
+        if (w > m.startW - EPS && w < m.endW - EPS) beats.push({ w, accent: k === 0 });
+      });
+    } else if (pickup) {
+      for (let k = 1; m.endW - k * beatW > m.startW - EPS; k++) beats.push({ w: m.endW - k * beatW, accent: false });
+    } else {
       for (let k = 0; m.startW + k * beatW < m.endW - EPS; k++) beats.push({ w: m.startW + k * beatW, accent: k === 0 });
-    });
-    return beats.sort((a, b) => a.w - b.w);
+    }
+    return beats;
+  }
+
+  function buildBeats(measures, beatW, pickupW, uneven) {
+    const isPickup = (m, i) => i === 0 && pickupW > EPS && Math.abs(m.endW - m.startW - pickupW) < 1e-3;
+    return measures.flatMap((m, i) => beatsOf(m, beatW, uneven, isPickup(m, i))).sort((a, b) => a.w - b.w);
   }
 
   class Player {
@@ -48,6 +59,7 @@
       this.msPerWhole = 2000;
       this.beatW = 0.25;
       this.beatsPerMeasure = 4;
+      this.uneven = null;
       this.speed = 1;
       this.metronome = false;
       this.countIn = true;
@@ -80,7 +92,8 @@
       this.msPerWhole = msPerWhole;
       this.beatW = tl.beatW;
       this.beatsPerMeasure = tl.beatsPerMeasure;
-      this.beats = buildBeats(tl.measures, tl.beatW, tl.pickupW);
+      this.uneven = tl.uneven;
+      this.beats = buildBeats(tl.measures, tl.beatW, tl.pickupW, tl.uneven);
       this.pos = 0;
       this.cursor = -1;
     }
@@ -139,13 +152,14 @@
       let t0 = eng.now() + 0.08;
       this._queue = [];
       if (this.countIn && o.countIn !== false) {
-        const beatSec = this.beatW * this._spw();
-        const n = Math.max(1, this.beatsPerMeasure);
-        for (let k = 0; k < n; k++) {
-          eng.click(t0 + k * beatSec, k === 0);
-          this._queue.push({ t: t0 + k * beatSec, count: n - k });
-        }
-        t0 += n * beatSec;
+        const barW = this.uneven ? this.uneven.barW : Math.max(1, this.beatsPerMeasure) * this.beatW;
+        const bar = beatsOf({ startW: 0, endW: barW }, this.beatW, this.uneven);
+        bar.forEach((b, k) => {
+          const t = t0 + b.w * this._spw();
+          eng.click(t, b.accent);
+          this._queue.push({ t, count: bar.length - k });
+        });
+        t0 += barW * this._spw();
       }
       this._anchors = [{ t: t0, w: startW, speed: this.speed }];
       this._nextEv = this._firstEventAt(startW);
@@ -395,5 +409,5 @@
   }
 
   BF.Player = Player;
-  BF.player = { buildBeats, MIN_SPEED, MAX_SPEED };
+  BF.player = { beatsOf, buildBeats, MIN_SPEED, MAX_SPEED };
 })(typeof window !== 'undefined' ? window : globalThis);

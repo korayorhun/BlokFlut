@@ -103,6 +103,7 @@
       this.measures = [];
       this.pitches = [];
       this.beatW = 0.25;
+      this.uneven = null;
       this.endW = 0;
       this.msPerWhole = 2000;
       this.range = { min: 65, max: 77 };
@@ -126,6 +127,7 @@
       this.lanes = fingerBars(this.bars);
       this.measures = tl.measures;
       this.beatW = tl.beatW;
+      this.uneven = tl.uneven;
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.range = tl.range || { min: 65, max: 77 };
@@ -405,8 +407,9 @@
           ctx.lineWidth = 1;
           ctx.globalAlpha = 0.5;
           ctx.strokeStyle = C.grid;
-          for (let w = m.startW + this.beatW; w < m.endW - EPS; w += this.beatW) {
-            const bx = Math.round(X(w + shift)) + 0.5;
+          for (const beat of BF.player.beatsOf(m, this.beatW, this.uneven)) {
+            if (beat.accent) continue;
+            const bx = Math.round(X(beat.w + shift)) + 0.5;
             ctx.beginPath();
             ctx.moveTo(bx, 22);
             ctx.lineTo(bx, bottom);

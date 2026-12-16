@@ -59,6 +59,24 @@
   }
 
   /**
+   * The beats of an additive meter such as M:2+2+2+3/8 (the Turkish aksak): where each one falls inside a bar and how
+   * long the bar is, in whole notes. Null for the usual meters; abcjs would count this one as an even 9/8.
+   */
+  function unevenBeats(tune) {
+    const meter = tune.getMeter();
+    const top = meter && meter.type === 'specified' && meter.value && meter.value[0];
+    const parts = top ? String(top.num).split('+').map(Number) : [];
+    if (parts.length < 2 || !parts.every((n) => n > 0)) return null;
+    const at = [];
+    let barW = 0;
+    for (const n of parts) {
+      at.push(barW);
+      barW += n / Number(top.den);
+    }
+    return { at, barW, beatW: at[1] };
+  }
+
+  /**
    * abcjs rounds event times to whole milliseconds. Timing the tune at one beat per minute makes that
    * rounding a few millionths of a whole note, so snapping to this grid gives exact note values back
    * (it holds every duplet, triplet, quintuplet and septuplet down to 1/256).
@@ -136,13 +154,15 @@
     }
     for (let i = 0; i + 1 < measures.length; i++) measures[i].endW = measures[i + 1].startW;
     const midis = events.filter((e) => e.kind === 'note').map((e) => e.midi);
+    const uneven = unevenBeats(tune);
     return {
       tune,
       events,
       measures,
       endW,
-      beatW: tune.getBeatLength(),
-      beatsPerMeasure: Math.max(1, Math.round(tune.getBeatsPerMeasure())),
+      beatW: uneven ? uneven.beatW : tune.getBeatLength(),
+      beatsPerMeasure: uneven ? uneven.at.length : Math.max(1, Math.round(tune.getBeatsPerMeasure())),
+      uneven,
       pickupW: snap(tune.getPickupLength()),
       range: midis.length ? { min: Math.min(...midis), max: Math.max(...midis) } : null
     };
