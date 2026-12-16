@@ -3321,6 +3321,36 @@ K:Bb
   });
 
   add({
+    id: 'caykovski-kamis-flutler',
+    group: 'Klasik · zor',
+    title: 'Çaykovski · Kamış Flütlerin Dansı (Fındıkkıran)',
+    tip: 'Kısa notaları hafif ve eşit dille çal; otuz ikilik çıkışları önce yavaş çalış. Tiz Mi♭ ile tiz Re arasında gidip gelirken başparmak deliği yarım açık, 1 ve 2 kapalı kalır; yalnız 4, 5 ve 6 birlikte kalkıp iner.',
+    abc: String.raw`X:1
+T:Çaykovski · Kamış Flütlerin Dansı (Fındıkkıran)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran balesi, Op. 71, no. 12e, "Danse des mirlitons"
+M:2/4
+L:1/16
+Q:1/4=60
+K:Bb
+% Kaynak: MuseScore, "The Nutcracker 12e. Dance of the Mirlitons", piyano düzenlemesi, dizen Hinci, lisans: CC0
+% (https://musescore.com/user/29637645/scores/6150930; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Üç flütün açılış ezgisi, en üstteki ses (1. flüt): kaynakta 3-18. ölçüler, tekrarda 27-42. ölçüler; aradaki 19-26 yok.
+% 27-39. ölçüler 3-15. ölçülerle aynı olduğu için tekrar işaretiyle yazıldı. Özgün ton re majör; tiz notalar alto flüte
+% sığsın diye si♭ majöre, büyük üçlü pese aktarıldı. Son iki ölçü (41-42) bu tonda da çok tiz kaldığı için bir oktav pesten.
+% Kaynaktaki 6. ve 14. ölçülerin süs notası ile 41-42. ölçüler orkestra partisyonundaki 1. flüt gibidir; piyano düzenlemesi
+% orada öbür seslerin notalarını da yazar. Nüanslar orkestra partisyonundan, sadeleştirilerek.
+% Notalar Jurgenson'un 1892 baskısından dizilmiş orkestra partisyonuyla (dizen kpszcz, lisans: CC0, MuseScore 2796776; PDMX
+% bu dosyanın lisans alanlarını çelişkili diye işaretler) nota nota karşılaştırıldı.
+|: !p!.B.A.B.A .B2.A2 | .c2(B/d/f/b/ !tenuto!d'4) | .e'.d'.e'.d' (c'b).f.d | !tenuto!B4 !tenuto!{b}a4 |
+.g.G.G.G {A}.G2.F2 | .g.G.G.G {A}.G2.F2 | .b.B.B.B .B.A.c.B | .B.A.G.F !f!!>!e'2(c'/a/e/c/) |
+!p!.B.A.B.A .B2.A2 | .c2(B/d/f/b/ !tenuto!d'4) | .e'.d'.e'.d' (c'b).f.d | !tenuto!B4 !tenuto!{b}a4 |
+.g.G.G.G {A}.G2.F2 |
+[1 .b.B.B.B {c}.B2.A2 | !mf!.d'.d.d.d .d.c.d.c | .f.=e.f.=e .g.f.g.f :|
+[2 .g.G.G.G {A}.G2.F2 | !f!.B2(_G/B/c/_g/) ._g2f2- | f2B2- B2z2 |]
+`
+  });
+
+  add({
     id: 'grieg-dag-krali',
     group: 'Klasik · zor',
     title: 'Grieg · Dağ Kralının Sarayında (Peer Gynt)',
