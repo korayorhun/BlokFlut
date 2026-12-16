@@ -10,6 +10,7 @@
  *  - getElementFromChar(startChar).pitches[].pitch is diatonic (0 = C4), so the written letter is
  *    pitch mod 7; renderAbc('*', abc) parses without drawing.
  *  - The SVG uses fill/stroke="currentColor", so CSS `color` themes the whole score.
+ *  - After a key change every further source line repeats the signature, even inside a drawn line; see joinLines.
  */
 (function (root) {
   'use strict';
@@ -213,49 +214,6 @@
     return out.join('\n');
   }
 
-  /**
-   * Grace groups ("{...}") outside comments and quoted strings: start offset and note count. The count
-   * reads up to the next "}", so it is only meaningful for well-formed text.
-   */
-  function graceGroups(text) {
-    const groups = [];
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (ch === '%') { while (i < text.length && text[i] !== '\n') i++; continue; }
-      if (ch === '"') { i = text.indexOf('"', i + 1); if (i < 0) break; continue; }
-      if (ch !== '{') continue;
-      const close = text.indexOf('}', i);
-      const body = close < 0 ? '' : text.slice(i + 1, close);
-      groups.push({ at: i, notes: (body.match(/[A-Ga-g]/g) || []).length });
-    }
-    return groups;
-  }
-
-  /**
-   * abcjs 6.7.3 strTranspose drops the closing brace of a grace group whose last note is written with an
-   * accidental ("{^f}g" becomes "{^ga"), and the ornaments then play as real notes. Transposing keeps the
-   * groups in order and each group's notes in number, so the brace goes back after the same count of notes.
-   */
-  function repairGraces(original, transposed) {
-    const want = graceGroups(original);
-    if (!want.length) return transposed;
-    const have = graceGroups(transposed).map((g) => g.at);
-    if (have.length !== want.length) return transposed;
-    const NOTE = /^\s*\/?\s*[\^_=]*[A-Ga-g][,']*[\d/]*/;
-    let text = transposed;
-    for (let g = want.length - 1; g >= 0; g--) {
-      let p = have[g] + 1;
-      for (let n = 0; n < want[g].notes; n++) {
-        const m = NOTE.exec(text.slice(p));
-        if (!m) break;
-        p += m[0].length;
-      }
-      const rest = text.slice(p);
-      if (!/^\s*\}/.test(rest)) text = text.slice(0, p) + '}' + rest;
-    }
-    return text;
-  }
-
   /** The first sounding event of every written note, in the order the notes are written. */
   function writtenNotes(tl) {
     const seen = new Map();
@@ -265,11 +223,105 @@
     return Array.from(seen.values()).sort((a, b) => a.startChar - b.startChar);
   }
 
-  const NATURAL_SEMITONE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   const ACCIDENTAL_FOR = { '-2': '__', '-1': '_', 0: '=', 1: '^', 2: '^^' };
   // What may stand between a note's startChar and its pitch: blanks, decorations, annotations, a grace
   // group, slur or tuplet openers. The pitch itself comes last: accidentals, letter, octave marks.
-  const NOTE_AT = /^((?:\s+|![^!\n]*!|\+[^+\n]*\+|"[^"\n]*"|\{[^}\n]*\}|[.~HLMOPSTuv]|\((?:\d(?::\d*){0,2})?)*)([\^=_]*)([A-Ga-g])([,']*)/;
+  const LEAD = /^(?:\s+|![^!\n]*!|\+[^+\n]*\+|"[^"\n]*"|\{[^}\n]*\}|[.~HLMOPSTuv]|\((?:\d(?::\d*){0,2})?)*/;
+  const PITCH = /([\^=_]*)([A-Ga-g])([,']*)/;
+  const count = (text, ch) => text.split(ch).length - 1;
+
+  /** Letters above middle C: "C" is 0, "c" is 7, "B," is -1. */
+  function stepOf(letter, marks) {
+    return 'CDEFGAB'.indexOf(letter.toUpperCase()) + (letter >= 'a' ? 7 : 0) + 7 * (count(marks, "'") - count(marks, ','));
+  }
+
+  function writeStep(step) {
+    const octave = Math.floor(step / 7);
+    const letter = 'CDEFGAB'[step - 7 * octave];
+    return octave >= 1 ? letter.toLowerCase() + "'".repeat(octave - 1) : letter + ','.repeat(-octave);
+  }
+
+  const naturalMidi = (step) => 60 + 12 * Math.floor(step / 7) + [0, 2, 4, 5, 7, 9, 11][((step % 7) + 7) % 7];
+
+  /** The grace group among the signs in front of a note, or null; braces inside quoted text do not count. */
+  function graceGroup(lead) {
+    for (const m of lead.matchAll(/![^!\n]*!|\+[^+\n]*\+|"[^"\n]*"|\{[^}\n]*\}/g)) {
+      if (m[0][0] === '{') return { at: m.index, text: m[0] };
+    }
+    return null;
+  }
+
+  /** Every note and chord of a parsed tune, played or not, in the order of the text. */
+  function writtenElements(tune) {
+    const out = [];
+    for (const line of tune.lines) {
+      for (const staff of line.staff || []) {
+        for (const voice of staff.voices || []) out.push(...voice.filter((el) => el.el_type === 'note' && el.pitches));
+      }
+    }
+    return out.sort((x, y) => x.startChar - y.startChar);
+  }
+
+  /**
+   * ABCJS.strTranspose without its trouble with grace notes: 6.7.3 cuts text out behind one that carries an
+   * accidental ("{^c'}!>!d'2" loses "}!", "{^c'}d'2" the note itself). The groups are taken out before it runs and
+   * go back in front of the same notes, moved by as many letters as the note they lean on. An accidental that is
+   * still missing then is added by repairAccidentals. `tune` must have been through timeline(), which fills in
+   * what the grace notes sound.
+   */
+  function transposeText(abc, tune, shift) {
+    const elements = writtenElements(tune);
+    const groups = [];
+    elements.forEach((el, index) => {
+      const lead = LEAD.exec(abc.slice(el.startChar))[0];
+      const group = el.gracenotes && graceGroup(lead);
+      if (group) groups.push({ index, at: el.startChar + group.at, text: group.text, behind: lead.slice(group.at + group.text.length) });
+    });
+    let plain = abc;
+    for (const g of groups.slice().reverse()) plain = plain.slice(0, g.at) + plain.slice(g.at + g.text.length);
+    let text = ABCJS.strTranspose(plain, parseTunes(plain), shift);
+    const moved = writtenElements(parseTunes(text)[0]);
+    for (const g of groups.reverse()) {
+      const from = elements[g.index];
+      const to = moved[g.index];
+      const steps = to.pitches[0].pitch - from.pitches[0].pitch;
+      const sounds = (from.midiGraceNotePitches || []).map((p) => p.pitch + shift);
+      let n = 0;
+      const group = g.text.replace(new RegExp(PITCH, 'g'), (m, accidental, letter, marks) => {
+        const step = stepOf(letter, marks) + steps;
+        const sign = accidental && ACCIDENTAL_FOR[sounds[n] - naturalMidi(step)];
+        n++;
+        return (sign || '') + writeStep(step);
+      });
+      // In front of the same signs as before ("{…}!>!c"), unless a chord symbol among them has changed its name.
+      const lead = LEAD.exec(text.slice(to.startChar))[0];
+      const at = to.startChar + lead.length - (lead.endsWith(g.behind) ? g.behind.length : 0);
+      text = text.slice(0, at) + group + text.slice(at);
+    }
+    return text;
+  }
+
+  /**
+   * What every written note sounds, in the order of the text and with grace notes before the note they lean on.
+   * `at`, `accidental` and `step` tell where its pitch is written and how; a chord has no such place (`at` is -1).
+   */
+  function writtenSounds(text, tl) {
+    const out = [];
+    const add = (midi, measure, at, m) => out.push({ midi, measure, at, accidental: m ? m[1] : '', step: m ? stepOf(m[2], m[3]) : 0 });
+    for (const e of writtenNotes(tl)) {
+      const lead = LEAD.exec(text.slice(e.startChar))[0];
+      const group = graceGroup(lead);
+      const el = tl.tune.getElementFromChar(e.startChar);
+      const graces = (group && el && el.midiGraceNotePitches) || [];
+      const written = graces.length ? Array.from(group.text.matchAll(new RegExp(PITCH, 'g'))) : [];
+      written.slice(0, graces.length).forEach((m, i) => add(graces[i].pitch, e.measure, e.startChar + group.at + m.index, m));
+      const at = e.startChar + lead.length;
+      const m = PITCH.exec(text.slice(at, at + 12));
+      const single = m && m.index === 0;
+      add(e.midi, e.measure, single ? at : -1, single ? m : null);
+    }
+    return out;
+  }
 
   /**
    * abcjs 6.7.3 strTranspose spells every note for the new key signature but ignores accidentals written
@@ -278,29 +330,22 @@
    * written note must sound after the shift, so the first wrong note of each bar gets an explicit
    * accidental; that can put later notes of the bar right or wrong, hence a few rounds.
    */
-  function repairAccidentals(text, base, shifted, shift) {
-    const want = writtenNotes(base).map((e) => e.midi + shift);
+  function repairAccidentals(text, want, shifted) {
     let tl = shifted;
-    for (let round = 0; round < 6; round++) {
-      const have = writtenNotes(tl);
+    for (let round = 0; round < 8; round++) {
+      const have = writtenSounds(text, tl);
       if (have.length !== want.length) return text;
       const firstWrong = new Map();
-      have.forEach((e, i) => {
-        if (e.midi !== want[i] && !firstWrong.has(e.measure)) firstWrong.set(e.measure, { at: e.startChar, midi: want[i] });
+      have.forEach((s, i) => {
+        if (s.midi !== want[i] && !firstWrong.has(s.measure)) firstWrong.set(s.measure, { sound: s, midi: want[i] });
       });
       if (!firstWrong.size) return text;
-      // Edit from the end so earlier offsets stay valid.
-      const fixes = Array.from(firstWrong.values()).sort((a, b) => b.at - a.at);
       let changed = false;
-      for (const f of fixes) {
-        const m = NOTE_AT.exec(text.slice(f.at));
-        if (!m) continue;
-        const octave = (m[4].match(/'/g) || []).length - (m[4].match(/,/g) || []).length;
-        const natural = (m[3] === m[3].toUpperCase() ? 60 : 72) + NATURAL_SEMITONE[m[3].toUpperCase()] + 12 * octave;
-        const acc = ACCIDENTAL_FOR[f.midi - natural];
-        if (acc == null || acc === m[2]) continue;
-        const pos = f.at + m[1].length;
-        text = text.slice(0, pos) + acc + text.slice(pos + m[2].length);
+      // Edit from the end so earlier offsets stay valid.
+      for (const { sound, midi } of Array.from(firstWrong.values()).sort((a, b) => b.sound.at - a.sound.at)) {
+        const accidental = sound.at < 0 ? null : ACCIDENTAL_FOR[midi - naturalMidi(sound.step)];
+        if (accidental == null || accidental === sound.accidental) continue;
+        text = text.slice(0, sound.at) + accidental + text.slice(sound.at + sound.accidental.length);
         changed = true;
       }
       if (!changed) return text;
@@ -327,7 +372,7 @@
     let warning = null;
     if (shift) {
       try {
-        text = repairGraces(abc, ABCJS.strTranspose(abc, tunes, shift));
+        text = transposeText(abc, tunes[0], shift);
       } catch (err) {
         text = abc;
         shift = 0;
@@ -336,7 +381,7 @@
     }
     let shifted = timeline(parseTunes(text)[0]);
     if (shift) {
-      const fixed = repairAccidentals(text, base, shifted, shift);
+      const fixed = repairAccidentals(text, writtenSounds(abc, base).map((s) => s.midi + shift), shifted);
       if (fixed !== text) {
         text = fixed;
         shifted = timeline(parseTunes(text)[0]);
@@ -355,6 +400,51 @@
     };
   }
 
+  /**
+   * The text to draw when the key changes inside a tune: its music on one source line. abcjs re-wraps lines by
+   * joining them first, and after a key change it inserts the signature again wherever a source line starts;
+   * with a single line there is no such place. Every replacement keeps its length, so character positions still
+   * fit the original text. Lyrics and several voices belong to their lines, so those tunes stay as they are.
+   */
+  function joinLines(abc) {
+    const header = /^K:.*\n/m.exec(abc);
+    if (!header) return abc;
+    const at = header.index + header[0].length;
+    const music = abc.slice(at).replace(/\s+$/, '');
+    const lines = music.split('\n');
+    const isField = (line) => /^[KLMPQ]:/.test(line);
+    const fits = (line, i) => line.trim() && !line.startsWith('%%') && !/^[A-Za-z]:/.test(line.replace(/^[KLMPQ]:/, ''))
+      // A field line becomes [K:…] by taking over the line breaks around it, so it needs both for itself.
+      && !(isField(line) && (i === 0 || i === lines.length - 1 || isField(lines[i + 1])));
+    if (!/^K:|\[K:/m.test(music) || !lines.every(fits)) return abc;
+    const blank = (m) => ' '.repeat(m.length);
+    let joined = '';
+    lines.forEach((line, i) => {
+      if (i) joined += isField(line) ? '[' : isField(lines[i - 1]) ? ']' : ' ';
+      joined += line.replace(/%.*$/, blank).replace(/\\\s*$/, blank);
+    });
+    return abc.slice(0, at) + joined + abc.slice(at + music.length);
+  }
+
+  /** When a drawn line starts with a key change, the old signature stands right before the new one: hides the old one. */
+  function hideOldSignatures(el) {
+    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
+      let previous = null;
+      for (const x of staff.querySelectorAll('.abcjs-key-signature, .abcjs-note, .abcjs-rest, .abcjs-bar')) {
+        const signature = x.classList.contains('abcjs-key-signature') ? x : null;
+        if (signature && previous) previous.style.display = 'none';
+        previous = signature;
+      }
+    }
+  }
+
+  /** abcjs drawing with key changes shown once; `params` are those of ABCJS.renderAbc. */
+  function draw(el, text, params) {
+    const tunes = ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params));
+    hideOldSignatures(el);
+    return tunes;
+  }
+
   /** Draws prepared ABC into `el` and returns its timeline (events carry their SVG elements). */
   function render(el, text, options) {
     const o = Object.assign({ width: 0 }, options);
@@ -367,9 +457,7 @@
     const short = (num * 4) / den <= 2 || (num === 6 && den === 8);
     const base = width < 560 ? 2 : width < 880 ? 3 : 4;
     const perLine = short ? Math.floor(base * 1.5) : base;
-    const tunes = ABCJS.renderAbc(el, text, {
-      add_classes: true,
-      responsive: 'resize',
+    const tunes = draw(el, text, {
       staffwidth: Math.min(width - 16, 1100),
       wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: perLine },
       paddingtop: 4,
@@ -383,5 +471,5 @@
     return tl;
   }
 
-  BF.score = { parse, prepare, render, timeline, annotate, bestOctave, stripHeader };
+  BF.score = { parse, prepare, render, draw, joinLines, timeline, annotate, bestOctave, stripHeader };
 })(typeof window !== 'undefined' ? window : globalThis);

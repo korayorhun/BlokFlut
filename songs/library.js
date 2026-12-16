@@ -179,6 +179,126 @@ d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D
   });
 
   add({
+    id: 'ceddin-deden',
+    group: 'Marşlar',
+    title: 'Ceddin Deden (Eski Ordu Marşı)',
+    tip: 'Ağır ve görkemli yürü: noktalı sekizliği tam tut, on altılığı kısa çal. Si çatal parmaklıdır (4 açık, 5 ve 6 kapalı); bölüm sonlarındaki Do–Si–La inişini önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Ceddin Deden (Eski Ordu Marşı)
+C:Ali Rıza Şengel (1879–1953) · 1914'te yeniden kurulan mehter için
+M:4/4
+L:1/16
+Q:1/4=100
+K:Am
+% Kaynak: "Eski Ordu Marşı, Beste: Ali Rıza Şengel, Güfte: Anonim"; MEB, Müzik Dersi 9. Sınıf Öğretmen Kılavuz Kitabı,
+% s. 24 (kitabın verdiği kaynak: R. Süer, Millî Marşlarımızdan Bir Demet, MEB Basımevi 1975, s. 20), resmî ve açık PDF:
+% https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
+% Telif: Ali Rıza Şengel 28 Eylül 1953'te öldü, koruma 2023 sonunda bitti. Besteyi ya da sözleri Muallim İsmail Hakkı
+% Bey'e (1865-1927) veren kaynaklar da var; o durumda da serbest. Kitabın kendisi telifli: yalnız ezgi ve eski
+% sözlerin ilk kıtası okundu, kitapta eşlik ya da düzenleme yok.
+% Ton: aktarım yok. Donanımda fa diyez basılı ama parçadaki bütün fa'lar natürel işaretli; bu yüzden diyezsiz yazıldı.
+% Sondaki işaret (segno) başa döndürür: her kıtadan sonra saz bölümü yeniden çalınır; burada parça bir kez yazıldı.
+% Okuma: sayfa 300 dpi büyütüldü, her ölçü iki kez okundu, nota başları ayrıca betikle bulundu; üçü de aynı.
+% Belirsiz: hız kaynakta yazmıyor, 100 varsayımdır.
+% Saz
+e4 e4 e4 z4 | e4 e4 e4 z4 | e2-ee e2f2 e2d2c2e2 | d4 d4 dece d4 | A4 f3e d8 |
+|: d3c e3d c3B A3B | c3d B3G A8 :|
+% Söz
+|: A4 e3e e8 | (d3e) f3g e8 :|
+w: Ced-din de-den nes-_lin ba-ban
+(f3e) d4 (e3d) c4 | f4 e3d d8 |
+w: Hep * kah-ra-_man Türk mil-le-ti
+|: f4 e3d d8 | (e3d) c3B A4 d4 | d4 c3d B6 G2 | (A3B) c3B A8 :|
+w: Or-du-la-rın pek * çok za-man * ver-miş-ti-ler * dün-_ya-ya şan
+`
+  });
+
+  add({
+    id: 'ey-sanli-ordu',
+    group: 'Marşlar',
+    title: 'Ey Şanlı Ordu',
+    tip: 'Baştan sona noktalı yürüyüş ritmi: on altılığı kısa çalıp hemen sonraki notaya bağla. "Allahu ekber" bölümünde tiz La ve Si\'ye çıkarken başparmak deliğini yarım aç, nefesi zorlama.',
+    abc: String.raw`X:1
+T:Ey Şanlı Ordu
+C:Muallim İsmail Hakkı Bey (1865–1927) · rast makamında mehter marşı
+M:2/4
+L:1/16
+Q:1/4=100
+K:C
+% Kaynak: Adem Kılıç'ın makalesindeki nota (Nota 1, s. 954), Yegah Musicology Journal 7/4 (2024), açık erişimli dergi,
+% DOI 10.51576/ymd.1583486, https://dergipark.org.tr/tr/download/article-file/4358420
+% Telif: notanın başlığında "Güfte-Beste: Muallim İsmail Hakkı Bey"; 1927'de öldü, ezgi de sözler de serbest.
+% Makaledeki nota tek seslidir (nota yazımı A. Kılıç); eşlik ya da düzenleme yok, yalnız ezgi ve sözler okundu.
+% Ton: kaynakta karar sol (sol rast, donanımda koma bemollü si ve fa diyez); burada tam dörtlü yukarı, do karara
+% aktarıldı. Rast'ın koma pes üçüncü sesi (burada mi) blokflütte düz mi olarak çalınır.
+% Hız (dörtlük = 100) ve tekrarlar kaynaktaki gibidir; sondaki saz bölümü de kaynakta basılıdır.
+% Okuma: sayfa 300 dpi büyütüldü, her ölçü iki kez okundu, nota başları ayrıca betikle bulundu; üçü de aynı.
+% Belirsiz: karşılaştıracak ikinci bir yazılı kaynak bulunamadı.
+% Saz
+|: c4 c4 | c3d e3f | g3f e3d | c3B A3G |
+c4 c3c | c3d e3f | g3f e3d | c4 z4 :|
+% 1. bölüm
+|: c4 c3c | c4 d4 | c4 B3A | B4 G4 |
+w: Ey şan-lı or-du ey şan-lı as-ker
+c4 c3d | e4 c4 | f4 e3d | e4 c4 :|
+w: Hay-di ga-zan-fer um-ma-nı saf-ter
+% 2. bölüm
+|: e4 e3e | e4 c4 | f4 f3f | f4 d4 |
+w: Bir el-de kal-kan bir el-de han-çer
+g4 g3f | (e3d) (c3d) | (e3d) g3f | e4 c4 :|
+w: Ser-had-de doğ-_ru * ey * şan-lı as-ker
+% 3. bölüm
+|: c4 c3c | c4 d4 | c4 B3A | B4 G4 |
+w: Der-ya-da ol-sa her şey mu-zaf-fer
+c4 c3c | c4 d4 | c4 B3A | B4 G4 :|
+w: Dil-ler-de tek-bir Al-la-hu ek-ber
+% 4. bölüm
+|: f4 f3f | f4 d4 | g4 g3a | b4 g4 |
+w: Al-la-hu ek-ber Al-la-hu ek-ber
+g4 f3e | (e3d) (c3d) | (e3d) g3f | e3d c4 :|
+w: Or-du-muz ol-_sun * da-_im mu-zaf-_fer
+% Saz
+|: c4 c4 | c3d e3f | g3f e3d | c3B A3G |
+c4 c3c | c3d e3f | g3f e3d | c4 z4 :|
+`
+  });
+
+  add({
+    id: 'genclik-marsi',
+    group: 'Marşlar',
+    title: 'Gençlik Marşı (Dağ Başını Duman Almış)',
+    tip: 'Neşeli ve diri yürü, uzun notaları sonuna kadar tut. Nakarat pes seslerdedir, yumuşak üfle: pes Fa♯\'te 7., Sol♯\'te 6. ikiz deliğin yalnız büyüğünü kapat.',
+    abc: String.raw`X:1
+T:Gençlik Marşı (Dağ Başını Duman Almış)
+C:Felix Körling (1864–1937) · İsveç şarkısı "Tre trallande jäntor"
+M:2/4
+L:1/16
+Q:1/4=126
+K:G
+% Kaynak: MEB, Müzik Dersi 9. Sınıf Öğretmen Kılavuz Kitabı, s. 99-100 (Müzik: Felix Körling; dörtlük = 126),
+% https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
+% Telif: ezgi serbest, Körling 8 Ocak 1937'de öldü (sv.wikipedia, Levande Musikarv). Türkçe sözler serbest DEĞİL
+% (Ali Ulvi Elöve, ö. 1975), bu yüzden yazılmadı. Kitap telifli: yalnız tek sesli ezgi okundu, eşlik yok.
+% Ton: kaynakta do majör; burada tam beşli yukarı, sol majöre aktarıldı (do majörde alto flüt için fazla kalın).
+% Karşılaştırma: E. Üngör, Türk Marşları, s. 205 (E. Kutlay, Art-Sanat 19, 2023, s. 354, Şekil 3, CC BY-NC 4.0,
+% https://dergipark.org.tr/tr/download/article-file/2415449). Sesler bütün ölçülerde aynı; yalnız bazı süreler farklı:
+% 5 ve 6. ölçüde son çift noktalı; 18 ve 26'da noktalı dörtlük yerine dörtlük + sus; 19, 23 ve 27'de ikinci çift düz;
+% 24'te ikilik; 31'de ilk dörtlük yerine sekizlik + sus. Burada MEB kitabındaki ritim yazıldı.
+% 10. ölçünün ikinci vuruşunu MEB iki seçenekli basar (düz ya da noktalı); Üngör'deki gibi düzü alındı.
+% Kıta
+|: g4 d3d | e4 d3^c | d8 | B4 z2 B2 |
+d4 e2c2 | B4 c2A2 | G8- | G4 z2 d2 |
+g4 f2g2 | f4 e2f2 | e8 | d4 z2 e2 |
+f4 e2d2 | e4 A2A2 | d8- | d4 z4 |
+% Nakarat
+G4 G3A | B6 d2 | G3F G3A | B4 z2 d2 |
+b4 a4 | g4 d4 | A3^G A3B | A4 z4 |
+A4 A3B | c6 e2 | A3^G A3B | c4 z2 e2 |
+a2g2 f2e2 | d2d2 e2f2 | g4 g3g | g4 z4 :|
+`
+  });
+
+  add({
     id: 'kacanik-marsi',
     group: 'Marşlar',
     title: 'Kaçanik Marşı (kısa)',
@@ -216,6 +336,96 @@ e8 | e3d e3f | g6e2 | B4 B3B | a8 | a3g f3e | g6^fg | g4 g3g |
 c'6b2 | b2fg a4 | (3a2e2f2 g4 | g2z^f g2za | g6f2 | f'e'c'd' f'3d' | c'8 | c'4 z4 |
 c'3b b4 | a8 | g3b b4 | g8 | g3f f3e | e3d d3c | c3B d3c | c3B B3c |
 c3B B4 | A8 | g3b b4 | g8 | g3f f3e | e3d d3c | c3B g2df | e2ee e2z2 |]
+`
+  });
+
+  add({
+    id: 'mahmudiye-marsi',
+    group: 'Marşlar',
+    title: 'Mahmudiye Marşı',
+    tip: 'Temayı geniş ve törensi, tiz cevaplarını hafif çal. Si♮ çatal parmaklıdır (4 açık, 5 ve 6 kapalı); tiz La ve üstünde başparmak deliği yarım açık kalsın.',
+    abc: String.raw`X:1
+T:Mahmudiye Marşı
+C:Giuseppe Donizetti Paşa (1788–1856) · II. Mahmud için, Osmanlı'nın ilk resmî marşı
+M:4/4
+L:1/16
+Q:1/4=108
+K:F
+% Kaynak 1 (ana metin): "Sultan's March, composed by Donizetti", arp düzenlemesi E. Parish Alvars (ö. 1849),
+% Londra, Lewis & Co., 1853; https://archive.org/details/sultansmarch00doni (PDF s. 3 ve 5). Katalogdaki "Gaetano"
+% yanlış: besteci, kardeşi Giuseppe Donizetti Paşa.
+% Kaynak 2 (karşılaştırma, oktav yeri): "Marş-ı Sultanî / Marche Impériale Ottomane, G. Donizetti Pacha", eski Osmanlı
+% baskısı, piyano düzenlemesi G. Avolio; https://nationalanthems.info/ote.htm (nota: ote~1.jpg ve ote~2.jpg)
+% Telif: Donizetti 1856'da öldü, baskı 1853; ikisi de serbest. Yalnız ezgi alındı; arp ve piyano eşliği,
+% üçlü ve oktav katları yazılmadı. Avolio'nun ölüm yılı bulunamadı, onun eklediği hiçbir şey kullanılmadı.
+% Ton: aktarım yok, iki baskı da fa majör. 1853 baskısı temayı bir oktav yukarıda verir; burada kaynak 2'deki gibi
+% tema altta, cevapları üsttedir.
+% İki baskının farkları (burada hep 1853): 2. ölçüde la-do düz sekizlik; 3. ölçüde sus yerine uzayan si bemol ve sonda
+% si bemol; 6. ve 14. ölçülerde kısa sus yerine noktalı la; trio 1. kısımda 4. ölçü sus ve do-re ile biter, 8. ölçü do ile
+% başlar; trio 2. kısımda 1-2. ölçüler çift noktalı, 6. ölçüde sus yok, son iki ölçü re do-fa la sol-mi | sol fa.
+% Diğer bütün ölçüler aynı.
+% Üçüncü tanık: İsveç askerî bandosunun kornet partisi (E. Kutlay, Art-Sanat 19, 2023, s. 345, Şekil 2,
+% https://dergipark.org.tr/tr/download/article-file/2415449): görüntü küçük, ama aynı ezgi ve aynı biçim (Da Capo, tekrarsız).
+% Biçim: 1853 baskısı tekrarları yazarak verir (burada tekrar işareti) ve trio'dan sonra ilk iki bölümü birer kez
+% daha basar; öbür baskıda "Da Capo, Fine". Belirsiz: hız sayı olarak yazmıyor ("Marziale"), 108 varsayımdır.
+% 1. bölüm
+|: c3c | f6ed c3=Bc3d | (c8 A3)c' b3a | b3a b4 z3d' c'3=b | c'3=b c'4 z4 c3c |
+f6ed c3=Bc3d | (c8 A2)zf e3d | g3e c4- c3e d3=B | c3e c3e c4 :|
+% 2. bölüm
+|: z4 | c4 c3c c4 c4 | _d8 c2z2 z4 | c4 c3c c4 c4 | =B8 c2z2 c3c |
+f6ed c3=Bc3d | (c8 A2)zd c3=B | c3f A4- A3c B3G | F3a f3a f4 :|
+% Trio, 1. kısım
+|: A3B | c6dc =B2c2d2c2 | f6c2 A4 A3B | c2d4c2 B2c4B2 | A4 (gfed c4) A3B |
+c6dc =B2c2d2c2 | a4 (gfed c4) c3d | e3fe3f e3dc3=B | A4 e3c A4 :|
+% Trio, 2. kısım
+|: A3_B | G6A2 B3cd3c | c6A2 F4 A3d | c4 B3G B4 A3F | G6AG ^F2G2A2B2 |
+c6dc =B2c2d2c2 | c2z2 a4 (3a2g2f2 (3f2e2d2 | d4 c3A c4 B3G | (G8 F4) :|
+% Baştan, birer kez
+c3c | f6ed c3=Bc3d | (c8 A3)c' b3a | b3a b4 z3d' c'3=b | c'3=b c'4 z4 c3c |
+f6ed c3=Bc3d | (c8 A2)zf e3d | g3e c4- c3e d3=B | c3e c3e c4 z4 |
+c4 c3c c4 c4 | _d8 c2z2 z4 | c4 c3c c4 c4 | =B8 c2z2 c3c |
+f6ed c3=Bc3d | (c8 A2)zd c3=B | c3f A4- A3c B3G | F3a f3a f4 |]
+`
+  });
+
+  add({
+    id: 'mecidiye-marsi',
+    group: 'Marşlar',
+    title: 'Mecidiye Marşı',
+    tip: 'Önce iki zor yeri yavaş çalış: 2. bölümde yarım yarım tırmanan sekiz nota ve 3. bölümün on altılık inişi. Pes La♭\'de 6. ikiz deliğin yalnız büyüğü kapalıdır.',
+    abc: String.raw`X:1
+T:Mecidiye Marşı
+C:Giuseppe Donizetti Paşa (1788–1856) · Sultan Abdülmecid'in marşı, 1839
+M:4/4
+L:1/16
+Q:1/4=108
+K:Cm
+% Kaynak: eski bir el yazması notanın tıpkıbasımı, E. Üngör, Türk Marşları, s. 86-87 ("Bestekârı: Donizetti"),
+% https://nationalanthems.info/ote-61.htm (nota: https://nationalanthems.info/ote-61~.pdf). Üç dizekli piyano yazısı; yalnız üst dizeğin
+% üst sesi (ezgi) alındı, eşlik ve alt oktav katları yazılmadı.
+% Telif: beste 1839, Donizetti 1856'da öldü; serbest. Söz yok.
+% Ton: kaynakta fa minör, ikinci yarı fa majör; burada tam beşli yukarı, do minör ve do majör (kaynak, alto
+% flütün en kalın sesinin altına iner). En tiz ses 6. ölçüdeki Mi bemol, geçişte bir kez.
+% Okuma: her ölçü büyütülmüş görüntüden iki ayrı zamanda okundu, ölçü toplamları tutuyor; bağlar, tekrarlar ve
+% 1./2. dolap kaynaktaki gibidir. Yazılmayan tek şey: 3. ve 4. bölümde beş yerde duran küçük çarpma notaları (La'dan önce
+% Si, Fa'dan önce Sol).
+% Belirsiz: karşılaştıracak ikinci bağımsız nota bulunamadı (Balkan Music and Art Journal 7/2, 2025, s. 116 aynı
+% notayı basar). Hız sayı olarak yazmıyor ("Tempo di Marcia"), 108 varsayımdır. Sonda "D.C." var ama bitiş yeri
+% işaretli değil; burada baştan yazılmadı, istersen 1. ve 2. bölümü bir kez daha çal.
+% 1. bölüm
+|: (c3e) | g4 g3g a4 (c'3a) | g12 (g3c') | (c'4 =b3)=a (a4 g3)^f | (e3f) (g3e) c4 (c3e) |
+(g6ab) c'4 c'3c' | (b6c'd') e'4 (e3f) | g4 g3g (b3a) (f3g) | e4 e3e e4 :|
+% 2. bölüm
+|: g3g | g4 g3g g4 g3g | g4 g3g g4 g3g | (g4 f3e) (e4 d3c) | G2A2=A2B2 =B2c2^c2d2 |
+(e6dc) (=B6cd) | c4 c'8 c'4- | c'4 (b3a) (g3f) (d3e) | c4 c'3c' c'4 :|
+% 3. bölüm (do majör)
+K:C
+|: (c3e) | g4 g3g (g4 a3g) | c'4 (e3g) c4 (a3g) | f4 (B3d) G4 (g3f | e4) G2c2 e2G2c2e2 |
+g4 g3g (g4 a3g) |1 c'4 (e3g) c4 (c'3b) | (ab)ag (^fg)fe (de)dc (Bc)BA | G4 g3g g4 :|2 c'4 e3e e4 (f3e) |
+a4 (d3e) f4 (a3b | c'2)de fgab c'4 |:
+% 4. bölüm
+e3e | e4 (f3^d e4) (f3d | e4) e3e e4 ^f4 | g4 (_a3^f) g4 (a3f) | g4 g3g g4 (c3e) |
+g4 g3g g4 (a3g) | c'4 e3e e4 (f3e) | a4 (d3e) f4 (A3B) | c2de fgab c'4 :|
 `
   });
 
@@ -652,6 +862,32 @@ G4-G Bdf fd e4-e f/g/ | c4-c eg_b a6 c2 | Bd f4 A2G2 d e/f/-f e2d | c/B/A2B (c2T
   });
 
   add({
+    id: 'beethoven-marmotte',
+    group: 'Klasik · kolay',
+    title: 'Beethoven · La Marmotte (Op. 52 No. 7)',
+    tip: 'Dağ sıçanıyla kasaba kasaba gezen bir çocuğun şarkısı: sade ve biraz hüzünlü çal. Hiç çatal parmak yok; baştaki La–Re sıçrayışını temiz ve yumuşak başlat.',
+    abc: String.raw`X:1
+T:Beethoven · La Marmotte (Op. 52 No. 7)
+C:Ludwig van Beethoven (1770–1827) · Op. 52 No. 7, söz: Goethe
+M:6/8
+L:1/16
+Q:3/8=73
+K:Dm
+% Kaynak: OpenScore Lieder Corpus, "Marmotte", lc6491461 (MuseScore 6491461; IMSLP #47274'teki baskıdan dizen pental),
+% lisans: CC0 (https://github.com/OpenScore/Lieder).
+% Ses partisi, iki kıta (tekrarla); piyanonun kapanışı yok, sol elin oktavları alto flütün üstünde kalıyor.
+% Asıl ton la minör; alto flüte oturması için tam dörtlü tiz, re minöre aktarıldı.
+% Karşılaştırma 1: MuseScore 5182793 (CC0, mi minör); karşılaştırma 2: MuseScore 4724911 (CC0, fa minör). Ezgi aynı;
+% 5182793'ün ses partisinde 11. ölçüdeki bir nota farklı (yanlış), aynı dizginin piyano partisi bu metinle aynı.
+% Hız: kaynakta "Allegretto" yazıyor; 73, dizginin kendi çalma hızıdır (dörtlük = 110).
+|: !p!A2 | d4d2 d4d2 | (e2f2)e2 d4d2 | e4e2 (f2e2)d2 | e6 A4A2 |
+d4d2 d4d2 | (e2f2)e2 d4d2 | e4e2 A4A2 | d6 d4(de) |
+f4f2 !sfz!g4g2 | a4a2 !sfz!g4g2 | (f2e2)d2 (f2e2)d2 | e6 e4(de) |
+f4f2 !sfz!g4g2 | a4a2 !sfz!g4g2 | (f2e2)d2 (e2f2)e2 | d6 d4 :|
+`
+  });
+
+  add({
     id: 'brahms-ninni',
     group: 'Klasik · kolay',
     title: 'Brahms · Ninni (Wiegenlied)',
@@ -699,6 +935,43 @@ e4 (ABcd) | (e3c) (e3c) | (e3A) (cAFc) | A6 A2 |
 !<(!(B2c2d2) (e!<)!f) | !>(!(g3fe2) (f!>)!g) | !<(!(a3gf2) (ga) | (_b3fd2) (f!<)!_b) |
 !f!(b3^f) (b3e) | !ff!e4 ABcd | e3c e3c | e3A cAFc |
 A4-AdcB | e4 ABcd | e3c e3c | e3A cAFc | A8 |]
+`
+  });
+
+  add({
+    id: 'dede-efendi-gulnihal',
+    group: 'Klasik · kolay',
+    title: 'Dede Efendi · Yine Bir Gülnihal',
+    tip: 'Üç vuruşta döner gibi çal: ilk vuruşa hafifçe yaslan, uzun sesleri sonuna kadar tut. Bir kez geçen tiz Mi\'de başparmak yarım açık kalsın; zor gelirse o iki ölçüyü bir oktav pes çal.',
+    abc: String.raw`X:1
+T:Dede Efendi · Yine Bir Gülnihal
+C:Hammamizade İsmail Dede Efendi (1778–1846) · Rast şarkı, söz ve müzik
+M:3/4
+L:1/8
+Q:1/4=150
+K:C
+% Kaynak: MEB, Müzik Dersi 9. Sınıf Öğretmen Kılavuz Kitabı, s. 100-101 ("Beste ve Güfte: Hamâmîzâde İsmail Dede Efendi",
+% dörtlük = 150), https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
+% Telif: söz de müzik de Dede Efendi'nin; 1846'da öldü, ikisi de serbest. Kitaptan yalnız tek sesli ezgi ve sözler okundu.
+% Ton: kaynakta karar sol; burada tam dörtlü tiz, karar do (kaynak, alto flütün en pes sesinin altına iner).
+% Makam: Rast'ın üçüncü sesi (segâh, kaynakta si) aslında çok az pestir; burada kaynaktaki gibi düz yazıldı.
+% Karşılaştırma: SymbTr (MTG), rast--sarki--semai--yine_bir_gulnihal--dede_efendi, https://github.com/MTG/SymbTr. Sözlü
+% bölüm aynı; orada birkaç uzun sesin yerine küçük iniş (re yerine re-do-si) ve bölüm sonlarında sus var, ara nağme başka.
+% Ara nağme
+|: G2 c2 c2 | c2 e2 e2 | e2 f2 ^f2 | g4 ga | f4 fg | e4 ef | d2 df ed |1 dc BA G2 :|2 c4 z2 |:
+% Şarkı
+c4 e2 | d6 | (G2 A2) B2 | c6 | c4 e2 | d6 |1 (G2 A2) B2 | c4 z2 :|2 (d2 e2) f2 | e4 z2 |:
+w: Yi-ne bir gül-_ ni-hal al-dı bu gön-_ lü-mü gön-_ lü-mü
+w: Gör-me-dim kim-_ se-de böy-le bir dil-_ ru-ba dil-_ ru-ba
+(f4 a2) | g6 | (d2 e2) f2 | e6 | c4 e2 | d6 |1 (G2 A2) B2 | (c2 d2 e2) :|2 (G2 A2) B2 | c4 z2 |:
+w: Sim-_ ten gon-_ ca fem bî-be-del ol * gü-zel * * ol * gü-zel
+w: Böy-le kaş böy-_ le göz böy-le el böy-_ le yüz * * böy-_ le yüz
+(c'2 b2) a2 | (c'2 b2 a2) | (^g2 a2) b2 | a6 | (c'2 b2) a2 | (c'2 b2 a2) |1 e'4 e'2 | e'6 :|2 (^g2 a2) b2 | a4 z2 |:
+w: Â-_ te-şin * * ruh-_ le-ri yak-_ tı bu * * gön-lü-mü gön-_ lü-mü
+w: Â-_ şı-kın * * bağ-_ rı-nı üz-_ me-ğe * * göz sü-zer göz * sü-zer
+f4 a2 | g6 | (d2 e2) f2 | e6 | c4 e2 | d6 |1 (G2 A2) B2 | (c2 d2 e2) :|2 (G2 A2) B2 | c4 z2 |]
+w: Pür e-da pür * ce-fa pek kü-çük pek * gü-zel * * pek * gü-zel
+w: El a-man pek * ya-man her za-man ol * gü-zel * * ol * gü-zel
 `
   });
 
@@ -779,6 +1052,41 @@ e4 c4 c4 | c4 d2c2 B2A2 | G4 a4 a4 | a12- |
 a3g f4 b4- | b6 g2 a4 | g2f2 e6 f2 | A4 A4 A4 |
 f4 A4 d4 | c6 d2 B4 | A2G2 G6 F2 | F4 f4 e3d |
 c12 | z4 a4 g2c2 | f2A2 =B6 c2 | c12 |]
+`
+  });
+
+  add({
+    id: 'handel-lascia',
+    group: 'Klasik · kolay',
+    title: 'Händel · Lascia ch\'io pianga (Rinaldo)',
+    tip: 'Eslerde acele etme: kısa cümleler iç çekiş gibidir, sessizlik de ezginin parçası. En pes Fa\'da bütün delikleri sıkıca kapat; Si♭ çatal parmaklıdır (5 açık, 6 ve 7 kapalı).',
+    abc: String.raw`X:1
+T:Händel · Lascia ch'io pianga (Rinaldo)
+C:Georg Friedrich Händel (1685–1759) · Rinaldo, 2. perde, Almirena'nın aryası, 1711
+M:3/2
+L:1/4
+Q:1/2=60
+K:F
+% Kaynak: G. F. Händel's Werke, cilt 58 "Rinaldo", yayımlayan Friedrich Chrysander (1826–1901), Leipzig 1874, s. 61
+% (archive.org, imslp-hwv-7a-handel-george-frideric), telif süresi dolmuş baskı.
+% Şan partisinin tamamı: ana bölüm, orta bölüm ve baştan tekrar (da capo). Orkestranın aralarda çaldığı sekiz ölçü atlandı.
+% Asıl ton (fa majör), aktarma yok; hiçbir nota değiştirilmedi.
+% Notalar baskıdan okundu ve iki ayrı CC0 dizgiyle karşılaştırıldı.
+!p!A2A2zA | B2B2z2 | G2c2zB | (BA)A2z2 |
+d2d2(ef/g/) | c2c2zf | (AGA2)(GF) | F6 |
+!mf!A2f3d | (=BA)G2z2 | d2g3e | (c=B)c2zf |
+(ede2)(dc) | c6 | !p!A2A2zd | B2B2z2 |
+G2c2zB | (BA)A2z2 | d2d2(ef/g/) | c2c2zf |
+(AGA2)(GF) | F6 ||
+!mf!A2d3e | (^c=B)A2z2 | A2d3e | (fe)f2z2 |
+f2(gf)(ed) | (g=B)c2z=B | (cd)d4 | (e^G)A4 |
+(fe)(dc)(=BA) | e2^G2zd | (c=B)=B4 | A6 ||
+!p!A2A2zA | B2B2z2 | G2c2zB | (BA)A2z2 |
+d2d2(ef/g/) | c2c2zf | (AGA2)(GF) | F6 |
+!mf!A2f3d | (=BA)G2z2 | d2g3e | (c=B)c2zf |
+(ede2)(dc) | c6 | !p!A2A2zd | B2B2z2 |
+G2c2zB | (BA)A2z2 | d2d2(ef/g/) | c2c2zf |
+(AGA2)(GF) | F6 |]
 `
   });
 
@@ -911,6 +1219,129 @@ g2 z2 g2 | e6 | d6 | =B6 |]
   });
 
   add({
+    id: 'strauss-mavi-tuna',
+    group: 'Klasik · kolay',
+    title: 'Strauss · Mavi Tuna Valsi',
+    tip: 'Her ölçünün ilk vuruşuna hafifçe yaslan, öbür ikisini hafif bırak: vals böyle döner. Si çatal parmaklıdır (4 açık, 5 ve 6 kapalı); baştaki arpejleri önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Strauss · Mavi Tuna Valsi
+C:Johann Strauss (oğul) (1825–1899) · An der schönen, blauen Donau, Op. 314
+M:3/4
+L:1/8
+Q:1/4=168
+K:G
+% Kaynak: "Tänze für Flöte und Pianoforte" No. 1, flüt partisi, Aug. Cranz, Leipzig (archive.org, b10273232;
+% "Public Domain Mark"); telif süresi dolmuş baskının taramasından okundu.
+% Birinci valsin tamamı ve ikinci valsin ilk bölümü, kaynaktaki tekrarlarla; giriş ve öbür valsler yok.
+% Asıl ton re majör; sol majöre aktarıldı (tam beşli pes). Baştaki kalın arpejler kaynakta bir oktav pestir,
+% alto flütün sınırına sığsın diye yukarı alındı; onlara cevap veren notalar kaynaktaki yerinde.
+% Notalar kaynaktan bağımsız bir CC0 piyano dizgisiyle nota nota karşılaştırıldı (oktav dışında).
+!p!G2(B2d2) | d2z2.d2 | .d2z2.B2 | .B2z2G2 | G2(B2d2) | d2z2.d2 | .d2z2.c2 | .c2z2F2 |
+F2(A2e2) | e2z2.e2 | .e2z2.c2 | .c2z2F2 | F2(A2e2) | e2z2.e2 | .e2z2.B2 | .B2z2G2 |
+G2(B2d2) | !f!g2z2.g2 | .g2z2.d2 | .d2z2G2 | G2(B2d2) | g2z2.g2 | .g2z2.e2 | .e2z2A2 |
+(A2c2e)z | !ff!e6- | e2.^c2.d2 | b6- | b2.g2.B2 | (B4A2) | (e4d2) | G2zg g2 ||
+[K:D]!p!z2.gz.fz |: .fz.ez.ez | z2.ez.^dz | .^dz.ez.ez | !f!z2.Az.Az | (B4A2) | z2.Az.Az | (e4d2) |
+!p!z2.gz.fz | .fz.ez.ez | z2.ez.fz | .az.gz.gz | !f!z2.cz.ez | (e4d2) | (c'3bge) | bbb2a2 |1
+d2!p!.gz.fz :|2 d2z2!mf!d2 |: [K:G]c2z2d2 | c2z2d2 | b6- | b2(a2d2) | B2z2d2 | B2z2d2 | a6- | a2(g2d2) |
+c2z2d2 | c2z2d2 | b6- | b2(a2d2) | g2a2b2 | (d'4c'2) | !f!bbb2(a/d/)z |1 g2z2d2 :|2 g2z4 |]
+`
+  });
+
+  add({
+    id: 'verdi-la-donna-e-mobile',
+    group: 'Klasik · kolay',
+    title: 'Verdi · La donna è mobile (Rigoletto)',
+    tip: 'Hafif ve alaycı çal: ilk iki notayı kısa kes, üçüncüyü sonraki ölçüye bağla. Sonlara doğru üç ölçü süren Sol için önceden derin nefes al.',
+    abc: String.raw`X:1
+T:Verdi · La donna è mobile (Rigoletto)
+C:Giuseppe Verdi (1813–1901) · Rigoletto, 3. perde, Dük'ün şarkısı
+M:3/8
+L:1/16
+Q:1/8=138
+K:C
+% Kaynak: "Rigoletto", şan ve piyano partisyonu, G. Ricordi, Milano 1871, s. 197-200 (archive.org, rigolettomelodra00verd);
+% ezgi ikinci bir baskıyla karşılaştırıldı: O. Ditson 1888 (archive.org, cu31924090833116). İkisinin de telif süresi dolmuş.
+% Ses partisinin tamamı: orkestranın girişi, sonra kıta. İkinci kıta aynı ezgidir, tekrar işareti onun için.
+% Orkestranın kıta içindeki iki ölçülük dolgusu yazıldı, yalnız eşlikten oluşan ölçüler atlandı.
+% Asıl ton si majör; kolay parmaklar için yarım ton tiz, do majöre aktarıldı.
+% Notalar baskıdan okundu ve iki ayrı CC0 dizgiyle karşılaştırıldı.
+|: !f!!>!e2!>!e2!>!e2 | !>!(g>f d4) | !>!d2!>!d2!>!d2 | !>!(f>e c4) |
+!p!(e2d2c2) | {d}(c>B B4) | (d2c2A2) | !fermata!z6 |
+!mf!.e2.e2(e2 | !>!g>f d4) | .d2.d2(d2 | !>!f>e c4) |
+(e2d2c2) | {d}(c>B) B4 | (d2c2A2) | {B}(A>G) G4 |
+.e2.e2(e2 | !>!g>f d4) | .d2.d2(d2 | !>!f>e c4) |
+!pp!(e2d2c2) | {d}(c>B) B4 | (.d2.c2.A2) | {B}(A>G) G4 |
+!p!(d>e.d2.d2) | gz !>!d4 | (e>f.e2.e2) | az !>!e4 |
+(g>a.g2.g2 | !f!a4 g2) | !pp!(3(fgf) .ez.dz | c4 (G>g) |
+g4 (G>g) | g4 (G>g) | (3(fgf) .ez.dz | c4 z2 |
+g6- | g6- | g6- | (g4^g2) | !f!(b>a) (g>f) (e>d) | c4 z2 :|
+`
+  });
+
+  add({
+    id: 'bach-jesu-joy',
+    group: 'Klasik · orta',
+    title: 'Bach · Jesu, Joy of Man\'s Desiring (BWV 147)',
+    tip: 'Her üçlemeyi dilinle başlat, üç notayı eşit ve bağlı çal; nefesi uzun notalardan hemen önce al. Sol\'den tiz Do\'ya çıkarken başparmak tam açıktan yarım açığa geçer.',
+    abc: String.raw`X:1
+T:Bach · Jesu, Joy of Man's Desiring (BWV 147)
+C:Johann Sebastian Bach (1685–1750) · "Jesus bleibet meine Freude", Kantat BWV 147'nin koralı
+M:3/4
+L:1/8
+Q:1/4=72
+K:C
+% Kaynak: MuseScore, "Herz und Mund und Tat und Leben BWV 147", koro, yaylılar ve org, lisans: CC0
+% (https://musescore.com/score/4390641; dosya PDMX arşivinden: https://zenodo.org/records/15571083). Dosyada dizenin adı yok.
+% Koralın tamamı, tek ses: koro söylerken soprano ezgisi (uzun notalar), aralarda 1. kemanın üçlemeleri; aynı seçim bir
+% blokflüt düzenlemesinde de var (MuseScore 1379971, lisans: CC0, aynı arşiv). Kaynaktaki 17-31. ölçüler ilk dizenin aynen
+% tekrarı olduğu için atlandı: buradaki 1-16. ölçüler kaynakta 1-16, 17-56. ölçüler kaynakta 32-71.
+% Özgün ton sol majör; pes notalar alto flüte sığsın diye do majöre, tam beş yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% Bağlar 1. kemandan. 44. ölçünün sonu, kaynaktaki iki dörtlük (mi-re) yerine öbür iki dizgideki gibi tek uzun re; trilli.
+% Notalar bu iki dizgiyle ve üçüncü bir dizgiyle (MuseScore 5787272, Public Domain) nota nota karşılaştırıldı.
+(3zcd ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3fga) ((3gfe) ((3dec) | ((3Bcd) ((3GBd) ((3fed) |
+((3ecd) ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3Agf) ((3edc) ((3GcB) | (3ceg (3c'ge (3ceg |
+e4 f2 | g4 g2 | f4 e2 | (3dGA (3Bdc (3dfe | (3fdB (3GBd (3fed | e4 f2 | g4 e2 | (de/f/) (e2 d2) |
+((3ced) ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3fga) ((3gfe) ((3dec) | ((3Bcd) ((3GBd) ((3fed) |
+((3ecd) ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3Agf) ((3edc) ((3GcB) | ((3ceg) ((3c'ge) ((3ce^f) |
+d4 e2 | f4 f2 | (e3 f/g/) e2 | ((3dfe) ((3fag) ((3g_ba) | ((3ad'^c') ((3d'af) ((3def) | ((3_bag) ((3fed) ((3Ad^c) |
+f4 g2 | a4 a2 | (g3 a/_b/) g2 | ((3fc'_b) ((3c'af) ((3cd_e) | ((3dfe) ((3fd_B) ((3GA_B) | ((3AFG) ((3Ac=B) ((3ced) |
+e4 f2 | g4 g2 | f2 Te4 | (3dGA ((3Bdc) ((3dfe) | ((3fdB) ((3GBd) ((3fed) | e4 f2 | g4 e2 | (de/f/) Td4 |
+((3ceg) ((3c'ge) ((3ceg) | ((3_bge) ((3ceg) ((3afd) | ((3Bdf) ((3gec) ((3Ace) | ((3fdB) ((3GBd) ((3fed) |
+((3ecd) ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3fga) ((3gfe) ((3dec) | ((3Bcd) ((3GBd) ((3fed) |
+((3ecd) ((3egf) ((3fag) | ((3gc'b) ((3c'ge) ((3cde) | ((3Agf) ((3edc) ((3GcB) | !fermata!c6 |]
+`
+  });
+
+  add({
+    id: 'bach-musette',
+    group: 'Klasik · orta',
+    title: 'Bach · Musette (BWV Anh. 126)',
+    tip: 'Baştaki tiz Do, Si♭ ve La\'da başparmak deliği yarım açık kalsın; Sol\'e inerken başparmağını tamamen kaldır. En pes Fa\'da bütün delikleri sıkıca kapat ve yumuşak üfle.',
+    abc: String.raw`X:1
+T:Bach · Musette (BWV Anh. 126)
+C:Johann Sebastian Bach (1685–1750) adıyla bilinir, bestecisi kesin değil · Anna Magdalena Bach'ın Nota Defteri, no. 22
+M:2/4
+L:1/16
+Q:1/4=104
+K:F
+% Kaynak: Mutopia Project, "Musette" BWV Anh. 126, klavsen; Bach-Gesellschaft baskısından, dizen Allen Garvin,
+% lisans: Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=79).
+% Parçanın tamamı, sağ elin ezgisi; sol el yok. İkinci bölümden sonra ilk sekiz ölçü geri gelir; Mutopia dizgisinde yazılı
+% olmayan bu dönüş kamu malı ikinci bir dizgiden alındı (MuseScore 4596183, lisans: Public Domain; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083). Özgün ton re majör; pes notalar alto flüte sığsın diye fa majöre, tam üç yarım ses
+% yukarı aktarıldı. İkinci bölümün son ölçüsü (20. ölçü, dört nota) bir oktav tizden yazıldı. Kaynakta bağ ve nüans yok.
+% Notalar Mutopia'nın MIDI'siyle ve ikinci dizgiyle nota nota karşılaştırıldı.
+|: c'4 bagf | c'4 bagf | ABc2 B2A2 | G2c2 A2F2 |
+c'4 bagf | c'4 bagf | ABc2 B2A2 | G2c2 F4 :|
+|: efg2 efg2 | c'2g2 g4 | c'2g2 c'2g2 | fedc d2G2 |
+g2^f2 G2=f2- | f2e2 c'2=b2 | g2^f2 G2=f2- | f2e2 c'2=b2 |
+g^fe^f g^fe^f | g2=B2 c2=f2 | efg2 c2F2 | efg2 c4 |
+c'4 bagf | c'4 bagf | ABc2 B2A2 | G2c2 A2F2 |
+c'4 bagf | c'4 bagf | ABc2 B2A2 | G2c2 !fermata!F4 :|
+`
+  });
+
+  add({
     id: 'beethoven-fur-elise',
     group: 'Klasik · orta',
     title: 'Beethoven · Für Elise',
@@ -932,6 +1363,144 @@ K:Dm
 |: !pp!a^g | a^gae=gf | d2 zFAd | e2 zA^ce | f2 zAa^g | a^gae=gf | d2 zFAd | e2 zAfe |1 d4 :|2 d2 zefg |
 |: a3cba | g3Bag | f3Agf | e2 zAaz | zAaz z^g | a2 z^ga^g | a^gae=gf | d2 zFAd | e2 zA^ce |
 f2 zAa^g | a^gae=gf | d2 zFAd | e2 zAfe |1 d2 zefg :|2 d6 |]
+`
+  });
+
+  add({
+    id: 'beethoven-menuet',
+    group: 'Klasik · orta',
+    title: 'Beethoven · Menuet (WoO 10 No. 2)',
+    tip: 'İlk vuruşa hafifçe yaslan, noktalı notaları zarif ve hafif çal. Mi–Re♯ dönüşlerinde Re♯ çatal parmaklıdır: 2 açık, 3 ve 4 kapalı.',
+    abc: String.raw`X:1
+T:Beethoven · Menuet (WoO 10 No. 2)
+C:Ludwig van Beethoven (1770–1827) · Sechs Menuette, WoO 10 No. 2
+M:3/4
+L:1/16
+Q:1/4=90
+K:C
+% Kaynak: MuseScore 5881998, "6 Minuets, WoO 10", piyano (dizen PianoXML), lisans: Public Domain
+% (https://musescore.com/pianoxml/scores/5881998); PDMX veri kümesinden alındı (https://zenodo.org/records/15571083).
+% Sağ elin üst sesi; asıl ton sol majör, alto flüte oturması için tam dörtlü tiz, do majöre aktarıldı.
+% Değişiklik: Trio'nun 7. ölçüsünün son sekizliği (aktarınca pes re) alto flütün altında kaldığı için bir oktav tiz yazıldı.
+% Karşılaştırma 1: MuseScore 5045054, yalnız keman (dizen Sean Mail, CC0); karşılaştırma 2: MuseScore 6269917, keman ve
+% piyano (CC0). Farklar: 5045054 ilk bölümün 6. ölçüsünün sonunu noktalı, Trio'nun 3. ölçüsünün son notasını diyezsiz
+% yazar; özgün piyano metni ile 6269917 burada yazıldığı gibidir.
+% Belirsiz: hız kaynakta sayıyla yazmıyor, 90 varsayımdır.
+|: !p!(e3f | g3^f g3^f g3^f | g8) (a3e) | f8 (g3d) | e4 z4 (c3d |
+e3^d e3^d e3^d | e8) d2c2 | (c2B2) B2d2 (c2A2) | G4 z4 :|
+|: (g2c'2) | (c'4b4) c'4 | !sfz!d'8 (c'bag) | (f4e4) (a3f) | (e4d2)z2 (c3d |
+!f!e3^d e3^d e3^d | e8) (f3^c) | d8 (e3B) |1 c4 z4 :|2 c4 z2 ||
+% Trio
+|: !p!(g2^f2g2) | (e2g2c2e2G2e2) | (d2f2B2d2G2B2) | (c2B2c2d2e2^f2) | (g2^f2g2a2g2=f2) |
+(e2^d2e2f2e2=d2) | (c2e2d2c2B2d2 | A2B2c2A2^F2d2) | G4 z2 :|
+|: (g2^f2g2) | (a2f2d2) (e2d2e2) | (f2d2B2) (g2^f2g2) | (a2f2d2) (e2d2e2) | (f2d2B2) (g2^f2g2) |
+e2g2c2e2G2c'2 | (a2c'2) (f2a2) (d2f2) | (B2d2G2A2^A2B2) |1 (d4c2) :|2 (d4c2) z2 ||
+% Baştan (D.C.): menuet bir kez daha, tekrarsız
+!p!(e3f | g3^f g3^f g3^f | g8) (a3e) | f8 (g3d) | e4 z4 (c3d |
+e3^d e3^d e3^d | e8) d2c2 | (c2B2) B2d2 (c2A2) | G4 z4 (g2c'2) |
+(c'4b4) c'4 | !sfz!d'8 (c'bag) | (f4e4) (a3f) | (e4d2)z2 (c3d |
+!f!e3^d e3^d e3^d | e8) (f3^c) | d8 (e3B) | c4 z4 |]
+`
+  });
+
+  add({
+    id: 'beethoven-patetik-adagio',
+    group: 'Klasik · orta',
+    title: 'Beethoven · Patetik Sonat, Adagio (Op. 13)',
+    tip: 'Uzun bağları tek nefeste taşı, sesi hiç kesmeden notadan notaya geç; nefesi bağ bitince al. Fa–Fa♯ geçişinde başparmağını kaldırırken 1. deliği kapat: bu iki sesi ayrıca yavaş çalış.',
+    abc: String.raw`X:1
+T:Beethoven · Patetik Sonat, Adagio (Op. 13)
+C:Ludwig van Beethoven (1770–1827) · 8. Piyano Sonatı "Pathétique", do minör, op. 13, 2. bölüm, Adagio cantabile
+M:2/4
+L:1/16
+Q:1/4=36
+K:Bb
+% Kaynak: Mutopia Project, "Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile)", piyano; Berners 1908 ve Peters 1910
+% baskılarından, dizen Chris Sawer, lisans: Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295).
+% Bölümün sonu (kaynakta 51-73. ölçüler): ünlü tema iki kez, ardından kapanış. Sağ elin ezgisi; eşlik yok.
+% Özgün ton la♭ majör; pes notalar alto flüte sığsın diye si♭ majöre, tam iki yarım ses yukarı aktarıldı.
+% Oktavlar: tema kaynakta önce pes, sonra bir oktav tiz çalınır; burada ikisi de tiz oktavda. 18-20. ölçülerde kaynaktaki
+% oktavların alt sesi yazıldı; son iki ölçüdeki pes notalar (22. ölçünün ikinci yarısından sona kadar) bir oktav tizden.
+% "rf" işaretleri aksanla gösterildi. Notalar kaynağın MIDI'siyle ve klarnet düzenlemesiyle (Henry Miller, MuseScore
+% 3475681, lisans: CC0; PDMX arşivi, https://zenodo.org/records/15571083) nota nota karşılaştırıldı.
+!p!(d4 c4 | f6 e2) | (d2f2b2c'2) | (f6 ^f2 |
+g4) (c3d/e/) | (f4 =B4 | e4) (3(ed).c (3(cB).A | (c4 B2) z2 |
+(d4 c4 | f6 e2) | (d2f2b2c'2) | (f6 ^f2 |
+g4) (c3d/e/) | (f4 =B4 | e4) (3(ed).c (3(cB).A | !pp!B2z2 z2(f>^f) |
+!<(!g2-(3(gf)!<)!.e !>(!(3.d.c.B (A/e/c/!>)!A/) | (!turn!B>d F2) z2(f>^f) | !<(!g2-(3(gf)!<)!.e !>(!(3.d.c.B (3(Ae!>)!A) | B2z2 (3!>!{f}(ede) (3(gf).e |
+d2z2 (3!>!{d}(c=Bc) (3(ed).c | B2z2 (3!>!{d}(c=Bc) (3(ed).c | !pp!BzBz !fermata!B4 |]
+`
+  });
+
+  add({
+    id: 'beethoven-turk-marsi',
+    group: 'Klasik · orta',
+    title: 'Beethoven · Türk Marşı (Op. 113 No. 4)',
+    tip: 'Re\'den tiz Re\'ye atlarken başparmağını yarım aç, 3. parmağını kaldır ve biraz daha hızlı üfle. Küçük süs notalarını çok kısa çal; zor gelirse önce onlarsız çalış.',
+    abc: String.raw`X:1
+T:Beethoven · Türk Marşı (Op. 113 No. 4)
+C:Ludwig van Beethoven (1770–1827) · "Atina Harabeleri" sahne müziği, op. 113, no. 4, Marcia alla turca
+M:2/4
+L:1/16
+Q:1/4=112
+K:Bb
+% Kaynak 1: MuseScore, "Turkish March", piyano düzenlemesi Anton Rubinstein, lisans: CC0 (MuseScore 5890181; dosya PDMX
+% arşivinden: https://zenodo.org/records/15571083). Marşın biçimi, orta bölümü (29-40. ölçüler) ve nüansları buradan.
+% Kaynak 2: Mutopia Project, "Six Variations" op. 76, piyano; Breitkopf & Härtel baskısından, dizen Stelios Samelis, lisans:
+% Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=934): Beethoven'ın aynı temayı piyanoya yazışı.
+% Marşın ilk 56 ölçüsü: tema, orta bölüm, temanın dönüşü; sonraki tekrar ve sönerek biten son yok. Özgün ton si♭ majör,
+% aktarılmadı. Düzenlemede giderek tizleşen tekrarlar burada temanın ilk oktavında. 14, 18, 42, 46 ve 54. ölçülerin son
+% notası (tiz re) op. 76'daki ve aşağıdaki iki baskıdaki gibi; Rubinstein orada pes re'yi tekrarlar.
+% Notalar iki kaynakla nota nota; L. Auer'in keman partisiyle (New York, Carl Fischer, 1916; 1-39. ölçüler) ve W. L. Hayden'in
+% gitar düzenlemesiyle (O. Ditson, 1885; archive.org, ikisi de telifsiz) ölçü ölçü karşılaştırıldı. Hayden'de 29-31.
+% ölçülerin ilk sekizliği farklıdır.
+!pp!{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.e2 | .d2.e2 f4 |
+{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.^f2 | g4 z4 |
+{ga}!>!b2.g2 .g2.g2 | {ab}!>!c'2.a2 .a2.a2 | {ab}!>!c'2.a2 {ab}!>!c'2.a2 | {bc'}!>!d'2.b2 {bc'}!>!d'2.b2 |
+{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.e2 | .d2.e2 f4 |
+!mf!{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.^f2 | g4 z4 |
+{ga}!>!b2.g2 .g2.g2 | {ab}!>!c'2.a2 .a2.a2 | {ab}!>!c'2.a2 {ab}!>!c'2.a2 | {bc'}!>!d'2.b2 {bc'}!>!d'2.b2 |
+{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.a2 | b4 z4 |
+!f!^c2cd .=e2.A2 | f2f=e d4 | ^c2cd .=e2.A2 | {^g}a2.=e2 {^g}a2.e2 |
+{=e}f2d2 {^g}a2.=e2 | {=e}f2d2 {=e}f2d2 | ^f2fg .a2.d2 | b2ba g4 |
+^f2fg .a2.d2 | {^c'}!>!d'2.=b2 {^c'}!>!d'2.b2 | {^c'}!>!d'2._b2 {^c'}!>!d'2.b2 | {^c'}!>!d'2.b2 {^c'}!>!d'2.b2 |
+!ff!{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.e2 | .d2.e2 f4 |
+{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.^f2 | g4 z4 |
+{ga}!>!b2.g2 .g2.g2 | {ab}!>!c'2.a2 .a2.a2 | {ab}!>!c'2.a2 {ab}!>!c'2.a2 | {bc'}!>!d'2.b2 {bc'}!>!d'2.b2 |
+{=e}!>!f2.d2 .d2.d2 | {=e}!>!f2.d2 .d2.d'2 | !>!c'bag f2.a2 | b4 z4 |]
+`
+  });
+
+  add({
+    id: 'bizet-habanera',
+    group: 'Klasik · orta',
+    title: 'Bizet · Habanera (Carmen)',
+    tip: 'Baştaki yarım seslerle inişi önce yavaş çalış: Mi♭\'de 2 açık, 3 ve 4 kapalıdır. Nakaratta Carmen\'in cümlelerini hafif, koronun yanıtlarını (f) güçlü üfle.',
+    abc: String.raw`X:1
+T:Bizet · Habanera (Carmen)
+C:Georges Bizet (1838–1875) · Carmen, 1. perde, Carmen'in şarkısı
+M:2/4
+L:1/16
+Q:1/4=72
+K:Gm
+% Kaynak: "Carmen", şan ve piyano partisyonu, G. Schirmer, New York 1895, s. 44-49 (archive.org, carmenoperainfou00bize);
+% telif süresi dolmuş baskı.
+% Carmen'in birinci kıtası: giriş dizeleri, sonra iki kez söylenen nakarat; ikinci bitiş baskıdaki süslü son.
+% Koronun giriş dizelerini yinelediği ölçüler atlandı. Koronun kısa "Prends garde à toi!" yanıtları (f) yazıldı;
+% Carmen'in aynı anda tuttuğu uzun sesler bu yüzden kısaltıldı.
+% Asıl ton re minör, nakarat re majör; alto flüte oturması için dörtlü tiz, sol minör ve sol majöre aktarıldı.
+% Notalar baskıdan okundu ve iki ayrı CC0 dizgiyle karşılaştırıldı.
+!p!g2^f2 |
+(3=f2f2f2 =e2_e2 | d3d ^c2=c2 | (3(BcB) (AB) c2B2 | A2z2 g2^f2 |
+(3=f2f2f2 =e2_e2 | d2zd c2B2 | (3(ABA) (GA) B2A2 | (G4g2)^f2 |
+(3=f2f2f2 =e2_e2 | d2zd ^c2=c2 | (3(BcB) (AB) c2B2 | (A4g2)^f2 |
+(3=f2f2f2 =e2_e2 | d2zd c2B2 | (3(ABA) (GA) B2A2 | [K:G] G2z!p!d G2A2 |:
+B3d B2A2 | G3A B2c2 | dddd e2d2 | c2ze A2B2 |
+c3e c2B2 | (A3Bc)z d2 | eeee f2e2 | d2z!f!d g2a2 |
+b2z!p!d B2A2 | (G3AB2)c2 |1 dddd g2f2 | {f}c2z!f!e a2b2 |
+c'2z!p!e c2B2 | A2!<(!Bz c2d2!<)! | (3!fermata!f2e2d2 (3:2:3c2{dc}B3A | G2z!mf!d G2A2 :|2
+dddd {d}g2(3(fgf) | c2z!f!e a2b2 | c'2z!p!e c2B2 | A2!<(!Bz c2d2!<)! |
+(fe)^cd !f!!fermata!b3(3(a/b/a/) | g8- | g2z6 |]
 `
   });
 
@@ -967,6 +1536,38 @@ d2) !p!.f2 .f2 .f2 f3(e/f/) .g2.f2 | .e2 .g2 .g2 .g2 g3(f/g/) .a2.g2 | .f2 .a2 .
 a2 .a2 .d'2 .^c'2 !>!a8- | a2 .f2 .f2 .f2 f3(e/f/) .g2.f2 | .e2 .g2 .g2 .g2 g3(f/g/) .a2.g2 |
 .f2 .a2 .d'2 .^c'2 !>!a8- | a2 .a2 .d'2 .^c'2 !>!a8- | a2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 |
 d'2) a4 g4 f4 e2 | d2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 | d'2) a4 g4 f4 e2 | d2 !ff!.^c'2 d'4 z8 |]
+`
+  });
+
+  add({
+    id: 'grieg-sabah',
+    group: 'Klasik · orta',
+    title: 'Grieg · Sabah (Peer Gynt)',
+    tip: 'Güneş doğar gibi başla: çok yumuşak, uzun ve bağlı cümleler; ses 21. ölçüye doğru büyüsün. Küçük süs notalarını acele etmeden, asıl notanın hemen önünde çal.',
+    abc: String.raw`X:1
+T:Grieg · Sabah (Peer Gynt)
+C:Edvard Grieg (1843–1907) · Peer Gynt Süiti No. 1, Op. 46 No. 1 "Morgenstimmung"
+M:6/8
+L:1/8
+Q:3/8=60
+K:C
+% Kaynak: "First Peer Gynt Suite" Op. 46, Grieg'in kendi piyano düzeni, parmak numaralarını koyan Louis Oesterle,
+% G. Schirmer, New York 1899 (archive.org, 31761045200615); telif süresi dolmuş baskının taramasından okundu.
+% Ezgi: 1-29. ölçüler, sonra sakin dönüş (64-67) ve bitiş (79-87). Aradaki 30-63 ve 68-78. ölçüler atlandı.
+% Asıl ton mi majör; do majöre aktarıldı. Kaynakta ezgi iki oktav arasında gidip gelir (flüt ile obua);
+% burada hepsi aynı oktavda. 81-82. ölçülerde sol eldeki yankı yazıldı.
+% Notalar iki ayrı CC0 dizgiyle nota nota karşılaştırıldı (oktav dışında); 79-80. ölçüler yalnız baskıdan okundu,
+% baştaki iki ölçünün aynısıdır.
+!p!(ged cde) | (g{ef}ed cd/e/d/e/) | ({ef}geg aea | ged c2) z |
+(ged cde) | (g{ef}ed cd/e/d/e/) | ({ef}geg aea | b^g^f e2) z |
+(b^g^f e^f^g) | (b{^ga}^g^f e^f/^g/^f/^g/) | ({^ga}b^gb c'^gc' | b^g^f e2) z |
+(b^g^f e^f^g) | (b{^ga}^g^f e^f/^g/^f/^g/) | ({^ga}b^gb c'ac' | d'ba g2) z |
+(d'ba ga/b/a/b/) | (d'ba ga/b/a/b/) | (d'bg) (dBG) | (d'bg) (dBG) |
+!f!(ged cde) | (g{ef}ed cd/e/d/e/) | ({ef}geg) (aea) | (afe d2) z |
+(afe def) | (a{fg}fe de/f/e/f/) | ({fg}afa) (bfb) | ({ga}bgb) (c'gc') | ({ab}c'ac') (d'ad') |
+!pp!(ged cde | ged cd/e/d/e/) | (geg a^fa | Tb6) |
+(ged cde) | (ged cd/e/d/e/) | z(ed cde) | z(ed cd/e/d/e/) |
+!pp!g6 | a6 | c'6- | c'6- | c'2 z z3 |]
 `
   });
 
@@ -1123,6 +1724,108 @@ K:F
 e4- e(c=Bc) g4- g(c=Bc) | a4- a(c=Bc) =b4- b(gfg) | c'2c2 z2c'2 (c'b)(ag) (fe)(dc) | Td6 c2 c4 z4 |
 c2gf e2dc d2G2 z2G2 | fedc =B2f2 Tf2e2 z2c2 | bagf e2b2 Tb2a2 z2a2 | d2ef g2ab e2fg a2bc' |
 f2ga b2c'd' e4 z2ef | g(edc) (abc')a g2c2 z2ef | g(edc) (abc')a g2c2 z2gc' | a2gf e3f Tf8- | f16 |]
+`
+  });
+
+  add({
+    id: 'bach-badinerie',
+    group: 'Klasik · zor',
+    title: 'Bach · Badinerie (BWV 1067)',
+    tip: 'Önce yarı hızda çalış, aynı sesteki sekizlikleri kısa ve hafif çal. Baştaki Si–tiz Re–Si\'de başparmak yarım açık, 1 ve 2 kapalı kalır; yalnız 3 ve 5 kalkar.',
+    abc: String.raw`X:1
+T:Bach · Badinerie (BWV 1067)
+C:Johann Sebastian Bach (1685–1750) · 2. Orkestra Süiti, si minör, BWV 1067, son bölüm
+M:2/4
+L:1/16
+Q:1/4=108
+K:Bm
+% Kaynak: MuseScore, "Badinerie for flute by JS Bach", flüt partisi, lisans: CC0 (dosyada: Public Domain)
+% (https://musescore.com/user/58480/scores/698281; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Flüt partisinin tamamı, kaynaktaki tekrarlarla. Flüt için yazılmış özgün ton si minör alto flütün aralığına tam oturduğu
+% için aktarılmadı; oktav değişikliği yok. Bağlar, kısa çalınan notalar, tril ve küçük notalar kaynaktan. Notalar iki
+% bağımsız dizgiyle daha nota nota karşılaştırıldı: üflemeli beşlisi düzenlemesinin flütü (dizen Monirith Heng, MuseScore
+% 5910554, lisans: CC0) ve orkestra partisyonunun flütü (MuseScore 1060576, lisans: Public Domain, yalnız birinci kısım).
+|: b2d'b | f2bf d2fd | B4 FBdB | cBcB ^Acec |
+d2B2 b2d'b | f2bf d2fd | B4 .d2.d2 | .d2.d2 b2d2 |
+Td2c2 .f2.f2 | f2f2 d'2f2 | Tf2^e2 cfaf | ^gfgf ^egbg |
+a^ga^g fa(f^e | f)b(f^e f)c'(fe | f)d'(f^e f)d'c'b | c'a^gf a2Tg2 | f4 :|
+|: f2af | c2fc A2cA | F4 (=c2B2) | (e2^d)f a2gf |
+g2e2 g2bg | e2ge c2ec | A4- Adfd | eded cege |
+fefe df(dc | d)g(dc d)a(dc | d)b(dc d)bag | afed f2Te2 |
+d4 .f2.f2 | .f2.f2 d'2f2 | Tf2e2 .e2.e2 | e2e2 c'2e2 |
+Te2d2 b2d'b | {a}g4- g2(b/a/g/f/) | e4- e2(g/f/e/d/) | =cege (=cB)(cB) |
+.^A2.F2 (G2F2) | (B2^A)c e2dc | d2(B/c/d/e/ f2)df | b2f2 edcd | {c}B4 :|
+`
+  });
+
+  add({
+    id: 'caykovski-findikkiran-mars',
+    group: 'Klasik · zor',
+    title: 'Çaykovski · Fındıkkıran, Marş',
+    tip: 'Baştaki üçlemeleri kısa ve eşit çal; kemanların cevabında kısa notayı hep arkasından gelene bağla. Bir kez geçen en tiz Fa\'da başparmak deliği yarım açık, yalnız 1, 4 ve 5 kapalı.',
+    abc: String.raw`X:1
+T:Çaykovski · Fındıkkıran, Marş
+C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran Süiti op. 71a, Marş
+M:4/4
+L:1/16
+Q:1/4=126
+K:Bb
+% Kaynak: MuseScore, "March" (The Nutcracker), piyano düzenlemesi, dizen Hinci, lisans: CC0
+% (https://musescore.com/user/29637645/scores/6135431; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Marşın ilk büyük bölümü: boruların çağrısı ve kemanların cevabı, kısa orta bölüm, sonra baştan ve sol majör bitiş
+% (kaynakta 1-40. ölçüler); hızlı orta bölüm ve sonrası yok. En üstteki ses yazıldı. Özgün ton sol majör; kemanların pes
+% notaları alto flüte sığsın diye si♭ majöre, tam üç yarım ses yukarı aktarıldı.
+% Oktav değişiklikleri: 8, 32 ve 40. ölçülerdeki hızlı çıkışlar bir oktav pesten, 18 ve 22. ölçülerin ilk notası
+% (trompet) bir oktav tizden. 22. ölçüdeki inişte piyano düzenlemesi do-si-la yazar; burada orkestra partisyonundaki ve
+% Langer'in baskısındaki si-la♯-la (aktarılmış haliyle re-do♯-do) alındı. Notalar orkestra dizgisiyle (Studio KonKon, CC0,
+% MuseScore 5904891) nota nota, dört el piyano baskısıyla (E. Langer, New York, G. Schirmer, 1918; archive.org,
+% suiteforfullorch00tcha) ölçü ölçü karşılaştırıldı.
+!p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g8 | !p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g6 z(G |
+!p!e2)z(f e2)z(d c2)z(B A2)z(F | d2)z(e d2)z(c B2)z(A G2)z(B | A2)z(G ^F2)z(c B2)z(A G2)z(d | !mf!e2)z(d c2)z(B f2) (c/d/e/=e/ !f!f2)z2 |
+!p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g8 | !p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g6 z(G |
+!p!e2)z(f e2)z(d c2)z(B A2)z(c | f2)z(g f2)z(e d2)z(c B2)z(d | g2)z(f e2)z(g a2)z(g f2)z(a | b2)z(a g2)z(a ^f2) (a/b/c'/^c'/ !f!d'2)z2 |
+!f!.d2z2 (3.d2.d2.d2 .B2z2 .G2z2 | .e2z2 z4 z4 !mf!{^c'}.d'2z2 | {a}.b2z2 {^f}.g2z2 {d}.e2z2 {=B}.c2z2 | {d}.e2z2 {^f}.g2z2 {^g}.a2z2 !f!{^c'}.d'2z2 |
+!f!.d2z2 (3.d2.d2.d2 .B2z2 .G2z2 | .e2z2 z4 z2!mf!.d'2 .^c'2.=c'2 | .b2.a2.g2.f2 .e2.d2 {=B}.c2z2 | {=e}.f2z2 {^g}.a2z2 !f!{=e'}.f'2z2 !p!(3.F2.F2.F2 |
+.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g8 | !p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g6 z(G |
+!p!e2)z(f e2)z(d c2)z(B A2)z(F | d2)z(e d2)z(c B2)z(A G2)z(B | A2)z(G ^F2)z(c B2)z(A G2)z(d | !mf!e2)z(d c2)z(B f2) (c/d/e/=e/ !f!f2)z2 |
+!p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g8 | !p!.f2z2 (3.f2.f2.f2 .g2z2 .g2z2 | .a2z2 .f2z2 !mf!!>!g6 z(G |
+!p!e2)z(f e2)z(d c2)z(B A2)z(c | f2)z(g f2)z(e d2)z(c B2)z(d | g2)z(f e2)z(g a2)z(g f2)z(a | b2)z(a g2)z(a b2) (f/g/^g/a/ !f!b2)z2 |]
+`
+  });
+
+  add({
+    id: 'grieg-dag-krali',
+    group: 'Klasik · zor',
+    title: 'Grieg · Dağ Kralının Sarayında (Peer Gynt)',
+    tip: 'Çok hafif ve biraz yavaş başla, her tekrarda azar azar hızlanıp güçlen. Bütün notalar kısa: dilinle ayır. Do♯ çatal parmaklıdır: 3 açık, 4 ve 5 kapalı, 6. ikiz deliğin yalnız büyüğü kapalı.',
+    abc: String.raw`X:1
+T:Grieg · Dağ Kralının Sarayında (Peer Gynt)
+C:Edvard Grieg (1843–1907) · Peer Gynt Süiti No. 1, Op. 46 No. 4
+M:4/4
+L:1/8
+Q:1/4=138
+K:Dm
+% Kaynak: Mutopia Project, "In the Hall of the Mountain King" Op. 46 No. 4, Grieg'in kendi piyano düzeni;
+% The University Society 1918 baskısından, dizen Coyau, lisans: Public Domain
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888).
+% Mutopia dizgisinin beş hatası G. Schirmer'in 1898 baskısına göre düzeltildi (archive.org, 31761045200615):
+% 25. ölçünün tamamı, 60. ve 64. ölçüde sol diyez, 65. ölçüde re diyez, 68. ölçüde re (asıl tondaki adlarıyla).
+% Ezgi: 2-25. ölçüler (başlangıç), 50-83. ölçüler (hızlı son bölüm) ve son ölçü. Atlananlar: baştaki uzun ses,
+% aynı ezginin oktav yukarıdaki tekrarları (26-49) ve sondan önceki gümbürtü (84-87).
+% Asıl ton si minör; re minöre aktarıldı. Kaynakta ezgi her tekrarda başka oktava geçer; burada hepsi aynı oktavda.
+% Kaynakta "più vivo" (daha hızlı): son bölüm !ff! işaretinden başlar.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı (oktav ve yukarıdaki beş düzeltme dışında).
+|: !pp!.d.e.f.g !>!.a.f.a2 | !>!.^g.e.^g2 !>!.=g._e.=g2 | .d.e.f.g .a.f.a.d' | .c'.a.f.a !>!c'4 :|
+|: .A.=B.^c.d !>!.e.^c.e2 | !>!.f.^c.f2 !>!.e.^c.e2 | .A.=B.^c.d !>!.e.^c.e2 | !>!.f.^c.f2 !>!e4 :|
+|: !pp!.d.e.f.g !>!.a.f.a2 | !>!.^g.e.^g2 !>!.=g._e.=g2 | .d.e.f.g .a.f.a.d' |1 .c'.a.f.a !>!c'4 :|2 .a.f.a.d' !>!d4 |
+|: !ff!!>!.d.e.f.g !>!.a.f.a2 | !>!.^g.e.^g2 !>!.=g._e.=g2 | .d.e.f.g .a.f.a.d' | .c'.a.f.a !>!c'4 :|
+.A.=B.^c.d !>!.e.^c!>!.e2 | !>!.f.^c!>!.f2 !>!.e.^c!>!.e2 | .A.=B.^c.d !>!.e.^c!>!.e2 | !>!.f.^c!>!.f2 !>!e4 |
+.A.=B.^c.d !>!.e.^c!>!.e2 | !>!.^f.^c!>!.^f2 !>!.e.^c!>!.e2 | .A.=B.^c.d !>!.e.^c!>!.e2 | !>!.^f.^c!>!.^f2 !>!e4 |
+.d.e.=f.g !>!.a.f.a2 | !>!.^g.e.^g2 !>!.=g._e.=g2 | .d.e.f.g .a.f.a.d' | .c'.a.f.a !>!c'4 |
+.d.e.f.g !>!.a.f.a2 | !>!.^g.e.^g2 !>!.=g._e.=g2 | .d.e.f.g .a.f.a.d' | .a.f.a.d' !>!d4 |
+z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | .d.e.f.g .a.f.a.d' | .^c'.a.^c'.e' !>!d'4 |
+z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | .d.e.f.g .a.f.a.d' | .^c'.a.^c'.e' !>!d'4 |
+z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!ff!.d'2 z4 |]
 `
   });
 

@@ -23,6 +23,9 @@
   }
   const izmir = BF.library.songs.find((s) => s.id === 'izmir-marsi').abc;
   const noteMidis = (tl) => tl.events.filter((e) => e.kind === 'note').map((e) => e.midi);
+  /** What the grace notes in front of every played note sound. */
+  const graceMidis = (tl) => tl.events.filter((e) => e.kind === 'note')
+    .map((e) => ((tl.tune.getElementFromChar(e.startChar) || {}).midiGraceNotePitches || []).map((p) => p.pitch));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /**
@@ -103,10 +106,18 @@
     eq('prepare: octave down is undone by auto octave', [p1.shift, p1.autoOctave], [0, 1]);
     const p2 = BF.score.prepare(izmir, { transpose: 5 });
     eq('prepare: +5 semitones', [p2.shift, p2.range, p2.info.key], [5, { min: 71, max: 89 }, 'Cm']);
-    // abcjs 6.7.3 drops the "}" of a grace group ending in an accidental when it transposes; prepare puts it back.
-    const graced = 'X:1\nM:2/4\nL:1/16\nK:Gm\n{de^f}g4 ^f3e | {^f}g8 |]\n';
-    const pg = BF.score.prepare(graced, { transpose: 2, names: false });
-    eq('prepare: grace notes survive transposing', [pg.text.includes('{e=f^g}a4'), pg.text.includes('{^g}a8'), noteMidis(BF.score.parse(pg.text))], [true, true, [81, 80, 77, 81]]);
+    // abcjs 6.7.3 cuts text out behind a grace note that carries an accidental when it transposes, even the note
+    // after it; prepare moves the grace groups itself.
+    const graced = "X:1\nM:4/4\nL:1/8\nK:Gm\n{de^f}g4 ^f3e | {^f}g8 | z2 {=b^c'}!sfz!.d'2 {^c'}d'2 =b{b}a | ({/ab}c'2 b2) (3{^f}gab \"Gm\"{=e}f2 |]\n";
+    const gl = BF.score.parse(graced);
+    const up = (xs, n) => xs.map((x) => x.map((m) => m + n));
+    for (const n of [2, -1, 5, -12]) {
+      const g = BF.score.parse(BF.score.prepare(graced, { transpose: n, autoOctave: false, names: false }).text);
+      eq('prepare: notes behind grace notes survive moving by ' + n, noteMidis(g), noteMidis(gl).map((m) => m + n));
+      eq('prepare: grace notes move by ' + n, graceMidis(g), up(graceMidis(gl), n));
+    }
+    const pg = BF.score.prepare(graced, { transpose: 2, autoOctave: false, names: false });
+    eq('prepare: grace notes keep their spelling', ['{ef^g}a4', '{^g}a8', "{^c'^d'}!sfz!.e'2", "({/bc'}d'2", '(3{^g}ab', '"Am"{^f}g2'].filter((x) => !pg.text.includes(x)), []);
     eq('prepare: transposed İzmir keeps its notes', noteMidis(BF.score.parse(p2.text.replace(/"\^[^"]*"/g, ''))).length, midis.length);
     // abcjs 6.7.3 also spells moved notes for the new key alone: "=b" after "_b" in one bar became a plain c',
     // which then inherited the natural of the first note; prepare writes the sharp out.
@@ -131,6 +142,24 @@
     eq('render: lyrics drawn', lyricPaper.querySelectorAll('.abcjs-lyric').length, 5);
     lyricPaper.remove();
 
+    // abcjs repeats the signature at every source line after a key change; joinLines leaves it no source lines.
+    const keyed = 'X:1\nM:4/4\nL:1/4\nK:C\nc d e f | g a b c\' | % C major\nK:G\ng f e d | c d e f |\\\n[K:D] d e f g | a b c\' d\' |\nd e f g | a b c\' d\' |]\n';
+    const joined = BF.score.joinLines(keyed);
+    eq('keys: joined text keeps every position', [joined.length, joined.split('\n').length, joined.indexOf("c' d' |]"), joined.includes("[K:G]g f e d")], [keyed.length, 6, keyed.indexOf("c' d' |]"), true]);
+    eq('keys: joined text plays the same', noteMidis(BF.score.parse(joined)), noteMidis(BF.score.parse(keyed)));
+    const keyPaper = document.createElement('div');
+    document.body.appendChild(keyPaper);
+    const signaturesPerLine = (width) => {
+      BF.score.render(keyPaper, BF.score.prepare(keyed, {}).text, { width });
+      const shown = [...keyPaper.querySelectorAll('.abcjs-key-signature')].filter((k) => k.style.display !== 'none');
+      return [...keyPaper.querySelectorAll('.abcjs-staff-wrapper')].map((line) => shown.filter((k) => line.contains(k)).length);
+    };
+    eq('keys: two bars a line start with the key in force', signaturesPerLine(500), [0, 1, 1, 1]);
+    eq('keys: three bars a line change key inside two lines', signaturesPerLine(600), [1, 2, 1]);
+    keyPaper.remove();
+    eq('keys: one key, lyrics or voices stay on their lines',
+      [izmir, sung, sung.replace('G4', '[K:G] G4'), 'X:1\nK:C\nV:1\nc4 |\nK:G\nd4 |\nV:2\nC4 | D4 |]\n'].map((x) => BF.score.joinLines(x) === x), [true, true, true, true]);
+
     const tie = BF.score.parse('X:1\nM:4/4\nL:1/4\nK:C\nc2- c2 | z2 d2 |]\n');
     eq('score: tie and rest kinds', tie.events.map((e) => e.kind), ['note', 'tie', 'rest', 'note']);
     eq('score: tied note lasts a whole', tie.events[0].durW, 1);
@@ -153,7 +182,8 @@
     const paper = document.createElement('div');
     document.body.appendChild(paper);
     for (const song of BF.library.songs) {
-      const midis = noteMidis(BF.score.parse(song.abc));
+      const base = BF.score.parse(song.abc);
+      const midis = noteMidis(base);
       const p = BF.score.prepare(song.abc, {});
       const played = midis.map((m) => m + p.shift);
       check('library: ' + song.id + ' has notes', midis.length > 0, 'none');
@@ -163,7 +193,9 @@
       const written = new Set(tl.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
       eq('library: ' + song.id + ' every written note named', paper.querySelectorAll('.abcjs-annotation').length, written);
       const up = BF.score.prepare(song.abc, { transpose: 2, autoOctave: false, names: false });
-      eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(BF.score.parse(up.text)), midis.map((m) => m + 2));
+      const upTl = BF.score.parse(up.text);
+      eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(upTl), midis.map((m) => m + 2));
+      eq('library: ' + song.id + ' keeps its grace notes a tone up', graceMidis(upTl), graceMidis(base).map((x) => x.map((m) => m + 2)));
     }
     paper.remove();
   });

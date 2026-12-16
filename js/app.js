@@ -758,9 +758,7 @@
       box.appendChild(holder);
       // Wrapped to the box width: a single scaled-down line is unreadable on a phone.
       const width = Math.max(280, box.clientWidth ? box.clientWidth - 8 : 700);
-      ABCJS.renderAbc(holder, BF.score.stripHeader(r.abc), {
-        responsive: 'resize',
-        add_classes: true,
+      BF.score.draw(holder, BF.score.stripHeader(r.abc), {
         staffwidth: Math.min(700, width),
         wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: width < 520 ? 2 : 4 }
       });
