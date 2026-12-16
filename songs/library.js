@@ -1479,6 +1479,67 @@ A4-AdcB | e4 ABcd | e3c e3c | e3A cAFc | A8 |]
   });
 
   add({
+    id: 'caykovski-tatli-ruya',
+    group: 'Klasik · kolay',
+    title: 'Çaykovski · Tatlı Rüya (Op. 39 No. 21)',
+    tip: 'Her iki ölçüyü tek nefeste, konuşur gibi yumuşak söyle; noktalı ritmi acele ettirme. Mi\'den La\'ya inerken 2, 3, 4 ve 5. parmaklar aynı anda kapanır; bu adımı önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Çaykovski · Tatlı Rüya (Op. 39 No. 21)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Çocuk Albümü, Op. 39, no. 21, "Douce rêverie"
+M:3/4
+L:1/8
+Q:1/4=80
+K:C
+% Kaynak: MuseScore, "Children's Album - P. I. Tchaikovsky Op. 39", piyano, lisans: CC0
+% (MuseScore 5329984; dosya PDMX arşivinden: https://zenodo.org/records/15571083). Parçanın tamamı, özgün do majör tonunda.
+% Piyanonun sağ elindeki ezgi; 17-21 ve 25-29. ölçülerde ezgi sol eldedir, alto flüte sığsın diye bir oktav tizden yazıldı.
+% Notalar kaynakla nota nota, eski bir baskıyla (New York, G. Schirmer, 1904, A. Ruthardt; archive.org, albumforyoungtwe00tcha)
+% ölçü ölçü karşılaştırıldı: fark yok. "Biraz daha kuvvetli" (poco più f) yerine mf yazıldı.
+!p!(c2d2e2) | (!>!e>A)A4 | !<(!(d2e2f2) | (!>!f>B)!<)!B4 |
+!mf!(A2g2f2) | !>(!(e>d)!>)!d4 | !p!(^F2e2d2) | (!>!c>B)B2(AG) |
+(c2d2e2) | (!>!e>A)A4 | !<(!(d2e2f2) | (!>!f>B)!<)!B4 |
+!f!(f2g2a2) | !>!a2(gde2) | !p!(f2ed)(AB | c6) |
+!mf!(d2B2G2) | (!>!G>^F)F4 | (A2c2^f2) | (!>!e>d)d4 |
+!>!g2!>!^f2!>!=f2 | !>!g2!>!^f2!>!e2 | !>(!(d2^c2=c2) | B2-(B>A)!>)!A2 |
+!mf!(d2B2G2) | (!>!G>^F)F4 | (A2c2^f2) | (!>!e>d)d4 |
+!>!g2!>!^f2!>!=f2 | !>!g2!>!^f2!>!e2 | !>(!(d2^c2=c2) | c2-(c>B)!>)!B2 |
+!p!(c2d2e2) | (!>!e>A)A4 | !<(!(d2e2f2) | (!>!f>B)!<)!B4 |
+!mf!(A2g2f2) | !>(!(e>d)!>)!d4 | !p!(^F2e2d2) | (!>!c>B)B2(AG) |
+(c2d2e2) | (!>!e>A)A4 | !<(!(d2e2f2) | (!>!f>B)!<)!B4 |
+!f!(f2g2a2) | !>!a2(gde2) | !p!(f2ed)(AB | c6) |]
+`
+  });
+
+  add({
+    id: 'caykovski-uyuyan-guzel-valsi',
+    group: 'Klasik · kolay',
+    title: 'Çaykovski · Uyuyan Güzel Valsi (Op. 66)',
+    tip: 'Uzun notaları üç vuruş boyunca dolu tut, kısa notaları hafif bırak. Si♭ çatal parmaktır (5 açık, 6 ve 7 kapalı): La\'ya inerken 5 kapanır, 6 ve 7 açılır; bu adımı yavaş çalış.',
+    abc: String.raw`X:1
+T:Çaykovski · Uyuyan Güzel Valsi (Op. 66)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Uyuyan Güzel balesi, Op. 66, 1. perde, no. 6, "Valse"
+M:3/4
+L:1/8
+Q:3/4=63
+K:Bb
+% Kaynak: MuseScore, "Valse, no. 6 from The Sleeping Beauty, op. 66", Sergei Rachmaninoff'un dört el piyano düzenlemesi
+% (primo), lisans: CC0 (MuseScore 5974179; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Valsin ana teması, iki yarısıyla: kaynakta 42-73. ölçüler; giriş ve sonraki bölümler yok. Özgün ton si♭ majör, aktarılmadı;
+% oktav değişikliği yok. Kısa çalınan notalar kaynaktaki gibi; mf ve 31. ölçüdeki azalma ikinci dizgiden.
+% Notalar aynı düzenlemenin iki ayrı dizgisiyle (MuseScore 4292671, Public Domain; 4014186, CC0) ve Juin Hong'un üflemeli
+% beşlisi düzenlemesindeki klarnet partisiyle (MuseScore 5915557, CC0) nota nota karşılaştırıldı.
+!mf!B6 | A6 | B4 .G2 | A2B2 .G2 |
+A4c2 | d4 .=B2 | c6- | c6 |
+f6 | =e6 | e4 .c2 | e2d2 .c2 |
+g4 .f2 | e4 .d2 | d2c2=B2 | .c2G2A2 |
+B6 | A6 | B4 .G2 | A2B2 .G2 |
+A4 .c2 | c4 .=B2 | c6- | c6 |
+d4e2- | e2=e4 | g4f2- | f2a4 |
+b4a2- | a2g4 | f2!>(!=efa!>)!g | fd3z2 |]
+`
+  });
+
+  add({
     id: 'dede-efendi-gulnihal',
     group: 'Klasik · kolay',
     title: 'Dede Efendi · Yine Bir Gülnihal',
@@ -1536,6 +1597,34 @@ K:G
 !<(!(e3g g4) (f2d2 e4) | (e2g2 f2d2 e8)!<)! | !<(!(e3g g4) (f2d2 e4) | (e2g2 f2d2 e8)!<)! |
 !pp!(B3d d4 B2A2 G4) | (A3B d3B A8) | !<(!(B3d d4 g3a b4)!<)! | !f!(a3g a2e2 g8) |
 !pp!(a3g a2e2 g8) | (a6g2 a4e4 | g16) |]
+`
+  });
+
+  add({
+    id: 'gluck-kutsal-ruhlar',
+    group: 'Klasik · kolay',
+    title: 'Gluck · Kutsal Ruhların Dansı (Orfeo)',
+    tip: 'Çok sakin ve bağlı çal, dörtlükler tül gibi kaysın; nefesi cümle sonlarında al. Pes Fa♯\'te başparmak ve 1\'den 6\'ya kadar kapalı, 7\'de yalnız büyük delik kapanır; bu notaya çok hafif üfle.',
+    abc: String.raw`X:1
+T:Gluck · Kutsal Ruhların Dansı (Orfeo)
+C:Christoph Willibald Gluck (1714–1787) · Orfeo ed Euridice, 2. perde, Bale
+M:3/4
+L:1/8
+Q:1/4=66
+K:G
+% Kaynak: "Orpheus", orkestra partisyonu, yayıma hazırlayan Alfred Dörffel (1821–1905), C. F. Peters, Leipzig, s. 77, No. 29 Ballet
+% (https://archive.org/details/orpheusoperindre00gluc), telif süresi dolmuş baskı.
+% Menuetin tamamı (28 ölçü), kaynaktaki tekrarlarla; ezgi birinci kemandadır. Re minör flüt solosu (No. 30) alınmadı.
+% Asıl ton fa majör; bir tam ses tiz, sol majöre aktarıldı.
+% 4, 12 ve 24. ölçülerde küçük basılmış uzun çarpma notaları, dönemin çalışına uygun olarak gerçek değerleriyle yazıldı.
+% Notalar baskıdan okundu ve telifsiz bir dizgiyle nota nota karşılaştırıldı.
+|: !p!d2 (Bcdg) | (g2 f2 e2) | d2 (edcd) | (c2 B2) A2 |
+.g z .B z .e z | !sfz!(d2 F2 G2) | (Ac) B2 (AG) | G6 :|
+|: b2 (gabc') | (b2 a2 g2) | f2 (gfed) | (d2 ^cB A2) |
+(defgfg) | (f2 e2 d2) | (^cegaga) | (g2 f2 e2) |
+!<(!(a4 b2 | ^c'4 d'2)!<)! | !f!ab d2 Te2 | !>(!d6-!>)! | !p!d2 (B=cdg) |
+(g2 f2 e2) | d2 (edcd) | (c2 B2) A2 | .g z .B z .e z |
+!sfz!(d2 F2 G2) | (Ac) B2 (AG) | G4 z2 :|
 `
   });
 
@@ -1656,6 +1745,30 @@ d2d2(ef/g/) | c2c2zf | (AGA2)(GF) | F6 |
 (ede2)(dc) | c6 | !p!A2A2zd | B2B2z2 |
 G2c2zB | (BA)A2z2 | d2d2(ef/g/) | c2c2zf |
 (AGA2)(GF) | F6 |]
+`
+  });
+
+  add({
+    id: 'handel-sarabande',
+    group: 'Klasik · kolay',
+    title: 'Händel · Sarabande (HWV 437)',
+    tip: 'Ağır ve görkemli çal; her ölçüde ikinci uzun notaya biraz daha ağırlık ver, Sarabande\'ın yürüyüşü budur. Mi♭\'de 2 açık, 3 ve 4 kapalı; Fa♯\'te başparmak açık, 1 ve 2 kapalıdır.',
+    abc: String.raw`X:1
+T:Händel · Sarabande (HWV 437)
+C:Georg Friedrich Händel (1685–1759) · Klavsen Süiti re minör, HWV 437, Sarabande
+M:3/2
+L:1/4
+Q:1/2=54
+K:Gm
+% Kaynak: "Suites de Pièces pour le Clavecin, Second Volume", ilk dönem baskısı, John Walsh, London, No. 490, s. 27
+% (https://archive.org/details/h321-images), telif süresi dolmuş baskı.
+% Sarabande'ın teması, 16 ölçü, kaynaktaki tekrarla; iki çeşitleme alınmadı. Akorların üst sesi yazıldı.
+% Asıl ton re minör; tam dörtlü tiz, sol minöre aktarıldı.
+% Notalar baskıdan okundu ve CC0 lisanslı iki dizgiyle nota nota karşılaştırıldı.
+|: B2 B2 z c | A2 A2 z2 | d2 d2 z e | c2 c2 z d |
+e2 e2 z f | d2 d2 z d | g2 g2 z a | ^f2 ^f2 z2 |
+B2 B2 z c | A2 A2 z2 | d2 d2 z e | c2 c2 z d |
+e2 e2 z f | d3 d g ^f | g a b2 a g | g2 g2 z2 :|
 `
   });
 
@@ -2511,6 +2624,39 @@ gabg | a)(b/a/ gf) | e7/2d/ | d4 |]
   });
 
   add({
+    id: 'caykovski-italyan-sarkisi',
+    group: 'Klasik · orta',
+    title: 'Çaykovski · İtalyan Şarkısı (Op. 39 No. 15)',
+    tip: 'Laterna gibi düzgün ve hafif çal, ölçünün ortasındaki vurgulu notaya yaslan. On altılıklarda başparmak deliği hep yarım açık kalır: Do–Si–Re–Do–Si–La dizisinde yalnız 3, 4 ve 5. parmaklar çalışır.',
+    abc: String.raw`X:1
+T:Çaykovski · İtalyan Şarkısı (Op. 39 No. 15)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Çocuk Albümü, Op. 39, no. 15, "Chanson italienne"
+M:3/8
+L:1/16
+Q:3/8=60
+K:C
+% Kaynak: MuseScore, "Children's Album - P. I. Tchaikovsky Op. 39", piyano, lisans: CC0
+% (MuseScore 5329984; dosya PDMX arşivinden: https://zenodo.org/records/15571083). Parçanın tamamı, piyanonun sağ elindeki ezgi.
+% Özgün ton re majör; pes notalar alto flüte sığsın diye do majöre, tam on yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% "Biraz daha kuvvetli" (un poco più f) yerine mf yazıldı. Notalar iki ayrı dizgiyle (MuseScore 5428859, keman için la majör;
+% 5400397, piyano; ikisi de CC0) nota nota, eski bir baskıyla (New York, G. Schirmer, 1904, A. Ruthardt; archive.org,
+% albumforyoungtwe00tcha) ölçü ölçü karşılaştırıldı: fark yok.
+!p!z2e2f2 | g2!>!a3e | (g2e2)f2 | d6 |
+z2f2g2 | a2!>!c'3b | (a2b2)g2- | g6 |
+z2e2f2 | g2!>!a3e | (g2e2)f2 | d6 |
+z2f2g2 | a2!>!b3g | c'6- | c'6 |
+z4!mf!e2 | (a4g2) | (g2f2d2 | B6) |
+z4d2 | (b4a2) | (a2g2e2 | c6-) |
+c2z2g2 | !mf!(c'b).d'.c'.b.a | (ag).^f.g.a.g | b6- |
+!>(!(b2a2g2) | (f2{gf}e2d2) | (a2g2!>)!e2) | c6 |
+z4!p!e2 | (a4g2) | (g2f2d2 | B6) |
+z4d2 | (b4a2) | (a2g2e2 | c6-) |
+c2z2g2 | !mf!(c'b).d'.c'.b.a | (^ga).b.a.f.e | d6 |
+z2!>(!(^c2d2 | f2)(A2!>)!B2) | !p!d6- | d6 | !fermata!c6 |]
+`
+  });
+
+  add({
     id: 'caykovski-kucuk-kugular',
     group: 'Klasik · orta',
     title: 'Çaykovski · Küçük Kuğuların Dansı',
@@ -2730,6 +2876,44 @@ a3a (baga) | .b2.c'2 .d'2(bg) | e3e (fede) | (fa)(ge) .f2(f/g/a/b/ |
   });
 
   add({
+    id: 'mozart-voi-che-sapete',
+    group: 'Klasik · orta',
+    title: 'Mozart · Voi che sapete (Figaro\'nun Düğünü)',
+    tip: 'Âşık bir delikanlının utangaç sorusu gibi yumuşak ve konuşur gibi çal; sus işaretlerinde nefes al. Fa\'dan Do\'ya inerken 2. parmak yerinde kalır, 1 ve 3 birlikte kapanır.',
+    abc: String.raw`X:1
+T:Mozart · Voi che sapete (Figaro'nun Düğünü)
+C:Wolfgang Amadeus Mozart (1756–1791) · Figaro'nun Düğünü, K. 492, 2. perde, Cherubino'nun ariettası
+M:2/4
+L:1/16
+Q:1/4=63
+K:F
+% Kaynak: MuseScore, "Mozart - Voi che sapete", mezzosoprano ve piyano (ses partisi), lisans: Public Domain
+% (MuseScore 5599836; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Şarkının ses partisi baştan sona: kaynakta 9-77. ölçüler (baştaki sekiz ölçülük çalgı girişi ve sondaki iki ölçü yok).
+% Özgün ton si♭ majör; pes notalar alto flüte sığsın diye fa majöre, tam beşli tize aktarıldı. Oktav değişikliği yok.
+% p işareti eklendi. Notalar iki ayrı dizgiyle (MuseScore 5927669, ses ve piyano, CC0; 5967854, flüt ve piyano, CC0, sol
+% majör) nota nota karşılaştırıldı. 31. ölçünün üçüncü notası (re) bu iki dizgideki gibidir; ana kaynakta mi yazılı.
+!p!f4c2c2 | g4c2z2 | a4(f>g)(a>b) | g4z4 |
+a4b2=b2 | (c'3a)f2z2 | g4_a2=a2 | b4z4 |
+(c'2a2)c'2a2 | (g2b2)(g2b2) | f4(e>f)(g>a) | f4z4 |
+g4g2g2 | (a=bc'a)g4 | (d3e)f2g2 | {f}e4z4 |
+a4=b2b2 | (c'3a)e2z2 | (e3a)g2^f2 | g4z4 |
+g4g2c'2 | (=b2g2)f2z2 | e4c2f2 | {e}d4z4 |
+g4(ga)(=bc') | (c'=bag)f2z2 | _e4d2c2 | g4z4 |
+g4g2g2 | b4_a4 | (_a2f2)d2_A2 | G4z4 |
+(b2g2)b2g2 | (f2_a2)(f2_a2) | _e4{g}f3_e | _e4z4 |
+g4g2g2 | (gaba)g4 | b4a2g2 | d8 |
+b4a2^g2 | a4f4 | e4a2a2 | d4zfff |
+(gf)f2zfff | d2z2zggg | (ag)g2zggg | e4zaaa |
+(ba)a2a2aa | f2f2b2b2 | (b3c')a4 | _a4g2f2 | c8 |
+!p!f4c2c2 | g4c2z2 | a4(f>g)(a>b) | g4z4 |
+a4b2=b2 | (c'3a)f2z2 | g4_a2=a2 | b4z4 |
+(c'2a2)c'2a2 | (g2b2)(g2b2) | f4c3c | A4z4 |
+(c'2a2)c'2a2 | (g2b2)(g2b2) | f4(e>f)(g>a) | f4z4 |]
+`
+  });
+
+  add({
     id: 'offenbach-cancan',
     group: 'Klasik · orta',
     title: 'Offenbach · Can-can (Orfe Cehennemde)',
@@ -2782,6 +2966,40 @@ K:C
 g2 cdef | g2 c2 c2 | a2 !mordent!fgab | c'2 c2 c2 | !mordent!f2 gfed | e2 fedc | d2 edcB | c6 :|
 |: e'2 c'd'e'c' | d'2 gabg | c'2 abc'g | ^f2 e^f d2 | de^fgab | c'2 b2 a2 | b2 d2 ^f2 | g6 |
 g2 cB c2 | a2 cB c2 | g2 f2 e2 | dcBc d2 | GABcde | f2 !pralltriller!e2 d2 | eg c2 B2 | c6 :|
+`
+  });
+
+  add({
+    id: 'rossini-william-tell',
+    group: 'Klasik · orta',
+    title: 'Rossini · Guillaume Tell: Uvertür finali',
+    tip: 'Dörtnal ritmindeki on altılıkları tu-ku diye çift dille çal, yoksa dil çabuk yorulur. Tiz La ile tiz Re arasında gidip gelirken başparmak deliği hep yarım açık kalır; yalnız 3, 4 ve 5 birlikte kalkıp iner.',
+    abc: String.raw`X:1
+T:Rossini · Guillaume Tell: Uvertür finali
+C:Gioachino Rossini (1792–1868) · Guillaume Tell, Uvertür, 1829
+M:2/4
+L:1/8
+Q:1/4=132
+K:F
+% Kaynak: "Guillaume-Tell", ses ve piyano partisyonu, piyanoya uyarlayan Louis Niedermeyer (1802–1861), Léon Grus, Paris, yaklaşık 1870
+% (https://archive.org/details/guillaumetellop00ross), uvertür, s. 5-7; telif süresi dolmuş baskı.
+% Uvertürün son bölümünün (Allegro vivace) ilk 74 ölçüsü: boru çağrısı, dörtnal ezgisi, orta bölüm ve ezginin dönüşü.
+% Asıl ton mi majör; yarım ses tiz, fa majöre aktarıldı. Kaynaktaki tempo dörtlük = 152.
+% Kaynak dörtnal ezgisini her seferinde önce pes, sonra tiz oktavda verir; pes oktav flütün altında kaldığı için ikisi de tizde yazıldı.
+% Kaynakta açık açık yazılan tekrarlar burada tekrar işaretiyle gösterildi. Son ölçüdeki sonraki bölüme geçiş gamı yerine sus kondu.
+% Notalar baskıdan okundu ve üç CC0 dizgiyle (orkestra, oda topluluğu, üç flüt) nota nota karşılaştırıldı (oktav dışında).
+!f!c2 z c/c/ | c2 z c/c/ | cAFA | cAcf |
+cAFA | cAcf | c2 z c/c/ | c2 z c/c/ |
+c2 z c/c/ | c2 z c/c/ | cc/c/ cc | cc/c/ cc |
+cc/c/ cc | cc/c/ cc | c4- | c4- | c z z2 | z2 z !p!c/c/ |
+|: cc/c/ cc/c/ | .f.g.a c/c/ | cc/c/ fa/a/ | .g.e.c c/c/ |
+cc/c/ cc/c/ | fga !f!.f/.a/ | c'2- c'/.b/.a/.g/ |1 faf !p!c/c/ :|2 faf !ff!a/a/ ||
+|: aa/a/ aa/a/ | ad'ad' | ad'ag | fed a/a/ |
+aa/a/ aa/a/ | ad'ad' | ad'c'=b |1 c'=bc' a/a/ :|2 c'c/c/ c !p!G/G/ ||
+GG/G/ GA | B G2 B | A F2 A | GGG g/g/ |
+gg/g/ ga | b g2 b | a f2 a | gc/c/ c !p!c/c/ |
+|: cc/c/ cc/c/ | .f.g.a c/c/ | cc/c/ fa/a/ | .g.e.c c/c/ |
+cc/c/ cc/c/ | fga !f!.f/.a/ | c'2- c'/.b/.a/.g/ |1 faf !p!c/c/ :|2 faf z |]
 `
   });
 
@@ -3371,6 +3589,35 @@ ABcd efga) | !>!(agfe) (edcB | ceAc BdGB | !tenuto!A4) !p!(c'd'c'b | abag fagf |
 ^efge c^dec) | (f^efg agab | c'^bc'b c'bc'^a) | (d'c'd'c' d'c'd'c' | d'c'ba gabg | abc'f ^efge | !tenuto!f4) :|
 |: !f!.a2.b2 | !>!c'4 .a2.b2 | !>!.c'2.b2 .a2.g2 | .f2.g2 .a2.b2 | (.g2.e2) .a2.b2 |
 !>!c'4 .a2.b2 | !>!.c'2.b2 .a2.g2 | .f2.b2 .g2.e2 | !tenuto!a4 :|
+`
+  });
+
+  add({
+    id: 'mozart-sonat-k545',
+    group: 'Klasik · zor',
+    title: 'Mozart · Piyano Sonatı, Allegro (K. 545)',
+    tip: 'Gamları önce yavaş ve eşit çal, hızı sonra artır. Si çatal parmaktır (4 açık, 5 ve 6 kapalı); Sol\'den tiz La\'ya geçerken başparmak deliği yarıya kapanır, 1, 3, 4 ve 5 de birlikte kapanır.',
+    abc: String.raw`X:1
+T:Mozart · Piyano Sonatı, Allegro (K. 545)
+C:Wolfgang Amadeus Mozart (1756–1791) · Do majör Piyano Sonatı, K. 545, 1. bölüm, Allegro ("Sonata facile")
+M:4/4
+L:1/16
+Q:1/4=120
+K:C
+% Kaynak: MuseScore, "Mozart - Piano Sonata No. 16 - Allegro", lisans: CC0 (MuseScore 539; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083). Bölümün sergisi, sağ elin ezgisi, kaynaktaki tekrarıyla: ana tema ve gamlar
+% (1-12. ölçüler), ikinci tema ve kapanış (14-28); yalnız eşlik olan 13. ölçü atlandı. Özgün do majör tonunda.
+% Alto flütte olmayan pes notalar bir oktav tizden (kaynaktaki numaralarla): 8. ölçünün ilk ve son notası, 9. ölçünün ilk
+% vuruşu, 27. ölçünün ikinci vuruşundan 28. ölçünün ilk notasına kadar. Nüans işaretleri eklendi.
+% Notalar üç ayrı dizgiyle (MuseScore 110272 ve 6112246, CC0; Mutopia Project, dizen Alejandro Sierra, CC BY-SA 3.0,
+% https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) nota nota karşılaştırıldı.
+|: !mf!c8e4g4 | (B6cd)c4z4 | a8g4c'4 | g4(!trill!f2ef)e4z4 |
+A2Bc defg agfe dcBA | G2AB cdef gfed cBAG | F2GA Bcde fedc BAGF | e2FG ABcd edcB AGFe |
+d2ef GAB^c dABc defg | abc'b agfe fgag fedc | B2g2e2c2 d2g2e2c2 | d4g4G4z4 |
+!p!(d'2b2)(g6ab)a2.g2 | (!trill!g3^f)f4z8 | (d'2b2)(g6ab)a2.g2 | (!trill!g3^f)f4z8 |
+!mf!d'4zd'bg e4zege | c'4zc'a^f d4zdfd | b4zbge c4zcec | a4za^fd B4zgdB |
+A8{B}c4{^d}e4 | {^g}a6(b/a/^g/a/)(c'2a2)(c'2a2) | (b2g2)d'8c'bag | !trill!a16 |
+!f!{ga}g4gdgb d'bgb c'a^fa | g4gdgb d'bgb c'a^fa | g4b4g4z4 :|
 `
   });
 
