@@ -33,6 +33,8 @@
   <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/></g></symbol>
   <symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></g></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12M12.5 4.5L16 8l-3.5 3.5"/><path d="M20 16H8M11.5 12.5L8 16l3.5 3.5"/></g></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5V12a7.5 7.5 0 0 1 15 0v3.5"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.8"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.8"/></g></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 4h4M6.5 7l1 13h9l1-13"/></g></symbol>
 </svg>
 
@@ -45,6 +47,7 @@
     </div>
     <nav class="top-actions" aria-label="Araçlar">
       <button class="btn" id="btnAdd" type="button" title="Yeni nota ekle: ABC, MusicXML, MIDI ya da Do-Re-Mi"><svg><use href="#i-plus"/></svg><span>Nota ekle</span></button>
+      <button class="btn" id="btnVideo" type="button" title="YouTube videosuyla, kulaktan çalış"><svg><use href="#i-headphones"/></svg><span>Dinleyerek çalış</span></button>
       <button class="btn" id="btnChart" type="button" title="Bütün notaların parmak pozisyonları"><svg><use href="#i-grid"/></svg><span>Parmak tablosu</span></button>
       <button class="btn btn-accent" id="btnInstall" type="button" hidden title="Uygulama olarak yükle"><svg><use href="#i-install"/></svg><span>Yükle</span></button>
       <button class="icon-btn" id="btnHelp" type="button" title="Yardım (?)" aria-label="Yardım"><svg><use href="#i-help"/></svg></button>
@@ -221,6 +224,80 @@
   </div>
 </dialog>
 
+<dialog id="dlgVideo" class="dlg dlg-video" aria-labelledby="vidTitle">
+  <form method="dialog" class="dlg-head">
+    <button class="icon-btn" id="vidBack" type="button" hidden title="Videolarım" aria-label="Videolarıma dön"><svg><use href="#i-prev"/></svg></button>
+    <h2 id="vidTitle">Dinleyerek çalış</h2>
+    <button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button>
+  </form>
+  <div class="dlg-body">
+    <div class="vid-home" id="vidHome">
+      <p>Notası burada olmayan bir eseri kulaktan çalışmak için: YouTube bağlantısını yapıştır, videoyu yavaşlat, zorlandığın yeri tekrar ettir. Sonra aynısını flütünle dene; mikrofon hangi notayı çaldığını ve parmağını gösterir.</p>
+      <form class="vid-form" id="vidForm">
+        <input id="vidLink" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube bağlantısı">
+        <button class="btn btn-accent" type="submit">Aç</button>
+      </form>
+      <div class="error" id="vidError" role="alert"></div>
+      <ul class="mine-list" id="vidList" aria-label="Videolarım"></ul>
+      <p class="muted small">Video YouTube'un kendi oynatıcısında açılır, internet gerekir; uygulama videoyu indirmez. Açtığın videolar, seçtiğin bölüm ve hızla birlikte bu listede kalır.</p>
+    </div>
+    <div class="vid-main" id="vidMain" hidden>
+      <section class="vid-stage" aria-label="Video">
+        <div class="vid-frame" id="vidFrame"></div>
+        <div class="error" id="vidMessage" role="alert"></div>
+        <div class="vid-bar" id="vidBar" role="slider" tabindex="0" aria-label="Videodaki yer" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <span class="vid-range" id="vidRange" hidden><i data-edge="a" title="Bölümün başı: sürükle"></i><i data-edge="b" title="Bölümün sonu: sürükle"></i></span>
+          <span class="vid-head" id="vidHead"></span>
+        </div>
+        <div class="vid-times"><span id="vidNow">0:00</span><span class="vid-status" id="vidStatus"></span><span id="vidLength">0:00</span></div>
+        <div class="vid-turnbar" aria-hidden="true"><span id="vidTurnBar"></span></div>
+        <div class="vid-controls">
+          <div class="tp-group">
+            <button class="icon-btn" id="vidRewind" type="button" title="2 saniye geri (←)" aria-label="2 saniye geri"><svg><use href="#i-prev"/></svg></button>
+            <button class="play" id="vidPlay" type="button" title="Çal / durdur (Boşluk)" aria-label="Çal"><svg><use href="#i-play"/></svg></button>
+            <button class="icon-btn" id="vidForward" type="button" title="2 saniye ileri (→)" aria-label="2 saniye ileri"><svg><use href="#i-next"/></svg></button>
+          </div>
+          <button class="btn btn-accent" id="vidLast" type="button" title="Az önce duyduğun 5 saniyeyi tekrar ettir (T)"><svg><use href="#i-loop"/></svg><span>Son 5 saniye</span></button>
+          <div class="tp-group vid-speed">
+            <label for="vidSpeed" class="vid-label">Hız</label>
+            <button class="icon-btn small" id="vidSlower" type="button" title="Yavaşlat (−)" aria-label="Yavaşlat">−</button>
+            <input type="range" id="vidSpeed" min="25" max="100" step="5" value="100" aria-describedby="vidSpeedOut">
+            <button class="icon-btn small" id="vidFaster" type="button" title="Hızlandır (+)" aria-label="Hızlandır">+</button>
+            <output id="vidSpeedOut" class="vid-out"></output>
+          </div>
+          <div class="tp-group">
+            <button class="toggle" id="vidLoop" type="button" aria-pressed="false" title="Bölümü tekrar tekrar çal (L)"><svg><use href="#i-loop"/></svg><span>Döngü</span></button>
+            <button class="toggle" id="vidTurn" type="button" aria-pressed="false" title="Her turdan sonra video, bölüm kadar susar: o arada sen çalarsın"><svg><use href="#i-turn"/></svg><span>Sıra bende</span></button>
+          </div>
+          <div class="tp-group vid-edge">
+            <button class="btn" id="vidStart" type="button" title="Bölüm, videonun şu anki yerinden başlasın (B)">Buradan başla</button>
+            <span class="stepper"><button type="button" data-nudge="a -1" data-needs-section aria-label="Bölümün başını biraz geri al">−</button><output id="vidA">—</output><button type="button" data-nudge="a 1" data-needs-section aria-label="Bölümün başını biraz ileri al">+</button></span>
+          </div>
+          <div class="tp-group vid-edge">
+            <button class="btn" id="vidEnd" type="button" title="Bölüm, videonun şu anki yerinde bitsin (S)">Burada bitir</button>
+            <span class="stepper"><button type="button" data-nudge="b -1" data-needs-section aria-label="Bölümün sonunu biraz geri al">−</button><output id="vidB">—</output><button type="button" data-nudge="b 1" data-needs-section aria-label="Bölümün sonunu biraz ileri al">+</button></span>
+          </div>
+          <span class="stepper vid-parts"><button type="button" id="vidPrevPart" data-needs-section title="Aynı uzunlukta bir önceki bölüm" aria-label="Önceki bölüm">‹</button><span>Bölüm</span><button type="button" id="vidNextPart" data-needs-section title="Aynı uzunlukta bir sonraki bölüm" aria-label="Sonraki bölüm">›</button></span>
+        </div>
+      </section>
+      <section class="vid-side" aria-label="Çaldığın nota">
+        <div class="flute" id="vidFlute"></div>
+        <div class="vid-heard">
+          <div class="now-label" id="vidHeardLabel">Çaldığın nota</div>
+          <div class="now-name" id="vidHeard">—</div>
+          <div class="now-sub" id="vidHeardSub">Mikrofonu açınca çaldığın nota burada görünür.</div>
+          <div class="tuner" aria-hidden="true"><span class="tuner-mid"></span><span class="tuner-needle" id="vidNeedle"></span></div>
+          <button class="toggle" id="vidMic" type="button" aria-pressed="false" title="Flütünü dinler; video çalarken beklemede kalır"><svg><use href="#i-mic"/></svg><span>Mikrofonu aç</span></button>
+          <div class="vid-log">
+            <div class="vid-log-head"><span class="now-label">Son çaldıkların</span><button class="icon-btn small" id="vidClear" type="button" hidden title="Temizle" aria-label="Çaldıklarımı temizle"><svg><use href="#i-trash"/></svg></button></div>
+            <div class="vid-notes" id="vidNotes"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="dlgChart" class="dlg dlg-wide" aria-labelledby="chartTitle">
   <form method="dialog" class="dlg-head"><h2 id="chartTitle">Alto blok flüt parmak tablosu</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
   <div class="dlg-body">
@@ -252,6 +329,16 @@
         <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Çubuk ne kadar uzunsa nota o kadar uzun, ne kadar yukarıdaysa o kadar incedir.</li>
         <li>Alttaki sekiz şerit deliklerindir (0 başparmak). Çubuk sürdükçe o delik <b>kapalı</b> kalır; sıradaki parmak değişimini böyle önceden görürsün.</li>
         <li>Akışı fareyle ya da parmağınla sağa sola sürükleyerek gez; bir notaya dokununca oraya gider. <b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar çizgide bekler.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Dinleyerek çalış (YouTube)</h3>
+      <ul>
+        <li>Üstteki <b>Dinleyerek çalış</b>'a (telefonda şarkı listesinin sonundaki “YouTube bağlantısı ekle…”ye) bas, videonun bağlantısını yapıştır. Video, seçtiğin hız ve bölümle birlikte şarkı listesinde kalır.</li>
+        <li>Hoşuna giden ya da zorlandığın yer geçer geçmez <b>Son 5 saniye</b>'ye bas: orası tekrar eder. Başını ve sonunu <b>−</b> <b>+</b> ile ya da çubuktaki uçları sürükleyerek ayarla, <b>Bölüm ›</b> ile aynı uzunluktaki sonraki yere geç.</li>
+        <li><b>Sıra bende</b> açıkken video her turdan sonra bölüm kadar susar; o arada sen çalarsın.</li>
+        <li><b>Mikrofonu aç</b>: video susunca çaldığın notanın adı ve parmağı görünür, sırayla yazılır. Yazılan bir notaya dokununca sesini duyarsın.</li>
+        <li>Tuşlar: <kbd>Boşluk</kbd> çal / durdur, <kbd>T</kbd> son 5 saniye, <kbd>B</kbd> buradan başla, <kbd>S</kbd> burada bitir, <kbd>L</kbd> döngü, <kbd>←</kbd> <kbd>→</kbd> 2 saniye, <kbd>+</kbd> <kbd>−</kbd> hız.</li>
       </ul>
     </section>
     <section>
@@ -309,6 +396,7 @@
 <script src="js/flow.js"></script>
 <script src="js/importers.js"></script>
 <script src="js/pitch.js"></script>
+<script src="js/video.js"></script>
 <script src="songs/library.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -413,6 +413,59 @@ dialog::backdrop { background: var(--backdrop); }
 .help p { margin: 0; }
 .keys { border-collapse: collapse; }
 .keys td { padding: 4px 14px 4px 0; vertical-align: top; }
+/* ---------------------------------------------------------------- practising with a video */
+dialog.dlg-video { width: min(1180px, calc(100vw - 20px)); }
+.dlg-video .dlg-head h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vid-home { display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+.vid-home p { margin: 0; }
+.vid-form { display: flex; gap: 8px; }
+.vid-form input { flex: 1; min-width: 0; padding: 10px 12px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--raised); }
+.vid-item { flex: 1; min-width: 0; display: grid; gap: 1px; padding: 2px 0; text-align: left; border: 0; background: none; cursor: pointer; }
+.vid-item b, .vid-item small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vid-item small { color: var(--muted); }
+.vid-item:hover b { color: var(--accent); }
+.vid-main { display: grid; grid-template-columns: 284px minmax(0, 1fr); gap: 18px; }
+.vid-stage { grid-column: 2; grid-row: 1; display: grid; gap: 8px; align-content: start; min-width: 0; }
+/* YouTube asks for at least 200 x 200 px and for nothing to lie over the player. */
+.vid-frame { justify-self: center; width: min(100%, max(356px, calc((100dvh - 362px) * 16 / 9))); min-height: 200px; aspect-ratio: 16 / 9; background: #000; }
+.vid-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vid-bar { position: relative; height: 36px; margin: 0 16px; cursor: pointer; touch-action: none; }
+.vid-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line-strong); }
+.vid-range { position: absolute; top: 6px; bottom: 6px; background: var(--accent-soft); border: solid var(--accent); border-width: 2px 0; }
+.vid-range.off { filter: grayscale(1); opacity: 0.7; }
+.vid-range i { position: absolute; top: -4px; bottom: -4px; width: 13px; background: var(--accent); cursor: ew-resize; touch-action: none; }
+.vid-range i::before { content: ""; position: absolute; inset: -6px -5px; }
+.vid-range i[data-edge="a"] { right: 100%; border-radius: 7px 0 0 7px; }
+.vid-range i[data-edge="b"] { left: 100%; border-radius: 0 7px 7px 0; }
+.vid-range.open i { pointer-events: none; }
+.vid-range.open i[data-edge="b"] { display: none; }
+.vid-head { position: absolute; top: 3px; bottom: 3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); pointer-events: none; }
+.vid-times { display: flex; align-items: baseline; gap: 12px; font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.vid-status { flex: 1; text-align: center; color: var(--muted); font-weight: 600; }
+.is-turn .vid-status { color: var(--ok); font-weight: 800; font-size: 17px; }
+.vid-turnbar { height: 4px; border-radius: 2px; overflow: hidden; }
+.is-turn .vid-turnbar { background: var(--surface-2); }
+.vid-turnbar span { display: block; width: 0; height: 100%; margin: 0 auto; background: var(--ok); }
+.vid-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; }
+.vid-label { font-weight: 700; color: var(--muted); font-size: 13px; }
+.vid-speed input { width: 116px; accent-color: var(--accent); }
+.vid-out { min-width: 46px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vid-edge .stepper output { min-width: 62px; }
+.vid-parts span { padding: 6px 10px; font-weight: 650; border-left: 1px solid var(--line-strong); border-right: 1px solid var(--line-strong); }
+.vid-parts button { padding: 6px 14px; font-size: 17px; line-height: 1.25; }
+.vid-main button:disabled { opacity: 0.45; cursor: default; }
+.vid-side { grid-column: 1; grid-row: 1; position: relative; min-height: 380px; }
+.vid-side .flute { position: absolute; left: 0; top: 0; bottom: 0; width: 116px; }
+.vid-heard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; margin-left: 124px; }
+.vid-heard .now-name { font-size: 48px; }
+.vid-heard .toggle { justify-self: start; margin-top: 6px; }
+.vid-log { display: grid; gap: 6px; margin-top: 8px; }
+.vid-log-head { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+.vid-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-height: 190px; overflow: auto; }
+.vid-notes button { padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.vid-notes button:hover { border-color: var(--accent); }
+.vid-notes i { width: 2px; height: 20px; margin: 0 4px; background: var(--line-strong); }
+
 kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--raised); border-bottom-width: 2px; }
 
 .toast {
@@ -426,6 +479,11 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
 
 /* ---------------------------------------------------------------- tablets and small laptops: one transport row */
 @media (min-width: 761px) and (max-width: 1100px) {
+  .top-actions .btn:not(.btn-accent) span { display: none; }
+  .vid-main { grid-template-columns: 236px minmax(0, 1fr); gap: 12px; }
+  .vid-side .flute { width: 92px; }
+  .vid-heard { margin-left: 98px; }
+  .vid-heard .now-name { font-size: 38px; }
   .transport { gap: 10px 12px; }
   .tp-label { display: none; }
   #speed { width: 110px; }
@@ -479,6 +537,43 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .tp-bpm { display: none; }
   .popover { right: 8px; left: 8px; width: auto; bottom: 120px; }
   .toast { bottom: 124px; }
+
+  /* The video is in the song list too, where the titles need the room more than a third icon does. */
+  #btnVideo { display: none; }
+  dialog.dlg-video { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .dlg-video .dlg-head { padding: 8px 8px 4px 14px; }
+  .dlg-video .dlg-head h2 { font-size: 16px; }
+  .dlg-video .dlg-body { padding: 4px 10px max(12px, env(safe-area-inset-bottom)); flex: 1; }
+  .vid-main { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .vid-stage, .vid-side { grid-column: 1; grid-row: auto; }
+  .vid-frame { width: 100%; aspect-ratio: auto; height: max(200px, calc((100vw - 20px) * 9 / 16)); }
+  .vid-controls { gap: 8px 12px; }
+  .vid-controls .play { width: 46px; height: 46px; }
+  .vid-controls .toggle span, .vid-heard .toggle span { display: inline; }
+  .vid-speed { flex: 0 1 100%; justify-content: center; }
+  .vid-speed input { flex: 0 1 170px; width: auto; min-width: 60px; }
+  .vid-parts { order: 1; }
+  .vid-edge { order: 2; }
+  .vid-edge .btn { min-width: 118px; justify-content: center; }
+  .vid-status { font-size: 12.5px; line-height: 1.3; }
+  /* The note that was heard stays in sight while the controls above it scroll. */
+  .vid-side {
+    position: sticky; bottom: 0; z-index: 1; min-height: 0; display: grid; gap: 2px;
+    margin: 0 -10px; padding: 6px 10px 8px; background: var(--surface); border-top: 1px solid var(--line-strong);
+  }
+  .vid-side .flute { position: static; width: auto; height: auto; }
+  .vid-side .flute svg { max-height: 78px; }
+  .vid-heard { margin: 0; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+  .vid-heard > .now-label { display: none; }
+  .vid-heard .now-name { font-size: 30px; min-width: 60px; }
+  .vid-heard .now-sub { font-size: 12.5px; line-height: 1.25; }
+  .vid-heard .toggle { margin: 0; }
+  .vid-heard .tuner, .vid-log { grid-column: 1 / -1; order: 1; }
+  .vid-heard .tuner { margin: 5px 0; }
+  .vid-log { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; }
+  .vid-log-head { order: 2; min-height: 0; }
+  .vid-log-head .now-label { display: none; }
+  .vid-notes { flex-wrap: nowrap; min-height: 32px; scrollbar-width: none; }
 }
 
 @media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
@@ -515,6 +610,31 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   #speed { width: 90px; }
   .popover { bottom: 56px; max-height: calc(100dvh - 66px); }
   .toast { bottom: 60px; }
+  dialog.dlg-video { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .dlg-video .dlg-head { padding: 2px 10px 0 14px; }
+  .dlg-video .dlg-body { flex: 1; padding: 2px 14px 8px; }
+  .dlg-video .toggle span { display: inline; }
+  /* The video on the left, everything that steers it on the right, the heard note below. */
+  .vid-stage { display: contents; }
+  .vid-main { grid-template-columns: 356px minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr); gap: 4px 14px; }
+  .vid-frame { grid-column: 1; grid-row: 2 / 6; width: 356px; align-self: start; }
+  #vidMessage { grid-column: 1 / -1; grid-row: 1; }
+  .vid-bar, .vid-times, .vid-turnbar, .vid-controls { grid-column: 2; }
+  .vid-controls { gap: 5px 10px; align-content: start; }
+  .vid-controls .play { width: 38px; height: 38px; }
+  .vid-label { display: none; }
+  .vid-speed input { width: 84px; }
+  .vid-side { grid-column: 1 / -1; grid-row: 6; min-height: 0; display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .vid-side .flute { position: static; width: auto; height: auto; }
+  .vid-side .flute svg { width: 100%; height: auto; }
+  .vid-heard { margin: 0; grid-template-columns: auto auto minmax(60px, 1fr) auto; align-items: center; gap: 4px 12px; }
+  .vid-heard > .now-label { display: none; }
+  .vid-heard .now-name { font-size: 28px; }
+  .vid-heard .toggle { margin: 0; }
+  .vid-log { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; }
+  .vid-log-head { order: 2; min-height: 0; }
+  .vid-log-head .now-label { display: none; }
+  .vid-notes { flex-wrap: nowrap; min-height: 30px; scrollbar-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -23,6 +23,7 @@
 
   const SETTINGS_KEY = 'blokflut.settings.v1';
   const SONGS_KEY = 'blokflut.songs.v1';
+  const VIDEOS_KEY = 'blokflut.videos.v1';
   const DEFAULTS = {
     theme: 'auto', speed: 0.7, metronome: false, countIn: true, accel: false,
     names: true, autoOctave: true, melody: 0.8, click: 0.6, view: 'score', sparks: true, lastSong: 'izmir-marsi', songs: {}
@@ -73,6 +74,7 @@
   };
   let flute = null;
   let flow = null;
+  let practice = null;
   const player = new BF.Player({ onEvent: showEvent, onCount: showCount, onState: onPlayerState, onLoop: onLoopWrap });
 
   function ensureAudio() {
@@ -181,6 +183,10 @@
 
   // ------------------------------------------------------------------ songs
 
+  // Videos are listed with the songs, because that is where a piece without notes is looked for.
+  const VIDEO_PREFIX = 'video:';
+  function videos() { return readJson(VIDEOS_KEY, []).filter((v) => v && v.id); }
+
   function fillSongSelect() {
     const sel = $('songSelect');
     sel.textContent = '';
@@ -195,7 +201,19 @@
       for (const s of list) og.appendChild(new Option(s.title, s.id));
       sel.appendChild(og);
     }
+    const og = document.createElement('optgroup');
+    og.label = 'Dinleyerek çalış';
+    for (const v of videos()) og.appendChild(new Option(v.title || 'YouTube videosu', VIDEO_PREFIX + v.id));
+    og.appendChild(new Option('YouTube bağlantısı ekle…', VIDEO_PREFIX));
+    sel.appendChild(og);
     if (state.song) sel.value = state.song.id;
+  }
+
+  function onSongPicked(value) {
+    if (!value.startsWith(VIDEO_PREFIX)) { openSong(value); return; }
+    $('songSelect').value = state.song.id; // the score underneath stays where it was
+    const id = value.slice(VIDEO_PREFIX.length);
+    practice.show(id ? { id } : 'home');
   }
 
   function openSong(id, options) {
@@ -1121,8 +1139,9 @@
   // ------------------------------------------------------------------ wiring
 
   function bind() {
-    $('songSelect').addEventListener('change', (e) => openSong(e.target.value));
+    $('songSelect').addEventListener('change', (e) => onSongPicked(e.target.value));
     $('btnAdd').addEventListener('click', () => openAdd());
+    $('btnVideo').addEventListener('click', () => practice.show());
     $('btnChart').addEventListener('click', openChart);
     $('btnHelp').addEventListener('click', () => openHelp());
     $('btnDownload').addEventListener('click', () => state.song && downloadAbc(state.song));
@@ -1364,6 +1383,17 @@
     applyTheme();
     flute = BF.recorder.create($('flute'), { orientation: matchMedia('(max-width: 760px)').matches ? 'horizontal' : 'vertical' });
     flow = new BF.flow.Flow($('flow'), player, { onPick: goTo, onScrub: scrubTo });
+    practice = new BF.video.Practice({
+      load: videos,
+      save: (list) => writeJson(VIDEOS_KEY, list),
+      changed: fillSongSelect,
+      audio: ensureAudio,
+      keepAwake,
+      opened: () => {
+        if (player.playing) player.pause();
+        stopListen();
+      }
+    });
     fillSongSelect();
     restoreControls();
     bind();
@@ -1378,6 +1408,6 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles, setView, get flow() { return flow; }
+    backupAbc, restoreAbc, importFiles, setView, get flow() { return flow; }, get practice() { return practice; }
   };
 })();

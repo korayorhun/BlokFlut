@@ -527,6 +527,149 @@
   });
 
   // ------------------------------------------------------------------ the app itself
+  // ------------------------------------------------------------------ practising with a video
+  /** A video on a simulated clock. Like YouTube's player it is silent for 0.3 s after a jump. */
+  function fakeVideo(length) {
+    const v = {
+      now: 0, at: 0, state: 'paused', speed: 1, silentUntil: 0, ready: true,
+      title: () => 'Deneme videosu',
+      time: () => v.at,
+      duration: () => length,
+      playing: () => v.state === 'playing' && v.now >= v.silentUntil,
+      started: () => v.state === 'playing',
+      rate: () => v.speed,
+      setRate(r) { v.speed = r; },
+      play() { v.state = 'playing'; },
+      pause() { v.state = 'paused'; },
+      seek(t) { v.at = t; v.silentUntil = v.now + 300; if (v.state === 'ended') v.state = 'paused'; },
+      open() {},
+      close() { v.state = 'closed'; },
+      /** Lets time pass in the steps of the dialog's timer. */
+      run(seconds, section) {
+        for (let left = Math.round(seconds * 20); left > 0; left--) {
+          v.now += 50;
+          if (v.playing()) v.at = Math.min(length, v.at + 0.05 * v.speed);
+          if (v.playing() && v.at >= length) { v.state = 'ended'; section.ended(); }
+          section.tick();
+        }
+      }
+    };
+    return v;
+  }
+
+  await test('video', () => {
+    const V = BF.video;
+    const id = 'JrsY8eOSf4A';
+    const links = [
+      ['https://www.youtube.com/watch?v=' + id, 0],
+      ['https://www.youtube.com/watch?list=PL123&v=' + id + '&t=1m15s', 75],
+      ['https://youtu.be/' + id + '?si=abc&t=42', 42],
+      ['m.youtube.com/watch?v=' + id, 0],
+      ['https://music.youtube.com/watch?v=' + id, 0],
+      ['https://www.youtube.com/shorts/' + id, 0],
+      ['https://www.youtube.com/live/' + id + '?t=1h2m3s', 3723],
+      ['https://www.youtube-nocookie.com/embed/' + id + '?start=9', 9],
+      ['Şunu dinle: https://youtu.be/' + id + ' çok güzel', 0]
+    ];
+    eq('video: every kind of YouTube link is understood', links.map(([link]) => V.parseLink(link)), links.map(([, start]) => ({ id, start })));
+    eq('video: other text is not', ['', 'merhaba', 'https://vimeo.com/12345', 'https://www.youtube.com/@kanal', 'https://youtu.be/kisa'].map(V.parseLink), [null, null, null, null, null]);
+    eq('video: times', [V.formatTime(0), V.formatTime(83.46), V.formatTime(83.46, true), V.formatTime(59.97, true), V.formatTime(725)], ['0:00', '1:23', '1:23,5', '1:00,0', '12:05']);
+    eq('video: names of heard notes', [66, 70, 75, 80, 82].map(V.heardName), ['Fa♯', 'Si♭', 'Mi♭', 'Sol♯', 'Si♭']);
+
+    const start = (length, at) => {
+      const v = fakeVideo(length);
+      v.at = at;
+      v.play();
+      return { v, s: new V.Section(v, () => v.now) };
+    };
+
+    let { v, s } = start(100, 30);
+    s.takeLast(5);
+    eq('video: the last five seconds become the section', [s.a, s.b, s.on, v.at], [25, 30, true, 25]);
+    v.run(5.2, s);
+    check('video: plays to the end of the section', v.at > 29.5 && s.rounds === 0, v.at + ' s, rounds ' + s.rounds);
+    v.run(0.5, s);
+    check('video: then starts over', s.rounds === 1 && v.at < 26, v.at + ' s, rounds ' + s.rounds);
+    v.run(10.6, s);
+    eq('video: round after round', s.rounds, 3);
+
+    s.turn = true;
+    v.speed = 0.5;
+    s.repeat();
+    v.run(10.5, s);
+    check('video: your turn after the round', !!s.waiting && v.state === 'paused', v.state + ' at ' + v.at);
+    near('video: the pause lasts as long as the slowed section', s.waiting.total, 10600, 1);
+    v.run(9, s);
+    check('video: still waiting', !!s.waiting, 'went on too early');
+    v.run(2, s);
+    check('video: then the next round begins', !s.waiting && v.state === 'playing' && v.at < 26.5, v.state + ' at ' + v.at);
+    v.run(10.5, s);
+    s.toggle();
+    v.run(15, s);
+    check('video: the play button ends the exercise', !s.waiting && v.state === 'paused', v.state);
+    s.toggle();
+    check('video: playing again starts at the section', v.at === 25 && v.state === 'playing', v.state + ' at ' + v.at);
+    v.run(10.5, s);
+    v.run(1, s);
+    v.play();
+    v.run(0.2, s);
+    check('video: starting the video by hand ends the waiting', !s.waiting && v.state === 'playing', 'still waiting');
+
+    ({ v, s } = start(100, 30));
+    s.takeLast(5);
+    v.run(2, s);
+    v.seek(70);
+    v.run(4, s);
+    check('video: a jump on the time bar may leave the section', v.at > 73 && s.rounds === 0, v.at + ' s');
+
+    ({ v, s } = start(100, 40));
+    s.startHere();
+    check('video: the end is still open', s.pending && !s.complete && !s.on, JSON.stringify([s.a, s.b]));
+    v.run(3, s);
+    s.endHere();
+    near('video: chosen start and end', s.length, 3, 0.051);
+    check('video: and it repeats', s.on && v.at === 40, v.at + ' s');
+    s.nudge('a', -0.2);
+    near('video: start moved back', s.a, 39.8, 1e-9);
+    near('video: the new start is heard', v.at, 39.8, 1e-9);
+    s.nudge('b', 0.2);
+    near('video: the end is heard from two seconds before', s.b - v.at, 2, 1e-9);
+    s.nudge('a', 50);
+    check('video: a section never turns inside out', s.length >= 0.6 - 1e-9, s.length + ' s');
+
+    s.setRange(40, 44);
+    s.shift(1);
+    eq('video: next section', [s.a, s.b, v.at], [44, 48, 44]);
+    s.shift(-1);
+    s.shift(-1);
+    eq('video: previous section', [s.a, s.b], [36, 40]);
+    s.setRange(94, 98);
+    s.shift(1);
+    eq('video: the last section stays inside the video', [s.a, s.b], [96, 100]);
+    v.run(5, s);
+    check('video: a section may reach to the very end', s.rounds === 1 && v.state === 'playing' && v.at < 98, v.state + ' at ' + v.at);
+
+    ({ v, s } = start(100, 0));
+    s.setOn(true);
+    eq('video: repeating at the very beginning takes the first seconds', [s.a, s.b], [0, 5]);
+    s.setOn(false);
+    v.run(7, s);
+    check('video: without repeating it plays on', v.at > 6.5, v.at + ' s');
+
+    const log = new V.NoteLog();
+    const feed = (midi, rms, n) => {
+      const out = [];
+      for (let i = 0; i < n; i++) { const x = log.feed(midi ? { midi, cents: 0 } : null, rms); if (x) out.push(x); }
+      return out;
+    };
+    eq('video: a held note is written once', feed(79, 0.2, 20), [79]);
+    eq('video: one lost reading does not repeat it', [].concat(feed(null, 0.19, 1), feed(79, 0.2, 6)), []);
+    eq('video: a slurred note is a new one', feed(77, 0.2, 5), [77]);
+    eq('video: a tongued repetition counts again', [].concat(feed(77, 0.05, 2), feed(77, 0.2, 6)), [77]);
+    eq('video: and so does a note after silence', [].concat(feed(null, 0.001, 6), feed(77, 0.2, 4)), [77]);
+    eq('video: a passing squeak is ignored', [].concat(feed(90, 0.2, 2), feed(null, 0.001, 6)), []);
+  });
+
   function loadFrame(src, width, height) {
     return new Promise((resolve, reject) => {
       const f = document.createElement('iframe');
@@ -547,7 +690,7 @@
     const app = w.BF.app;
     check('app: started', !!app, 'no BF.app');
     eq('app: no script errors', w.__bfErrors, []);
-    eq('app: songs listed', d.querySelectorAll('#songSelect option').length, BF.library.songs.length);
+    eq('app: songs listed', d.querySelectorAll('#songSelect optgroup:not([label="Dinleyerek çalış"]) option').length, BF.library.songs.length);
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
     eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 455);
     check('app: no tip for a march', d.getElementById('songTip').hidden, d.getElementById('songTip').textContent);
@@ -620,6 +763,77 @@
     app.openSong('handel-hwv369-siciliana');
     // Händel wrote it for the alto recorder, so it stays in its own key and octave.
     eq('app: Siciliana in its own key', [app.state.prep.shift, d.getElementById('songTitle').textContent], [0, 'Händel · Siciliana (HWV 369)']);
+
+    // Practising with a video, with a simulated player in place of YouTube's.
+    const songs = d.getElementById('songSelect');
+    const pick = (value) => { songs.value = value; songs.dispatchEvent(new w.Event('change')); };
+    const $v = (id) => d.getElementById(id);
+    let fake = null;
+    let tell = null;
+    let opened = null;
+    w.BF.video.create = (box, on) => {
+      fake = fakeVideo(60);
+      tell = on;
+      fake.open = (id, start) => { opened = [id, start]; };
+      return fake;
+    };
+    pick('video:');
+    check('app: the song list leads to the link field', $v('dlgVideo').open && !$v('vidHome').hidden && $v('vidMain').hidden, 'dialog not shown');
+    eq('app: the song itself stays', [songs.value, app.state.song.id], ['handel-hwv369-siciliana', 'handel-hwv369-siciliana']);
+    app.practice.openLink('merhaba');
+    check('app: a wrong link is explained', /YouTube bağlantısına benzemiyor/.test($v('vidError').textContent), $v('vidError').textContent);
+    app.practice.openLink('https://youtu.be/JrsY8eOSf4A?t=12');
+    eq('app: a link opens its video', [opened, $v('vidMain').hidden, $v('vidHome').hidden], [['JrsY8eOSf4A', 12], false, true]);
+    tell.ready();
+    eq('app: titled after the video', $v('vidTitle').textContent, 'Deneme videosu');
+    eq('app: Space will start it', d.activeElement && d.activeElement.id, 'vidPlay');
+    eq('app: not listed before it has played', songs.querySelectorAll('[value="video:JrsY8eOSf4A"]').length, 0);
+    fake.at = 20;
+    $v('vidPlay').click();
+    tell.state(false);
+    eq('app: listed once it plays', [...songs.querySelectorAll('[value^="video:"]')].map((o) => o.textContent), ['Deneme videosu', 'YouTube bağlantısı ekle…']);
+    const key = (k) => $v('dlgVideo').dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+    key('t');
+    eq('app: T repeats the last five seconds', [$v('vidA').textContent, $v('vidB').textContent, $v('vidLoop').getAttribute('aria-pressed')], ['0:15,0', '0:20,0', 'true']);
+    d.querySelector('[data-nudge="b 1"]').click();
+    eq('app: the end moves by a fifth of a second', $v('vidB').textContent, '0:20,2');
+    key('-');
+    key('-');
+    eq('app: slower', [fake.speed, $v('vidSpeedOut').textContent], [0.9, '%90']);
+    const bars = $v('vidBar').getBoundingClientRect();
+    const onBar = (type, share, target) => (target || $v('vidBar')).dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: bars.left + bars.width * share, clientY: bars.top + 10, bubbles: true, cancelable: true }));
+    onBar('pointerdown', 0.25, d.querySelector('[data-edge="a"]'));
+    onBar('pointermove', 0.2);
+    onBar('pointerup', 0.2);
+    eq('app: the start can be dragged', $v('vidA').textContent, '0:12,0');
+    const practice = app.practice;
+    const hear = (midi, rms, n) => { for (let i = 0; i < n; i++) practice._onPitch(midi ? { midi, cents: 4 } : null, rms); };
+    fake.silentUntil = 0;
+    hear(79, 0.2, 6);
+    eq('app: the microphone waits while the video plays', [$v('vidHeard').textContent, $v('vidHeardLabel').textContent], ['—', 'Video susunca dinlerim']);
+    key(' ');
+    check('app: Space pauses the video', fake.state === 'paused', fake.state);
+    await wait(400);
+    hear(79, 0.2, 6);
+    hear(82, 0.2, 6);
+    eq('app: the played note is named', [$v('vidHeard').textContent, $v('vidHeardSub').textContent, d.querySelectorAll('#vidFlute .rec-hole.is-half').length], ['Si♭', 'ince', 1]);
+    eq('app: and written down', [...d.querySelectorAll('#vidNotes button')].map((b) => b.textContent), ['Sol', 'Si♭']);
+    tell.error('refused');
+    check('app: a video that may not be embedded is explained', /izin vermiyor/.test($v('vidMessage').textContent) && !!$v('vidMessage').querySelector('a[href*="JrsY8eOSf4A"]'), $v('vidMessage').textContent);
+    $v('dlgVideo').close();
+    await wait(50);
+    const firstFake = fake;
+    $v('vidBack').click();
+    eq('app: going back closes the video', [firstFake.state, $v('vidHome').hidden, d.querySelectorAll('#vidList li').length], ['closed', false, 1]);
+    check('app: the list shows speed and section', /%90 hız · bölüm 0:12–0:20/.test($v('vidList').textContent), $v('vidList').textContent);
+    pick('video:JrsY8eOSf4A');
+    eq('app: a saved video comes back with its section and speed', [opened, fake.speed, $v('vidA').textContent, $v('vidB').textContent], [['JrsY8eOSf4A', 12], 0.9, '0:12,0', '0:20,2']);
+    $v('vidBack').click();
+    $v('vidList').querySelector('.icon-btn').click();
+    eq('app: removed from both lists', [d.querySelectorAll('#vidList li').length, songs.querySelectorAll('[value^="video:"]').length], [0, 1]);
+    $v('dlgVideo').close();
+    await wait(50);
+    eq('app: the video section leaves no errors', w.__bfErrors, []);
 
     app.openAdd();
     d.getElementById('addName').value = 'Deneme şarkısı';

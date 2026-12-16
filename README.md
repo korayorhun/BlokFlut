@@ -31,6 +31,19 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 5. **Dinle** (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer.
 6. **Akış** (başlığın sağında): notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Alttaki sekiz şerit deliklerdir; çubuk sürdükçe o delik kapalı kalır, yani sıradaki parmak değişimi önceden görünür. Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin. Telefonu yan çevirince notalar bütün ekrana yayılır.
 
+### Notası olmayan eseri kulaktan çalışma (YouTube)
+
+**Dinleyerek çalış** düğmesine (telefonda şarkı listesinin sonundaki “YouTube bağlantısı ekle…”ye) bas ve videonun bağlantısını yapıştır.
+
+![Dinleyerek çalış: solda mikrofonun duyduğu nota ve parmağı, sağda YouTube videosu ve tekrar eden bölüm](img/screenshot-video.png)
+
+- **Hız:** %25–100. Sesin perdesi değişmez.
+- **Son 5 saniye:** az önce duyduğun yer tekrar tekrar çalar. Başını ve sonunu − + ile ya da çubuktaki uçları sürükleyerek ayarla; **‹ Bölüm ›** aynı uzunluktaki önceki ya da sonraki yere geçer.
+- **Sıra bende:** video her turdan sonra bölüm kadar susar, o arada sen çalarsın.
+- **Mikrofonu aç:** video susunca çaldığın notanın adı ve parmağı görünür, sırayla yazılır.
+
+Video YouTube'un kendi oynatıcısında açılır (gizliliği artırılmış `youtube-nocookie.com`); uygulama videoyu indirmez ve bu bölümü açmadıkça YouTube'a bağlanmaz. Bazı videoların sahipleri başka sitelerde oynatmaya izin vermez; o zaman aynı eserin başka bir kaydını dene.
+
 Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses kaydır; hızı alttaki **Hız** çubuğuyla kayda uydur.
 
 | Tuş | İş |
@@ -81,6 +94,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/audio.js` | Flüt sesi (Web Audio) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |
 | `js/pitch.js` | Mikrofonla perde algılama |
+| `js/video.js` | Dinleyerek çalış: YouTube oynatıcısı, tekrar eden bölüm, duyulan notalar |
 | `js/app.js` | Arayüz |
 | `songs/library.js` | Şarkılar |
 | `sw.js`, `manifest.webmanifest` | Kurulum, internetsiz çalışma, güncelleme |

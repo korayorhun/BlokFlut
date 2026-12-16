@@ -28,6 +28,7 @@ const ASSETS = [
   'js/flow.js',
   'js/importers.js',
   'js/pitch.js',
+  'js/video.js',
   'js/app.js',
   'songs/library.js',
   'img/icon.svg',
