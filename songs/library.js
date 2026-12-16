@@ -3117,6 +3117,45 @@ B4-B) (A Bd | fd') (!fermata!d'3c' bg | fb) (cd eg) (cd | eg) !pp!(GA !fermata!B
   });
 
   add({
+    id: 'sousa-yildizlar',
+    group: 'Klasik · orta',
+    title: 'Sousa · The Stars and Stripes Forever',
+    tip: 'Marş bölümlerini kısa dil vuruşlarıyla, triyoyu uzun ve bağlı çal. Triyodaki Si–La♯–Si dönüşlerinde La♯ için 4\'ü kapat, 5\'i aç, 7\'yi de kapat; bu geçişi önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Sousa · The Stars and Stripes Forever
+C:John Philip Sousa (1854–1932) · The Stars and Stripes Forever, marş, 1896
+M:C|
+L:1/8
+Q:1/2=104
+K:D
+% Kaynak: "Stars and Stripes For Ever. March.", Sousa, banjo solosu, düzenleyen Clifford Essex (ö. 1946), The John Church Company,
+% Copyright 1899, s. 2-3 (https://archive.org/details/stars-and-stripes-forever-arr-clifford-essex), "Public Domain Mark": telif süresi dolmuş baskı.
+% Alınan yerler: 4 ölçü giriş, birinci bölüm (16 ölçü, tekrarlı, 1. ve 2. bitişli) ve triyonun ilk gelişi (32 ölçü, p).
+% Kalın seslerle oktav sıçrayan ikinci bölüm ve ara bölüm alınmadı. 2. bitişteki ikinci bölüme geçiş notaları (la, sol) yazılmadı, triyoya geçildi.
+% Ezgi, banjo partisindeki akorların üst sesidir; akor sesleri yazılmadı. Banjo yazılandan bir oktav pes çıkar; burada yazılı perde alındı.
+% Asıl ton mi bemol majör, triyo la bemol majör (John Church 1897 piyano baskısı); bu banjo baskısında (piyano eşliğiyle birlikte) re majör
+% ve sol majör, yani yarım ses pes; bu tonlar korundu. Triyo flütün rahat bölgesine girsin diye baskıdakinden bir oktav pes yazıldı;
+% triyonun 30. ölçüsündeki kalın re ve mi flütün altında kaldığı için bir oktav tiz alındı.
+% Triyonun 7. ölçüsünde baskı do'yu yarımlık yazmış, ölçü eksik kalıyor; 1897 baskısı ve karşılaştırma kopyaları gibi birlik yazıldı.
+% Baskıdaki ^ vurguları > olarak yazıldı; "Trem. ad lib." (banjo tremolosu), parmak ve konum işaretleri alınmadı.
+% Notalar baskıdan okundu; bağımsız iki kamu malı (Public Domain Mark) dizgiyle (PDMX/MuseScore 4699267: mi bemol majör piyano; 4828882: re majör ezgi) nota nota karşılaştırıldı (oktav dışında).
+!ff!!>!d4 c3 d | B2 !>!d4 e2 | !>!=f2 !>!^f2 !>!g2 !>!^g2 | !>!a2 z2 !>!A4 |:
+!mf!f2 z f f2 f2 | f2 z f g2 g2 | e ^d .e .f e2 =d2 | {/d}.c2 .B2 .c2 .A2 |
+a2 z a a2 a2 | a2 z a ^a2 a2 | b ^a .b .d' !>!c'2 b2 | ^a6 a2 |
+a2 z a d'2 z b | a2 ^g2 a2 f2 | !f!e2 (A ^G A G A2) | e2 (A ^G A G A2) |
+!p!a2 z a d'2 z b | a2 ^g2 a2 =f2 | !f!e2 (^G F G F G2) |1 A2 z2 A4 :|2 A2 z2 z4 ||
+[K:G] !p!d4 c2 B2 | B4 ^A2 B2 | B8- | B4 ^A2 B2 |
+B4 ^A2 B2 | d4 B3 d | (c8 | A4) A4 |
+A4 ^G2 A2 | A4 ^G2 A2 | c8- | c4 B2 A2 |
+B2 !>!d6 | e6 e2 | A8- | A4 d4 |
+d4 c2 B2 | B4 ^A2 B2 | B8- | B4 ^A2 B2 |
+B4 ^A2 B2 | c2 B2 A3 f | (A8 | G4) G4 |
+G4 F2 G2 | _B4 A2 G2 | g8- | g2 G2 A2 B2 |
+d z G2 A2 B2 | d z d2 e2 B2 | A8 | G2 z2 z4 |]
+`
+  });
+
+  add({
     id: 'radetzky-marsi',
     group: 'Klasik · orta',
     title: 'Strauss (baba) · Radetzky Marşı (Op. 228)',
