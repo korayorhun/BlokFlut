@@ -94,6 +94,7 @@
       this.closed = false;
       this.wanted = 1;
       this.eager = false;
+      this.adClock = null;
     }
 
     open(id, start) {
@@ -101,7 +102,7 @@
     }
 
     _create(YT, id, start) {
-      const q = new URLSearchParams({ enablejsapi: '1', playsinline: '1', rel: '0', origin: location.origin });
+      const q = new URLSearchParams({ enablejsapi: '1', playsinline: '1', rel: '0', hl: 'tr', origin: location.origin });
       if (start >= 1) q.set('start', String(Math.floor(start)));
       const frame = document.createElement('iframe');
       frame.title = 'YouTube videosu';
@@ -143,6 +144,18 @@
     playing() { return this._state() === 1; }
     /** True from the moment a start was accepted, also while the player is still loading. */
     started() { const s = this._state(); return s === 1 || s === 3; }
+    /**
+     * True while an advertisement runs before the video. The player calls itself "unstarted" then and its
+     * clock is the advertisement's, so times mean nothing until it is over.
+     */
+    advertising() {
+      if (this._state() !== -1 || !this.ready) { this.adClock = null; return false; }
+      const t = this.player.getCurrentTime() || 0;
+      const now = performance.now();
+      if (!this.adClock) this.adClock = { t, moved: -Infinity };
+      else if (t !== this.adClock.t) this.adClock = { t, moved: now };
+      return now - this.adClock.moved < 1000;
+    }
     time() { return this.ready ? this.player.getCurrentTime() || 0 : 0; }
     duration() { return this.ready ? this.player.getDuration() || 0 : 0; }
     rate() { return this.ready ? this.player.getPlaybackRate() || 1 : this.wanted; }
@@ -392,6 +405,7 @@
       this.drag = null;
       this.awake = false;
       this.live = false;
+      this.ad = false;
       const $ = (id) => document.getElementById(id);
       this.el = {
         dialog: $('dlgVideo'), title: $('vidTitle'), back: $('vidBack'), home: $('vidHome'), main: $('vidMain'),
@@ -584,7 +598,7 @@
 
     /** Runs an action on the section, then shows and stores the result. */
     _do(fn) {
-      if (!this.section) return;
+      if (!this.section || this.ad) return;
       fn(this.section);
       this._watchStart();
       this._keepAwake();
@@ -601,7 +615,7 @@
       const video = this.video;
       if (this.live || !video.ready) return;
       this.startTimer = setTimeout(() => {
-        if (this.video !== video || video.started()) return;
+        if (this.video !== video || video.started() || video.advertising()) return;
         this.el.message.textContent = 'Videonun üstündeki oynat düğmesine bir kez dokun; sonra buradaki düğmeler de çalışır.';
       }, 2500);
     }
@@ -646,8 +660,9 @@
       const e = this.el;
       const v = this.video;
       const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+      const ad = this.ad = v.advertising();
       const total = v.duration();
-      const pos = this.drag && this.drag.edge === 'head' ? this.drag.t : v.time();
+      const pos = ad ? 0 : this.drag && this.drag.edge === 'head' ? this.drag.t : v.time();
       const left = (t) => (total ? clamp(t / total, 0, 1) * 100 : 0) + '%';
       const running = v.playing() || !!s.waiting;
       e.play.querySelector('use').setAttribute('href', running ? '#i-pause' : '#i-play');
@@ -670,8 +685,10 @@
       e.loop.setAttribute('aria-pressed', String(s.on));
       e.turn.setAttribute('aria-pressed', String(s.on && s.turn));
       e.main.classList.toggle('is-turn', !!s.waiting);
+      e.main.classList.toggle('is-ad', ad);
       let status = 'Hoşuna giden yer geçince “Son 5 saniye”ye bas: orası tekrar eder.';
-      if (s.waiting) status = 'Sıra sende!';
+      if (ad) status = 'Önce YouTube reklamı: bitince ya da atlayınca video başlar.';
+      else if (s.waiting) status = 'Sıra sende!';
       else if (s.pending) status = 'Şimdi bölümün bittiği yerde “Burada bitir”e bas.';
       else if (s.on && s.complete) status = s.rounds ? s.rounds + 1 + '. tur' : 'Bölüm tekrar edecek.';
       else if (s.complete) status = 'Döngü kapalı: video durmadan devam eder.';
@@ -831,7 +848,7 @@
         return clamp((ev.clientX - r.left) / r.width, 0, 1) * this.video.duration();
       };
       bar.addEventListener('pointerdown', (ev) => {
-        if (!this.section || ev.button || !this.video.duration()) return;
+        if (!this.section || ev.button || this.ad || !this.video.duration()) return;
         ev.preventDefault();
         const edge = ev.target.dataset.edge || 'head';
         this.drag = { id: ev.pointerId, edge, t: timeAt(ev) };

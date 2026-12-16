@@ -447,6 +447,7 @@ dialog.dlg-video { width: min(1180px, calc(100vw - 20px)); }
 .is-turn .vid-turnbar { background: var(--surface-2); }
 .vid-turnbar span { display: block; width: 0; height: 100%; margin: 0 auto; background: var(--ok); }
 .vid-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; }
+.is-ad .vid-controls, .is-ad .vid-bar { opacity: 0.45; pointer-events: none; }
 .vid-label { font-weight: 700; color: var(--muted); font-size: 13px; }
 .vid-speed input { width: 116px; accent-color: var(--accent); }
 .vid-out { min-width: 46px; font-weight: 700; font-variant-numeric: tabular-nums; }

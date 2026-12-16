@@ -537,6 +537,8 @@
       duration: () => length,
       playing: () => v.state === 'playing' && v.now >= v.silentUntil,
       started: () => v.state === 'playing',
+      ad: false,
+      advertising: () => v.ad,
       rate: () => v.speed,
       setRate(r) { v.speed = r; },
       play() { v.state = 'playing'; },
@@ -788,7 +790,14 @@
     eq('app: titled after the video', $v('vidTitle').textContent, 'Deneme videosu');
     eq('app: Space will start it', d.activeElement && d.activeElement.id, 'vidPlay');
     eq('app: not listed before it has played', songs.querySelectorAll('[value="video:JrsY8eOSf4A"]').length, 0);
+    fake.ad = true;
+    fake.at = 7;
+    await wait(120);
+    $v('vidLast').click();
+    check('app: an advertisement is not taken for the video', /reklam/.test($v('vidStatus').textContent) && $v('vidNow').textContent === '0:00' && $v('vidA').textContent === '—', $v('vidStatus').textContent + ' ' + $v('vidA').textContent);
+    fake.ad = false;
     fake.at = 20;
+    await wait(120);
     $v('vidPlay').click();
     tell.state(false);
     eq('app: listed once it plays', [...songs.querySelectorAll('[value^="video:"]')].map((o) => o.textContent), ['Deneme videosu', 'YouTube bağlantısı ekle…']);

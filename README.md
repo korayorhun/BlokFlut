@@ -42,7 +42,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 - **Sıra bende:** video her turdan sonra bölüm kadar susar, o arada sen çalarsın.
 - **Mikrofonu aç:** video susunca çaldığın notanın adı ve parmağı görünür, sırayla yazılır.
 
-Video YouTube'un kendi oynatıcısında açılır (gizliliği artırılmış `youtube-nocookie.com`); uygulama videoyu indirmez ve bu bölümü açmadıkça YouTube'a bağlanmaz. Bazı videoların sahipleri başka sitelerde oynatmaya izin vermez; o zaman aynı eserin başka bir kaydını dene.
+Video YouTube'un kendi oynatıcısında açılır (gizliliği artırılmış `youtube-nocookie.com`); uygulama videoyu indirmez ve bu bölümü açmadıkça YouTube'a bağlanmaz. Videodan önce reklam çıkabilir; bitince ya da atlayınca düğmeler çalışır. Bazı videoların sahipleri başka sitelerde oynatmaya izin vermez; o zaman aynı eserin başka bir kaydını dene.
 
 Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses kaydır; hızı alttaki **Hız** çubuğuyla kayda uydur.
 
