@@ -457,13 +457,16 @@
     const short = (num * 4) / den <= 2 || (num === 6 && den === 8);
     const base = width < 560 ? 2 : width < 880 ? 3 : 4;
     const perLine = short ? Math.floor(base * 1.5) : base;
+    // A note's name is wider than its note head: over a line's last note it passes the closing bar line by up to
+    // 12 units, and whatever leaves the drawing is cut off. The staves give way, so the page keeps its scale.
+    const paddingright = 14;
     const tunes = draw(el, text, {
-      staffwidth: Math.min(width - 16, 1100),
+      staffwidth: Math.min(width - 14 - paddingright, 1100),
       wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: perLine },
       paddingtop: 4,
       paddingbottom: 10,
       paddingleft: 2,
-      paddingright: 2
+      paddingright
     });
     const tl = timeline(tunes[0]);
     tl.byElement = new Map();

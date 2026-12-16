@@ -192,6 +192,9 @@
       eq('library: ' + song.id + ' drawn as parsed', noteMidis(tl), played);
       const written = new Set(tl.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
       eq('library: ' + song.id + ' every written note named', paper.querySelectorAll('.abcjs-annotation').length, written);
+      const edge = paper.querySelector('svg').viewBox.baseVal.width;
+      const cut = [...paper.querySelectorAll('.abcjs-annotation, .abcjs-lyric')].map((x) => x.getBBox()).filter((b) => b.width && b.x + b.width > edge);
+      eq('library: ' + song.id + ' no name or syllable cut off at the right edge', cut.map((b) => Math.round(b.x + b.width - edge)), []);
       const up = BF.score.prepare(song.abc, { transpose: 2, autoOctave: false, names: false });
       const upTl = BF.score.parse(up.text);
       eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(upTl), midis.map((m) => m + 2));

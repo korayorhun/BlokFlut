@@ -344,6 +344,47 @@ d4 d4 edcB A4 | c4 B2A2 G8 | A3G A2c2 B3G A2F2 | G8 z8 :|
   });
 
   add({
+    id: 'genc-osman',
+    group: 'Marşlar',
+    title: 'Genç Osman (Mehter Marşı)',
+    tip: 'Ağırbaşlı ve diri çal. Sazdaki Fa–Mi–Fa\'da iki parmak yer değiştirir: Fa\'da başparmak ve 2, Mi\'de başparmak ve 1 kapalıdır. La♭\'de başparmak ve 1 açık, 2–6 kapalıdır; Sol–La♭–Sol\'ü ayrıca yavaş çalış.',
+    abc: String.raw`X:1
+T:Genç Osman (Mehter Marşı)
+C:Anonim · mehter marşı, sözü Kayıkçı Kul Mustafa'nın 17. yüzyıldaki destanından
+M:2/4
+L:1/16
+Q:1/4=92
+K:Dm
+% Kaynak: "Genç Osman, müstear, nim sofyan, anonim", el yazısı tek sesli nota (yazan: "faruk");
+% B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
+% Ek 1, s. 158, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: ezgi kaynakta "anonim"; başka bir besteci adı bulunamadı. Söz, 17. yüzyıl yeniçeri şairi Kayıkçı Kul Mustafa'nın
+% (ölümü 1658'den sonra) "Genç Osman Destanı"nın halk söyleyişi: https://kureansiklopedi.com/tr/detay/kayikci-kul-mustafa-2
+% Ton: kaynakta karar sesi Si (koma bemollü); burada küçük üçlü tiz, karar sesi Re.
+% Makam: kaynakta Si ve Mi'nin koma bemolü flütte doğal çalınır. Fa'da diyez yoktur, bu yüzden buradaki La bemoldür.
+% Kaynaktaki ikişer ölçülük tekrar işaretleri açık yazıldı. Sonunda başa (saz bölümüne) dönülüp öteki kıtalar okunur; yazılmadı.
+% Kontrol: her ölçü iki kez okundu, nota başları bir betikle ayrıca arandı, sonuç aynı. İkinci bir yazılı nota bulunamadı.
+% Belirsiz: kaynakta hız yazmıyor, dörtlük = 92 varsayımdır.
+% Aranağme (saz)
+|: fef2 fef2 | fef2 fed2 | fef2 fef2 | fef2 fed2 |
+efg_a gffe | f3e fed2 | efg_a gffe | f3e fed2 :|
+% Birinci dize
+e2f6- | f8 | e2f2 f2f2 | f2f2 f2g2 | _agfe fed2 |
+w: Of of _ Genç Os- man de- di- ğin bir kü- çük _ u _ şak _ _
+f3f f2f2 | f2f2 f2f2 | efg2 fed2 | e4 d^cd2 |
+w: Be- li- ne bağ- la- mış ib- ri- şim _ _ ku _ şak of of _ _
+% Aranağme (saz)
+|: fef2 fef2 | fef2 fed2 | fef2 fef2 | fef2 fed2 |
+efg_a gffe | f3e fed2 | efg_a gffe | f3e fed2 :|
+% İkinci dize
+e2f6- | f8 | e3f f2f2 | f2f2 f2g2 | _agfe fed2 |
+w: A- man _ As- ke- rin i- çin- de bi- rin- ci _ u _ şak _ _
+b3b b2b_a | _a2ag agf2 | efg2 fed2 | e4 d^cd2 |]
+w: Al- lah Al- lah _ de- yip _ ge- _ çer Genç _ Os- _ _ man of of _ _
+`
+  });
+
+  add({
     id: 'genclik-marsi',
     group: 'Marşlar',
     title: 'Gençlik Marşı (Dağ Başını Duman Almış)',
@@ -1305,6 +1346,35 @@ c12 | z4 a4 g2c2 | f2A2 =B6 c2 | c12 |]
   });
 
   add({
+    id: 'handel-largo',
+    group: 'Klasik · kolay',
+    title: 'Händel · Largo: Ombra mai fu (Serse)',
+    tip: 'Baştaki uzun Fa\'yı yumuşak başlat, sesi yavaşça büyütüp yine küçült; Largo\'nun güzelliği bu tek nefestedir. Pes Fa\'da bütün delikleri sıkıca kapat ve çok hafif üfle.',
+    abc: String.raw`X:1
+T:Händel · Largo: Ombra mai fu (Serse)
+C:Georg Friedrich Händel (1685–1759) · Serse (Xerxes), HWV 40, 1738, "Ombra mai fù"
+M:3/4
+L:1/8
+Q:1/4=63
+K:Bb
+% Kaynak: "Songs and Airs by George Frideric Handel", cilt I, yayıma hazırlayan Ebenezer Prout (1835–1909), Oliver Ditson,
+% Boston 1905, s. 72-74 (https://archive.org/details/songsairsbygeorg0001unse), telif süresi dolmuş baskı.
+% Şan partisinin tamamı: 15-46. ölçüler. Çalgıların 14 ölçülük girişi ve 6 ölçülük kapanışı alınmadı.
+% 19 ve 20. ölçülerde ses susar; bu iki ölçüye kaynaktaki birinci kemanın yankısı yazıldı (ilk notası sesin son notasına bağlı).
+% Asıl ton fa majör; dörtlü tiz, si bemol majöre aktarıldı. Tempo baskıdaki gibi (Larghetto, dörtlük = 63).
+% Notalar baskıdan okundu ve bağımsız kamu malı bir dizginin MIDI'siyle nota nota karşılaştırıldı.
+!p!z2f4- | f6- | f2d2(c>B) | B6- |
+B2A2(G>F) | F6 | G2A2(B/c/d) | c3Bc2 |
+g2g2a2 | b3ff2 | zge3d | d4B2- |
+B2A2(G>F) | F6 | e2e2d2 | c3BB2 |
+a2a2g2 | ^f3(g/f/)g2 | zcA3G | G2e4- |
+e2(dc)d2 | c>Bc2g2- | g2f2(e>d) | d4z2 |
+b2b2a2 | g3ff2 | (f=e)e3e | f3gf2 |
+(_ed)c3a | !fermata!b6 | (c/d/e)(d2c3/)B/ | B6 |]
+`
+  });
+
+  add({
     id: 'handel-lascia',
     group: 'Klasik · kolay',
     title: 'Händel · Lascia ch\'io pianga (Rinaldo)',
@@ -1528,6 +1598,63 @@ g6- | g6- | g6- | (g4^g2) | !f!(b>a) (g>f) (e>d) | c4 z2 :|
   });
 
   add({
+    id: 'bach-arioso',
+    group: 'Klasik · orta',
+    title: 'Bach · Arioso (BWV 156)',
+    tip: 'Uzun bağlı notayı düz ve sıcak bir sesle tut, peşindeki on altılıkları acele etmeden ona bağla. Ortadaki doruk tiz Mi♭\'dir: başparmak deliği yarım açık, 1–2 ve 4–6 kapalı, 3 açık.',
+    abc: String.raw`X:1
+T:Bach · Arioso (BWV 156)
+C:Johann Sebastian Bach (1685–1750) · Kantat BWV 156'nın Sinfonia'sı; klavsen konçertosu BWV 1056'nın yavaş bölümü de bu ezgidir
+M:4/4
+L:1/16
+Q:1/4=40
+K:Bb
+% Kaynak: MuseScore, "Arioso from Cantata BWV 156", keman ve piyano, lisans: CC0
+% (MuseScore 6434477; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Ezginin tamamı, süssüz biçimi: kaynaktaki 3-22. ölçüler (baştaki iki ölçü piyano girişi).
+% Kaynakta do majör; alto flüte sığsın diye si♭ majöre, tam on yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% Bağlar ve çarpmalar kaynaktaki gibi (ilk dokuz ölçüde bağ yazılı değil); p, mf ve f işaretleri eklendi.
+% Notalar kaynakla ve Sam Franko'nun çello düzenlemesiyle (Schirmer 1915; Mutopia Project, dizen Hermógenes Hebert Pereira
+% Oliveira, CC BY 3.0, https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1902) nota nota karşılaştırıldı. Franko üç
+% yerde başka yazmış: 2. ölçünün son notası, 6. ölçünün ikinci notası ve 10. ölçünün kadansı. BWV 1056'nın çok daha süslü
+% klavsen biçimiyle de (MuseScore 53191, CC0) karşılaştırıldı: 181 notanın 151'i aynı anda aynı, kalanı orada süslenmiş.
+!p!d4- defg c4- cdef | B2bg e4- ec'af Te2de | d2cB- B2z2 b4- bgab | c4- c=egb a4- afdc |
+B4- Bdfa g4- g=ecB | Ac=ef f4- fgbd' T=e3f | f4 z4 !mf!_a4- afdc | =B4- Bcde fg_a=b d'2f2 |
+!f!e2dc e'4- e'd'c'd'/=b/ c'4- | c'b_ag fed=b (c'3d') d'3c' | c'4 z4 !mf!e4- edce | d4- dBcd efg_a b_a/g/ _a2- |
+_a2g2 zcde (3(=AG)A (3(BA)B (3(cB)c (3(dc)d | (3(ed)e c'2- c'dec dfbg feab | Td2c2 z4 !p!(d4- defg) | c4- cdef (B2bg e4- |
+e)(c'af) (e2de) dfdB _A2GA | (G4- GA)(AB) (BA)(BG) ({B}TA3B) | B4- B(dg=e fb)(._e.d) ({Bcd}Tc3B) | !fermata!B8 z8 |]
+`
+  });
+
+  add({
+    id: 'bach-bourree',
+    group: 'Klasik · orta',
+    title: 'Bach · Bourrée (BWV 996)',
+    tip: 'Dans adımı gibi çal: dörtlükleri kısa ve hafif tut, ikişer sekizlik bir sonraki vuruşa doğru yürüsün. Fa♯–Sol geçişinde başparmak açık kalır, yalnız 1. parmak kalkar; önce bunu yavaş çalış.',
+    abc: String.raw`X:1
+T:Bach · Bourrée (BWV 996)
+C:Johann Sebastian Bach (1685–1750) · Lavta süiti, mi minör, BWV 996, 5. bölüm, Bourrée
+M:2/2
+L:1/8
+Q:1/2=72
+K:Gm
+% Kaynak: MuseScore, "Bourrée BWV 996", keman ve viyola düzenlemesi, dizen Alexander Jewstügow, lisans: CC0
+% (MuseScore 5420716; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Parçanın tamamı, üst ses (kemanın partisi); tekrarlar kaynaktaki gibi. Alt ses alınmadı.
+% Özgün ton mi minör; pes re♯ alto flüte sığsın diye sol minöre, tam üç yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% Notalar, lavta tabının 1921 baskısından yapılmış Mutopia Project dizgisiyle (dizen Rudy Matela, lisans: Public Domain,
+% https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1743) ve MuseScore 4862794 ile (Public Domain) nota nota
+% karşılaştırıldı. Uzun do♯5'in süsü Mutopia'dan. Kaynaklarda bağ yok; mf ve p işaretleri eklendi.
+|: !mf!ga | b2ag ^f2ga | d2=e^f g2=f_e | d2cB A2Bc | dcBA G2ga |
+b2ag ^f2ga | d2=e^f g2=f_e | d2cB A3B | B6 :|
+|: !p!dB | f2ce d2bf | g2df e2dc | =B2cd e2dc | c6 !mf!fc |
+d2bf g2df | e2c'g a2=eg | f2=ed P^c3d | d6 d'a |
+=b2ag c'2g_b | a2gf b2f_a | g2c'g a2=eg | ^f2d4 gd |
+e2fc d2eB | c2dA B2AG | ^F2GA B2AG | G6 :|
+`
+  });
+
+  add({
     id: 'bach-jesu-joy',
     group: 'Klasik · orta',
     title: 'Bach · Jesu, Joy of Man\'s Desiring (BWV 147)',
@@ -1591,6 +1718,33 @@ c'4 bagf | c'4 bagf | ABc2 B2A2 | G2c2 !fermata!F4 :|
   });
 
   add({
+    id: 'bach-sheep',
+    group: 'Klasik · orta',
+    title: 'Bach · Sheep May Safely Graze (BWV 208)',
+    tip: 'Baştaki ve sondaki ikili bağlı notalar Bach\'ın alto blok flüt için yazdığı partidir: hafif, çan gibi çal; aradaki şan ezgisinde sesi genişlet. Hızlı Re–Mi♭–Fa çıkışında başparmak deliği hep yarım açıktır: Re\'de 1–2, Mi♭\'de 1–2 ve 4–6, Fa\'da 1, 4 ve 5 kapalı.',
+    abc: String.raw`X:1
+T:Bach · Sheep May Safely Graze (BWV 208)
+C:Johann Sebastian Bach (1685–1750) · "Schafe können sicher weiden", Av Kantatı BWV 208, no. 9; iki alto blokflüt, soprano ve sürekli bas
+M:4/4
+L:1/16
+Q:1/4=56
+K:Bb
+% Kaynak: Mutopia Project, "Schafe Können Sicher Weiden", Breitkopf & Härtel 1881 baskısından, dizen Jeremy Visser,
+% lisans: Public Domain (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1794).
+% Aryanın ilk bölümü, 1-21. ölçüler (21. ölçünün uzatma işaretli ilk vuruşunda biter); özgün ton si♭ majör, özgün perdeler.
+% Tek ses: 1-4 ve 17-21. ölçüler ile 15. ölçünün ilk yarısı birinci blokflütün kendi partisi, araları sopranonun ezgisi.
+% Oktav değişikliği yok; bağlar ve triller kaynaktaki gibi. Bach bu partiyi alto blokflüt için yazmıştır, fa6 da onundur.
+% Notalar iki ayrı dizgiyle nota nota karşılaştırıldı: MuseScore 5724972 (CC0) ve 5736586 (PDMX: https://zenodo.org/records/15571083).
+!mf!f2(fd) f2(fd) (f2g2)(g2b2) | e2(ec) e2(ec) (e2a2)(a2c'2) | b2-(b/c'/d') (bd')(c'f) !p!b2-(b/c'/d') (bd')(c'f) |
+!f!b2(d'/e'/f') (d'b)(c'a) !p!b2(d'/e'/f') (d'b)(c'a) | !mf!B4 (d2c2) c6d2 | e4 (g2f2) Td4 (c2B2) | (d2B2)(A2G2) c6d2 |
+A4 (G2F2) F8 | F4 (_A2G2) G6=A2 | B4 (d2c2) A4 (G2F2) | f4 (g2f2) (f2d2)(c2B2) | f4 (g2f2) (f2d2)(c2B2) |
+e6f2 (d2c2)(B2c2) | A6B2 B8 | (f2g2)(g2b2) (g2e2)(d2c2) | f6g2 Td6cB |
+!mf!b2(fd) f2(fd) (f2g2)(g2b2) | e2(ec) e2(ec) (e2a2)(a2c'2) | b2-(b/c'/d') (bd')(c'f) !p!b2-(b/c'/d') (bd')(c'f) |
+!f!b2(d'/e'/f') (d'b)(c'a) !p!b2(d'/e'/f') (d'b)(c'a) | !fermata!b4 |]
+`
+  });
+
+  add({
     id: 'bach-siciliano',
     group: 'Klasik · orta',
     title: 'Bach · Siciliano (BWV 1031)',
@@ -1619,6 +1773,35 @@ dFGABc dfb2d2 | d2c4- c2a2c2- | cABdga b3ag2 | a3gf2- f=egfed |
 f2d2d2 eg^fgag | dg^fgag cedcBA | d3ed2 d2g2e2 | c12 |
 c3dc2 c2a2c2 | BGABcd efedcB | A^cdABG ^F4G2 | A^cdABG ^F4G2 |
 AGAB=cd e2d2c2 | BdcBAG e3/2c/B2A2 | G2d2B2 G2g2B2 | zBABgB B3/2c/{B}TA4 | !fermata!G12 |]
+`
+  });
+
+  add({
+    id: 'bach-wachet-auf',
+    group: 'Klasik · orta',
+    title: 'Bach · Wachet auf (BWV 645)',
+    tip: 'Yürüyüş gibi düzenli say, ikili bağlarda ilk notaya hafifçe yaslan. Tiz Re ve Mi\'de başparmak deliği yarım açıktır: Re\'de yalnız 1 ve 2, Mi\'de 1, 2, 4 ve 5 kapalıdır.',
+    abc: String.raw`X:1
+T:Bach · Wachet auf (BWV 645)
+C:Johann Sebastian Bach (1685–1750) · "Wachet auf, ruft uns die Stimme", Schübler Koralleri no. 1, BWV 645 (Kantat BWV 140, 4. bölüm)
+M:4/4
+L:1/16
+Q:1/4=66
+K:D
+% Kaynak: MuseScore, "Wachet auf, ruft uns die Stimme", org, lisans: Public Domain
+% (MuseScore 4604164; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Sağ elin ünlü ezgisi; tenorun koralı alınmadı. Baştaki 1-13. ölçüler ile bitişteki 46-56. ölçüler; 13. ölçünün sonu,
+% 46. ölçüden hemen öncekiyle aynı hazırlık notası olduğu için aradaki 14-45. ölçüler atlanabildi.
+% Özgün ton mi♭ majör; alto flüte sığsın diye re majöre, tam on bir yarım ses yukarı aktarıldı. Oktav değişikliği yok.
+% Bağlar, çarpmalar ve triller kaynaktaki gibi; mf ve p işaretleri eklendi.
+% Notalar iki ayrı dizgiyle nota nota karşılaştırıldı: MuseScore 5931288 (CC0) ve Bach-Gesellschaft baskısından Mutopia
+% Project 601 (dizen Bart Golsteijn, CC BY-SA 2.5, https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=601).
+!mf!A2 | (de)f2 (f2e2) (g2f2) (A2G2) | (fd)e2 (G2F2) (c2d2) z2A2 | (de)f2 (f2e2) (g2f2) (A2G2) | (fd)e2 (G2F2) (c2d2) z2a2 |
+a4 (gfed) (edcB) A2Bc | (de)(fe) (gfed) (f2e2) z2A2 | (f2^g4)a2 {e}dcd2 z2B2 | (^g2a4)b2 {e}dcd2 z2{bc'}d'2 |
+(c'ba2) a^ga2- a(^gfe) (dcBA) | (Bcd2) {e}(dc)d2- d(^gab a^gfe) | a2e2 Tc2BA (AdcB) c2A2 | {^G}F3^G ^G3F/^G/ A4 z2!p!A2 |
+(de)f2 (f2e2) (g2f2) (A2G2) | (fd)e2 (G2F2) (c2d2) z4 | z4 z2!mf!a2 a4 (gfed) | (edcB) A2Bc (de)(fe) (gfed) |
+(f2e2) z2d2 (b2c'4)d'2 | gfg2 z2b2 (c'2d'4)e'2 | {a}gfg2 z2e2 fed2- Tdcd2- | d=c'ba gfed efg2- Tgfg2- |
+g(cde dcBA) a2d2 fedc | (dgfe) f2d2 {c}B3c c3d | !fermata!d16 |]
 `
   });
 
@@ -2131,6 +2314,41 @@ B4-B) (A Bd | fd') (!fermata!d'3c' bg | fb) (cd eg) (cd | eg) !pp!(GA !fermata!B
   });
 
   add({
+    id: 'radetzky-marsi',
+    group: 'Klasik · orta',
+    title: 'Strauss (baba) · Radetzky Marşı (Op. 228)',
+    tip: 'Marşın imzası Re–Do♯–Re dönüşüdür: sol el yerinde kalır, Do♯ için yalnız sağ el 4 ve 5\'i, 6. ikiz deliğin de büyüğünü kapatır. Dilini kısa ve hafif vur, çarpmaları çok kısa tut.',
+    abc: String.raw`X:1
+T:Strauss (baba) · Radetzky Marşı (Op. 228)
+C:Johann Strauss (baba) (1804–1849) · Radetzky-Marsch, Op. 228, 1848
+M:C|
+L:1/8
+Q:1/2=100
+K:Bb
+% Kaynak: "Radetzky's March", piyano düzenlemesi C. Bergmann (1821–1876), G. P. Reed & Co., Boston, yaklaşık 1852, s. 2-3
+% (https://archive.org/details/gml-us1850s-45-strau-radet), "Public Domain Mark": telif süresi dolmuş baskı.
+% Marş bölümünün tamamı: 4 ölçü giriş ve 48 ölçü. Triyo alınmadı; kalın re'leri bu tonda flütün altında kalıyor.
+% Asıl ton re majör, bu baskıda do majör; bir tam ses pes, si bemol majöre aktarıldı. Hızlı yürüyüş olduğu için C yerine C| yazıldı.
+% Baskıda oktavla yazılan yerlerde üst ses alındı. 33-34. ölçülerin kalın oktavdaki çarpmaları bu yüzden yok.
+% 47. ölçüde baskının unuttuğu diyez, aynı cümlenin öbür gelişlerine göre eklendi (bağımsız dizgide de var).
+% Notalar baskıdan okundu ve bağımsız CC0 org dizgisiyle nota nota karşılaştırıldı (oktav dışında).
+!ff!.b.b.b z .b.b.b z | .d'2 .c'2 !>!b3 a | !<(!g^fga bz!<)!c'z | f2z2z2 !p!{e}.d.^c |
+.dz{e}.d.^c .dz{e}.d.c | .dz.cz .Bz{e}.d.^c | .dz{e}.d.^c .dz{e}.d.c | .dz.gz .fz.f.d |
+.ez.gz .fz.f.c | .dz.gz .fz.f.d | .cz!>!(a2 B)z!>!(g2 | A)z{g}.f.=e (fg).f._e |
+!f!.dz{e}.d.^c .dz{e}.d.c | .dz.cz .Bz{e}.d.^c | .dz{e}.d.^c .dz{e}.d.c | .dz.gz .fzfd |
+=ez.d'z !>!c'4 | z2.c'z !>!b4 | !>!a3g .f.e.d.c | B2B2B2 || {c}.B.A |
+!ff!.Bz{c}.B.A .Bz{c}.B.A | .Bz.ez .Gz{c}.B.A | .Bz{c}.B.A .Bz{c}.B.A | .Bz.dz .Fz!p!(F/f/)z |
+!>!(f4 e)z(F/g/)z | !>!(g4 f)z(fb) | .az(ag f)z.ez | .gz(gf e)z.dz |
+!>!(f4 e)z(F/g/)z | !>!(g4 f)z(db | a)z!<(!.a.^f .gz.bz | .az.a.^f .gz!<)!.bz |
+!ff!.d'z.d'.^c' .d'z.d'.c' | .d'z.d'.^c' .d'z.d'.c' | .d'z!>(!{e}.d.^c .dz{e}.d.c!>)! | !p!.dz{e}.d.^c .dz{e}.d.c |
+.dz{e}.d.^c .dz{e}.d.c | .dz.cz .Bz{e}.d.^c | .dz{e}.d.^c .dz{e}.d.c | .dz.gz .fz.f.d |
+.ez.gz .fz.f.c | .dz.gz .fz.f.d | .cz!>!(a2 B)z!>!(g2 | A)z{g}.f.=e (fg).f._e |
+!f!.dz{e}.d.^c .dz{e}.d.c | .dz.cz .Bz{e}.d.^c | .dz{e}.d.^c .dz{e}.d.c | .dz.gz .fz.f.d |
+.=ez.d'z !>!c'4 | z2.c'z !>!b4 | !>!a3.g .f.e.d.c | B2b2b2z2 |]
+`
+  });
+
+  add({
     id: 'vivaldi-ilkbahar',
     group: 'Klasik · orta',
     title: 'Vivaldi · İlkbahar (Dört Mevsim)',
@@ -2522,6 +2740,35 @@ fFGA Bcde fgfg | fFGA Bcde fgfg | fFGA Bcde fgfg | f2f2 f6 e2 |
 f2_a4 f2 a2gf | g2g4 e2 g2fe | f2f4 d2 f2ed | e2f2 c6 e2 |
 f4 c6 c2 | c4 c6 c2 | f4 F3G A3B | c2d2 G8 |
 F12 |]
+`
+  });
+
+  add({
+    id: 'mozart-40-senfoni',
+    group: 'Klasik · zor',
+    title: 'Mozart · 40. Senfoni (K. 550)',
+    tip: 'Baştaki Mi♭–Re iç çekişi parçanın özüdür: ilk notaya yaslan, ikincisini hafif bırak. Mi♭\'den Re\'ye geçerken 2. parmak kapanır, 3 ve 4 aynı anda kalkar; hızlanmadan önce bunu tek başına çalış.',
+    abc: String.raw`X:1
+T:Mozart · 40. Senfoni (K. 550)
+C:Wolfgang Amadeus Mozart (1756–1791) · Senfoni no. 40, sol minör, K. 550, 1. bölüm, Molto allegro
+M:2/2
+L:1/8
+Q:1/2=100
+K:Gm
+% Kaynak: MuseScore, "Mozart Symphony No. 40 - I - Allegro molto", orkestra partisyonu, lisans: CC0
+% (MuseScore 1898076; dosya PDMX arşivinden: https://zenodo.org/records/15571083). Özgün ton sol minör, özgün perdeler.
+% Birinci tema: 1-20. ölçüler, tekrarlı (20. ölçüden sonra tema Mozart'ta da aynı notalarla yeniden başlar); ardından aynı
+% mi♭-re girişiyle başlayan bitiş, 286-299. ölçüler. Aradaki 21-285. ölçüler atlandı.
+% Tek ses, orkestrada öne çıkan çalgıyı izliyor: 1. keman; 14-20. ölçülerde flüt; bitişte 2. keman, 1. keman, 291-292.
+% ölçülerde obua, en son notada ikinci obua. Oktav değişikliği yok; bağlar, noktalar, p ve f kaynaktaki gibi.
+% Notalar iki ayrı partisyonla (MuseScore 106251 ve 3291171, CC0, aynı arşiv) nota nota karşılaştırıldı.
+|: !p!(ed) | d2(ed) d2(ed) | (d2b2) z2(ba) | g2(gf) e2(ed) | c2c2 z2(dc) |
+c2(dc) c2(dc) | c2a2 z2(ag) | ^f2(fe) d2(dc) | B2B2 z2(ba) |
+(a2c'2^f2a2) | (g2d2) z2(ba) | (a2c'2^f2a2) | (g2b2agfe | d2) (^f2g2a2 |
+b2c'b a2g2 | ^f2) z2 !f!(^c'4 | d'2) z2 (^c'4 | d'2) z2 (^c'4 | d'2).^c'2.d'2.^c'2 | d'4 z2 :|
+!p!(ed) | .d2(ed) .d2(ed) | (d2g4)(_ag) | .g2(_ag) .g2(_ag) | (g2c'4b2- | b2=a4g2) |
+^f6(ed) | .d2(ed) .d2(ed) | !f!(gd)bg (^fd)af | (gd)bg (^fd)af | (gd)bg (^fd)af |
+(gb).a.^f (gb).a.f | g2z2 z4 | g2z2 b2z2 | g4 z4 |]
 `
   });
 
