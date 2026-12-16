@@ -1601,6 +1601,33 @@ K:G
   });
 
   add({
+    id: 'elgar-pomp',
+    group: 'Klasik · kolay',
+    title: 'Elgar · Pomp and Circumstance No. 1',
+    tip: 'Ağır ve geniş çal, uzun notaları sonuna kadar tut; nefesi suslarda ve cümle sonlarında al. 15. ölçüde tiz Do\'dan tiz Si\'ye inerken yalnız 5\'i, tiz La\'ya inerken 4\'ü de kapat; başparmak deliği hep yarım açık kalsın.',
+    abc: String.raw`X:1
+T:Elgar · Pomp and Circumstance No. 1
+C:Edward Elgar (1857–1934) · Pomp and Circumstance, Marş No. 1, Op. 39, 1901; triyo ezgisi
+M:C
+L:1/8
+Q:1/4=76
+K:G
+% Kaynak: "Land of Hope and Glory", şarkı, söz Arthur C. Benson (1862–1925), müzik Edward Elgar, Boosey & Co., New York, "No. 2 in C",
+% Copyright 1902; 1902 şarkısının sonraki bir baskısı (https://archive.org/details/SM002155), kütüphane kaydına göre kamu malı (Public domain).
+% Nakaratın ilk gelişi (Molto maestoso, "Land of Hope and Glory, Mother of the Free..."), s. 3-4, ses partisi, 20 ölçü.
+% Bu ezgi marşın triyosudur; Elgar şarkıda bazı uzun notaları sözler için ikiye bölmüş, cümle sonlarına sus koymuştur. Söz yazılmadı.
+% Asıl ton (şarkıda) do majör; tam beşli tiz, marştaki triyonun tonu olan sol majöre aktarıldı.
+% Notalar baskıdan iki kez okundu ve marşın orkestra partisyonundaki triyonun birinci kemanlarıyla (Boosey 1902 dizgisi, Dover'ın aynen basımı)
+% nota nota karşılaştırıldı; ayrılan yerler yalnız şarkının sözler için böldüğü ya da geciktirdiği notalardır.
+!p!g3 g (fg) a2 | e4 d3 z | c c3 (Bc) d2 | A8 |
+z2 !<(!B2 ^c d2 !<)!e | !>(!a4 !>)!d4- | d2 g g (g f2) e | d8 |
+!<(!g2 g2 (f g2) a | e4 d4 | c2 c2 (Bc) d2 | !<)!A6 z2 |
+B3 B (^c d2) e | a4 d4 | !f!c'2 c'2 (c' b2) a | b8 |
+e3 e (f g2) a | d4 g4 | G2 G2 (c B2) A | G6 z2 |]
+`
+  });
+
+  add({
     id: 'gluck-kutsal-ruhlar',
     group: 'Klasik · kolay',
     title: 'Gluck · Kutsal Ruhların Dansı (Orfeo)',
@@ -2596,6 +2623,37 @@ a2)(3(gag) (^f2g2 | c2d2 e4- | e2)(3(ded) (B2g2 | f6)z2 |
   });
 
   add({
+    id: 'caykovski-piyano-konceri',
+    group: 'Klasik · orta',
+    title: 'Çaykovski · 1. Piyano Konçertosu (Op. 23)',
+    tip: 'Kalın Fa\'dan tiz La\'ya sıçrarken başparmak deliğini yarım aç, 6 ile 7\'yi kaldır; tiz La\'yı sert değil, dolu bir nefesle çal. Üçlemeleri eşit tut.',
+    abc: String.raw`X:1
+T:Çaykovski · 1. Piyano Konçertosu (Op. 23)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Si♭ minör 1. piyano konçertosu, Op. 23, 1. bölüm, "Allegro non troppo e molto maestoso"
+M:3/4
+L:1/8
+Q:1/4=80
+K:F
+% Kaynak: MuseScore, "Tchaikovsky Piano Concerto No. 1 1st Mvmt (arr. for 2 pianos)", bestecinin kendi iki piyano
+% düzenlemesi, 2. piyano (orkestra yeri), lisans: CC0 (MuseScore 5364293; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083).
+% Girişteki yaylıların teması, 1. kemanların ezgisi (2. piyanoda oktavların üst sesi): kaynakta 7-24. ölçüler; kornoların
+% girişi ve solo piyanonun akorları yok. Özgün ton re♭ majör; pes notalar alto flüte sığsın diye fa majöre, büyük üçlü
+% tize aktarıldı. Oktav değişikliği yok. 16. ölçünün ilk notası orkestra partisyonundaki gibi sekizlik ve sus (iki piyano
+% düzenlemesinde dörtlük). Kaynaklar nüansta ayrıldığı için nüans yazılmadı.
+% Notalar orkestra partisyonundaki 1. kemanlarla (MuseScore 5871238, CC0; PDMX bu dosyanın lisans alanlarını çelişkili diye
+% işaretler) ve do majöre aktarılmış bir piyano düzenlemesiyle (MuseScore 2716181, Public Domain) nota nota karşılaştırıldı;
+% ayrıca archive.org'daki bir 1. keman partisinden okundu (yayıncı bilgisi yok). Kaynaktaki 14. ölçünün 2. notası piyano
+% düzenlemesinde mi♭ (burada sol5); burada öbür kaynaklardaki gibi fa (burada la5).
+z3 cAG | F2 (!>!a3 g) | (!>!b3 a) (ef) | d2 (g3 a) |
+d3 (ged) | c2 (g3 a) | (!>!c'3 g) (ga) | (c'3 a) (d'c') |
+g2- (3g!>!e!>!d (3!>!c!>!B!>!G | F z (!>!a3 g) | (!>!b3 a) (ef) | d2 (g3 a) |
+(!>!c'3 b) (ab) | a (ea) (^fg) (d | g) (ef) (Ade) | cdefga |
+(ga) (d3 e) | f z z4 |]
+`
+  });
+
+  add({
     id: 'caykovski-eski-fransiz-sarkisi',
     group: 'Klasik · orta',
     title: 'Çaykovski · Eski Fransız Şarkısı (Op. 39 No. 16)',
@@ -2725,6 +2783,34 @@ c2(Bc)(Bc).e.d | !>!G8- | G6 !f!(g2 | .e2)(g2 .e2)(g2 |
 .e2).g2 (agfe) | (ed).d.d (ed).d.d | (ed).d.d (edcB) | (dc).c.c (dc).c.c |
 (dc).c.c (dcBA | .G)(GAB cdef | .g)(GAB cdef | .g2)z2 !>!.g2z2 |
 !>!.G2z2 !fermata!z4 |]
+`
+  });
+
+  add({
+    id: 'caykovski-seker-perisi',
+    group: 'Klasik · orta',
+    title: 'Çaykovski · Şeker Perisi\'nin Dansı (Fındıkkıran)',
+    tip: 'Notaları dilinle kısa ve hafif çal. Mi\'den Mi♭\'e geçerken başparmak ve 1 kapalı kalır, 3 ile 4\'ü de kapatırsın; son ölçüdeki hızlı Re–Fa♯–La–Re çıkışını önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Çaykovski · Şeker Perisi'nin Dansı (Fındıkkıran)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran balesi, Op. 71, 2. perde, pas de deux, II. varyasyon, "Danse de la Fée Dragée"
+M:2/4
+L:1/16
+Q:1/4=72
+K:Gm
+% Kaynak: MuseScore, "Casse-Noisette, Danse de la Fée Dragée", orkestra partisyonu ("Partition originale"), lisans: Public
+% Domain (MuseScore 36758; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Çelestanın ana teması, en üstteki ses: kaynakta 5-20. ölçüler; baştaki dört ölçülük giriş ve sonraki çağlayanlar yok.
+% Özgün ton mi minör; çelesta partisi alto flüt için çok tiz olduğundan yazılı haline göre büyük altılı pese, sol minöre
+% aktarıldı. Oktav değişikliği yok. Kısa çalınan notalar ve nüanslar karşılaştırılan CC0 dizgiden (MuseScore 5606908).
+% Notalar Birgit Leonhardt'ın orkestra dizgisiyle (Public Domain, MuseScore 522806), aynı orkestra partisyonunun CC0
+% dizgisiyle (MuseScore 5606908) ve piyano düzenlemesiyle (Public Domain, MuseScore 1270291) nota nota karşılaştırıldı.
+% Kaynaktaki 11. ölçünün ilk üç notası ile 17. ölçünün 1. ve 3. notası 5606908'de mi♯ (burada sol♯5) yazılıdır; burada
+% öbür üç kaynaktaki gibi 11. ölçüde fa♯ (burada la5), 17. ölçüde mi (burada sol5).
+z2 !mf!.b.g .b2.a2 | .^f2.g2 .=f.f.f2 | .=e.e.e2 ._e.e.e2 | .d.g.e.g .d2z2 |
+z2 .B.G .B2.A2 | .e2.d2 !f!.b.b.b2 | .a.a.a2 .g.g.g2 | .^f.a.g.a .f2z2 |
+z2 !mf!.b.g .b2.a2 | .^f2.g2 .=f.f.f2 | .=e.e.e2 ._e.e.e2 | .d.g.e.g .d2z2 |
+z2 .g.=e .g2.^f2 | z2 .f.d .f2.=e2 | z2 .e.c .e2.d2 | z2 !f!(d/^f/a/d'/ g2) z2 |]
 `
   });
 
