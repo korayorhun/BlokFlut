@@ -242,6 +242,21 @@
       return Math.max(a.w, a.w + (t - a.t) / this._spw(a.speed));
     }
 
+    /**
+     * What is audible right now, for views that move smoothly: the musical position, its rate (W per
+     * second) and whether the music has yet to start (count-in). Until then the position lies before
+     * startW and closes in on it at the playing speed.
+     */
+    heard() {
+      if (!this.playing || !this._anchors.length) return { w: this.pos, rate: 0, counting: false, startW: this.pos };
+      const t = this.engine.now() - this.engine.latency();
+      const first = this._anchors[0];
+      let a = first;
+      for (const x of this._anchors) if (x.t <= t) a = x;
+      const rate = 1 / this._spw(a.speed);
+      return { w: a.w + (t - a.t) * rate, rate, counting: t < first.t, startW: first.w };
+    }
+
     _inCountIn(t) {
       return this._anchors.length > 0 && this._anchors[0].t > t && this._queue.some((q) => q.count != null);
     }

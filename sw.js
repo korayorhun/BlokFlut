@@ -25,6 +25,7 @@ const ASSETS = [
   'js/audio.js',
   'js/score.js',
   'js/player.js',
+  'js/flow.js',
   'js/importers.js',
   'js/pitch.js',
   'js/app.js',

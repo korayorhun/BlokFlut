@@ -274,6 +274,48 @@
     eq('beats: pickup counted from the bar line', beats.map((b) => [b.w, b.accent]), [[0, false], [0.25, true], [0.5, false], [0.75, false], [1, true], [1.25, false], [1.5, false]]);
   });
 
+  // ------------------------------------------------------------------ flow view (what it draws, not how it looks)
+  await test('flow', () => {
+    // E5 covers thumb and 1, D5 adds 2 and 3, then a rest, then A5 with the thumb pinched; the last two are tied.
+    const tl = BF.score.parse('X:1\nM:4/4\nL:1/4\nQ:1/4=120\nK:C\ne d z a- | a ^f2 z |]\n');
+    const bars = BF.flow.noteBars(tl.events);
+    eq('flow: one bar per note, a tie is one bar', bars.map((b) => [b.name, b.w0, b.w1]), [['Mi', 0, 0.25], ['Re', 0.25, 0.5], ['La', 0.75, 1.25], ['Fa♯', 1.25, 1.75]]);
+    eq('flow: sharps and flats are marked', bars.map((b) => b.altered), [false, false, false, true]);
+    const lanes = BF.flow.fingerBars(bars);
+    eq('flow: a finger that stays down makes one bar', lanes[1].map((b) => [b.w0, b.w1]), [[0, 0.5], [0.75, 1.75]]);
+    eq('flow: a rest or a pinched thumb starts a new bar', lanes[0].map((b) => [b.w0, b.w1, b.half]), [[0, 0.5, false], [0.75, 1.25, true]]);
+    eq('flow: open holes have no bar', lanes[7], []);
+    const px = BF.flow.scaleFor(bars, 900, 2000);
+    check('flow: 2.5 to 7 seconds fit ahead of the line', px * 0.5 * 2.5 <= 900 + 1e-6 && px * 0.5 * 7 >= 900 - 1e-6, String(px));
+    const crowded = BF.score.parse('X:1\nM:4/4\nL:1/16\nQ:1/4=60\nK:C\ncdef cdef cdef cdef|]\n');
+    near('flow: short notes are wide enough for a name', BF.flow.scaleFor(BF.flow.noteBars(crowded.events), 900, crowded.info.msPerWhole) / 16, 44, 1e-6);
+
+    let c = makePlayer(SIMPLE);
+    c.p.countIn = true;
+    c.p.play();
+    runUntil(c, 1.08);
+    c.eng.t = 1.08; // the simulated timer steps past it by a fraction
+    let h = c.p.heard();
+    eq('heard: before the start during the count-in', [h.counting, h.startW], [true, 0]);
+    near('heard: closes in on the start at playing speed', h.w, -0.5, 1e-6);
+    runUntil(c, 3.08);
+    c.eng.t = 3.08;
+    h = c.p.heard();
+    check('heard: counting over', !h.counting, 'still counting');
+    near('heard: position after one second', h.w, 0.5, 1e-6);
+    near('heard: rate', h.rate, 0.5, 1e-9);
+    c.p.pause();
+    eq('heard: stands still when paused', [c.p.heard().w, c.p.heard().rate], [c.p.pos, 0]);
+
+    c = makePlayer(SIMPLE);
+    c.p.setLoop({ on: true, from: 1, to: 1 });
+    c.p.play();
+    runUntil(c, 2.2);
+    const strips = BF.flow.Flow.prototype.strips.call({ player: c.p, drag: null }, -0.2, 2.4);
+    eq('flow: a loop repeats ahead and, once played, behind', strips.map((s) => s[0]), [-1, 0, 1, 2]);
+    c.p.pause();
+  });
+
   // ------------------------------------------------------------------ importers
   const XML = `<?xml version="1.0" encoding="UTF-8"?>
 <score-partwise version="3.1">
@@ -537,6 +579,37 @@
     app.toggleLoop();
     eq('app: loop starts at the current bar', [app.player.loop.on, app.player.loop.from, app.player.loop.to], [true, bar, bar + 1]);
     app.toggleLoop();
+
+    // The flow view: same song, same position, drawn on a canvas over the score.
+    const scoreWidth = d.getElementById('scoreScroll').clientWidth;
+    d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+    eq('app: A opens the flow view', [d.getElementById('flow').hidden, d.querySelector('input[name="view"][value="flow"]').checked, app.settings.view], [false, true, 'flow']);
+    eq('app: the score keeps its width underneath', d.getElementById('scoreScroll').clientWidth, scoreWidth);
+    await wait(100);
+    app.flow.draw();
+    const canvas = d.querySelector('#flow canvas');
+    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    const colors = new Set();
+    for (let i = 0; i < pixels.length; i += 4 * 97) colors.add(pixels[i] << 16 | pixels[i + 1] << 8 | pixels[i + 2]);
+    check('app: flow view is drawn', canvas.width > 500 && colors.size > 10, canvas.width + ' px, ' + colors.size + ' colors');
+    eq('app: the note on the line is the current note', app.flow.active && app.flow.active.index, app.state.cursor);
+    const pointer = (type, x, y) => {
+      const r = canvas.getBoundingClientRect();
+      canvas.dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+    };
+    const ahead = app.flow.hits.find((x) => x.index > app.state.cursor + 1);
+    pointer('pointerdown', ahead.x0 + 4, ahead.y);
+    pointer('pointerup', ahead.x0 + 4, ahead.y);
+    eq('app: tapping a note in the flow goes there', app.state.cursor, ahead.index);
+    const before = app.state.cursor;
+    const firstStart = app.player.pos;
+    pointer('pointerdown', 600, 60);
+    pointer('pointermove', 200, 60);
+    const dragged = app.player.pos;
+    pointer('pointerup', 200, 60);
+    check('app: dragging left moves forward in the song', app.state.cursor > before && Math.abs(dragged - firstStart - 400 / app.flow.L.px) < 0.2, [firstStart, dragged, 400 / app.flow.L.px].join(' '));
+    app.setView('score');
+    check('app: back to the score', d.getElementById('flow').hidden && !d.querySelector('.score-panel').classList.contains('is-flow'), 'flow still open');
 
     app.openSong('frere-jacques');
     eq('app: another song', [app.state.song.id, app.player.notes.length], ['frere-jacques', 32]);

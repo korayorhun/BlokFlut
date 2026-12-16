@@ -6,6 +6,8 @@ Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi delik
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
+![Akış görünümü: notalar ve parmak çubukları sağdan sola akar, mavi çizgiye gelince çalınır](img/screenshot-flow.png)
+
 ## Kurulum
 
 Bağlantıyı açmak yeter. Uygulama gibi kendi simgesiyle açmak için:
@@ -27,6 +29,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
 5. **Dinle** (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer.
+6. **Akış** (başlığın sağında): notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Alttaki sekiz şerit deliklerdir; çubuk sürdükçe o delik kapalı kalır, yani sıradaki parmak değişimi önceden görünür. Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin. Telefonu yan çevirince notalar bütün ekrana yayılır.
 
 Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses kaydır; hızı alttaki **Hız** çubuğuyla kayda uydur.
 
@@ -38,6 +41,7 @@ Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses ka
 | + − | Hızı %5 artır / azalt |
 | M | Metronom |
 | L | Döngü |
+| A | Nota / akış görünümü |
 | N | Nota adlarını göster / gizle |
 | ? | Yardım |
 
@@ -73,6 +77,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/recorder.js` | Flüt çizimi |
 | `js/score.js` | Nota okuma, ton kaydırma, nota çizimi (abcjs) |
 | `js/player.js` | Zamanlayıcı: çalma, metronom, döngü |
+| `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve parmaklar |
 | `js/audio.js` | Flüt sesi (Web Audio) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |
 | `js/pitch.js` | Mikrofonla perde algılama |

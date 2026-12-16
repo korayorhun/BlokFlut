@@ -3,7 +3,8 @@
  * keeps settings in localStorage and makes the app installable and self-updating (service worker).
  *
  * URL parameters: #/<song id>/<note number> opens a song at a note; ?theme=light|dark forces a theme;
- * ?nosw skips the service worker; ?test keeps settings in memory and skips the service worker (tests).
+ * ?view=score|flow opens that view; ?nosw skips the service worker; ?test keeps settings in memory and
+ * skips the service worker (tests).
  */
 (function () {
   'use strict';
@@ -24,7 +25,7 @@
   const SONGS_KEY = 'blokflut.songs.v1';
   const DEFAULTS = {
     theme: 'auto', speed: 0.7, metronome: false, countIn: true, accel: false,
-    names: true, autoOctave: true, melody: 0.8, click: 0.6, lastSong: 'izmir-marsi', songs: {}
+    names: true, autoOctave: true, melody: 0.8, click: 0.6, view: 'score', sparks: true, lastSong: 'izmir-marsi', songs: {}
   };
   const memoryStore = {};
 
@@ -71,6 +72,7 @@
     preview: null, resizeTimer: 0, hashTimer: 0
   };
   let flute = null;
+  let flow = null;
   const player = new BF.Player({ onEvent: showEvent, onCount: showCount, onState: onPlayerState, onLoop: onLoopWrap });
 
   function ensureAudio() {
@@ -174,6 +176,7 @@
     const dark = theme === 'dark' || (theme === 'auto' && mqDark.matches);
     for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.setAttribute('content', dark ? '#1b1f24' : '#f3eee4');
     for (const r of document.querySelectorAll('input[name="theme"]')) r.checked = r.value === settings.theme;
+    if (flow) flow.refreshTheme();
   }
 
   // ------------------------------------------------------------------ songs
@@ -238,6 +241,7 @@
     const tl = BF.score.render($('score'), state.prep.text, { width });
     state.tl = tl;
     player.load(tl, state.prep.info.msPerWhole);
+    flow.load(tl, state.prep.info.msPerWhole, settings.names);
     applyLoop();
     updateHeader();
     buildSongNotes();
@@ -323,6 +327,8 @@
     renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
     renderNext(nowEv ? nowEv.index : i);
     updatePos(e);
+    if (player.playing && e && e.kind === 'note') flow.strike(i);
+    flow.kick();
     if (!player.playing) scheduleHash();
   }
 
@@ -453,7 +459,8 @@
   function stepNote(dir) {
     if (!state.tl) return;
     ensureAudio();
-    player.step(dir, { silent: !!state.listen });
+    const i = player.step(dir, { silent: !!state.listen });
+    if (!state.listen) flow.strike(i);
   }
 
   function rewind() {
@@ -510,6 +517,7 @@
     if (!state.tl) return;
     const p = prefs(state.song.id);
     const total = state.tl.measures.length;
+    flow.kick();
     if (p.from) p.from = clamp(p.from, 1, total);
     if (p.to) p.to = clamp(p.to, p.from || 1, total);
     $('loopFrom').max = String(total);
@@ -601,6 +609,7 @@
     const now = $('nowName').parentElement;
     now.classList.add('flash');
     setTimeout(() => now.classList.remove('flash'), 260);
+    flow.strike(target.index, 'ok');
     if (target.index === notes[notes.length - 1]) {
       toast('Tebrikler, şarkının sonuna geldin! Baştan başlıyorum.');
       player.seek(notes[0]);
@@ -644,6 +653,22 @@
     }
     saveSettings();
     rebuild();
+  }
+
+  // ------------------------------------------------------------------ score or flow view
+
+  function applyView(view) {
+    const on = view === 'flow';
+    $('flow').hidden = !on;
+    document.querySelector('.score-panel').classList.toggle('is-flow', on);
+    for (const r of document.querySelectorAll('input[name="view"]')) r.checked = r.value === (on ? 'flow' : 'score');
+    flow.show(on);
+  }
+
+  function setView(view) {
+    settings.view = view === 'flow' ? 'flow' : 'score';
+    applyView(settings.view);
+    saveSettings();
   }
 
   function openSettings(open) {
@@ -1128,6 +1153,7 @@
     $('optCountIn').addEventListener('change', (e) => { settings.countIn = e.target.checked; player.countIn = settings.countIn; saveSettings(); });
     $('optAccel').addEventListener('change', (e) => { settings.accel = e.target.checked; applyLoop(); saveSettings(); });
     $('optNames').addEventListener('change', (e) => { settings.names = e.target.checked; saveSettings(); rebuild(); });
+    $('optSparks').addEventListener('change', (e) => { settings.sparks = flow.effects = e.target.checked; saveSettings(); });
     $('optAutoOct').addEventListener('change', (e) => { settings.autoOctave = e.target.checked; saveSettings(); rebuild(); });
     $('toneDown').addEventListener('click', () => shiftTone(-1));
     $('toneUp').addEventListener('click', () => shiftTone(1));
@@ -1148,6 +1174,7 @@
     for (const r of document.querySelectorAll('input[name="theme"]')) {
       r.addEventListener('change', () => { settings.theme = r.value; saveSettings(); applyTheme(); });
     }
+    for (const r of document.querySelectorAll('input[name="view"]')) r.addEventListener('change', () => setView(r.value));
     mqDark.addEventListener('change', applyTheme);
     document.addEventListener('pointerdown', (e) => {
       const pop = $('settings');
@@ -1235,11 +1262,23 @@
         if (d < best) { best = d; idx = e.index; }
       }
     }
-    if (idx < 0) return;
+    if (idx >= 0) goTo(idx);
+  }
+
+  /** Moves to a tapped note; while stopped it also sounds, so tapping around works as a small keyboard. */
+  function goTo(idx) {
     ensureAudio();
     const was = player.playing;
     player.seek(idx);
-    if (!was && !state.listen) player.sound(idx);
+    if (was || state.listen) return;
+    player.sound(idx);
+    flow.strike(idx);
+  }
+
+  /** The flow picture is being dragged: stop the music and let the flute follow the notes silently. */
+  function scrubTo(idx) {
+    if (player.playing) player.pause();
+    player.seek(idx);
   }
 
   function onKey(e) {
@@ -1285,6 +1324,10 @@
       case 'L':
         toggleLoop();
         break;
+      case 'a':
+      case 'A':
+        setView(settings.view === 'flow' ? 'score' : 'flow');
+        break;
       case 'n':
       case 'N':
         settings.names = !settings.names;
@@ -1306,6 +1349,7 @@
     $('optCountIn').checked = settings.countIn;
     $('optAccel').checked = settings.accel;
     $('optNames').checked = settings.names;
+    $('optSparks').checked = flow.effects = settings.sparks;
     $('optAutoOct').checked = settings.autoOctave;
     $('volMelody').value = Math.round(settings.melody * 100);
     $('volMetro').value = Math.round(settings.click * 100);
@@ -1319,12 +1363,14 @@
   function init() {
     applyTheme();
     flute = BF.recorder.create($('flute'), { orientation: matchMedia('(max-width: 760px)').matches ? 'horizontal' : 'vertical' });
+    flow = new BF.flow.Flow($('flow'), player, { onPick: goTo, onScrub: scrubTo });
     fillSongSelect();
     restoreControls();
     bind();
     setupPwa();
     const h = parseHash();
     openSong(h && findSong(h.id) ? h.id : settings.lastSong, { noteNo: h && h.noteNo });
+    applyView(params.get('view') || settings.view);
   }
 
   init();
@@ -1332,6 +1378,6 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles
+    backupAbc, restoreAbc, importFiles, setView, get flow() { return flow; }
   };
 })();

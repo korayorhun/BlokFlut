@@ -79,6 +79,10 @@
           <p class="song-tip" id="songTip" hidden></p>
         </div>
         <div class="score-badges">
+          <div class="seg" id="viewSeg" role="radiogroup" aria-label="Görünüm" title="Nota ya da akış görünümü (A)">
+            <label><input type="radio" name="view" value="score"><span>Nota</span></label>
+            <label><input type="radio" name="view" value="flow"><span>Akış</span></label>
+          </div>
           <button class="chip" id="toneBadge" type="button" hidden title="Ton ayarı"></button>
           <button class="icon-btn small" id="btnDownload" type="button" title="Notayı ABC dosyası olarak indir" aria-label="ABC olarak indir"><svg><use href="#i-download"/></svg></button>
         </div>
@@ -86,6 +90,7 @@
       <div class="score-scroll" id="scoreScroll">
         <div class="score" id="score"></div>
       </div>
+      <div class="flow" id="flow" hidden></div>
       <div class="count-overlay" id="countOverlay" hidden></div>
       <div class="song-notes">
         <span class="song-notes-label">Bu şarkıdaki notalar</span>
@@ -129,7 +134,8 @@
   <div class="pop-head"><h2>Ayarlar</h2><button class="icon-btn small" id="settingsClose" type="button" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></div>
   <label class="check"><input type="checkbox" id="optCountIn"> Başlamadan önce bir ölçü say</label>
   <label class="check"><input type="checkbox" id="optAccel"> Döngüde her turda %5 hızlan (en çok %100)</label>
-  <label class="check"><input type="checkbox" id="optNames"> Notaların üstünde adlarını göster</label>
+  <label class="check"><input type="checkbox" id="optNames"> Nota adlarını göster</label>
+  <label class="check"><input type="checkbox" id="optSparks"> Akışta kıvılcımlar</label>
   <div class="set-block">
     <div class="set-title">Ton</div>
     <div class="stepper-row">
@@ -241,6 +247,14 @@
       </ol>
     </section>
     <section>
+      <h3>Akış görünümü</h3>
+      <ul>
+        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Çubuk ne kadar uzunsa nota o kadar uzun, ne kadar yukarıdaysa o kadar incedir.</li>
+        <li>Alttaki sekiz şerit deliklerindir (0 başparmak). Çubuk sürdükçe o delik <b>kapalı</b> kalır; sıradaki parmak değişimini böyle önceden görürsün.</li>
+        <li>Akışı fareyle ya da parmağınla sağa sola sürükleyerek gez; bir notaya dokununca oraya gider. <b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar çizgide bekler.</li>
+      </ul>
+    </section>
+    <section>
       <h3>Alto blok flüt</h3>
       <ul>
         <li>Sol el üstte, sağ el altta. 0 numaralı delik arkadadır, sol başparmakla kapanır.</li>
@@ -275,6 +289,7 @@
         <tr><td><kbd>Home</kbd></td><td>Başa dön</td></tr>
         <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Hızı %5 artır / azalt</td></tr>
         <tr><td><kbd>M</kbd> · <kbd>L</kbd> · <kbd>N</kbd></td><td>Metronom · döngü · nota adları</td></tr>
+        <tr><td><kbd>A</kbd></td><td>Nota / akış görünümü</td></tr>
         <tr><td>Notaya tıkla</td><td>Oraya git (çalarken oradan devam eder)</td></tr>
       </table>
     </section>
@@ -291,6 +306,7 @@
 <script src="js/audio.js"></script>
 <script src="js/score.js"></script>
 <script src="js/player.js"></script>
+<script src="js/flow.js"></script>
 <script src="js/importers.js"></script>
 <script src="js/pitch.js"></script>
 <script src="songs/library.js"></script>
