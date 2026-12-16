@@ -458,10 +458,38 @@
     }
   }
 
-  /** abcjs drawing with key changes shown once; `params` are those of ABCJS.renderAbc. */
+  /**
+   * abcjs places slurs and ties without looking at the names above the staff, so a high one runs through them.
+   * The arcs go behind the rest of their line, and a patch in the page's colour (see app.css) covers them under a name.
+   */
+  function clearNames(el) {
+    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
+      const arcs = [...staff.querySelectorAll('.abcjs-slur, .abcjs-tie')];
+      const front = [...staff.children].find((x) => !arcs.includes(x));
+      const reach = arcs.map((arc) => {
+        staff.insertBefore(arc, front);
+        return arc.getBBox();
+      });
+      for (const name of staff.querySelectorAll('.abcjs-annotation')) {
+        const b = name.getBBox();
+        if (!reach.some((r) => r.x < b.x + b.width && b.x < r.x + r.width && r.y < b.y + b.height && b.y < r.y + r.height)) continue;
+        const patch = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        // The letters fill about two thirds of the box's height; more than that would cut arcs that only pass by.
+        const size = { x: b.x - 1, y: b.y + b.height * 0.2, width: b.width + 2, height: b.height * 0.66 };
+        for (const k of Object.keys(size)) patch.setAttribute(k, size[k].toFixed(2));
+        patch.setAttribute('fill', 'none');
+        patch.setAttribute('stroke', 'none');
+        patch.setAttribute('class', 'bf-under-name');
+        staff.insertBefore(patch, front);
+      }
+    }
+  }
+
+  /** abcjs drawing with key changes shown once and readable names; `params` are those of ABCJS.renderAbc. */
   function draw(el, text, params) {
     const tunes = ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params));
     hideOldSignatures(el);
+    clearNames(el);
     return tunes;
   }
 

@@ -254,6 +254,35 @@ w: Or-du-la-rın pek * çok za-man * ver-miş-ti-ler * dün-_ya-ya şan
   });
 
   add({
+    id: 'cihadi-ekber-marsi',
+    group: 'Marşlar',
+    title: 'Cihad-ı Ekber Marşı (Mehter Marşı)',
+    tip: 'Üçlemeleri eşit ve hafif dille çal, acele etme. Girişteki Fa–Do atlayışında 1 ve 3 birlikte kapanır; tiz La ve Si♭\'de başparmak deliği yarım açıktır.',
+    abc: String.raw`X:1
+T:Cihad-ı Ekber Marşı (Mehter Marşı)
+C:Muallim İsmail Hakkı Bey (1866–1927) · Acemaşiran, "Artar cihatla şanımız"
+M:4/4
+L:1/8
+Q:1/4=96
+K:F
+% Kaynak: "Acemaşiran Cihadı Ekber Marşı", elle yazılmış tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve
+% Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 146, açık erişim:
+% https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: aynı tez (s. 120) "Artar cihadla şanımız"ı İsmail Hakkı Bey'in besteleri arasında sayıyor; besteci 1927'de öldü, ezgi serbest.
+% Söz yazarı saptanamadığı için söz yazılmadı.
+% Ton: kaynaktaki gibi, fa majör; aktarım yok. Kaynakta dolaplar ölçünün üçüncü vuruşunda başlar; burada ölçünün tamamı iki kez yazıldı.
+% Kontrol: her ölçü büyütülerek iki kez okundu. İkinci bir yazılı nota bulunamadı.
+% Belirsiz: kaynakta hız yazmıyor, dörtlük = 96 varsayımdır.
+f>c f>c f>g a2 | (3bag (3fed (3ded c2 | f>c f>c f>g a2 | (3bag (3fed (3cde f2 |:
+(3cBc (3dcB (3BAB (3cBA |1 (3AGA (3BAG F>d c2 :|2 (3AGA (3BAG F>F F2 |:
+c2 d>e f4 | c2 d>e f4 | f2 e>f d4 | c>d e>d d4 |
+f2 e>d c4 | d>c B>A G2 c2 | c2 B>c A3 F | G2 A>G F4 ::
+c2 d>e f4 | g2 ^fa g4 | f2 e>f d4 | c>d e>d d4 |
+f2 e>d c4 | d>c B>A G2 c2 | c2 B>c A3 F | G2 A>G F4 :|
+`
+  });
+
+  add({
     id: 'estergon-kalasi',
     group: 'Marşlar',
     title: 'Estergon Kal\'ası',
@@ -775,6 +804,50 @@ z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 | z2(c_d) (e2f2) | (_g2fe) (_
   });
 
   add({
+    id: 'ordunun-duasi',
+    group: 'Marşlar',
+    title: 'Ordunun Duası',
+    tip: 'Kararlı ve ağırbaşlı çal, noktalı ritmi diri tut. Mi♭\'den (2 açık, 3 ve 4 kapalı) Fa♯\'e (başparmak açık, 1 ve 2 kapalı) geçişi yavaş çalış; sondaki âminleri bağlı ve yumuşak çal.',
+    abc: String.raw`X:1
+T:Ordunun Duası
+C:Ali Rıfat Çağatay (1867–1935) · söz: Mehmet Âkif Ersoy (1873–1936)
+M:4/4
+L:1/16
+Q:1/4=96
+K:Gm
+% Kaynak: "Ordunun Duası, nihavend marş, Beste: Ali Rıfat Çağatay, Güfte: Mehmet Akif Ersoy", elle çizilmiş tek sesli nota;
+% B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
+% Ek 1, s. 163, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: besteci 1935'te, şair 1936'da öldü; ezgi de söz de serbest. Millî Mücadele'nin başında bütün askerî birliklere gönderilen
+% bestenin Ali Rifat Bey'e ait olduğunu Y. C. Eyüboğlu da yazıyor (International Anatolia Academic Online Journal, Sosyal
+% Bilimler Dergisi 9/1, 2023, s. 78): https://dergipark.org.tr/tr/download/article-file/2436323
+% Ton: kaynaktaki gibi, sol minör; aktarım yok.
+% Kaynakta ölçü sayısı yazmıyor, her ölçü dört dörtlüktür. İki yazım kusuru ölçüye göre düzeltildi: 8. ölçüde Sol'ün yanındaki
+% nokta atlandı; 15. ölçüdeki Re–Do, 16., 18. ve 19. ölçülerdeki gibi on altılık alındı (kaynakta tek kirişli).
+% Kontrol: her ölçü büyütülerek iki kez okundu. İkinci bir yazılı nota bulunamadı.
+% Belirsiz: kaynakta hız yazmıyor, dörtlük = 96 varsayımdır.
+G3d d2e2 d2d2 e2^f2 | (d4 e2)(^f2 g4) (f2e2) |
+w: Yıl- mam ö- lüm- den ya- ra- dan as- _ ke- _ rim _
+|: d3a g2a2 ^f3e d2g2 | (^f3e ef)(ed) d4 z4 :|
+w: Or- du- ma gâ- zi de- di pey- gam- _ _ _ be- _ rim
+f3f f2f2 f3e d2g2 | (f3e d2)e2 (g4 f2e2) |
+w: Bir di- le- ğim var ö- lü- rüm is- _ _ te- rim _ _
+e3e e2e2 d2d2 c2c2 | (B4 A2)G2 d4 z4 |
+w: Yur- du- ma tek düş- man a- yak bas- _ ma- sın
+c2d2 e2f2 d2c2 B2d2 | (B3A G2)^F2 G4 z4 |
+w: yur- du- ma tek düş- man a- yak bas- _ _ ma- sın
+g2g2 d2d2 (d4 e2^f2) | d2d2 e2^f2 g4 z4 |
+w: Â- min de- sin hep _ _ bir- den yi- ğit- ler
+a2g2 (^fe)d2 e4 z4 | g2d2 e2g2 d4 z4 |
+w: Al- la- hü _ ek- ber gök- ten şe- hid- ler
+(e6 dc) (c6 B2) | (d6 cB) (B6 A2) | d2B2 A2G2 d4 z4 |
+w: Â- _ _ min _ â- _ _ min _ Al- la- hü ek- ber
+(e6 dc) (c6 B2) | (d6 cB) (B4 A2G2) | d2B2 A2d2 G4 z4 |]
+w: Â- _ _ min _ â- _ _ min _ _ Al- la- hü ek- ber
+`
+  });
+
+  add({
     id: 'osman-pasa-marsi',
     group: 'Marşlar',
     title: 'Osman Paşa Marşı (Plevne Marşı)',
@@ -813,6 +886,35 @@ w: Tu-na Neh-ri ak-mam di-_yor et-ra-fı-_mı * yık-mam di-___yor
 % 2. bölüm
 |: e2f2 d4 a4 | g2f2 e3d c4 | d2e2 f3e e2d2 | c2d2 cBBA A4 :|
 w: Şa-nı bü-yük Os-man Pa-_şa Pi-lev-ne-_den * çık-mam di-___yor
+`
+  });
+
+  add({
+    id: 'sancak-marsi',
+    group: 'Marşlar',
+    title: 'Sancak Marşı',
+    tip: 'Kararlı adımlarla çal, noktalı ritmi diri tut. Fa♯ ile Fa sık sık yer değiştirir: Fa♯\'te başparmak açık, 1 ve 2 kapalı; Fa\'da başparmak ve 2 kapalı, 1 açıktır.',
+    abc: String.raw`X:1
+T:Sancak Marşı
+C:İzzettin Hümayi Elçioğlu (1876–1950) · Rast, "Ertuğrul'un ocağında uyandın"
+M:2/4
+L:1/8
+Q:1/4=96
+K:G
+% Kaynak: "Rast, Sancak Marşı, Ertuğrul'un ocağında uyandın, Müzik: İzzettin Bey", elle yazılmış tek sesli nota (İstanbul Radyosu'ndan);
+% B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
+% Ek 1, s. 152, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: besteci 3 Ekim 1950'de öldü (https://kureansiklopedi.com/tr/detay/elcioglu-izzettin-humayi); ezgi 2021'den beri serbest.
+% Marşın ona ait olduğunu M. Bardakçı da yazıyor (Habertürk, 6 Şubat 2017, "İzmir Marşı muamması").
+% Söz yazarı saptanamadığı için söz yazılmadı.
+% Ton: kaynaktaki gibi (karar sesi sol); rast perdesinin komalı si'si blokflütte düz si alındı. Aktarım yok.
+% Kontrol: her ölçü büyütülerek iki kez okundu. İkinci bir yazılı nota bulunamadı.
+GB GB | GG G2 | GB GB | G/A/B/c/ d2 | d g2 f | ed cB | A =f2 e | dc BA |
+B/c/B/A/ Bc | dd/c/ B/A/G | AB cB/A/ | GG G2 :|
+z G2 A | B2 c2 | d2 d>c | B>A G2 | g>f ef | g2- g2 |:
+d2 g2 | =f>e d2 | d2 d>c | B>A GA | B>A AG |1 G/A/B/c/ d2 :|2 G2- G2 |:
+d2 d>^c | B>A G2 | d2 e2 | =f>e d2 | g>f ef | g2- g2 ::
+d2 g2 | =f>e d2 | d2 d>c | B>A GA | B>A AG |1 G/A/B/c/ d2 :|2 G2- !fermata!G2 |]
 `
   });
 
@@ -856,6 +958,35 @@ z2ff f2e2 | dccd e4 | c2ce dcBd | cdef gfg2 |
 w: A-tar ni-zam to-_pu-_nu yer gök * i-_ni-_ler * * * * * *
 z2ff f2e2 | dccd e4 | c2ce dcBd | c4 z4 :|
 w: A-tar ni-zam to-_pu-_nu yer gök * i-_ni-_ler
+`
+  });
+
+  add({
+    id: 'sehzade-suleyman-marsi',
+    group: 'Marşlar',
+    title: 'Şehzade Sultan Süleyman Marşı',
+    tip: 'Baştaki Si–La♯–Si adımını yavaş çalış: La♯\'te 4 ve 7 kapanır, 5 kalkar. Noktalı ritmi diri tut, uzun notaların ardındaki suslarda rahatça nefes al.',
+    abc: String.raw`X:1
+T:Şehzade Sultan Süleyman Marşı
+C:Muallim Kâzım Uz (1873–1943) · Segâh, "Düştü vaktâ ki rahm-ı mâderden Osman âşikâr"
+M:2/4
+L:1/16
+Q:1/4=96
+K:G
+% Kaynak: "Şehzade Sultan Süleyman, Segâh - Nim Sofyan, Muallim Kazım Bey", elle yazılmış tek sesli nota;
+% B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
+% Ek 1, s. 151, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
+% Telif: besteci 9 Ocak 1943'te öldü, ezgi serbest. Ansiklopedi aynı mısrayla başlayan marşı "Şehzade Osman Marşı" adıyla onun
+% eserleri arasında sayıyor: https://kureansiklopedi.com/tr/detay/uz-ismail-kazim
+% Söz yazarı saptanamadığı için söz yazılmadı.
+% Ton: kaynaktaki gibi (karar sesi si); segâh makamının komalı si ve mi'si blokflütte düz alındı. Aktarım yok.
+% Kaynakta sondan başa dönülür ve "SON" yazan 8. ölçüde bitirilir; burada dönüş yazılmadı.
+% Kontrol: her ölçü büyütülerek iki kez okundu. İkinci bir yazılı nota bulunamadı.
+% Belirsiz: kaynakta hız yazmıyor, dörtlük = 96 varsayımdır.
+B3^A B3c | d6 z2 | (3d2e2d2 c2d2 | e6 z2 | e4 e2g2 | f3e d4 | B4 c3d | B6 z2 ::
+B3c d4 | d6 z2 | ^c3d e3d | d6 z2 | d2g2 g4 | (d4 e4) | (d3e d3)c |1 B6 z2 :|2 (B4 e4) |:
+e3e e4 | e6 z2 | d3e (f3e) | d6 z2 | d3g g4 | (d4 e4) | (d3e d3)c |1 (B4 e4) :|2 B6 z2 |:
+d3c B4 | d3c B4 | e3d e3g | (f3e d4) | g3f (e3g) | (f3e) d2d2 | B3B c2d2 | B6 z2 :|
 `
   });
 
@@ -1294,6 +1425,31 @@ f2 z2 FF | f4 dB | c4 AF | B2 c2 d2 | {A}c4 FF | f4 dB | c4 AF | (B2 {cB}A2) G2 
   });
 
   add({
+    id: 'chopin-nokturn',
+    group: 'Klasik · kolay',
+    title: 'Chopin · Nokturn (Op. 9 No. 2)',
+    tip: 'Her cümleyi tek nefeste bağlı çal, uzun notayı şarkı söyler gibi büyütüp sakince bırak. Küçük süs notalarını önce atla; pes Sol♯\'te 1\'den 5\'e kadar kapalı, 6\'da yalnız büyük delik kapanır.',
+    abc: String.raw`X:1
+T:Chopin · Nokturn (Op. 9 No. 2)
+C:Frédéric Chopin (1810–1849) · Nokturn, mi bemol majör, Op. 9 No. 2
+M:12/8
+L:1/8
+Q:3/8=44
+K:C
+% Kaynak: "Under thy window, Nocturne", piyano baskısı, gözden geçiren Hans von Bülow (1830–1894), Kunkel Brothers, St. Louis 1899,
+% s. 3-4 (https://archive.org/details/b89739619), telifsiz (Public Domain Mark).
+% Üst ses; sade biçim: 1-4. ölçüler tekrarlı, ikinci dolap baskının 8. ölçüsü, sonra 9-12. ölçüler ve yeniden 1-4. ölçüler.
+% Baskıdaki 5-7. ve 13-16. ölçüler aynı ezginin bol süslü çeşitlemeleridir; onların yerine ezginin sade hâli yazıldı.
+% Asıl ton mi bemol majör; küçük üçlü pes, do majöre aktarıldı. 12. ölçüdeki çift seslerin üst notası alındı.
+% Notalar baskıdan okundu ve CC0 lisanslı bir piyano dizgisiyle nota nota karşılaştırıldı.
+!p!G |: (e3- e d e d3 c2) G | (e2 A {_BA^GA}a2 e g3 f2) e | (d3 e2 B c3 A3) |1 (G .b) (a g/f/e/f/) (A/B/ c3) z2 G :|2
+(G .b) (a g/f/e/f/) {f}(A/B/ c3-) c (B c) || (d3 e2 d) (d3 A3) | !pp!c c c (c B/c/d3/4) (c/4 c3 G3) |
+!f!(g3 ^f2 e d3 B3 | c3 B A B G) ^G G A A B | !p!(e3- e d e d3 c2) G | (e2 A {_BA^GA}a2 e g3 f2) e |
+(d3 e2 B c3 A3) | (G .b) (a g/f/e/f/) (A/B/ c3) z2 |]
+`
+  });
+
+  add({
     id: 'caykovski-kugu-golu',
     group: 'Klasik · kolay',
     title: 'Çaykovski · Kuğu Gölü Teması (Op. 20 No. 10)',
@@ -1619,6 +1775,33 @@ g2z!pp!(dg2) | (da2-a3 | gb2)(dg2) | (da2-a3) |
   });
 
   add({
+    id: 'marseillaise',
+    group: 'Klasik · kolay',
+    title: 'Rouget de Lisle · La Marseillaise',
+    tip: 'Noktalı ritimleri keskin çal: uzun nota dolgun, on altılık kısa ve sonraki vuruşa koşar gibi. Mi♭\'de 2 açık; başparmak, 1, 3 ve 4 kapalıdır.',
+    abc: String.raw`X:1
+T:Rouget de Lisle · La Marseillaise
+C:Claude Joseph Rouget de Lisle (1760–1836) · La Marseillaise (1792), Fransız ulusal marşı
+M:4/4
+L:1/8
+Q:1/4=104
+K:C
+% Kaynak: "La Marseillaise, chant national français", Vve Léon Hayard, Paris, yaklaşık 1910, tek sesli ezgi
+% (McGill University Library, https://archive.org/details/McGillLibrary-music_fsm_f1000-15833), telif süresi dolmuş baskı.
+% Bir kıta ve nakaratın tamamı. Asıl ton sol majör; tam dörtlü tiz, do majöre aktarıldı.
+% 16. ölçüdeki bemol bu baskıda unutulmuş; iki eski Paris baskısına ve iki CC0 dizgiye göre eklendi (burada mi bemol).
+% Notalar baskıdan okundu ve CC0 lisanslı iki dizginin ses partisiyle nota nota karşılaştırıldı.
+!f!G/ G>G | c2 c2 d2 d2 | (g3 e) c z/c/ e>c | A2 !>!f4 d>B | c4 z2 c>d |
+e2 e2 e2 f>e | e2 d2 z2 d>e | f2 f2 f2 g>f | e4 z2 g>g |
+(g2 e3/2)c/ g2 e>c | G4 z3/2 G/ G>G | d4 f2 d>B | c2 c2 !sfz!_B4 |
+A2 c>c c2 =B>c | d4- d2 z d | _e3 e e e f g | d6 _e d |
+c3 c _e2 d c | (c2 B) z z2 z3/2 !ff!g/ | g4- g g e>c | d4- d2 z3/2 g/ |
+g4- g g e>c | d4 z2 G2 | !>!c4 z2 d2 | !>!e4 z4 |
+!ff!f4 g2 a2 | !>!d4- d z a2 | g4- g>e f>d | c4 z4 |]
+`
+  });
+
+  add({
     id: 'satie-gymnopedie-1',
     group: 'Klasik · kolay',
     title: 'Satie · Gymnopédie No. 1',
@@ -1641,6 +1824,36 @@ K:F
 g_ab | c'_ef | gfd | f3- | f2) f |1
 (b3 | a3 | dcd | efg | efg | A3 | _e3) | f3 :|2
 (b3 | _a3 | d_e_a | gf_e | gf_e | _A3 | _e3 | f3) |]
+`
+  });
+
+  add({
+    id: 'schubert-alabalik',
+    group: 'Klasik · kolay',
+    title: 'Schubert · Alabalık (Die Forelle, D 550)',
+    tip: 'Hafif ve kıpır kıpır çal; sekizlikler derede zıplayan balık gibi kısa olsun. Mi–Si♭–Sol–Mi on altılıklarını önce yavaş çalış: tiz Si♭\'de başparmak deliği yarım açık, 1, 2, 3, 4 ve 6 kapalıdır.',
+    abc: String.raw`X:1
+T:Schubert · Alabalık (Die Forelle, D 550)
+C:Franz Schubert (1797–1828) · Die Forelle, Op. 32, D 550 (1817)
+M:2/4
+L:1/8
+Q:1/4=76
+K:F
+% Kaynak: Mutopia Project 502, LilyPond dizgisi (C. F. Peters baskısından), dizen Maurizio Tomasi, telifsiz (Public Domain)
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=502)
+% Şarkı sesinin tamamı: 1. ve 2. kıta aynıdır, tekrarla yazıldı; ardından 3. kıta. Yalnız kıtalar arasındaki piyano ölçüleri atlandı.
+% Asıl ton re bemol majör; büyük üçlü tiz, fa majöre aktarıldı. Dinamikler piyano partisindendir.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|: !p!c | f f a a | f2 c c | c>c (g/f/)(e/d/) | c2 z c |
+f f a a | f2 c f | e (d/e/) f =B | c2 z c |
+e e (f/e/)(d/e/) | f2 c f | e e (e/b/)(g/e/) | f3 f |
+d d d f | f2 c c | c>c g e | f3 f |
+(e/d/) d (d/f/)(e/g/) | f2 c c | c>c g e | f2 z :|
+!p!A | A A A e | f2 d z | z A A>e | f2 z2 |
+z f f f | f f f f | !<(!f2 d z/!<)!d/ | g2- g/d/=B/G/ | e2 z c |
+f>f e>e | a d z d | !<(!g2 g ^g | a!<)! f e =g | f2 z !p!f |
+d d d f | f2 c c | c>c g e | f3 f |
+(e/d/) d (d/f/)(e/g/) | f2 c c | c>c g e | f2 z |]
 `
   });
 
@@ -2457,6 +2670,36 @@ c'3/2c/f3/2a/ _b2a3/2g/ a2c'=b c'2ba | g2f/e/d/c/ e2d3/2c/ c3/2c'/b3/2a/ g4 | z 
   });
 
   add({
+    id: 'mendelssohn-dugun-marsi',
+    group: 'Klasik · orta',
+    title: 'Mendelssohn · Düğün Marşı (Op. 61)',
+    tip: 'Borazan üçlemelerinde dili hafif ve eşit vur, sonraki uzun notayı doldur. Tiz Re\'de başparmak deliği yarım açık, 1 ve 2 kapalı; Sol♯\'te başparmak ve 1 açık, 2\'den 6\'ya kadar kapalıdır.',
+    abc: String.raw`X:1
+T:Mendelssohn · Düğün Marşı (Op. 61)
+C:Felix Mendelssohn (1809–1847) · Bir Yaz Gecesi Rüyası, Op. 61, No. 9 Düğün Marşı
+M:4/4
+L:1/4
+Q:1/4=132
+K:D
+% Kaynak: "Hochzeit-Marsch", piyano baskısı, gözden geçiren Karl Klauser, G. Schirmer, New York, No. 2658, s. 3
+% (https://archive.org/details/weddingmarchfrom00mend), telif süresi dolmuş baskı.
+% Borazan girişi ve marşın birinci bölümü (baskıda 1-33. ölçüler), kaynaktaki tekrarlar ve dolaplarla; sol majör orta bölümden önce biter.
+% Asıl ton do majör; bir tam ses tiz, re majöre aktarıldı. Giriş ve birinci dolaptaki borazan sesleri ile yükselen akorların
+% ilk notası pes re'ye (blokflütte yok) düştüğü için bir oktav tize alındı. Birinci dolapta iki elin sırayla çaldığı notalar birleştirildi.
+% 31. ölçünün son notası bu baskıda mi; Parish Alvars'ın 1840'lardaki baskısında, Novello baskısında ve org dizgisinde si olduğu için si alındı.
+% Notalar baskıdan okundu ve CC0 lisanslı bir org dizgisiyle nota nota karşılaştırıldı (oktav dışında).
+!ff!(3d/d/d/ | d2 z (3d/d/d/ | d2 z (3d/d/d/ | f (3f/f/f/ f (3f/f/f/ | a (3a/a/a/ a (3a/a/a/ |
+|: !sfz!d'2 c'>^g | (ba) .=g .e | {FA}Td2 {cd}e A/>e/ | f .d/.F/ .A/.d/.f/.a/ |
+d'2 c'>^g | b a .=g .e | {FA}Td2 {cd}f e/>f/ |1 (e2 d) (3d/d/d/ |
+d (3d/F/A/ d (3d/d/d/ | d (3F/A/d/ f (3d/d/d/ | f (3F/A/d/ f (3A/d/f/ | a (3A/d/f/ a (3d/f/a/ :|2
+(e2 d) (3d/d/d/ |: !ff!d2 d>d | (fe) .c .A | A>d d>f | (fe) c A |
+A>f f>a | (a2 g) f | e (^d/>f/ e) B/>=d/ | c !ff!!>!a !>!b !>!c' |
+!sfz!d'2 c'>^g | (ba) .=g .e | {FA}Td2 {cd}e A/>e/ | f .d/.F/ .A/.d/.f/.a/ |
+d'2 c'>^g | (ba) .=g .b | {FA}Td2 {cd}f e/>f/ |1 (e2 d) z :|2 (e2 d) z |]
+`
+  });
+
+  add({
     id: 'mozart-papageno',
     group: 'Klasik · orta',
     title: 'Mozart · Papageno\'nun Şarkısı (Sihirli Flüt)',
@@ -2601,6 +2844,33 @@ K:Bb
 .ez.gz .fz.f.c | .dz.gz .fz.f.d | .cz!>!(a2 B)z!>!(g2 | A)z{g}.f.=e (fg).f._e |
 !f!.dz{e}.d.^c .dz{e}.d.c | .dz.cz .Bz{e}.d.^c | .dz{e}.d.^c .dz{e}.d.c | .dz.gz .fz.f.d |
 .=ez.d'z !>!c'4 | z2.c'z !>!b4 | !>!a3.g .f.e.d.c | B2b2b2z2 |]
+`
+  });
+
+  add({
+    id: 'verdi-aida-zafer-marsi',
+    group: 'Klasik · orta',
+    title: 'Verdi · Aida: Zafer Marşı',
+    tip: 'Tekrarlanan La\'ları dille kısa kısa ayır, borazan gibi parlak çal. Sol–Do–Sol üçlemelerinde 2. parmak yerinde kalır; Do\'da başparmak, 1 ve 3 birlikte kapanır, Sol\'de birlikte kalkar.',
+    abc: String.raw`X:1
+T:Verdi · Aida: Zafer Marşı
+C:Giuseppe Verdi (1813–1901) · Aida, 2. perde 2. sahne, Zafer Marşı (Mısır borazanları)
+M:4/4
+L:1/4
+Q:1/4=100
+K:F
+% Kaynak: Aïda, ses-piyano partisyonu, G. Schirmer, New York 1897, No. 13573, s. 120-121
+% (https://archive.org/details/adaoperainfourac1897verd), telif süresi dolmuş baskı.
+% Mısır birliklerinin önünde yürüyen borazanların ezgisi: ilk gelişi, eksik giriş ölçüsü ve 22 ölçü; si majöre geçişten önce biter.
+% Asıl ton la bemol majör; büyük altılı tiz, fa majöre aktarıldı. Eşlikteki iç sesler yazılmadı.
+% Son nota baskıda sekizlik; kapanış için dörtlük yazıldı (CC0 dizgide de dörtlük).
+% Notalar baskıdan okundu ve CC0 lisanslı bir orkestra dizgisindeki borazan partisiyle nota nota karşılaştırıldı.
+c | !mf!f3 (3g/c/g/ | !<(!(.a .a .a (3a/b/f/)!<)! | !>(!(a>g f)!>)! z | (g/a/) (a/>g/ f/) z/ (g/>a/) |
+a (g/>a/) a (f/>g/) | g3 c | f3 (3g/c/g/ | !<(!(.a .a .a (3a/b/f/)!<)! |
+!>(!(a>g f)!>)! z | (g/a/) (a/>g/ f/) z/ (g/>a/) | a (g/>a/) a !f!(3!>!g/!>!a/!>!g/ | f z z !p!(3f/c/f/ |
+g/>c/ c2 (3f/c/f/ | g/>c/ c2 (3f/c/f/ | g/>c'/ c'- c'/>g/ g- | g/>c/ !<(!c/>c/ c/>c/ !>!c/>c/!<)! |
+f3 (3g/c/g/ | !<(!(.a .a .a (3a/b/f/)!<)! | !>(!(a>g f)!>)! z | (g/a/) (a/>g/ f/) z/ (g/>a/) |
+a (g/>a/ a) (3!>!g/!>!a/!>!g/ | f z2 |]
 `
   });
 
@@ -2754,6 +3024,46 @@ K:Gm
 .c'4.c'4 | !>!(d'6c'2) | z2b4(ab | c'bac' b2)z2 |
 !p!(.a4.a4) | .c'2(b4a2 | .a2g4)(^fg | ag^fa g4) |
 !f!.d'2z2 z3.d | .=e2z2 .^f2z2 | {a}.g2!>!g4(^fg) | (5:4:5(ag^fga .g2)z2 :|
+`
+  });
+
+  add({
+    id: 'caykovski-ciceklerin-valsi',
+    group: 'Klasik · zor',
+    title: 'Çaykovski · Çiçeklerin Valsi (Fındıkkıran)',
+    tip: 'Kornoların çağrısında (Sol–Do–Mi) önce 4, 5 ve 6, sonra 2 ve 3 birlikte kalkar; ölçünün ilk vuruşuna yaslan, öbür ikisini hafif bırak. Tiz Si–Do–Si üçlemesinde yalnız 5. parmak kalkıp iner.',
+    abc: String.raw`X:1
+T:Çaykovski · Çiçeklerin Valsi (Fındıkkıran)
+C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran balesi, Op. 71, no. 13, "Valse des fleurs"
+M:3/4
+L:1/8
+Q:3/4=56
+K:C
+% Kaynak: MuseScore, "The Nutcracker 13. Waltz of the Flowers", piyano düzenlemesi, dizen Hinci, lisans: CC0
+% (MuseScore 6159042; dosya PDMX arşivinden: https://zenodo.org/records/15571083).
+% Kornoların teması ve klarnetin iki cevabı (38-69. ölçüler), ikinci tema tekrarıyla (70-89), kornoların teması
+% bir kez daha (90-96), sonra eserin son iki ölçüsü (352-353). Arp kadansı ve aradaki bölümler yok. En üstteki ses yazıldı.
+% Özgün ton re majör; do majöre, tam bir ton pese aktarıldı. Korno ve klarnet yerleri (38-64 ve 90-96. ölçüler, 89.
+% ölçüdeki iniş) alto flüte sığsın diye bir oktav tizden.
+% 73, 77 ve 81. ölçülerin başındaki beşleme burada flüt, keman ve klarnet düzenlemesindeki (CC0, MuseScore 5930685) gibi üçleme.
+% 53. ölçünün son iki notası ana kaynakta farklıdır; burada Langer'in dört el düzenlemesindeki gibi (CC0, MuseScore 1460071;
+% baskısı New York, G. Schirmer, 1918; archive.org, suiteforfullorch00tcha).
+% Notalar bu üç kaynakla nota nota karşılaştırıldı; temalar eski baskıdan da okundu.
+!p!G2c2e2 | !>!f4- f3/2e/ | e6- | e6 |
+G2c2e2 | f2!>!e7/2d/ | !>!g4c2 | z2(GABc) |
+(^ce^ced)z | z2(_B=c^cd) | (egegf)z | z2(defg) |
+(^gba^gab) | !mf!(d'c'bc'af) | e4d2- | d(_dcBA_A) |
+!p!G2c2e2 | !>!f4- f3/2e/ | e6- | e6 |
+G2c2e2 | f2!>!e7/2d/ | !>!g4c2 | z2(cde^f) |
+(ga^fag)z | z2(=f^fga) | (bc'^ac'b)z | z2!mf!(^AB^c^d) |
+(e^fg^d^fe) | (g^d^fege) | (gegeg^d | e)(GABcd) |
+|: !f!(e4B2) | (d4A2) | (c4F2) | ((3bc'b) .^az.=bz |
+(f4c2) | (e4B2) | (d4G2) | ((3c'd'c') .bz.c'z |
+(e4B2) | (d4A2) | (c4F2) | ((3bc'b) .^az.=bz |
+[1 (f4c2) | (f4^c2) | (f4d2) | g(GABcd) :|
+[2 (a4g2) | (a4g2) | bz(def^f | g)!>(!.=f.d.B(A!>)!_A) ||
+!p!G2c2e2 | !>!f4- f3/2e/ | e6- | e6 |
+G2c2e2 | f2!>!e7/2d/ | !>!g4c2 | !f!c'2e2g2 | c'z z4 |]
 `
   });
 

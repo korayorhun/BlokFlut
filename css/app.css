@@ -258,6 +258,7 @@ a { color: var(--accent); }
 .score { color: var(--ink); max-width: 1160px; margin: 0 auto; }
 .score svg { display: block; }
 .score .abcjs-annotation { fill: var(--note-name); font-weight: 700; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.score .bf-under-name { fill: var(--bg); }
 .score .abcjs-lyric { fill: var(--muted); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .score .abcjs-note, .score .abcjs-rest { cursor: pointer; }
 .score .bf-on { color: var(--accent); }
@@ -391,6 +392,7 @@ dialog::backdrop { background: var(--backdrop); }
 .preview { margin-top: 10px; color: var(--ink); border-radius: 12px; }
 .preview:not(:empty) { border: 1px solid var(--line); padding: 6px; background: var(--raised); }
 .preview .abcjs-annotation { fill: var(--note-name); }
+.preview .bf-under-name { fill: var(--raised); }
 .preview-info { font-size: 13px; color: var(--muted); padding: 0 6px 4px; }
 .mine-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .mine-list li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }

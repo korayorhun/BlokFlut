@@ -176,6 +176,41 @@
   });
 
   // ------------------------------------------------------------------ library
+  /** Note names with a visible piece of a slur or tie on their letters: one that no patch between the two covers. */
+  const struckNames = (el) => [...el.querySelectorAll('.abcjs-staff-wrapper')].flatMap((staff) => {
+    const order = [...staff.children];
+    const inside = (p, b) => p.x > b.x && p.x < b.x + b.width && p.y > b.y && p.y < b.y + b.height;
+    const patches = [...staff.querySelectorAll('.bf-under-name')].map((x) => ({ at: order.indexOf(x), box: x.getBBox() }));
+    const names = [...staff.querySelectorAll('.abcjs-annotation')].map((x) => {
+      const b = x.getBBox();
+      return { text: x.textContent, at: order.indexOf(x.closest('.abcjs-note')), box: { x: b.x, y: b.y + b.height * 0.3, width: b.width, height: b.height * 0.5 } };
+    });
+    const struck = new Set();
+    for (const arc of staff.querySelectorAll('.abcjs-slur, .abcjs-tie')) {
+      const r = arc.getBBox();
+      const near = names.filter((n) => n.box.x < r.x + r.width && r.x < n.box.x + n.box.width && n.box.y < r.y + r.height && r.y < n.box.y + n.box.height);
+      for (let k = 0, end = near.length ? arc.getTotalLength() : -1; k <= end; k += 2) {
+        const p = arc.getPointAtLength(k);
+        for (const n of near) {
+          if (inside(p, n.box) && !patches.some((c) => c.at > order.indexOf(arc) && c.at < n.at && inside(p, c.box))) struck.add(n);
+        }
+      }
+    }
+    return [...struck].map((n) => n.text);
+  });
+
+  await test('names and slurs', () => {
+    const paper = document.createElement('div');
+    document.body.appendChild(paper);
+    BF.score.render(paper, BF.score.prepare('X:1\nM:4/4\nL:1/8\nK:Gm\n(d2 e^f g^fed) | (^f3e ef)(ed) |]', {}).text, { width: 600 });
+    eq('score: no slur through a name', struckNames(paper), []);
+    const patches = [...paper.querySelectorAll('.bf-under-name')];
+    eq('score: the patches have no outline of their own', [...new Set(patches.map((x) => getComputedStyle(x).stroke))], ['none']);
+    patches.forEach((x) => x.remove());
+    check('score: the slur does run behind the name', struckNames(paper).length > 0, 'nothing to cover');
+    paper.remove();
+  });
+
   // Every built-in song, not only İzmir: a new march must fit the recorder once the app picks its octave,
   // draw the notes it plays, name every written note and survive transposing.
   await test('library', () => {
@@ -195,6 +230,7 @@
       const edge = paper.querySelector('svg').viewBox.baseVal.width;
       const cut = [...paper.querySelectorAll('.abcjs-annotation, .abcjs-lyric')].map((x) => x.getBBox()).filter((b) => b.width && b.x + b.width > edge);
       eq('library: ' + song.id + ' no name or syllable cut off at the right edge', cut.map((b) => Math.round(b.x + b.width - edge)), []);
+      eq('library: ' + song.id + ' no slur through a name', struckNames(paper), []);
       const up = BF.score.prepare(song.abc, { transpose: 2, autoOctave: false, names: false });
       const upTl = BF.score.parse(up.text);
       eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(upTl), midis.map((m) => m + 2));
