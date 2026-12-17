@@ -6,7 +6,7 @@ Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi delik
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
-![Akış görünümü: notalar ve parmak çubukları sağdan sola akar, mavi çizgiye gelince çalınır](img/screenshot-flow.png)
+![Akış görünümü: notalar sağdan sola akar; alttaki flüt çalan notanın parmak pozisyonunu, halkalarla da sıradaki notada değişecek delikleri gösterir](img/screenshot-flow.png)
 
 ## Kurulum
 
@@ -29,7 +29,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
 5. **Dinle** (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer.
-6. **Akış** (başlığın sağında): notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Alttaki sekiz şerit deliklerdir; çubuk sürdükçe o delik kapalı kalır, yani sıradaki parmak değişimi önceden görünür. Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin. Telefonu yan çevirince notalar bütün ekrana yayılır.
+6. **Akış** (başlığın sağında): notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır; çubuk ne kadar uzunsa nota o kadar uzun sürer. Çalan nota mavidir, adı çizginin hemen üstünde yazar; sıradaki nota mavi çerçevelidir. İnce seslerde notanın adının önünde küçük yazıyla “ince” ya da “çok ince” yazar. Flüt çalan notanın parmak pozisyonunu gösterir; sus yerlerinde ve baştaki sayımda gelecek notanınkini soluk gösterir. Parmak değişmeden az önce değişecek deliğin çevresinde halka belirir: mavi halka “bu deliği kapat”, koyu halka “parmağını kaldır”, kesik mavi halka “başparmakla yarım kapat” demektir; hızlı geçişlerde halka çıkmaz. Adı kırmızı yazılan nota flütün aralığı dışındadır; Ayarlar → Ton'dan şarkıyı bir oktav kaydırabilirsin. Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin. Geniş ve yüksek ekranda flüt solda dik durur; daha küçük ekranda notalar üstte, flüt altta durur. Telefon yan dururken şarkının başlığı akışa yer açmak için gizlenir; Nota–Akış düğmesi en üstteki çubuğa geçer.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 
@@ -90,7 +90,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/recorder.js` | Flüt çizimi |
 | `js/score.js` | Nota okuma, ton kaydırma, nota çizimi (abcjs) |
 | `js/player.js` | Zamanlayıcı: çalma, metronom, döngü |
-| `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve parmaklar |
+| `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve flüt |
 | `js/audio.js` | Flüt sesi (Web Audio) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |
 | `js/pitch.js` | Mikrofonla perde algılama |

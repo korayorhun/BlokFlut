@@ -23,14 +23,10 @@
   --ok: #1e8e4e;
   --warn: #c0392b;
   --flow-bg: #fffdf8;
-  --flow-note: #2f7fe0;
-  --flow-alt: #c9632b;
-  --flow-note-ink: #ffffff;
-  --flow-edge: rgba(255, 255, 255, 0.35);
-  --flow-grid: #e6dccb;
-  --flow-bar: #7fb0ee;
-  --flow-spark: #f0a63c;
-  --flow-additive: 0;
+  --flow-rail: #f5efe4;
+  --flow-sep: #dccfb8;
+  --flow-pill: #ebe2d1;
+  --flow-pill-ink: #2a251d;
   --backdrop: rgba(20, 16, 10, 0.4);
   --shadow: 0 1px 2px rgba(40, 30, 10, 0.08), 0 8px 24px rgba(40, 30, 10, 0.1);
   --radius: 14px;
@@ -59,14 +55,10 @@
   --ok: #45d18a;
   --warn: #ff7d6e;
   --flow-bg: #0d1015;
-  --flow-note: #5b9dff;
-  --flow-alt: #f2a76f;
-  --flow-note-ink: #0b1220;
-  --flow-edge: rgba(255, 255, 255, 0.4);
-  --flow-grid: #242b34;
-  --flow-bar: #3b6fbd;
-  --flow-spark: #dcebff;
-  --flow-additive: 1;
+  --flow-rail: #141920;
+  --flow-sep: #2c3540;
+  --flow-pill: #222a35;
+  --flow-pill-ink: #e6ebf1;
   --backdrop: rgba(0, 0, 0, 0.55);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.4);
 }
@@ -94,14 +86,10 @@
     --ok: #45d18a;
     --warn: #ff7d6e;
     --flow-bg: #0d1015;
-    --flow-note: #5b9dff;
-    --flow-alt: #f2a76f;
-    --flow-note-ink: #0b1220;
-    --flow-edge: rgba(255, 255, 255, 0.4);
-    --flow-grid: #242b34;
-    --flow-bar: #3b6fbd;
-    --flow-spark: #dcebff;
-    --flow-additive: 1;
+    --flow-rail: #141920;
+    --flow-sep: #2c3540;
+    --flow-pill: #222a35;
+    --flow-pill-ink: #e6ebf1;
     --backdrop: rgba(0, 0, 0, 0.55);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.4);
   }
@@ -231,6 +219,18 @@ a { color: var(--accent); }
 .rec-ghost .rec-hole.is-on .rec-num { fill: var(--faint); }
 .rec-hand { fill: var(--muted); font: 750 10.5px system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.16em; }
 .rec-bracket { stroke: var(--line-strong); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+/* Rings of the flow view (BF.recorder's cues): one round each part of a hole that changes at the next note,
+   blue where a finger goes down, dark where it comes up, dashed blue where the thumb pinches. They lie on the
+   wood, which has the same colours in both themes, so the blue is a fixed one dark enough for it; the thumb's
+   ring, off the wood, gets a wooden band. They fade in and out rather than blink; the flow sets their width
+   (--cue-w), so that they stay at least 2 px wide on screen. */
+.rec-cue, .rec-cue-case { fill: none; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; }
+.rec-cue { stroke-width: var(--cue-w, 3.5px); }
+.rec-cue.cue-down, .rec-cue.cue-half { stroke: #1c64c4; }
+.rec-cue.cue-half { stroke-dasharray: 5 3.2; }
+.rec-cue.cue-up { stroke: var(--rec-pit); }
+.rec-cue-case { stroke: #e2b679; stroke-width: calc(var(--cue-w, 3.5px) + 3px); }
+.rec-cue.show, .rec-cue-case.show { opacity: 1; }
 .mini-fing .m-on { fill: var(--hole-on); stroke: var(--hole-on); stroke-width: 1; }
 .mini-fing .m-off { fill: none; stroke: var(--muted); stroke-width: 1.1; }
 .mini-fing .m-div { stroke: var(--line-strong); stroke-width: 1; }
@@ -243,9 +243,84 @@ a { color: var(--accent); }
 .song-notes { grid-row: 3; }
 /* The flow view covers the score, which keeps its size and scroll position underneath. */
 .score-panel.is-flow .score-scroll { visibility: hidden; }
-.flow { position: relative; min-height: 0; margin: 8px 14px 12px; border-radius: 14px; overflow: hidden; background: var(--flow-bg); border: 1px solid var(--line); }
-.flow canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
-.flow canvas:active { cursor: grabbing; }
+/* The flow view shows its own recorder, so the side panel steps aside and the flow spans the stage: the parts
+   of the score panel join the stage grid, and the hidden score keeps its own column (its width) underneath.
+   The song's advice and note list stay with the score view; the flow shows only what is played. The app marks
+   the stage (.flow-on) as well as the panel, so that this needs no :has. */
+.stage.flow-on { grid-template-rows: auto minmax(0, 1fr); position: relative; }
+.stage.flow-on > .flute-panel { display: none; }
+.stage.flow-on > .score-panel { display: contents; }
+.stage.flow-on > .score-panel > .score-head { grid-row: 1; grid-column: 1 / -1; }
+.stage.flow-on > .score-panel > .score-scroll { grid-row: 2; grid-column: -2 / -1; }
+.stage.flow-on > .score-panel > .flow { grid-row: 2; grid-column: 1 / -1; }
+.score-panel.is-flow .song-tip, .score-panel.is-flow > .song-notes { display: none; }
+/* The flow numbers the count-in itself, on the line where the first note arrives. */
+.score-panel.is-flow > .count-overlay { display: none; }
+.flow {
+  position: relative; min-height: 0; margin: 8px 14px 12px; border-radius: 14px; overflow: hidden;
+  background: var(--flow-bg); border: 1px solid var(--line);
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.flow:active { cursor: grabbing; }
+/* The flow places the lane's canvas and the recorder itself (js/flow.js); the pointer goes to the view. */
+.flow canvas { position: absolute; display: block; }
+.flow-rec { position: absolute; pointer-events: none; }
+.flow-rec svg { display: block; width: 100%; height: 100%; }
+/* The flow may draw the recorder smaller than the side panel does: its numbers and labels grow back (--rec-num,
+   --rec-hand, set with the size) so that they stay readable. */
+.flow-rec .rec-num { font-size: var(--rec-num, 13px); }
+.flow-rec .rec-hand { font-size: var(--rec-hand, 10.5px); }
+/* No fingering (a note out of range, nothing to come): a faint recorder rather than one with every hole open. */
+.flow-rec.rec-none svg { opacity: 0.35; }
+/* What the rings mean, under the recorder while the music stands (js/flow.js places it). The small marks are
+   bits of wood, as the rings are drawn on the wood. */
+.flow-legend {
+  position: absolute; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  font-size: 13px; line-height: 1.2; color: var(--muted); font-weight: 650; pointer-events: none;
+}
+.flow-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.flow-legend svg { width: 20px; height: 20px; flex: none; }
+.flow-legend .lg-wood { fill: #e2b679; }
+.flow-legend .lg-pit { fill: var(--rec-pit); }
+.flow-legend .rec-cue { opacity: 1; transition: none; --cue-w: 2.6px; }
+/* No room by the recorder: one line in the row above the lane, at its right end (js/flow.js). */
+.flow-legend.on-lane { flex-wrap: nowrap; padding-left: 8px; background: var(--flow-bg); }
+/* What the microphone hears, while the side panel is hidden: compact, to fit beside the recorder on a phone.
+   Fixed widths, so that it does not jump when the note changes. */
+.flow-heard {
+  position: absolute; z-index: 1; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 10px;
+  padding: 5px 10px 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow); pointer-events: none; line-height: 1.2;
+}
+.flow-heard-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 750; }
+.flow-heard-note { grid-row: 2; min-width: 7.6em; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flow-heard-note.ok { color: var(--ok); }
+.flow-tuner { grid-column: 2; grid-row: 1 / 3; position: relative; width: 52px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--warn), var(--ok) 40%, var(--ok) 60%, var(--warn)); opacity: 0.85; }
+.flow-tuner-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--ink); opacity: 0.45; }
+.flow-tuner i { position: absolute; left: 50%; top: -3px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+/* The count-in number on the playing line, above the lane, where the sounding note's name goes once it plays. */
+.flow-count {
+  position: absolute; z-index: 1; display: grid; place-items: center; box-sizing: border-box;
+  border-radius: 50%; border: 2.5px solid var(--accent); background: var(--flow-bg);
+  color: var(--accent); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+/* A short landscape screen (a phone on its side) gives the flow the song heading's height as well: the heading
+   steps aside, its view switch shows in the top bar instead (a copy in index.html), and the top bar is compact.
+   The song's name stays in the song list; key, metre and range in the score view. Only in the flow view, so
+   the score view stays as it is. */
+.topbar .seg-top { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .app.flow-on .stage > .score-panel > .score-head { display: none; }
+  .app.flow-on .topbar .seg-top { display: inline-flex; flex: none; }
+  .app.flow-on .topbar .seg-top span { padding: 5px 10px; font-size: 13px; }
+  .app.flow-on .topbar { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+  .app.flow-on .song-pick select { padding-top: 5px; padding-bottom: 5px; }
+  .app.flow-on .top-actions .btn { padding: 6px 8px; }
+  .app.flow-on .topbar .icon-btn { width: 34px; height: 34px; }
+}
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
+  .stage.flow-on .flow { margin: 4px 6px 6px; }
+}
 .score-head { display: flex; align-items: flex-end; gap: 12px; padding: 14px 20px 4px; }
 .song-title { min-width: 0; }
 .song-title h1 { margin: 0; font-size: 23px; letter-spacing: -0.01em; line-height: 1.2; }
@@ -523,7 +598,6 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .score-scroll { padding: 0 4px 20px; }
   .score-badges .seg span { padding: 5px 9px; font-size: 13px; }
   .flow { margin: 6px 6px 8px; }
-  .score-panel.is-flow .song-tip { display: none; }
   .song-notes { padding: 5px 10px; }
   .song-notes-label { display: none; }
   .transport { gap: 6px 10px; padding: 6px 8px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
@@ -640,6 +714,8 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .vid-notes { flex-wrap: nowrap; min-height: 30px; scrollbar-width: none; }
 }
 
+/* The flow's rings keep their fade: it changes no position or size, and without it they blink. Windows also
+   reports reduced motion in every remote desktop session. */
 @media (prefers-reduced-motion: reduce) {
   .rec-cover, .toast, .tuner-needle { transition: none; }
 }

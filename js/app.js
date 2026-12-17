@@ -68,7 +68,7 @@
   // ------------------------------------------------------------------ state
 
   const state = {
-    song: null, prep: null, tl: null, cursor: -1, lit: [], lastLine: null, nowEv: null,
+    song: null, prep: null, tl: null, cursor: -1, lit: [], lastLine: null, nowEv: null, panelStale: false,
     needsRender: false, renderedWidth: 0, listen: null, installEvt: null, updateReady: null,
     preview: null, resizeTimer: 0, hashTimer: 0
   };
@@ -321,9 +321,13 @@
     for (const x of state.lit) x.classList.remove('bf-on');
     state.lit = [];
     const e = i >= 0 ? tl.events[i] : null;
+    // The flow view hides the side panel and the score: they are brought up to date when they show again
+    // (applyView), rather than on every note while nobody sees them.
+    const panel = !(flow && flow.visible);
+    state.panelStale = !panel;
     if (e) {
       for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
-      followLine(e);
+      if (panel) followLine(e);
       if (player.playing) hideCount();
     }
     let nowEv = null;
@@ -342,8 +346,10 @@
       label = state.listen ? 'Şimdi bunu çal' : e.kind === 'tie' ? 'Uzat' : player.playing ? 'Şimdi' : 'Bu nota';
     }
     state.nowEv = nowEv;
-    renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
-    renderNext(nowEv ? nowEv.index : i);
+    if (panel) {
+      renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
+      renderNext(nowEv ? nowEv.index : i);
+    }
     updatePos(e);
     if (player.playing && e && e.kind === 'note') flow.strike(i);
     flow.kick();
@@ -451,7 +457,8 @@
     btn.setAttribute('aria-label', playing ? 'Durdur' : 'Çal');
     document.body.classList.toggle('is-playing', playing);
     keepAwake(playing);
-    if (playing) { startFrames(); return; }
+    // The flow draws the count-in itself and lets the first note approach during it, so it must move from the start.
+    if (playing) { startFrames(); if (flow) flow.kick(); return; }
     hideCount();
     if (s === 'ended') {
       showEvent(-1);
@@ -578,6 +585,7 @@
     state.listen = { listener, hits: 0, needOnset: false, peak: 0 };
     $('btnListen').setAttribute('aria-pressed', 'true');
     $('heard').hidden = false;
+    flow.listen(true);
     const cur = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
     if (!cur || cur.kind !== 'note') player.step(1, { silent: true });
     else showEvent(state.cursor);
@@ -590,6 +598,7 @@
     state.listen = null;
     $('btnListen').setAttribute('aria-pressed', 'false');
     $('heard').hidden = true;
+    flow.listen(false);
     if (state.cursor >= -1) showEvent(state.cursor);
   }
 
@@ -599,15 +608,14 @@
     const note = $('heardNote');
     const needle = $('tunerNeedle');
     const target = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
-    if (p) {
-      note.textContent = N.noteName(p.midi) + ' ' + (p.cents > 0 ? '+' : '') + p.cents + ' sent';
-      needle.style.left = clamp(50 + p.cents * 0.9, 3, 97) + '%';
-    } else {
-      note.textContent = '—';
-      needle.style.left = '50%';
-    }
+    const text = p ? N.noteName(p.midi) + ' ' + (p.cents > 0 ? '+' : '') + p.cents + ' sent' : '—';
+    const left = p ? clamp(50 + p.cents * 0.9, 3, 97) : 50;
+    note.textContent = text;
+    needle.style.left = left + '%';
     const right = !!(p && target && p.midi === target.midi && Math.abs(p.cents) <= 45);
     note.classList.toggle('ok', right);
+    // The flow view hides the side panel and shows the same in a small chip of its own.
+    flow.hear(text, right, left);
     if (!target || target.kind !== 'note') return;
     // A repeated note needs a fresh attack: wait for silence, a dip in loudness or another pitch first.
     st.peak = Math.max(rms || 0, st.peak * 0.88);
@@ -675,12 +683,20 @@
 
   // ------------------------------------------------------------------ score or flow view
 
+  // The view switch in the song heading, and its copy in the top bar, which app.css shows instead where the
+  // flow view hides the heading (a short landscape screen). Two groups: radios sharing a name share one choice.
+  const VIEW_RADIOS = 'input[name="view"], input[name="viewTop"]';
+
   function applyView(view) {
     const on = view === 'flow';
     $('flow').hidden = !on;
     document.querySelector('.score-panel').classList.toggle('is-flow', on);
-    for (const r of document.querySelectorAll('input[name="view"]')) r.checked = r.value === (on ? 'flow' : 'score');
+    document.querySelector('.stage').classList.toggle('flow-on', on);
+    // The top bar lies outside the stage: what app.css changes there in the flow view keys on the app.
+    document.querySelector('.app').classList.toggle('flow-on', on);
+    for (const r of document.querySelectorAll(VIEW_RADIOS)) r.checked = r.value === (on ? 'flow' : 'score');
     flow.show(on);
+    if (!on && state.panelStale) showEvent(state.cursor);
   }
 
   function setView(view) {
@@ -1191,7 +1207,7 @@
     for (const r of document.querySelectorAll('input[name="theme"]')) {
       r.addEventListener('change', () => { settings.theme = r.value; saveSettings(); applyTheme(); });
     }
-    for (const r of document.querySelectorAll('input[name="view"]')) r.addEventListener('change', () => setView(r.value));
+    for (const r of document.querySelectorAll(VIEW_RADIOS)) r.addEventListener('change', () => setView(r.value));
     mqDark.addEventListener('change', applyTheme);
     document.addEventListener('pointerdown', (e) => {
       const pop = $('settings');
@@ -1343,7 +1359,8 @@
         break;
       case 'a':
       case 'A':
-        setView(settings.view === 'flow' ? 'score' : 'flow');
+        // The view on show, not the saved one: ?view=flow opens the flow without saving it.
+        setView(flow.visible ? 'score' : 'flow');
         break;
       case 'n':
       case 'N':

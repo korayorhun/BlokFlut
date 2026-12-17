@@ -63,6 +63,9 @@
       this.speed = 1;
       this.metronome = false;
       this.countIn = true;
+      // Whether the current play began with a count-in bar. Every start also has a short scheduling lead,
+      // which heard() reports as counting too; views tell the two apart with this.
+      this.withCountIn = false;
       this.loop = { on: false, from: 1, to: 1, accel: false };
       this.loopCount = 0;
       this.pos = 0;
@@ -151,7 +154,8 @@
       const eng = this.engine;
       let t0 = eng.now() + 0.08;
       this._queue = [];
-      if (this.countIn && o.countIn !== false) {
+      this.withCountIn = this.countIn && o.countIn !== false;
+      if (this.withCountIn) {
         const barW = this.uneven ? this.uneven.barW : Math.max(1, this.beatsPerMeasure) * this.beatW;
         const bar = beatsOf({ startW: 0, endW: barW }, this.beatW, this.uneven);
         bar.forEach((b, k) => {
@@ -258,17 +262,29 @@
 
     /**
      * What is audible right now, for views that move smoothly: the musical position, its rate (W per
-     * second) and whether the music has yet to start (count-in). Until then the position lies before
-     * startW and closes in on it at the playing speed.
+     * second) and whether the music has yet to start (count-in, or the short lead of any start). Until then
+     * the position lies before startW and closes in on it at the playing speed. A view that asks on every
+     * frame passes `out`, which is filled in and returned instead of a new object.
      */
-    heard() {
-      if (!this.playing || !this._anchors.length) return { w: this.pos, rate: 0, counting: false, startW: this.pos };
+    heard(out) {
+      const o = out || {};
+      if (!this.playing || !this._anchors.length) {
+        o.w = this.pos;
+        o.rate = 0;
+        o.counting = false;
+        o.startW = this.pos;
+        return o;
+      }
       const t = this.engine.now() - this.engine.latency();
       const first = this._anchors[0];
       let a = first;
-      for (const x of this._anchors) if (x.t <= t) a = x;
+      for (let i = 1; i < this._anchors.length; i++) if (this._anchors[i].t <= t) a = this._anchors[i];
       const rate = 1 / this._spw(a.speed);
-      return { w: a.w + (t - a.t) * rate, rate, counting: t < first.t, startW: first.w };
+      o.w = a.w + (t - a.t) * rate;
+      o.rate = rate;
+      o.counting = t < first.t;
+      o.startW = first.w;
+      return o;
     }
 
     _inCountIn(t) {

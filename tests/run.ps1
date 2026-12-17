@@ -19,8 +19,11 @@ param(
   [string]$Screenshot,
   [string]$Size = '1400,900',
   [switch]$Dark,
-  [int]$Budget = 8000,
-  [int]$TimeoutSec = 90
+  # Virtual milliseconds the page may run. While the page waits on real work (a frame loading, audio being
+  # rendered), virtual time can jump ahead to its next timer, such as a 15 s frame timeout: budgets up to 30000
+  # stopped the suite halfway now and then (8000 every time). A run ends after about 15 s of real time anyway.
+  [int]$Budget = 120000,
+  [int]$TimeoutSec = 300
 )
 $ErrorActionPreference = 'Stop'
 
