@@ -3,9 +3,9 @@
  *
  * Draws a front view of a baroque alto recorder as SVG and shows a fingering on it.
  * Geometry is laid out on two axes: u runs along the instrument (0 = tip of the beak) and v runs across
- * it (negative = the player's left, where the back thumb hole is shown). Mapping (u, v) to screen
- * coordinates once per orientation lets the same geometry be drawn upright (wide screens) or lying down
- * (phones) without rotating any text.
+ * it (negative = the player's left, where the back thumb hole is shown, unless a view asks for it on the
+ * axis: see holesFor). Mapping (u, v) to screen coordinates once per orientation lets the same geometry be
+ * drawn upright (wide screens) or lying down (phones) without rotating any text.
  */
 (function (root) {
   'use strict';
@@ -33,9 +33,8 @@
     { u: 664, v: 3, double: true }
   ];
   const DOUBLE = { big: { dv: -5.2, r: 6.6 }, small: { dv: 7.2, r: 4.4 } };
-  // A cue ring's radius beyond the cover (or the thumb's badge) it surrounds, in drawing units. It leaves room
-  // for the ring's own width (set by the view, see .rec-cue in app.css), so that it never touches the cover.
-  const CUE_GAP = 3.4;
+  // How far a cover reaches past the edge of its hole.
+  const COVER = 2.4;
   // Across the instrument (v): the hand labels' brackets and the labels themselves, per orientation.
   const HAND_V = { vertical: { bracket: 44, text: 54 }, horizontal: { bracket: 40, text: 52 } };
 
@@ -45,55 +44,16 @@
   };
 
   /**
-   * What the drawing covers inside its viewBox (in its units), for views that fit it into a box themselves.
-   * Upright: from the beak's tip to the foot, and from the thumb's number to the hand labels (a rotated
-   * label reaches about 8 units past its centre line); the body's axis is `mid`. Lying, the drawing starts
-   * at its viewBox, just before the first joint, and runs from the hand labels to the thumb's ring with its
-   * wooden band (a few units wider than the ring).
+   * The upright drawing's height inside its viewBox (in its units), for views that fit it into a box themselves:
+   * from the beak's tip to the foot; `mid` is the body's axis.
    */
   const EXTENT = {
-    vertical: {
-      left: 112 + THUMB_V - HOLES[0].r - 9 - 4.5,
-      right: 112 + HAND_V.vertical.text + 8,
-      top: -5,
-      bottom: OUTLINE[OUTLINE.length - 1][0] + 3,
-      mid: 112
-    },
-    horizontal: {
-      left: LAYOUT.horizontal.viewBox[0],
-      right: LAYOUT.horizontal.viewBox[0] + LAYOUT.horizontal.viewBox[2],
-      top: -(HAND_V.horizontal.text + 8),
-      bottom: -THUMB_V + HOLES[0].r + 4 + CUE_GAP + 5
-    }
+    vertical: { top: -5, bottom: OUTLINE[OUTLINE.length - 1][0] + 3, mid: 112 }
   };
 
   let instanceCount = 0;
 
-  /**
-   * How much of one part of a hole ('single', or a double hole's 'big' or 'small' circle) a fingering letter
-   * covers: 1, 0.5 for the pinched thumb, or 0; a double hole's 'h' covers its big circle only. Cue rings
-   * compare these values, so the order is o < h < x.
-   */
-  function coverOf(kind, s) {
-    if (s === 'x') return 1;
-    if (s !== 'h') return 0;
-    if (kind === 'big') return 1;
-    return kind === 'small' ? 0 : 0.5;
-  }
-
-  /**
-   * The ring one part of a hole gets for a change of fingering: '' (no change), 'down' (to be covered),
-   * 'up' (to be opened) or 'half' (to be pinched, the thumb only). The ring tells the part's next state,
-   * so a pinch is 'half' whether the thumb was open or covered before.
-   */
-  function cueOf(kind, from, to) {
-    const a = coverOf(kind, from);
-    const b = coverOf(kind, to);
-    if (a === b) return '';
-    if (b === 0.5) return 'half';
-    return b > a ? 'down' : 'up';
-  }
-
+  /** The body's half width at u. */
   function halfWidth(u) {
     for (let i = 1; i < OUTLINE.length; i++) {
       const [u1, w1] = OUTLINE[i];
@@ -103,6 +63,32 @@
       }
     }
     return OUTLINE[OUTLINE.length - 1][1];
+  }
+
+  // The thumb's hole drawn on the axis (holesFor) stands this share of a hole spacing above hole 1: a whole spacing
+  // would put its cover against the head joint's socket just above it.
+  const AXIS_THUMB_STEP = 0.9;
+
+  /**
+   * The holes as a drawing made with these options places them. With `thumb: 'axis'` the thumb's hole is drawn on the
+   * body's axis, a little less than a hole spacing above hole 1, as if seen through the wood from the front (it is on
+   * the back): a view that brings the notes in from the side (the flow view) then has a row for it clear of hole 1's
+   * and in line with the other holes, so that a note's dots form one straight column. It takes the size of the holes
+   * in front, so that its cover is theirs (and the dots'), and so that it crowds the socket above it less. With
+   * `foot: 'axis'` hole 7 is in line too: the foot joint, which players turn to suit the little finger, is drawn
+   * turned straight. The other holes stay where they are.
+   */
+  function holesFor(options) {
+    const o = options || {};
+    const thumb = o.thumb === 'axis';
+    const foot = o.foot === 'axis';
+    if (!thumb && !foot) return HOLES;
+    const step = HOLES[2].u - HOLES[1].u;
+    return HOLES.map((h, i) => {
+      if (i === 0 && thumb) return Object.assign({}, h, { u: HOLES[1].u - AXIS_THUMB_STEP * step, v: 0, r: HOLES[1].r });
+      if (i === 7 && foot) return Object.assign({}, h, { v: 0 });
+      return h;
+    });
   }
 
   const r1 = (n) => Math.round(n * 10) / 10;
@@ -130,21 +116,22 @@
 
   /**
    * Creates an interactive recorder drawing inside `container`.
-   * Returns { setFingering(fingering, {ghost, cue}), setCue(next), setOrientation(o), orientation }.
+   * Returns { setFingering(fingering, {ghost}), setOrientation(o), orientation }.
    *
-   * options.cues (off by default) adds a thin ring round every part of a hole that changes at the next note:
-   * setCue(next fingering) shows them, compared with the fingering on display. Both circles of a double hole
-   * changing together share one ring, and a thumb to be pinched gets a dashed one. The rings are only built
-   * when asked for, so a drawing without them is the same SVG as before they existed.
+   * Four options are for a view that brings the notes to the holes from the right of an upright drawing (the
+   * flow view), and leave the drawing as it always was when not given: `thumb: 'axis'` moves the thumb's hole onto
+   * the body (see holesFor and buildHole), `foot: 'axis'` puts hole 7 in line with the others, `numbers: 'left'`
+   * puts the numbers of the holes on the body on the other side, and `hands: false` leaves out the hand labels and
+   * their brackets.
    */
   function create(container, options) {
-    const opts = Object.assign({ orientation: 'vertical', cues: false }, options);
+    const opts = Object.assign({ orientation: 'vertical', hands: true, numbers: '', thumb: '', foot: '' }, options);
     const id = 'rec' + (++instanceCount);
+    const spots = holesFor(opts);
     let orientation = opts.orientation;
     let holes = [];
     let current = null;
     let ghost = false;
-    let cueTo = null;
 
     function build() {
       const layout = LAYOUT[orientation];
@@ -178,13 +165,17 @@
       el('rect', Object.assign(rectUV(map, 133.5, 136, -7.8, 7.8), { class: 'rec-labium' }), body);
       el('path', { d: outlinePath(map), class: 'rec-outline', fill: 'none' }, body);
 
-      // Thumb hole is on the back; it is drawn beside the body with a dashed link.
-      const [lx1, ly1] = map(HOLES[0].u, THUMB_V + HOLES[0].r + 2);
-      const [lx2, ly2] = map(HOLES[0].u, -halfWidth(HOLES[0].u) - 1);
-      el('line', { x1: r1(lx1), y1: r1(ly1), x2: r1(lx2), y2: r1(ly2), class: 'rec-link' }, svg);
+      // Thumb hole is on the back; it is drawn beside the body with a dashed link, or (thumb: 'axis') on the body,
+      // where it needs none (see buildHole).
+      const thumb = spots[0];
+      if (thumb.v) {
+        const [lx1, ly1] = map(thumb.u, thumb.v + thumb.r + 2);
+        const [lx2, ly2] = map(thumb.u, -halfWidth(thumb.u) - 1);
+        el('line', { x1: r1(lx1), y1: r1(ly1), x2: r1(lx2), y2: r1(ly2), class: 'rec-link' }, svg);
+      }
 
-      holes = HOLES.map((h, i) => buildHole(svg, defs, map, h, i));
-      buildHandLabels(svg, map);
+      holes = spots.map((h, i) => buildHole(svg, defs, map, h, i));
+      if (opts.hands) buildHandLabels(svg, map);
       apply();
     }
 
@@ -192,13 +183,19 @@
       const g = el('g', { class: 'rec-hole', 'data-hole': i }, svg);
       const title = el('title', {}, g);
       title.textContent = i + ' · ' + BF.notes.FINGER_NAMES[i] + (i === 0 ? ' (arkadaki delik)' : '');
+      // The thumb's hole on the body (thumb: 'axis') is on the back, seen through the wood: a dashed ring stands for it
+      // in place of the badge and the pit. Its cover hides the ring as any cover hides its pit.
+      const back = i === 0 && opts.thumb === 'axis';
       const parts = [];
       const addCircle = (u, v, r, kind) => {
         const [x, y] = map(u, v);
-        if (i === 0) el('circle', { cx: r1(x), cy: r1(y), r: r + 4, class: 'rec-badge' }, g);
-        el('circle', { cx: r1(x), cy: r1(y), r, class: 'rec-pit' }, g);
-        const cover = el('circle', { cx: r1(x), cy: r1(y), r: r + 2.4, class: 'rec-cover' }, g);
-        parts.push({ kind, cover, x: r1(x), y: r1(y), outer: i === 0 ? r + 4 : r + 2.4 });
+        if (back) el('circle', { cx: r1(x), cy: r1(y), r, class: 'rec-back' }, g);
+        else {
+          if (i === 0) el('circle', { cx: r1(x), cy: r1(y), r: r + 4, class: 'rec-badge' }, g);
+          el('circle', { cx: r1(x), cy: r1(y), r, class: 'rec-pit' }, g);
+        }
+        const cover = el('circle', { cx: r1(x), cy: r1(y), r: r + COVER, class: 'rec-cover' }, g);
+        parts.push({ kind, cover });
       };
       if (h.double) {
         addCircle(h.u, h.v + DOUBLE.big.dv, DOUBLE.big.r, 'big');
@@ -213,46 +210,21 @@
         const c = el('clipPath', { id: clipId }, defs);
         el('rect', rectUV(map, h.u - h.r * 0.28, h.u + h.r + 6, h.v - h.r - 6, h.v + h.r + 6), c);
         const [x, y] = map(h.u, h.v);
-        halfCover = el('circle', { cx: r1(x), cy: r1(y), r: h.r + 2.4, class: 'rec-cover rec-cover-half', 'clip-path': `url(#${clipId})` }, g);
-      }
-      let pair = null;
-      if (opts.cues) {
-        for (const p of parts) {
-          const r = r1(p.outer + CUE_GAP);
-          // The thumb's ring lies off the wood, on the page: a wood-coloured band under it keeps the dark
-          // "lift" ring visible on a dark page too.
-          const ring = { el: el('circle', { cx: p.x, cy: p.y, r, class: 'rec-cue', 'data-part': p.kind }, g), dir: '', look: '' };
-          if (i === 0) ring.box = g.insertBefore(el('circle', { cx: p.x, cy: p.y, r, class: 'rec-cue-case' }), ring.el);
-          p.ring = ring;
-        }
-        if (h.double) {
-          // Both circles change together (fully open to fully covered, or back): one ring round the pair
-          // reads better than two overlapping ones. A stadium across the instrument.
-          const [big, small] = parts;
-          const R = big.outer + CUE_GAP;
-          const box = rectUV(map, h.u - R, h.u + R, h.v + DOUBLE.big.dv - R, h.v + DOUBLE.small.dv + small.outer + CUE_GAP);
-          const rx = r1(Math.min(box.width, box.height) / 2);
-          pair = { el: el('rect', Object.assign(box, { rx, ry: rx, class: 'rec-cue', 'data-part': 'both' }), g), dir: '', look: '' };
-        }
+        halfCover = el('circle', { cx: r1(x), cy: r1(y), r: h.r + COVER, class: 'rec-cover rec-cover-half', 'clip-path': `url(#${clipId})` }, g);
       }
       const hw = halfWidth(h.u);
       let lu = h.u;
-      let lv = hw + 15;
-      if (i === 0) {
-        // With rings, the thumb's ring (and its wooden band) takes the room beside the hole: the number moves
-        // past it, above the hole when upright (the viewBox has no room further left).
-        const ringOut = opts.cues ? h.r + 4 + CUE_GAP + 3 : 0;
-        if (orientation === 'vertical') {
-          if (ringOut) { lu = h.u - ringOut - 8; lv = h.v; } else lv = h.v - h.r - 9;
-        } else {
-          lu = h.u - (ringOut ? ringOut + 6 : h.r + 11);
-          lv = h.v;
-        }
+      let lv = opts.numbers === 'left' ? -(hw + 15) : hw + 15;
+      if (i === 0 && !back) {
+        // Beside the body, the thumb's number stands above its hole upright, and before it lying down. On the body it
+        // stands with the other numbers.
+        if (orientation === 'vertical') lv = h.v - h.r - 9;
+        else { lu = h.u - h.r - 11; lv = h.v; }
       }
       const [tx, ty] = map(lu, lv);
       const label = el('text', { x: r1(tx), y: r1(ty), class: 'rec-num', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
       label.textContent = String(i);
-      return { g, parts, halfCover, pair };
+      return { g, parts, halfCover };
     }
 
     function buildHandLabels(svg, map) {
@@ -288,43 +260,6 @@
           }
         }
       });
-      applyCues();
-    }
-
-    /**
-     * Rings round the parts that differ between the fingering on display and the next one: the accent ring
-     * where the finger goes down, the dark one where it comes up, a dashed accent one where the thumb pinches.
-     * A ghosted or missing fingering is not being played, so it gets no rings. Only rings that change are
-     * touched.
-     */
-    function applyCues() {
-      if (!opts.cues) return;
-      const from = ghost ? null : current;
-      const to = from ? cueTo : null;
-      holes.forEach((h, i) => {
-        const d0 = to ? cueOf(h.parts[0].kind, from[i], to[i]) : '';
-        const d1 = to && h.parts[1] ? cueOf(h.parts[1].kind, from[i], to[i]) : '';
-        const both = h.pair && d0 && d0 === d1 ? d0 : '';
-        if (h.pair) showRing(h.pair, both);
-        showRing(h.parts[0].ring, both ? '' : d0);
-        if (h.parts[1]) showRing(h.parts[1].ring, both ? '' : d1);
-      });
-    }
-
-    /**
-     * Shows a ring in its look, or hides it. The look stays on a hidden ring, so that it fades out (app.css)
-     * in the colour it had.
-     */
-    function showRing(ring, dir) {
-      if (dir === ring.dir) return;
-      ring.dir = dir;
-      if (dir && dir !== ring.look) {
-        if (ring.look) ring.el.classList.remove('cue-' + ring.look);
-        ring.el.classList.add('cue-' + dir);
-        ring.look = dir;
-      }
-      ring.el.classList.toggle('show', !!dir);
-      if (ring.box) ring.box.classList.toggle('show', !!dir);
     }
 
     build();
@@ -336,12 +271,7 @@
       setFingering(fingering, o) {
         current = fingering || null;
         ghost = !!(o && o.ghost);
-        if (o && o.cue !== undefined) cueTo = o.cue || null;
         apply();
-      },
-      setCue(next) {
-        cueTo = next || null;
-        applyCues();
       }
     };
   }
@@ -381,7 +311,7 @@
   }
 
   BF.recorder = {
-    create, mini, HOLES, coverOf, cueOf, EXTENT,
+    create, mini, HOLES, DOUBLE, COVER, EXTENT, holesFor, halfWidth,
     // The drawing's viewBox per orientation, for views that place the SVG themselves.
     BOX: { vertical: LAYOUT.vertical.viewBox.slice(), horizontal: LAYOUT.horizontal.viewBox.slice() }
   };

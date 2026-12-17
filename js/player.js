@@ -68,6 +68,9 @@
       this.withCountIn = false;
       this.loop = { on: false, from: 1, to: 1, accel: false };
       this.loopCount = 0;
+      // How many times play() has started, so that a view can tell a new start from the same one going on
+      // without having watched it begin (BF.flow keeps a loop's lead-in for the start that played into it).
+      this.starts = 0;
       this.pos = 0;
       this.cursor = -1;
       this.playing = false;
@@ -170,6 +173,7 @@
       this._nextBeat = this._firstBeatAt(startW);
       this._ended = false;
       this.loopCount = 0;
+      this.starts++;
       this.playing = true;
       this.hooks.onState('playing');
       this.tick();

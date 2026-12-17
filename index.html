@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f24" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Alto blok flüt için nota, parmak pozisyonu ve hız ayarıyla adım adım çalışma uygulaması.">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlokFlüt">
 <title>BlokFlüt</title>
@@ -45,7 +46,7 @@
       <label for="songSelect" class="sr-only">Şarkı</label>
       <select id="songSelect"></select>
     </div>
-    <!-- The view switch of the song heading, for screens where the flow view hides that heading (app.css). -->
+    <!-- The view switch of the song heading, for the flow view, which hides that heading (app.css). -->
     <div class="seg seg-top" role="radiogroup" aria-label="Görünüm" title="Nota ya da akış görünümü (A)">
       <label><input type="radio" name="viewTop" value="score"><span>Nota</span></label>
       <label><input type="radio" name="viewTop" value="flow"><span>Akış</span></label>
@@ -331,12 +332,13 @@
     <section>
       <h3>Akış görünümü</h3>
       <ul>
-        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır. Çubuk ne kadar uzunsa nota o kadar uzun sürer. Çalan nota mavidir, adı çizginin hemen üstünde yazar; sıradaki nota mavi çerçevelidir. İnce seslerde notanın adının önünde küçük yazıyla “ince” ya da “çok ince” yazar.</li>
-        <li>Flüt, çalan notanın parmak pozisyonunu gösterir: <b>dolu delik kapalı</b>. Sus yerlerinde ve baştaki sayımda gelecek notanın pozisyonu soluk görünür.</li>
-        <li>Parmak değişmeden az önce, değişecek deliğin çevresinde bir halka belirir: <b>mavi halka</b> “bu deliği kapat”, <b>koyu halka</b> “parmağını kaldır”, <b>kesik mavi halka</b> “başparmakla yarım kapat” demektir. Hızlı geçişlerde halka çıkmaz. Durdurduğunda halkalar sıradaki notaya geçişi gösterir; ne anlama geldikleri flütün yanında da yazar.</li>
-        <li>Adı kırmızı yazılan nota bu flütün aralığı dışındadır; flüt o an parmak göstermez. Ayarlar → <b>Ton</b>'dan şarkıyı bir oktav kaydırabilirsin.</li>
-        <li>Akışı fareyle ya da parmağınla sağa sola sürükleyerek gez; bir notaya dokununca oraya gider. <b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar çizgide bekler; duyulan nota köşede görünür.</li>
-        <li>Telefon yan dururken şarkının başlığı akışa yer açmak için gizlenir; <b>Nota</b>–<b>Akış</b> düğmesi en üstteki çubuğa geçer.</li>
+        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar ve çalınacağı anda soldaki flütün deliklerine girer.</li>
+        <li>Her nota, kapatacağın deliklerin hizasında birer mavi noktadır; delikler nota bitene kadar mavi kalır. Kesik çizgili halka (0), flütün arkasındaki başparmak deliğidir.</li>
+        <li><b>Yarım dolu nokta</b>: başparmakta deliği tırnakla yarım kapat. 6 ve 7 ikiz deliktir; yarım dolu noktada yalnız büyük deliği kapat.</li>
+        <li>Sıradaki nota parlak, sonrakiler soluk görünür. Notanın adı altında yazar; ince seslerde adın üstünde küçük “ince” ya da “çok ince” yazar.</li>
+        <li>Adı kırmızı olan notayı bu flüt çalamaz: Ayarlar → <b>Ton</b>'dan şarkıyı bir oktav kaydırabilirsin.</li>
+        <li><b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.</li>
+        <li>Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin; nota görünümüne en üstteki <b>Nota</b> ile dönersin.</li>
       </ul>
     </section>
     <section>

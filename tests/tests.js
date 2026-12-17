@@ -364,15 +364,7 @@
     const tl = BF.score.parse('X:1\nM:4/4\nL:1/4\nQ:1/4=120\nK:C\ne d z a- | a ^f2 z |]\n');
     const bars = BF.flow.noteBars(tl.events);
     eq('flow: one bar per note, a tie is one bar', bars.map((b) => [b.name, b.w0, b.w1]), [['Mi', 0, 0.25], ['Re', 0.25, 0.5], ['La', 0.75, 1.25], ['Fa♯', 1.25, 1.75]]);
-    eq('flow: sharps and flats are marked', bars.map((b) => b.altered), [false, false, false, true]);
-    const lanes = BF.flow.fingerBars(bars);
-    eq('flow: a finger that stays down makes one bar', lanes[1].map((b) => [b.w0, b.w1]), [[0, 0.5], [0.75, 1.75]]);
-    eq('flow: a rest or a pinched thumb starts a new bar', lanes[0].map((b) => [b.w0, b.w1, b.half]), [[0, 0.5, false], [0.75, 1.25, true]]);
-    eq('flow: open holes have no bar', lanes[7], []);
-    const px = BF.flow.scaleFor(bars, 900, 2000);
-    check('flow: 2.5 to 7 seconds fit ahead of the line', px * 0.5 * 2.5 <= 900 + 1e-6 && px * 0.5 * 7 >= 900 - 1e-6, String(px));
-    const crowded = BF.score.parse('X:1\nM:4/4\nL:1/16\nQ:1/4=60\nK:C\ncdef cdef cdef cdef|]\n');
-    near('flow: short notes are wide enough for a name', BF.flow.scaleFor(BF.flow.noteBars(crowded.events), 900, crowded.info.msPerWhole) / 16, 44, 1e-6);
+    eq('flow: the view\'s public parts', Object.keys(BF.flow).sort(), ['Flow', 'noteBars']);
 
     let c = makePlayer(SIMPLE);
     c.p.countIn = true;
@@ -400,86 +392,56 @@
     c.p.pause();
   });
 
-  // ------------------------------------------------------------------ the flow's recorder: rings for the next fingering
-  await test('recorder cues', () => {
+  // ------------------------------------------------------------------ the flow's recorder: its thumb on the body's axis
+  await test('flow recorder', () => {
     const paper = document.getElementById('paper');
-    const plainBox = document.createElement('div');
-    paper.appendChild(plainBox);
-    BF.recorder.create(plainBox, {}).setFingering(N.fingering(72), { cue: N.fingering(74) });
-    eq('cues: a recorder made without them has no rings', plainBox.querySelectorAll('.rec-cue, .rec-cue-case').length, 0);
-    const box = document.createElement('div');
-    paper.appendChild(box);
-    const rec = BF.recorder.create(box, { cues: true });
-    // hole:part:look for every ring on show, in hole order.
-    const look = (c) => ['down', 'up', 'half'].find((k) => c.classList.contains('cue-' + k));
-    const rings = () => [...box.querySelectorAll('.rec-cue.show')].map((c) =>
-      c.closest('.rec-hole').getAttribute('data-hole') + ':' + c.getAttribute('data-part') + ':' + look(c));
-    const F = (m) => N.fingering(m);
-    rec.setFingering(F(72), { cue: F(74) });
-    eq('cues: Do5 to Re5 lifts the finger from hole 3', rings(), ['3:single:up']);
-    rec.setFingering(F(74), { cue: F(72) });
-    eq('cues: Re5 to Do5 puts it down', rings(), ['3:single:down']);
-    rec.setFingering(F(80), { cue: F(81) });
-    eq('cues: Sol♯5 to La5 pinches the thumb, covers hole 1 and opens both circles of hole 6', rings(), ['0:single:half', '1:single:down', '6:both:up']);
-    eq('cues: the thumb ring has a wooden case', box.querySelectorAll('.rec-cue-case.show').length, 1);
-    rec.setFingering(F(81), { cue: F(80) });
-    eq('cues: and back', rings(), ['0:single:up', '1:single:up', '6:both:down']);
-    rec.setFingering(F(77), { cue: F(84) });
-    eq('cues: a covered thumb that pinches gets the pinch ring', rings(), ['0:single:half', '1:single:down', '3:single:down']);
-    rec.setFingering(F(66), { cue: F(67) });
-    eq('cues: half a double hole is its big circle', rings(), ['7:big:up']);
-    rec.setFingering(F(65), { cue: F(66) });
-    eq('cues: or its small one', rings(), ['7:small:up']);
-    rec.setFingering(F(72), { cue: F(72) });
-    eq('cues: the same fingering has no rings', rings(), []);
-    rec.setFingering(F(72), { ghost: true, cue: F(74) });
-    eq('cues: a faint (coming) fingering has no rings', rings(), []);
-    rec.setFingering(null, { cue: F(74) });
-    eq('cues: no fingering, no rings', rings(), []);
-    rec.setFingering(F(72));
-    rec.setCue(F(74));
-    eq('cues: setCue rings against the fingering on show', rings(), ['3:single:up']);
-    rec.setOrientation('horizontal');
-    eq('cues: kept when the drawing turns', rings(), ['3:single:up']);
-    rec.setCue(null);
-    eq('cues: and cleared', rings(), []);
-    // The thumb's number moves out of the way of its ring (and the ring's wooden band), in both drawings.
-    const thumbClear = () => {
-      const num = box.querySelector('.rec-hole[data-hole="0"] .rec-num');
-      const ring = box.querySelector('.rec-hole[data-hole="0"] .rec-cue');
-      const gap = Math.hypot(num.getAttribute('x') - ring.getAttribute('cx'), num.getAttribute('y') - ring.getAttribute('cy')) - ring.getAttribute('r');
-      return gap > 8 ? 'clear' : gap.toFixed(1);
+    const make = (opts) => {
+      const b = document.createElement('div');
+      paper.appendChild(b);
+      return [b, BF.recorder.create(b, opts)];
     };
-    eq('cues: the thumb number clears its ring (lying)', thumbClear(), 'clear');
-    rec.setOrientation('vertical');
-    eq('cues: the thumb number clears its ring (upright)', thumbClear(), 'clear');
-    // EXTENT tells views where the drawing lies in its viewBox: every shape (rings included) lies inside it, and
-    // so does every label, taken as its font size across and its length along (its letters, not its line box).
-    // Lying, the drawing runs past the viewBox on purpose (the beak is cut off), so only its height counts.
-    const outside = (E, across) => {
-      const bad = [];
-      for (const el of box.querySelectorAll('svg path, svg circle, svg rect, svg line, svg text')) {
-        if (el.closest('defs')) continue;
-        let r;
-        if (el.tagName === 'text') {
-          const x = +el.getAttribute('x');
-          const y = +el.getAttribute('y');
-          const half = parseFloat(getComputedStyle(el).fontSize) / 2;
-          const len = el.getComputedTextLength() / 2;
-          r = el.hasAttribute('transform') ? [x - half, y - len, x + half, y + len] : [x - len, y - half, x + len, y + half];
-        } else {
-          const b = el.getBBox();
-          r = [b.x, b.y, b.x + b.width, b.y + b.height];
-        }
-        if ((across && (r[0] < E.left - 1 || r[2] > E.right + 1)) || r[1] < E.top - 1 || r[3] > E.bottom + 1) bad.push(el.getAttribute('class') + ' ' + r.map(Math.round));
-      }
-      return bad;
-    };
-    eq('cues: the upright drawing lies within its EXTENT', outside(BF.recorder.EXTENT.vertical, true), []);
-    rec.setOrientation('horizontal');
-    eq('cues: the lying drawing lies within its EXTENT', outside(BF.recorder.EXTENT.horizontal, false), []);
-    plainBox.remove();
-    box.remove();
+    // In the drawing's units: upright, x = 112 + v and y = u (recorder.js).
+    const at = (c) => c ? [+c.getAttribute('cx'), +c.getAttribute('cy')] : null;
+    const pit = (b, i) => at(b.querySelector('.rec-hole[data-hole="' + i + '"] .rec-pit'));
+    const num = (b, i) => { const t = b.querySelector('.rec-hole[data-hole="' + i + '"] .rec-num'); return [+t.getAttribute('x'), +t.getAttribute('y')]; };
+    const link = (b) => { const l = b.querySelector('.rec-link'); return [+l.getAttribute('x1'), +l.getAttribute('x2')]; };
+    const [plain] = make({});
+    const [flow, flowRec] = make({ orientation: 'vertical', hands: false, numbers: 'left', thumb: 'axis', foot: 'axis' });
+    // The score view's drawing stays as it was: the thumb's hole left of the body with its link, the numbers right
+    // of the body, the hand labels with their brackets, no hole drawn as seen through the body, hole 7 a little right
+    // of hole 6.
+    eq('flow recorder: the score view\'s drawing is as before', [pit(plain, 0), link(plain).every((x) => x < 112), [1, 4, 7].every((i) => num(plain, i)[0] > 112),
+      plain.querySelectorAll('.rec-hand').length, plain.querySelectorAll('.rec-bracket').length, plain.querySelectorAll('.rec-back').length, pit(plain, 7)[0] - pit(plain, 6)[0]], [[62, 262], true, true, 2, 2, 0, 3]);
+    // The flow's: the thumb's hole on the body's axis, nine tenths of a hole spacing above hole 1 (clear of the head
+    // joint's socket), drawn as a hole on the back seen through the wood: a dashed ring (app.css) under its cover and
+    // the pinched thumb's half cover, with no pit, badge or link. Hole 7 in line with hole 6 (its foot joint turned).
+    // All the numbers left of the body, the thumb's level with its hole; no hand labels.
+    const thumb = flow.querySelector('.rec-hole[data-hole="0"]');
+    const ring = thumb.querySelector('.rec-back');
+    const cover = thumb.querySelector('.rec-cover:not(.rec-cover-half)');
+    const step = pit(flow, 2)[1] - pit(flow, 1)[1];
+    eq('flow recorder: the thumb on the body\'s axis, 0.9 of a hole spacing above hole 1, in line with holes 1 to 5, hole 7 under hole 6',
+      [at(ring), !!ring && Math.abs(pit(flow, 1)[1] - at(ring)[1] - 0.9 * step) < 0.06, [1, 2, 3, 4, 5].every((i) => pit(flow, i)[0] === 112), pit(flow, 7)[0] === pit(flow, 6)[0]],
+      [[112, 240.8], true, true, true]);
+    const socket = Math.max(...[...flow.querySelectorAll('.rec-ring')].map((r) => +r.getAttribute('y') + +r.getAttribute('height')).filter((y) => y < at(cover)[1]));
+    check('flow recorder: the thumb\'s cover clear of the head joint\'s socket', at(cover)[1] - +cover.getAttribute('r') - socket >= 3, JSON.stringify([at(cover), cover.getAttribute('r'), socket]));
+    eq('flow recorder: the thumb\'s hole a ring under its covers, with no pit, badge or link',
+      [thumb.querySelectorAll('.rec-back').length, thumb.querySelectorAll('.rec-pit, .rec-badge').length, flow.querySelectorAll('.rec-link').length, at(cover), at(thumb.querySelector('.rec-cover-half')),
+        !!ring && !!cover && !!(ring.compareDocumentPosition(cover) & Node.DOCUMENT_POSITION_FOLLOWING)],
+      [1, 0, 0, [112, 240.8], [112, 240.8], true]);
+    check('flow recorder: every number left of the body, the thumb\'s level with its hole', [0, 1, 2, 3, 4, 5, 6, 7].every((i) => num(flow, i)[0] < 112 - 26) && num(flow, 0)[1] === 240.8,
+      JSON.stringify([0, 1, 7].map((i) => num(flow, i))));
+    eq('flow recorder: no hand labels', [flow.querySelectorAll('.rec-hand').length, flow.querySelectorAll('.rec-bracket').length], [0, 0]);
+    // The thumb's covers: the whole one for a closed hole, the half one for a pinched thumb, none for an open hole.
+    const shown = (f) => { flowRec.setFingering(f); return [...thumb.querySelectorAll('.rec-cover')].map((c) => c.classList.contains('show')); };
+    eq('flow recorder: the thumb\'s hole blue when closed, half when pinched, empty when open', [shown('xxxooooo'), shown('hxxxxooo'), shown('oxxooooo')], [[true, false], [false, true], [false, false]]);
+    const H = BF.recorder.HOLES;
+    eq('flow recorder: holesFor gives the holes as drawn', [BF.recorder.holesFor({}) === H, BF.recorder.holesFor({ thumb: 'axis' }).map((h) => [h.u, h.v]),
+      BF.recorder.holesFor({ thumb: 'axis', foot: 'axis' }).map((h) => [h.u, h.v]), BF.recorder.holesFor({ foot: 'axis' }).map((h) => [h.u, h.v])],
+    [true, [[240.8, 0]].concat(H.slice(1).map((h) => [h.u, h.v])), [[240.8, 0]].concat(H.slice(1, 7).map((h) => [h.u, h.v]), [[664, 0]]),
+      H.slice(0, 7).map((h) => [h.u, h.v]).concat([[664, 0]])]);
+    plain.remove();
+    flow.remove();
     // E5, A5, F♯5, F6, then C7 and C4, both out of the alto's range.
     const tl = BF.score.parse('X:1\nM:4/4\nL:1/4\nK:C\ne a ^f f\' | c\'\' C z2 |]\n');
     const bars = BF.flow.noteBars(tl.events);
@@ -670,6 +632,61 @@
     for (const x of data) peak = Math.max(peak, Math.abs(x));
     check('synth: audible and not clipping', peak > 0.05 && peak < 1, 'peak ' + peak);
     near('synth: silent after the release', Math.max(...data.slice(Math.round(0.8 * sr), Math.round(0.85 * sr)).map(Math.abs)), 0, 0.02);
+
+    // The output latency is read once for the several asks of one frame, and anew as soon as the context starts or
+    // stops (its getter takes the audio graph's lock).
+    const lc = new OfflineAudioContext(1, sr, sr);
+    const le = new BF.audio.AudioEngine(lc);
+    let reads = 0;
+    Object.defineProperty(lc, 'outputLatency', { get() { reads++; return 0.02; }, configurable: true });
+    Object.defineProperty(lc, 'baseLatency', { value: 0.01, configurable: true });
+    lc.dispatchEvent(new Event('statechange'));
+    const lat = [le.latency(), le.latency(), le.latency()];
+    eq('audio: the latency is read once for a frame\'s asks', [reads, lat.every((x) => Math.abs(x - 0.03) < 1e-9)], [1, true]);
+    lc.dispatchEvent(new Event('statechange'));
+    le.latency();
+    eq('audio: and again at once when the context starts or stops', reads, 2);
+    le.latAt -= 501;
+    le.latency();
+    eq('audio: and again after half a second', reads, 3);
+    // Just after a start the output may read 0 until it runs: that is not kept, so the real figure counts from the
+    // first frame it is there (not half a second later); once known, it is kept again. A 0 that stays (a browser
+    // without the figure) is kept after a second.
+    let out = 0;
+    reads = 0;
+    Object.defineProperty(lc, 'outputLatency', { get() { reads++; return out; }, configurable: true });
+    lc.dispatchEvent(new Event('statechange'));
+    const early = [le.latency(), le.latency()];
+    out = 0.064;
+    const late = [le.latency(), le.latency()];
+    eq('audio: an output latency of 0 just after a start is read again, the real one kept from the first frame it is there',
+      [early.map((x) => +x.toFixed(3)), late.map((x) => +x.toFixed(3)), reads], [[0.01, 0.01], [0.074, 0.074], 3]);
+    out = 0;
+    lc.dispatchEvent(new Event('statechange'));
+    le.latNew -= 1001;
+    reads = 0;
+    le.latency();
+    le.latency();
+    eq('audio: and a 0 that stays is kept after a second', reads, 1);
+    // In the first second after a start a figure is kept for a frame only, so that one read while it climbs (Chrome:
+    // 0, 48, then 72 ms) is not kept for half a second and the notes do not step back when it is read again; after
+    // that second, half a second again.
+    out = 0.048;
+    lc.dispatchEvent(new Event('statechange'));
+    const climb = [le.latency()];
+    out = 0.072;
+    climb.push(le.latency());
+    le.latAt -= 17;
+    climb.push(le.latency());
+    le.latNew -= 1001;
+    le.latAt -= 17;
+    out = 0.09;
+    climb.push(le.latency());
+    out = 0.12;
+    le.latAt -= 17;
+    climb.push(le.latency());
+    eq('audio: in the first second a figure is kept for a frame only, then for half a second',
+      climb.map((x) => +x.toFixed(3)), [0.058, 0.058, 0.082, 0.1, 0.1]);
   });
 
   // ------------------------------------------------------------------ release files
@@ -695,6 +712,20 @@
     }
     eq('every cached file exists', bad, []);
     check('version is set', /^\d+\.\d+\.\d+$/.test(BF.VERSION), BF.VERSION);
+    // Opened from the home screen as an app of its own: Chrome's tag, without which it warns about Apple's, and
+    // Apple's, which iOS still reads.
+    check('the page opens as an app in Chrome and on iOS', !!doc.querySelector('meta[name="mobile-web-app-capable"][content="yes"]') &&
+      !!doc.querySelector('meta[name="apple-mobile-web-app-capable"][content="yes"]'), 'missing meta tag');
+    // The flow view's help, in the app and in the README: the thumb's dashed ring, half dots and the twin holes, the
+    // register words, a note out of range and its octave, listening.
+    const plain = (t) => t.replace(/\*\*/g, '').replace(/\s+/g, ' ');
+    const flowHelp = [...doc.querySelectorAll('#dlgHelp section')].find((s) => s.querySelector('h3') && s.querySelector('h3').textContent === 'Akış görünümü');
+    const helpText = plain(flowHelp ? flowHelp.textContent : '');
+    const readme = plain(await (await fetch('../README.md', { cache: 'no-store' })).text());
+    const told = ['Kesik çizgili halka (0), flütün arkasındaki başparmak deliğidir.', 'Yarım dolu nokta', '6 ve 7 ikiz deliktir; yarım dolu noktada yalnız büyük deliği kapat.',
+      'üstünde küçük “ince” ya da “çok ince” yazar', 'Adı kırmızı olan notayı bu flüt çalamaz', 'bir oktav kaydırabilirsin',
+      'Dinle açıkken akış, sen doğru notayı çalana kadar bekler'];
+    eq('help: the flow view explained in the app and in the README', told.filter((x) => !helpText.includes(x) || !readme.includes(x)), []);
   });
 
   // ------------------------------------------------------------------ the app itself
@@ -908,14 +939,16 @@
     const colors = new Set();
     for (let i = 0; i < pixels.length; i += 4 * 97) colors.add(pixels[i] << 16 | pixels[i + 1] << 8 | pixels[i + 2]);
     check('app: flow view is drawn', canvas.width > 500 && colors.size > 10, canvas.width + ' px, ' + colors.size + ' colors');
-    eq('app: the note on the line is the current note', app.flow.active && app.flow.active.index, app.state.cursor);
+    eq('app: the note at the holes is the current note', app.flow.active && app.flow.active.index, app.state.cursor);
     const pointer = (type, x, y) => {
       const r = canvas.getBoundingClientRect();
       canvas.dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: r.left + x, clientY: r.top + y, bubbles: true }));
     };
     const ahead = app.flow.hits.find((x) => x.index > app.state.cursor + 1);
-    pointer('pointerdown', ahead.x0 + 4, ahead.y);
-    pointer('pointerup', ahead.x0 + 4, ahead.y);
+    // Halfway down the rows, inside every column's tap area.
+    const rowsMid = (app.flow.L.rowY[1] + app.flow.L.rowY[7]) / 2;
+    pointer('pointerdown', ahead.x0 + 4, rowsMid);
+    pointer('pointerup', ahead.x0 + 4, rowsMid);
     eq('app: tapping a note in the flow goes there', app.state.cursor, ahead.index);
     const before = app.state.cursor;
     const firstStart = app.player.pos;
@@ -976,8 +1009,8 @@
       }
     }
 
-    // When the recorder rings the coming fingering, and what the first frames of a start show. Frames and
-    // the audio clock are simulated as above; the times come from the song.
+    // When the recorder shows a fingering, and what the first frames of a start show. Frames and the audio clock
+    // are simulated as above; the times come from the song.
     {
       const P = app.player;
       const flow = app.flow;
@@ -1009,6 +1042,12 @@
         const h = P.heard();
         return eng.t + (h.startW - h.w) / h.rate;
       };
+      // The next column's x against where the audio clock puts it: its dots reach their holes as the note is heard.
+      const nextOff = () => {
+        if (flow.iNext < 0) return null;
+        const b = flow.pBar[flow.iNext];
+        return Math.abs(flow.pX[flow.iNext] - (flow.L.lineX + (b.w0 - P.heard().w) * flow.L.px));
+      };
       try {
         app.setSpeedPct(100);
         flow.effects = true;
@@ -1022,114 +1061,103 @@
         const slow = joined.find((x) => sec(x[0]) >= 0.7);
         const fast = joined.find((x) => sec(x[0]) <= 0.3);
         const rest = pairs.find((x) => x[1].w0 - x[0].w1 > 1e-6 && changes(x));
-        check('flow rings: the song has the notes these checks need', slow && fast && rest, JSON.stringify([!!slow, !!fast, !!rest]));
+        check('flow: the song has the notes these checks need', slow && fast && rest, JSON.stringify([!!slow, !!fast, !!rest]));
 
-        // A long note: a pulse and no ring at its onset; the next fingering rings from 0.6 s before it is due.
+        // The holes turn blue as the note is heard, not before: every frame shows the fingering of the note the audio
+        // clock is in (frames within half a pixel of a note's start or end may show either). And every frame, the
+        // next column stands where the audio clock puts it, within a pixel.
         let t0 = playFrom(slow[0]);
-        until(t0 + 0.05);
-        eq('flow rings: none just after the onset', [flow.active && flow.active.index, flow.recCue, flow.pulseIndex], [slow[0].index, null, slow[0].index]);
-        until(t0 + Math.max(0.1, sec(slow[0]) - 0.6) + 0.06);
-        check('flow rings: the next fingering rings before it is due', flow.recCue === slow[1].fingering && !flow.recGhost, JSON.stringify([flow.recShown, flow.recCue]));
+        until(t0 + sec(slow[0]) - 0.25);
+        const wrong = [];
+        const offs = [];
+        while (eng.t < t0 + sec(slow[0]) + 0.25) {
+          vsync(1);
+          const x = P.heard().w;
+          const edge = bars.some((b) => Math.min(Math.abs(b.w0 - x), Math.abs(b.w1 - x)) * flow.L.px < 0.5);
+          const sounding = bars.find((b) => b.w0 <= x && x < b.w1);
+          if (!edge && flow.recShown !== (sounding ? sounding.fingering : null)) wrong.push(((x - slow[1].w0) * flow.L.px).toFixed(1));
+          const o = nextOff();
+          if (o !== null) offs.push(o);
+        }
+        check('flow: the holes turn blue as the note is heard', wrong.length === 0, 'wrong at ' + wrong.join(' ') + ' px from the onset');
+        check('flow: the next column where the audio clock puts it, within a pixel', offs.length > 20 && Math.max(...offs) <= 1, offs.length + ' frames, worst ' + Math.max(...offs).toFixed(3) + ' px');
+        // With effects on, a long note's holes brighten as it lands.
+        check('flow: a long note\'s holes brighten as it lands', flow.flashBar === slow[1] || (sec(slow[1]) < 0.42 && !flow.flashBar), JSON.stringify([flow.flashBar && flow.flashBar.index, slow[1].index, sec(slow[1])]));
 
-        // A fast note: a ring would only flash, so there is none, nor a pulse.
+        // A fast note: the brightening would only flicker, so there is none.
         t0 = playFrom(fast[0]);
-        let rang = false;
-        let pulsed = false;
+        let flashed = false;
         while (eng.t < t0 + sec(fast[0]) - 0.02) {
           vsync(1);
-          if (flow.recCue) rang = true;
-          if (flow.pulseIndex === fast[0].index) pulsed = true;
+          if (flow.flashBar === fast[0]) flashed = true;
         }
-        eq('flow rings: none in a fast run (' + sec(fast[0]).toFixed(2) + ' s), and no pulse', [rang, pulsed], [false, false]);
+        eq('flow: no brightening in a fast run (' + sec(fast[0]).toFixed(2) + ' s)', flashed, false);
 
-        // Into a rest: the coming fingering, faint, without rings.
+        // In a rest the recorder shows no fingering.
         t0 = playFrom(rest[0]);
         until(t0 + sec(rest[0]) + Math.min(0.1, (rest[1].w0 - rest[0].w1) * spw / 2));
-        eq('flow rings: in a rest the coming fingering is faint and has none', [flow.recGhost, flow.recShown === rest[1].fingering, flow.recCue], [true, true, null]);
+        eq('flow: in a rest the recorder shows no fingering', [flow.active, flow.recShown], [null, null]);
 
-        // Paused on a note: the rings to the next one stand.
+        // Paused on a note: its fingering stands, and the next note's column is the next one to land.
         t0 = playFrom(slow[0]);
         until(t0 + 0.2);
         P.pause();
         vsync(30);
-        check('flow rings: paused, the rings to the next note stand', flow.active === slow[0] && flow.recCue === slow[1].fingering && !flow.recGhost,
-          JSON.stringify([flow.active && flow.active.index, flow.recCue]));
+        eq('flow: paused, the note\'s fingering stands and the next column comes next', [flow.active === slow[0], flow.recShown === slow[0].fingering, flow.iNext >= 0 && flow.hits[flow.iNext].index],
+          [true, true, slow[1].index]);
+        eq('flow: the recorder is never faint', flow.recBox.classList.contains('rec-ghost'), false);
 
-        // Playing on without a count-in (a resume, a tap): the short lead before the first note is no count, so
-        // the note stays on the line with its fingering, from the first frame.
+        // Playing on without a count-in (a resume, a tap): the short lead before the first note is no count, so the
+        // note stays in its holes with its fingering, from the first frame.
         P.play({ countIn: false });
         const seen = [];
         for (let k = 0; k < 6; k++) {
           vsync(1);
-          seen.push([flow.active && flow.active.index, flow.recGhost, flow.countShown]);
+          seen.push([flow.active && flow.active.index, flow.recShown === slow[0].fingering, flow.countShown]);
         }
-        check('flow: playing on without a count-in keeps the note on the line', seen.every((x) => x[0] === slow[0].index && !x[1] && !x[2]), JSON.stringify(seen));
+        check('flow: playing on without a count-in keeps the note in its holes', seen.every((x) => x[0] === slow[0].index && x[1] && !x[2]), JSON.stringify(seen));
         P.pause();
         vsync(30);
-        // With a count-in, the line counts and the recorder shows the first fingering faintly.
+        // With a count-in, the view counts and the recorder waits with no fingering. The music goes a bar back: the
+        // columns appear there and fade in, with no glide against the flow, then close in on the holes with the clock.
         P.play();
-        vsync(12);
-        eq('flow: a count-in numbers the line', [flow.countShown > 0, flow.recGhost, flow.active], [true, true, null]);
-        P.pause();
-        vsync(30);
-
-        // Played on, a note that a rest follows gets no rings: in the rest the coming fingering shows faintly.
-        // The note is one that rings would otherwise reach for 0.3 s or more before the rest.
-        const beforeRest = pairs.find((x) => x[1].w0 - x[0].w1 > 1e-6 && changes(x) &&
-          sec(x[0]) - Math.max(0.2, (x[1].w0 - x[0].w0) * spw - 0.6) >= 0.3);
-        check('flow rings: the song has a long note before a rest', !!beforeRest, 'none found');
-        if (beforeRest) {
-          t0 = playFrom(beforeRest[0]);
-          let rang = false;
-          while (eng.t < t0 + sec(beforeRest[0]) - 0.02) {
-            vsync(1);
-            if (flow.recCue) rang = true;
-          }
-          eq('flow rings: none during a note that a rest follows (' + sec(beforeRest[0]).toFixed(2) + ' s)', rang, false);
-          P.pause();
-          vsync(30);
-        }
-
-        // Notes that follow each other without a rest (Ordunun Duası at 70 %: eighths of 0.44 s, quarters of
-        // 0.89 s): the rings never blink. Each set stays on at least 0.3 s, and between two sets they stay off
-        // at least 0.2 s (with 0.1 s they blinked at every eighth). Frames are sampled every 1/60 s.
-        app.openSong('ordunun-duasi');
-        app.setSpeedPct(70);
-        P.seek(flow.bars[0].index);
-        vsync(30);
-        P.play({ countIn: false });
-        const shows = [];
-        let ringFrom = -1;
-        const runEnd = eng.t + 20;
-        while (eng.t < runEnd && P.playing) {
+        const appear = [];
+        for (let k = 0; k < 18; k++) {
           vsync(1);
-          const on = !!flow.recCue;
-          if (on && ringFrom < 0) ringFrom = eng.t;
-          else if (!on && ringFrom >= 0) { shows.push([ringFrom, eng.t]); ringFrom = -1; }
+          appear.push([flow.off, +flow.fadeIn.toFixed(2), nextOff()]);
         }
+        eq('flow: a count-in shows its digit', [flow.countShown > 0, flow.recShown, flow.active], [true, null, null]);
+        check('flow: a count-in fades the columns in where it puts them, with no glide', appear.every((x) => x[0] === 0 && x[2] !== null && x[2] <= 1) && appear[0][1] < 0.5 && appear[appear.length - 1][1] === 1,
+          JSON.stringify(appear));
         P.pause();
         vsync(30);
-        const frame = 1 / 60 + 1e-6;
-        const shortestOn = Math.min(...shows.map((s) => s[1] - s[0]));
-        const shortestOff = Math.min(...shows.slice(1).map((s, k) => s[0] - shows[k][1]));
-        check('flow rings: they never blink in a run (' + shows.length + ' sets in 20 s)', shows.length >= 3 && shortestOn >= 0.3 - frame && shortestOff >= 0.2 - frame,
-          JSON.stringify({ sets: shows.length, shortestOn: +shortestOn.toFixed(3), shortestOff: +shortestOff.toFixed(3) }));
-
-        // The rings fade in and out (app.css), also where the system asks for reduced motion: Windows asks for
-        // it in every remote desktop session, and without the fade the rings blink.
-        const cueEl = flow.recBox.querySelector('.rec-cue');
-        const reducedCue = [];
-        for (const sheet of w.document.styleSheets) {
-          for (const rule of sheet.cssRules) {
-            if (!rule.media || !/prefers-reduced-motion/.test(rule.media.mediaText)) continue;
-            for (const inner of rule.cssRules) if (/\.rec-cue/.test(inner.selectorText || '')) reducedCue.push(inner.selectorText);
-          }
+        // Opened in the middle of a count-in, the first column arrives on the first beat: every frame it stands where
+        // the audio clock puts it, and its fingering shows from the first frame at or after the beat.
+        flow.show(false);
+        P.play();
+        vsync(25);
+        flow.show(true);
+        const first = flow.bars.find((b) => b.w0 >= P.heard().startW - 1e-6);
+        const counted = [];
+        const arrive = [];
+        let landed = null;
+        for (let k = 0; k < 400 && !landed; k++) {
+          vsync(1);
+          const h = P.heard();
+          if (h.w < h.startW - 0.5 / flow.L.px) {
+            counted.push(flow.countShown);
+            const o = nextOff();
+            arrive.push(o === null ? 99 : o);
+          } else if (h.w > h.startW + 0.5 / flow.L.px) landed = [flow.active === first, flow.recShown === first.fingering, flow.countShown];
         }
-        eq('flow rings: they fade, also with reduced motion', [cueEl && w.getComputedStyle(cueEl).transitionDuration, reducedCue], ['0.12s', []]);
-        app.openSong('izmir-marsi');
+        check('flow: opened mid-count, the first column closes in with the clock', counted.length > 5 && counted.every((c) => c > 0) && Math.max(...arrive) <= 1,
+          JSON.stringify({ frames: counted.length, counts: [...new Set(counted)], worst: +Math.max(...arrive).toFixed(3) }));
+        eq('flow: and lands on the first beat', landed, [true, true, 0]);
+        P.pause();
+        vsync(30);
       } finally {
         if (P.playing) P.pause();
-        if (app.state.song.id !== 'izmir-marsi') app.openSong('izmir-marsi');
+        flow.show(true);
         P.setEngine(saved.engine);
         P.autoTick = saved.autoTick;
         P.countIn = saved.countIn;
@@ -1140,11 +1168,485 @@
       }
     }
 
-    // Every stage: the lane and the whole recorder inside the view, the recorder clear of the lane. A short
-    // landscape screen (a phone on its side) gives the flow the song heading's height: the heading steps aside,
-    // its view switch shows in the top bar, and the recorder lying under the lane is large enough to read.
+    // The checks below run on simulated frames and a simulated audio clock too: vsync(n, sec) moves the clock on by
+    // n frames of sec seconds and runs the frames asked for. Afterwards the real ones come back, and the flow's own
+    // loop with them.
+    const simulate = async (fn) => {
+      const P = app.player;
+      const flow = app.flow;
+      const frames = [];
+      const real = { raf: w.requestAnimationFrame, caf: w.cancelAnimationFrame, audio: w.BF.audio.get };
+      let ids = 0;
+      w.requestAnimationFrame = (cb) => { frames.push({ id: ++ids, cb }); return ids; };
+      w.cancelAnimationFrame = (id) => { const k = frames.findIndex((x) => x.id === id); if (k >= 0) frames.splice(k, 1); };
+      // A tap starts the browser's audio (ensureAudio in app.js), which would take the simulated clock's place.
+      w.BF.audio.get = () => null;
+      if (flow.raf > 0) { real.caf.call(w, flow.raf); flow.raf = 0; }
+      const saved = { engine: P.engine, autoTick: P.autoTick, countIn: P.countIn, speed: Math.round(P.speed * 100), loop: Object.assign({}, P.loop) };
+      const eng = new FakeEngine();
+      P.autoTick = false;
+      P.setEngine(eng);
+      P.countIn = false;
+      // The display's pace is measured afresh, as on a new page.
+      flow.vsyncAt = 0;
+      flow.gapN = 0;
+      const vsync = (n, sec = 1 / 60) => {
+        for (let k = 0; k < n; k++) {
+          eng.t += sec;
+          P.tick();
+          for (const fr of frames.splice(0)) fr.cb(eng.t * 1000);
+        }
+      };
+      try {
+        await fn({ P, flow, eng, frames, vsync });
+      } finally {
+        if (P.playing) P.pause();
+        P.setLoop(saved.loop);
+        P.setEngine(saved.engine);
+        P.autoTick = saved.autoTick;
+        P.countIn = saved.countIn;
+        app.setSpeedPct(saved.speed);
+        w.requestAnimationFrame = real.raf;
+        w.cancelAnimationFrame = real.caf;
+        w.BF.audio.get = real.audio;
+        flow.vsyncAt = 0;
+        flow.gapN = 0;
+        if (flow.raf > 0) { flow.raf = 0; flow.kick(); }
+      }
+    };
+
+    // A display faster than about 105 Hz (8.3 ms between vsyncs) gets a playing view drawn on every other vsync,
+    // evenly, each frame at the position the audio clock gives. A press, a drag and the glide after a stop draw on
+    // every vsync, and so does a 60 Hz display (16.7 ms). Playing makes no canvas.
+    await simulate(async ({ P, flow, eng, frames, vsync }) => {
+      const drawn = [];
+      const draw = Object.getPrototypeOf(flow).draw;
+      flow.draw = function () { drawn.push([eng.t, this.target - P.heard().w]); return draw.apply(this, arguments); };
+      let canvases = 0;
+      const make = d.createElement;
+      d.createElement = function (tag) { if (String(tag).toLowerCase() === 'canvas') canvases++; return make.apply(this, arguments); };
+      const run = (n, sec) => { drawn.length = 0; vsync(n, sec); return drawn.slice(); };
+      const r = flow.canvas.getBoundingClientRect();
+      const ptr = (type, x) => flow.box.dispatchEvent(new w.PointerEvent(type, { pointerId: 5, clientX: r.left + x, clientY: r.top + (flow.L.rowY[1] + flow.L.rowY[7]) / 2, bubbles: true }));
+      try {
+        P.seek(flow.bars[0].index);
+        vsync(30, 1 / 120);
+        P.play();
+        vsync(60, 1 / 120);
+        let got = run(120, 1 / 120);
+        const gaps = new Set(got.slice(1).map((x, k) => Math.round((x[0] - got[k][0]) * 1e4) / 10));
+        check('flow pacing at 8.3 ms: a playing view drawn on every other vsync, evenly', got.length === 60 && gaps.size === 1 && gaps.has(16.7),
+          got.length + ' drawn in 120 vsyncs, ms between: ' + [...gaps].join(' '));
+        // Within a tenth of a pixel: the view smooths the clock a little, which a missed frame's time would show as
+        // a lag of a whole vsync.
+        check('flow pacing at 8.3 ms: each at the position of the audio clock', got.every((x) => Math.abs(x[1]) * flow.L.px < 0.1), JSON.stringify(got.map((x) => +(x[1] * flow.L.px).toFixed(3))));
+        ptr('pointerdown', flow.L.cw - 60);
+        got = run(12, 1 / 120);
+        ptr('pointermove', flow.L.cw - 90);
+        const dragging = run(12, 1 / 120);
+        ptr('pointerup', flow.L.cw - 90);
+        eq('flow pacing at 8.3 ms: a press and a drag draw on every vsync', [got.length, dragging.length], [12, 12]);
+        P.play();
+        vsync(60, 1 / 120);
+        // Stopped well into a note, the picture glides back to the note's start.
+        const intoNote = () => { const x = P.heard().w; const b = flow.bars.filter((y) => y.w0 <= x).pop(); return b ? (x - b.w0) * flow.L.px : 0; };
+        for (let k = 0; k < 600 && intoNote() < 40; k++) vsync(1, 1 / 120);
+        P.pause();
+        drawn.length = 0;
+        let n = 0;
+        while (frames.length && n < 300) { vsync(1, 1 / 120); n++; }
+        check('flow pacing at 8.3 ms: the glide after a stop draws on every vsync, then rests', n > 3 && drawn.length === n && frames.length === 0 && flow.raf === 0,
+          drawn.length + ' drawn in ' + n + ' vsyncs, ' + frames.length + ' frames asked for');
+        P.play();
+        vsync(60, 1 / 60);
+        got = run(60, 1 / 60);
+        eq('flow pacing at 16.7 ms: every vsync', got.length, 60);
+        eq('flow: playing makes no canvas', canvases, 0);
+      } finally {
+        delete flow.draw;
+        delete d.createElement;
+      }
+    });
+
+    // A loop set ahead of the bar that plays, and a loop moved ahead while it repeats: the bars up to it are played
+    // first, and the view shows them, with the sounding note's fingering on the recorder.
+    await simulate(async ({ P, flow, vsync }) => {
+      const bars = flow.bars;
+      const wrong = [];
+      let samples = 0;
+      const sample = (what) => {
+        const x = P.heard().w;
+        // Not within a few pixels of a note's edge, where the picture rounds to whole pixels.
+        if (bars.some((b) => Math.abs(b.w0 - x) < 3 / flow.L.px || Math.abs(b.w1 - x) < 3 / flow.L.px)) return;
+        samples++;
+        const s = bars.find((b) => b.w0 <= x && x < b.w1) || null;
+        const got = [flow.active && flow.active.index, flow.recShown === (flow.active ? flow.active.fingering : null), flow.hits.length > 0];
+        const want = [s && s.index, true, true];
+        if (JSON.stringify(got) !== JSON.stringify(want) && wrong.length < 5) wrong.push(what + ' at ' + x.toFixed(3) + ': ' + JSON.stringify(got) + ', want ' + JSON.stringify(want));
+      };
+      const playInto = (what, from) => {
+        P.setLoop({ on: true, from, to: from + 1 });
+        check('flow: the loop ' + what + ' lies ahead of the bar that plays', P.loopRange()[0] > P.heard().w + 0.25, P.loopRange()[0] + ' vs ' + P.heard().w);
+        const rounds = P.loopCount + 1;
+        for (let k = 0; k < 4000 && P.loopCount < rounds; k++) { vsync(1); sample(what); }
+      };
+      P.seek(bars[0].index);
+      vsync(30);
+      P.play();
+      vsync(30);
+      const m = app.state.tl.events[P.cursor].measure;
+      playInto('set', m + 3);
+      playInto('moved', m + 7);
+      check('flow: before a loop ahead, the view shows the bars that play', samples > 200 && wrong.length === 0, samples + ' frames; ' + wrong.join('; '));
+    });
+
+    // The bars before a loop belong to the start that played into it. Paused before the loop and started again
+    // (play() begins at the loop's start, here after a count-in), the view shows none of them, also when it was
+    // hidden at the start, and not only once the loop has gone round.
+    await simulate(async ({ P, flow, vsync }) => {
+      const bars = flow.bars;
+      const L = flow.L;
+      const view = () => { const pos = flow.target + flow.off; return flow.strips(pos - L.lineX / L.px, pos + (L.cw - L.lineX) / L.px); };
+      // Columns of bars before the loop's start: a lead-in shows them, a start inside the loop must not.
+      const early = (a) => flow.hits.filter((h) => bars.find((b) => b.index === h.index).w0 < a - 1e-6).length;
+      const leadIn = (m) => {
+        P.setLoop({ on: false });
+        P.seek(bars[0].index);
+        vsync(30);
+        P.countIn = false;
+        P.play();
+        vsync(30);
+        P.setLoop({ on: true, from: m, to: m + 1 });
+        vsync(10);
+        return [view().lead, early(P.loopRange()[0]) > 0];
+      };
+      const m = app.state.tl.events[bars[0].index].measure + 4;
+      const a = () => P.loopRange()[0];
+      eq('flow: a loop set ahead while playing leads in from the bars before it', leadIn(m), [0, true]);
+      P.pause();
+      vsync(30);
+      check('flow: paused before the loop', P.pos < a() - 1e-6, P.pos + ' vs ' + a());
+      P.countIn = true;
+      P.play();
+      vsync(4);
+      const counting = [flow.counting, view().lead, view().some((s) => s[1] === -Infinity), early(a())];
+      for (let k = 0; k < 600 && flow.counting; k++) vsync(1);
+      vsync(30);
+      eq('flow: started again in the loop, no bar from before it, counting in and after', [counting, [view().lead, early(a())]], [[true, null, false, 0], [null, 0]]);
+      eq('flow: a loop set ahead while playing leads in again', leadIn(m), [0, true]);
+      flow.show(false);
+      P.pause();
+      P.countIn = true;
+      P.play();
+      vsync(400);
+      flow.show(true);
+      vsync(2);
+      eq('flow: started again while the view was hidden, no bar from before the loop', [P.playing, flow.counting, view().lead, early(a())], [true, false, null, 0]);
+    });
+
+    // A tap on a note of the next copy of a playing loop goes to that note: the press keeps the copies on screen and
+    // takes the note as the finger goes down, while the view moves on under it.
+    await simulate(async ({ P, flow, vsync }) => {
+      P.seek(flow.bars[6].index);
+      vsync(30);
+      const m = app.state.tl.events[P.cursor].measure;
+      P.setLoop({ on: true, from: m, to: m });
+      P.play();
+      for (let k = 0; k < 2000 && P.loopCount < 1; k++) vsync(1);
+      vsync(10);
+      const L = flow.L;
+      const b = P.loopRange()[1];
+      const pos = flow.target + flow.off;
+      const view = () => flow.strips(pos - L.lineX / L.px, pos + (L.cw - L.lineX) / L.px);
+      const col = flow.hits.find((h) => pos + (h.x0 - 2 - L.lineX) / L.px >= b + 0.01 && h.x1 < L.cw - L.fadeR - 20 && h.x1 - h.x0 > 12);
+      check('flow: a column of the loop\'s next copy in view', !!col, JSON.stringify([b, pos, flow.hits.length]));
+      if (col) {
+        // The hit list is filled anew on every frame: what was tapped is kept here.
+        const tapped = { index: col.index, x: col.x0 + 4, y: (L.rowY[1] + L.rowY[7]) / 2 };
+        const r = flow.canvas.getBoundingClientRect();
+        const ptr = (type) => flow.box.dispatchEvent(new w.PointerEvent(type, { pointerId: 6, clientX: r.left + tapped.x, clientY: r.top + tapped.y, bubbles: true }));
+        const from = flow.target;
+        ptr('pointerdown');
+        vsync(9);
+        check('flow: a press on a playing loop keeps its copies while the view moves on', P.playing && flow.target !== from && view().length > 1, JSON.stringify([P.playing, from, flow.target, view().length]));
+        ptr('pointerup');
+        eq('flow: a tap on the next copy of a loop goes to the note under the finger', app.state.cursor, tapped.index);
+      }
+    });
+
+    // A tap on the recorder is no tap on a note, even where the next column is about to go into the holes: the view
+    // lets the pointer through the recorder so that a drag can start there.
+    await simulate(async ({ P, flow, vsync }) => {
+      const L = flow.L;
+      const bars = flow.bars;
+      // A note that closes the thumb's hole and follows the one before it without a rest, played up to a few pixels
+      // before its onset: the taps come between two frames.
+      const k = bars.findIndex((b, i) => i > 4 && b.fingering && b.fingering[0] === 'x' && b.w0 - bars[i - 1].w1 < 1e-6);
+      P.seek(bars[k - 1].index);
+      vsync(30);
+      P.play({ countIn: false });
+      for (let n = 0; n < 2000 && (bars[k].w0 - P.heard().w) * L.px > 8; n++) vsync(1);
+      const next = flow.hits[flow.iNext];
+      // Its tap area reaches up to its thumb's dot, which is in line with the others.
+      check('flow: the next column on the holes', !!next && next.index === bars[k].index && next.x0 < L.lineX && Math.abs(next.y0 - (L.rowY[0] - L.dot / 2)) < 1e-6,
+        JSON.stringify(next && [next.index, bars[k].index, next.x0, L.lineX, next.y0, L.rowY[0]]));
+      const before = app.state.cursor;
+      const moved = [];
+      for (const hole of flow.recBox.querySelectorAll('.rec-hole')) {
+        const c = hole.querySelector('.rec-pit, .rec-back').getBoundingClientRect();
+        const x = c.left + c.width / 2;
+        const y = c.top + c.height / 2;
+        for (const type of ['pointerdown', 'pointerup']) flow.box.dispatchEvent(new w.PointerEvent(type, { pointerId: 4, clientX: x, clientY: y, bubbles: true }));
+        if (app.state.cursor !== before) moved.push(hole.dataset.hole);
+      }
+      eq('flow: a tap on the recorder\'s holes goes to no note', moved, []);
+      P.pause();
+    });
+
+    // A step, with the button or the arrow key, changes the recorder's fingering once: to the new note's at once,
+    // and not back to the old one's for a frame or two at the end of the picture's glide. Read on every frame.
+    await simulate(async ({ P, flow, vsync }) => {
+      const bars = flow.bars;
+      const k = bars.findIndex((b, i) => i > 3 && i + 2 < bars.length && b.fingering && bars[i + 1].fingering && bars[i + 2].fingering &&
+        b.fingering !== bars[i + 1].fingering && bars[i + 1].fingering !== bars[i + 2].fingering);
+      P.seek(bars[k].index);
+      vsync(60);
+      const runs = [];
+      for (const how of ['button', 'key']) {
+        const was = bars[k + runs.length].fingering;
+        const want = bars[k + runs.length + 1].fingering;
+        const from = flow.recShown === was;
+        if (how === 'button') d.getElementById('btnNext').click();
+        else d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+        const seen = [];
+        for (let n = 0; n < 90; n++) {
+          vsync(1);
+          if (seen[seen.length - 1] !== flow.recShown) seen.push(flow.recShown);
+        }
+        runs.push([how, from, seen.length, seen[0] === want, flow.off]);
+      }
+      eq('flow: a step by button or key changes the fingering once', runs, [['button', true, 1, true, 0], ['key', true, 1, true, 0]]);
+    });
+
+    // Laid out again while stopped (a re-render: the names setting, a new width), the picture stays where it is from
+    // the first frame, with no glide in from the song's start.
+    await simulate(async ({ P, flow, vsync }) => {
+      P.seek(flow.bars[12].index);
+      vsync(60);
+      const at = P.pos;
+      app.rebuild();
+      const seen = [];
+      for (let n = 0; n < 6; n++) {
+        vsync(1);
+        seen.push([flow.off, +((flow.target - at) * flow.L.px).toFixed(3)]);
+      }
+      check('flow: laid out again while stopped, the picture stays where it is', P.pos === at && seen.every((x) => x[0] === 0 && x[1] === 0), JSON.stringify(seen));
+    });
+
+    // What the columns show, read from the canvas: dots only in the rows of the holes a note closes, the next column
+    // in the recorder's blue with its name in bold, the later ones softer with quiet names, half-filled dots (the
+    // lower half) for half-closed holes, and no dots for a note the recorder cannot play (C7 and C4 here), whose name
+    // is in the warning colour. The recorder shows no fingering for such a note, in a rest or before the song, where
+    // the first column waits in the holes. With names turned off there are none.
+    {
+      const songs = app.userSongs();
+      const autoOctave = app.settings.autoOctave;
+      const namesWas = app.settings.names;
+      app.settings.autoOctave = false;
+      app.setUserSongs(songs.concat([{ id: 'test-out-of-range', title: 'Aralık dışı', abc: 'X:1\nT:Aralık dışı\nM:4/4\nL:1/4\nQ:1/4=80\nK:C\nc d c2 | c\'\'2 c2 | C2 c2 | z2 C2 | ^g a ^F ^G | A4 |]\n' }]));
+      try {
+        app.openSong('test-out-of-range');
+        await simulate(async ({ P, flow, eng, frames, vsync }) => {
+          app.setSpeedPct(100);
+          const bars = flow.bars;
+          // Until the picture has glided to where it rests and the view asks for no more frames.
+          const settle = () => { for (let n = 0; n < 900 && frames.length; n++) vsync(1); };
+          eq('flow columns: the song for them', bars.map((b) => b.name + (b.out ? ' out' : '')),
+            ['Do', 'Re', 'Do', 'Do out', 'Do', 'Do out', 'Do', 'Do out', 'Sol♯', 'La', 'Fa♯', 'Sol♯', 'La']);
+          const L = flow.L;
+          const C = flow.color;
+          const g = flow.canvas.getContext('2d');
+          const dpr = flow.dpr;
+          const probe = d.createElement('canvas').getContext('2d');
+          const rgbOf = (c) => { probe.clearRect(0, 0, 1, 1); probe.fillStyle = c; probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
+          const near3 = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 3);
+          const tones = { next: rgbOf(C.hole), later: rgbOf(C.soft), ink: rgbOf(C.ink), muted: rgbOf(C.muted), warn: rgbOf(C.warn) };
+          const bg = rgbOf(C.bg);
+          check('flow columns: the later ones are the next one\'s blue at 60 %', tones.later.every((v, i) => Math.abs(v - (tones.next[i] * 0.6 + bg[i] * 0.4)) <= 1.5), JSON.stringify([tones.next, tones.later, bg]));
+          // A pixel of the canvas, in its CSS pixels: '' where nothing is drawn, else the colour it has.
+          const tone = (p) => {
+            if (p[3] < 8) return '';
+            if (p[3] < 248) return 'part';
+            const c = [p[0], p[1], p[2]];
+            for (const k in tones) if (near3(c, tones[k])) return k;
+            return 'other';
+          };
+          const at = (x, y) => tone(g.getImageData(Math.floor(x * dpr), Math.floor(y * dpr), 1, 1).data);
+          // Each hole of a column, read a quarter dot above and below its row's centre, against what the note's
+          // fingering asks there.
+          const read = (k) => {
+            const dx = flow.pX[k] - L.lineX;
+            const q = L.dot / 4;
+            return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => at(L.holeX[i] + dx, L.rowY[i] - q) + '/' + at(L.holeX[i] + dx, L.rowY[i] + q));
+          };
+          const want = (f, look) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => !f || f[i] === 'o' ? '/' : f[i] === 'h' ? '/' + look : look + '/' + look);
+          // The names drawn in the last frame, as [sprite, x, y] (the label's box from x, y), and the one of a column:
+          // its label's, nearest to it.
+          const blits = [];
+          flow._blit = function (spr, x, y) { blits.push([spr, x, y]); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+          const blitOf = (k) => {
+            const spr = flow.labels[flow.pBar[k].lid].spr;
+            const own = blits.filter((b) => spr.includes(b[0]));
+            own.sort((a, b) => Math.abs(a[1] + a[0].hw - flow.pX[k]) - Math.abs(b[1] + b[0].hw - flow.pX[k]));
+            return own[0] || null;
+          };
+          const look = (k) => { const b = blitOf(k); return !b ? 'none' : b[0] === flow.labels[flow.pBar[k].lid].spr[0] ? 'bold' : 'quiet'; };
+          // The colours of a column's name: of its pixels that are wholly ink.
+          const nameTones = (k) => {
+            const b = blitOf(k);
+            if (!b) return [];
+            const data = g.getImageData(Math.floor((b[1] - 2) * dpr), Math.floor((b[2] - 2) * dpr), Math.ceil(b[0].w * dpr), Math.ceil(b[0].h * dpr)).data;
+            const seen = {};
+            for (let i = 0; i < data.length; i += 4) if (data[i + 3] >= 248) { const t = tone(data.subarray(i, i + 4)); seen[t] = (seen[t] || 0) + 1; }
+            return Object.keys(seen).filter((t) => seen[t] >= 3).sort();
+          };
+          const column = (bar) => { for (let k = 0; k < flow.nCols; k++) if (flow.pBar[k] === bar) return k; return -1; };
+          const pause = (bar) => { P.seek(bar.index); settle(); blits.length = 0; flow.draw(); };
+          try {
+            // On the first note: the second is the next column, the third a later one.
+            pause(bars[0]);
+            let next = column(bars[1]);
+            let later = column(bars[2]);
+            eq('flow columns: the next one in the recorder\'s blue, dots only in the rows of the holes it closes', [next === flow.iNext, read(next)], [true, want(bars[1].fingering, 'next')]);
+            eq('flow columns: a later one softer', read(later), want(bars[2].fingering, 'later'));
+            eq('flow columns: the next one\'s name bold in the text colour, a later one\'s quiet and grey', [look(next), nameTones(next), look(later), nameTones(later)], ['bold', ['ink'], 'quiet', ['muted']]);
+            // On G♯5: A5 next, with the thumb pinched. On A5: F♯4 next, with half of hole 7, and G♯4 later, with half
+            // of hole 6.
+            pause(bars[8]);
+            eq('flow columns: a pinched thumb is a dot with its lower half filled', read(column(bars[9])), want(bars[9].fingering, 'next'));
+            check('flow columns: the song has its half-closed holes', bars[9].fingering[0] === 'h' && bars[10].fingering[7] === 'h' && bars[11].fingering[6] === 'h', bars.slice(9, 12).map((b) => b.fingering).join(' '));
+            pause(bars[9]);
+            eq('flow columns: so is half of a double hole, next and later', [read(column(bars[10])), read(column(bars[11]))], [want(bars[10].fingering, 'next'), want(bars[11].fingering, 'later')]);
+            // On the C5 before C7: C7 next, without a fingering.
+            pause(bars[2]);
+            next = column(bars[3]);
+            eq('flow columns: a note out of range has no dots, and its name in the warning colour', [next === flow.iNext, read(next), look(next), nameTones(next)],
+              [true, want(null), 'bold', ['warn']]);
+          } finally {
+            delete flow._blit;
+          }
+          // The brightening as a note lands (the effects setting): the covers stay blue, towards white on the dark
+          // background as before, towards a brighter blue of the same hue on the light one, where white washed them
+          // out. Read at the middle of a closed hole's cover, over the cover's blue.
+          {
+            const theme = d.documentElement.dataset.theme;
+            const f = bars[1].fingering;
+            const i = [1, 2, 3, 4, 5, 0].find((h) => f[h] === 'x');
+            const hsv = (c) => { const hi = Math.max(...c); return [(hi - Math.min(...c)) / hi, hi]; };
+            const flashed = (t) => {
+              d.documentElement.dataset.theme = t;
+              flow.refreshTheme();
+              pause(bars[0]);
+              flow.flashBar = bars[1];
+              flow.flashAge = 0;
+              flow.draw();
+              const c = flow.L.holes[i][0];
+              const p = g.getImageData(Math.floor(c.x * dpr), Math.floor(c.y * dpr), 1, 1).data;
+              const cover = rgbOf(flow.color.hole);
+              const mix = cover.map((v, j) => p[j] * p[3] / 255 + v * (1 - p[3] / 255));
+              flow.flashBar = null;
+              return [hsv(cover), hsv(mix), mix];
+            };
+            try {
+              const [lightCover, lightLit] = flashed('light');
+              const [darkCover, , darkMix] = flashed('dark');
+              const white = rgbOf(flow.color.hole).map((v) => v * 0.64 + 255 * 0.36);
+              check('flow: the light theme\'s brightening keeps the covers blue, only brighter', lightLit[0] >= 0.9 * lightCover[0] && lightLit[1] > lightCover[1],
+                JSON.stringify({ cover: lightCover, lit: lightLit }));
+              check('flow: the dark theme\'s brightening is as before', darkMix.every((v, j) => Math.abs(v - white[j]) <= 3) && darkCover[0] > 0,
+                JSON.stringify({ got: darkMix.map(Math.round), want: white.map(Math.round) }));
+            } finally {
+              d.documentElement.dataset.theme = theme;
+              flow.refreshTheme();
+            }
+          }
+          pause(bars[3]);
+          eq('flow columns: a note out of range at the holes shows no fingering', [flow.active === bars[3], flow.recShown], [true, null]);
+          const playFrom = (bar) => {
+            if (P.playing) P.pause();
+            P.seek(bar.index);
+            vsync(30);
+            P.play();
+            const h = P.heard();
+            return eng.t + (h.startW - h.w) / h.rate;
+          };
+          const until = (t) => { while (eng.t < t - 1e-9) vsync(1); };
+          let t0 = playFrom(bars[2]);
+          until(t0 + 1.5 + 0.3);
+          eq('flow columns: played into, a note out of range shows no fingering', [flow.active === bars[3], flow.recShown], [true, null]);
+          t0 = playFrom(bars[6]);
+          until(t0 + 1.8);
+          eq('flow columns: in a rest before a note out of range the recorder shows nothing', [flow.active, flow.recShown], [null, null]);
+          P.pause();
+          P.rewind();
+          settle();
+          const first = flow.iNext >= 0 ? flow.iNext : 0;
+          eq('flow columns: before the song the first column waits in the holes, the recorder shows nothing', [flow.active, flow.recShown, flow.pBar[first] === bars[0], Math.abs(flow.pX[first] - L.lineX) < 0.5, read(first)],
+            [null, null, true, true, want(bars[0].fingering, 'next')]);
+          // Names turned off (the N key): only the names of notes out of range stay, in the warning colour, as they
+          // are those notes' only mark. Loading the song again makes its bars anew.
+          app.settings.names = false;
+          app.rebuild();
+          vsync(30);
+          flow._blit = function (spr, x, y) { blits.push([spr, x, y]); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+          try {
+            pause(flow.bars[2]);
+            const next = column(flow.bars[3]);
+            const owners = blits.map((b) => flow.labels.find((lab) => lab.spr.includes(b[0])));
+            eq('flow columns: names turned off, only those of notes out of range drawn, in the warning colour',
+              [flow.names, owners.length > 0 && owners.every((lab) => lab && lab.out), look(next), nameTones(next), flow.L.hitBottom > flow.L.rowY[7] + flow.L.dot / 2],
+              [false, true, 'bold', ['warn'], true]);
+          } finally {
+            delete flow._blit;
+          }
+          app.settings.names = namesWas;
+          app.rebuild();
+          vsync(30);
+        });
+      } finally {
+        app.settings.names = namesWas;
+        app.setUserSongs(songs);
+        app.settings.autoOctave = autoOctave;
+        app.openSong('izmir-marsi');
+      }
+      // In a song whose notes are all in range, names turned off leave no room for names: the hit area ends at the
+      // lowest dots.
+      app.settings.names = false;
+      app.rebuild();
+      let named = 0;
+      app.flow._blit = function () { named++; };
+      try { app.flow.draw(); } finally { delete app.flow._blit; }
+      eq('flow columns: names turned off in a song in range, none drawn and no room for them', [app.flow.names, named, app.flow.L.lines, app.flow.L.hitBottom === app.flow.L.rowY[7] + app.flow.L.dot / 2],
+        [false, 0, 0, true]);
+      app.settings.names = namesWas;
+      app.rebuild();
+    }
+
+    // Every stage: the recorder upright at the left, as tall as the stage allows with the names under it (on a low
+    // stage its holes, from the thumb's hole to the names), its holes and the names under the rows inside the view;
+    // each row at its hole's height and each dot arriving at its hole's centre, within a pixel; dots no larger than a
+    // hole's cover that never touch, also at the song's closest notes; about three seconds of music ahead at the
+    // starting speed, less only where the dots would get too small; the thumb's row nine tenths of a hole spacing
+    // above hole 1's, every row's dots on one line (the holes are on the body's axis); numbers of 10 px or more; the
+    // song heading hidden, its switch in the top bar, which keeps room for the song's name; and the listening chip
+    // clear of the rows, the names and the recorder, on phones without cutting the rows, and taps on the columns
+    // still going to their notes.
     const shown = (sel) => { const e = d.querySelector(sel); return !!e && e.getClientRects().length > 0; };
-    for (const [fw, fh] of [[740, 300], [640, 360], [667, 320], [360, 640], [1366, 657], [1280, 593]]) {
+    const meets = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+    const within = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5;
+    const rect = (left, top, right, bottom) => ({ left, top, right, bottom });
+    const phones = ['360×640', '375×667', '640×360', '844×390'];
+    for (const [fw, fh] of [[1400, 900], [1280, 593], [1366, 657], [1101, 700], [1180, 760], [761, 600], [740, 300], [640, 360], [667, 320], [568, 280], [844, 390], [667, 375], [375, 667], [360, 640], [390, 844], [320, 844], [320, 520]]) {
       f.width = fw;
       f.height = fh;
       const fl = app.flow;
@@ -1152,30 +1654,406 @@
       // The flow lays itself out when its resize observer reports the new size. Chrome skips rendering updates,
       // and with them resize observers, for a frame scrolled off the test page, so the test takes that step itself.
       fl._resize();
+      fl.draw();
       const L = fl.L;
-      const W = fl.box.clientWidth;
+      const tag = 'flow layout ' + fw + '×' + fh + ': ';
+      const view = fl.box.getBoundingClientRect();
+      const cv = fl.canvas.getBoundingClientRect();
+      const svg = fl.recBox.querySelector('svg');
+      const unit = svg.getBoundingClientRect().height / svg.viewBox.baseVal.height;
+      const R = w.BF.recorder;
+      const E = R.EXTENT.vertical;
       const H = fl.box.clientHeight;
-      const r = L.rec;
-      const inside = L.cy >= -0.5 && L.cy + L.bandH <= H + 0.5 && r.left >= -0.5 && r.right <= W + 0.5 && r.top >= -0.5 && r.bottom <= H + 0.5;
-      const clear = L.mode === 'side' ? r.right <= L.cx + L.lineX : r.top >= L.cy + L.bandH - 0.5;
-      check('flow layout ' + fw + '×' + fh + ': lane and recorder inside the view', W > 0 && inside && clear,
-        JSON.stringify({ mode: L.mode, W, H, laidOutFor: [fl.width, fl.height], cy: L.cy, band: L.bandH, rec: [r.left, r.top, r.right, r.bottom].map(Math.round), scale: +L.scale.toFixed(2) }));
-      // What the browser drew: the lowest shape of the recorder (within its own box, which clips it) is in the view.
-      const svgBox = fl.recBox.querySelector('svg').getBoundingClientRect();
-      let drawn = -Infinity;
-      for (const el of fl.recBox.querySelectorAll('svg path, svg circle, svg rect, svg line, svg text')) {
-        if (el.closest('defs')) continue;
-        const b = el.getBoundingClientRect();
-        if (b.width || b.height) drawn = Math.max(drawn, Math.min(b.bottom, svgBox.bottom));
+      // The recorder: whole and as tall as the stage allows, or, cropped, its holes and numbers.
+      const parts = [...fl.recBox.querySelectorAll('svg path, svg circle, svg rect, svg line, svg text')].filter((e) => !e.closest('defs') && !e.closest('[clip-path]'));
+      const kept = L.crop ? parts.filter((e) => e.matches('.rec-hole *')) : parts;
+      const outside = kept.filter((e) => { const b = e.getBoundingClientRect(); return (b.width || b.height) && !within(b, view); }).map((e) => e.getAttribute('class'));
+      // Whole: the stage's height, or the names under it reach the stage's bottom.
+      const tall = L.crop ? L.scale > (H - 2 * L.m) / (E.bottom - E.top) : Math.abs((E.bottom - E.top) * L.scale - (H - 2 * L.m)) < 1 || Math.abs(L.cy + L.nameY + L.nameH - (H - L.m)) < 1.5;
+      check(tag + 'the recorder inside the view, as tall as it allows', outside.length === 0 && tall, JSON.stringify({ outside: outside.slice(0, 4), crop: L.crop, scale: +L.scale.toFixed(3), H, lines: L.lines }));
+      const names = rect(cv.left + L.nameMinX, cv.top + L.nameY, cv.right, cv.top + L.nameY + L.nameH);
+      check(tag + 'the rows and the names inside the view', within(cv, view) && within(names, view) && L.rowY[0] - L.dot / 2 >= 0 && L.nameY + L.nameH <= L.ch + 0.5 && L.lines >= 1,
+        JSON.stringify({ canvas: [cv.left, cv.top, cv.right, cv.bottom].map(Math.round), view: [view.left, view.top, view.right, view.bottom].map(Math.round), nameBottom: L.nameY + L.nameH, ch: L.ch, lines: L.lines }));
+      // Each hole's centre on screen: a single hole's circle, or between a double hole's circles where its dot goes.
+      const off = [];
+      for (let i = 0; i < 8; i++) {
+        const c = fl.recBox.querySelector('.rec-hole[data-hole="' + i + '"] :is(.rec-pit, .rec-back)').getBoundingClientRect();
+        const dv = i >= 6 ? R.DOUBLE.big.dv : 0;
+        const x = c.left + c.width / 2 - dv * unit;
+        const y = c.top + c.height / 2;
+        off.push(Math.max(Math.abs(x - (cv.left + L.holeX[i])), Math.abs(y - (cv.top + L.rowY[i]))));
       }
-      const viewBottom = fl.box.getBoundingClientRect().top + fl.box.clientTop + H;
-      check('flow layout ' + fw + '×' + fh + ': the drawing ends within the view', drawn <= viewBottom + 0.5, (drawn - viewBottom).toFixed(1) + ' px below');
+      check(tag + 'each dot arrives at its hole\'s centre, within a pixel', Math.max(...off) <= 1, off.map((x) => x.toFixed(2)).join(' '));
+      const cover = 2 * (fl.spots[1].r + R.COVER) * L.scale;
+      const least = Math.min(cover, Math.max(9, 0.8 * cover));
+      // Between two dots of the closest notes, at least three tenths of a dot (3 px for the smallest).
+      check(tag + 'dots of a cover\'s size or less, never nearer than three tenths of a dot', L.dot <= cover + 1e-6 && L.dot >= least - 1e-6 && L.dot + L.gap <= fl.minStep * L.px + 1e-6 &&
+        L.gap >= Math.max(3, 0.3 * L.dot) - 1e-6, JSON.stringify({ dot: +L.dot.toFixed(2), cover: +cover.toFixed(2), gap: +L.gap.toFixed(2), step: +(fl.minStep * L.px).toFixed(2) }));
+      const secs = (L.cw - L.lineX - L.fadeR * 0.5) / L.px * fl.msPerWhole / 1000 / 0.7;
+      check(tag + 'about three seconds ahead, less only where the dots would get too small', secs <= 3 + 1e-3 && (secs >= 3 - 1e-3 || Math.abs(L.dot - least) < 1e-6) && secs > 1,
+        secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2));
+      const step = L.rowY[2] - L.rowY[1];
+      check(tag + 'the thumb\'s row 0.9 of a hole spacing above hole 1\'s, every row\'s dots on one line', Math.abs(L.rowY[1] - L.rowY[0] - 0.9 * step) < 0.01 &&
+        [1, 2, 3, 4, 5, 6, 7].every((i) => Math.abs(L.holeX[0] - L.holeX[i]) < 0.01) && L.holeX[0] === L.lineX && L.holeX[0] < L.bodyRight,
+        JSON.stringify([L.rowY[0], L.rowY[1], L.rowY[2], L.holeX[0], L.holeX[1], L.holeX[7], L.bodyRight].map((x) => +x.toFixed(1))));
+      const numPx = (i) => +(parseFloat(w.getComputedStyle(fl.recBox.querySelector('.rec-hole[data-hole="' + i + '"] .rec-num')).fontSize) * unit).toFixed(2);
+      check(tag + 'the recorder\'s numbers 10 px or more', numPx(0) >= 9.95 && numPx(1) >= 9.95, JSON.stringify([numPx(0), numPx(1)]));
+      // The names: 11 px and 5 more per unit of the recorder's scale, from 14 to 20 px (a pixel smaller where the
+      // names' room would have made the recorder smaller); the next one's 1.28 times as large and bold; a register
+      // word three quarters of its name's size.
+      const fontPx = (font) => Number(/(\d+(?:\.\d+)?)px/.exec(font)[1]);
+      const [boldLook, quietLook] = L.cls.looks;
+      const namePx = Math.min(20, Math.max(14, Math.round(11 + 5 * L.scale)));
+      check(tag + 'names of 14 to 20 px by the recorder\'s size, the next one\'s 1.28 times as large and bold, a register word three quarters of its name',
+        fontPx(quietLook.word) === L.cls.size && L.cls.size >= 14 && L.cls.size <= namePx && L.cls.size >= namePx - 1 &&
+        fontPx(boldLook.word) === Math.round(1.28 * L.cls.size) && parseInt(boldLook.word, 10) > parseInt(quietLook.word, 10) &&
+        fontPx(boldLook.reg) === Math.round(0.75 * fontPx(boldLook.word)) && fontPx(quietLook.reg) === Math.round(0.75 * fontPx(quietLook.word)),
+        JSON.stringify({ scale: +L.scale.toFixed(3), size: L.cls.size, want: namePx, bold: [boldLook.word, boldLook.reg], quiet: [quietLook.word, quietLook.reg] }));
+      // With the install button too, which shows where the browser offers to install the app.
+      const bar = d.querySelector('.topbar');
+      const install = d.getElementById('btnInstall');
+      const installHidden = install.hidden;
+      install.hidden = false;
+      const song = d.getElementById('songSelect').getBoundingClientRect();
+      const barFits = bar.scrollWidth <= bar.clientWidth + 1 && [...bar.querySelectorAll('button, select, .seg-top')].every((e) => e.getBoundingClientRect().right <= bar.getBoundingClientRect().right + 0.5);
+      install.hidden = installHidden;
+      check(tag + 'the heading steps aside, its switch in the top bar, with room for the song',
+        !shown('.score-head') && shown('.seg-top') && d.querySelector('.seg-top input[value="flow"]').checked && barFits && song.width >= 120,
+        JSON.stringify({ head: shown('.score-head'), seg: shown('.seg-top'), bar: [bar.scrollWidth, bar.clientWidth], song: Math.round(song.width) }));
+      // The listening chip, put on show here as it would be.
+      fl.listen(true);
+      fl.hear('Sol♯ +50 sent', false, 61);
+      fl.draw();
+      const chip = fl.chip.getBoundingClientRect();
+      const on = [];
+      for (let i = 0; i < 8; i++) if (meets(chip, rect(cv.left + L.guideX[i], cv.top + L.rowY[i] - L.dot / 2, cv.left + L.cutX, cv.top + L.rowY[i] + L.dot / 2))) on.push('row ' + i);
+      if (meets(chip, rect(names.left, names.top, cv.left + L.cutX, names.bottom))) on.push('names');
+      for (const e of fl.recBox.querySelectorAll('.rec-body, .rec-hole circle, .rec-num')) if (meets(chip, e.getBoundingClientRect())) on.push(e.getAttribute('class'));
+      const cut = L.cutX < L.cw;
+      // A tap on a column in view while listening goes to its note: the one after the next, halfway down the rows.
+      const k = fl.iNext >= 0 && fl.iNext + 1 < fl.nCols ? fl.iNext + 1 : -1;
+      const tapAt = (x) => fl._pickAt({ clientX: cv.left + x, clientY: cv.top + (L.rowY[1] + L.rowY[7]) / 2 });
+      const tap = k < 0 || fl.pX[k] > L.cutX - L.dot || tapAt(fl.pX[k]) === fl.pBar[k].index;
+      fl.listen(false);
+      check(tag + 'the listening chip inside the view, clear of the rows, the names and the recorder', within(chip, view) && on.length === 0 && tap,
+        JSON.stringify({ chip: [chip.left, chip.top, chip.right, chip.bottom].map(Math.round), look: fl.chip.className, on: on.slice(0, 4), cut, tap }));
+      if (phones.includes(fw + '×' + fh)) {
+        check(tag + 'the listening chip finds a free spot: no row cut', !cut && k >= 0, JSON.stringify({ look: fl.chip.className, cutX: L.cutX, cw: L.cw, iNext: fl.iNext, nCols: fl.nCols, cursor: app.player.cursor, pos: app.player.pos, H, W: fl.width }));
+        // Where no spot fits (a chip far taller than here), every row ends before it, and a tap on the blank stage
+        // right of the rows' end goes to no note.
+        fl.chip.style.minHeight = H + 'px';
+        fl.listen(true);
+        fl.draw();
+        const end = L.cutX;
+        const blank = [0.25, 0.5, 0.75].map((t) => tapAt(end + 1 + (L.cw - end - 2) * t));
+        const after = fl.hits.filter((h) => h.x0 > end).length;
+        fl.listen(false);
+        fl.chip.style.minHeight = '';
+        check(tag + 'with no spot for the chip, every row ends before it and the blank stage after them takes no tap', end < L.cw - 100 && blank.every((x) => x === -1) && after === 0,
+          JSON.stringify({ cutX: end, cw: L.cw, blank, after }));
+      }
+      // A message (the listening hint, a loop's bars) shows in this view at the top, clear of the rows and the names.
+      const toastEl = d.getElementById('toast');
+      toastEl.style.transition = 'none';
+      toastEl.textContent = 'Dinliyorum: gösterilen notayı çal; doğru çalınca sıradakine geçerim.';
+      toastEl.hidden = false;
+      toastEl.classList.add('show');
+      const msg = toastEl.getBoundingClientRect();
+      toastEl.classList.remove('show');
+      toastEl.hidden = true;
+      toastEl.textContent = '';
+      toastEl.style.transition = '';
+      const band = rect(cv.left + L.lineX - L.dot / 2, cv.top + L.rowY[0] - L.dot / 2, cv.left + L.cutX, cv.top + (L.lines ? L.nameY + L.nameH : L.rowY[7] + L.dot / 2));
+      check(tag + 'a message clear of the rows and the names', !meets(msg, band) && within(msg, rect(0, 0, fw, fh)),
+        JSON.stringify({ msg: [msg.left, msg.top, msg.right, msg.bottom].map(Math.round), band: [band.left, band.top, band.right, band.bottom].map(Math.round) }));
+      // It lies over the top bar: a tap there still reaches the control under it (the view switch, the song list),
+      // and its button, where it has one, takes its own.
+      toastEl.style.transition = 'none';
+      toastEl.textContent = 'Döngü: 9–10. ölçüler tekrar edecek.';
+      toastEl.hidden = false;
+      toastEl.classList.add('show');
+      const tBox = toastEl.getBoundingClientRect();
+      const under = [...d.querySelectorAll('.topbar :is(button, select, .seg-top label)')].filter((e) => e.getClientRects().length && meets(e.getBoundingClientRect(), tBox));
+      const missed = under.filter((e) => {
+        const r = e.getBoundingClientRect();
+        const x = (Math.max(r.left, tBox.left) + Math.min(r.right, tBox.right)) / 2;
+        const y = (Math.max(r.top, tBox.top) + Math.min(r.bottom, tBox.bottom)) / 2;
+        const hit = d.elementFromPoint(x, y);
+        return !hit || !e.contains(hit);
+      }).map((e) => e.id || e.className || e.tagName);
+      const act = d.createElement('button');
+      act.className = 'btn btn-accent small';
+      act.textContent = 'Geri al';
+      toastEl.appendChild(act);
+      const aBox = act.getBoundingClientRect();
+      const own = d.elementFromPoint((aBox.left + aBox.right) / 2, (aBox.top + aBox.bottom) / 2) === act;
+      toastEl.classList.remove('show');
+      toastEl.hidden = true;
+      toastEl.textContent = '';
+      toastEl.style.transition = '';
+      check(tag + 'a tap on the top bar goes through the message to the control under it, its button takes its own', missed.length === 0 && own,
+        JSON.stringify({ under: under.length, missed, own }));
+      // The transport leaves the flow its height: on a phone on its side in one row, and on a phone in rows that
+      // stay the same when the position gets more digits (a long song's last bars) and a loop's round.
+      const tp = d.querySelector('.transport');
+      const tpBox = tp.getBoundingClientRect();
+      if (fw <= 760 && fw > fh && fh <= 500) check(tag + 'the controls in one row, inside the screen', tpBox.height <= 56 && tp.scrollWidth <= tp.clientWidth + 1 && tpBox.right <= fw + 0.5,
+        JSON.stringify({ h: tpBox.height, scroll: [tp.scrollWidth, tp.clientWidth], right: tpBox.right }));
+      if (fw <= 760 || fh <= 500) {
+        const pos = d.getElementById('posOut');
+        const range = d.getElementById('loopRange');
+        const text = pos.textContent;
+        const rangeHidden = range.hidden;
+        pos.textContent = 'Ölçü 174/174';
+        const longer = tp.getBoundingClientRect().height;
+        // A loop on: its bars' fields show, and while it plays its round goes with the position.
+        range.hidden = false;
+        pos.textContent = 'Ölçü 1/93';
+        const looped = tp.getBoundingClientRect().height;
+        pos.textContent = 'Ölçü 174/174';
+        pos.dataset.round = 'tur 10';
+        const round = tp.getBoundingClientRect().height;
+        delete pos.dataset.round;
+        pos.textContent = text;
+        range.hidden = rangeHidden;
+        check(tag + 'the transport\'s rows the same with a longer position, and with a loop\'s round as it plays', longer === tpBox.height && round === looped && (fw >= 350 || tpBox.height <= 150),
+          JSON.stringify({ h: tpBox.height, longer, looped, round, text }));
+      }
+      // On a phone on its side the small controls of the one row each take a tap a finger's height high: 44 px.
       if (fw > fh && fh <= 500) {
-        check('flow layout ' + fw + '×' + fh + ': the heading steps aside and its switch is in the top bar',
-          !shown('.score-head') && shown('.seg-top') && d.querySelector('.seg-top input[value="flow"]').checked, JSON.stringify([shown('.score-head'), shown('.seg-top')]));
-        check('flow layout ' + fw + '×' + fh + ': the lying recorder is large enough to read', L.mode === 'lie' && L.scale >= 0.55, L.mode + ' ' + L.scale.toFixed(2));
+        const short = [...tp.querySelectorAll('button')].filter((e) => e.getClientRects().length).filter((e) => {
+          const r = e.getBoundingClientRect();
+          const x = (r.left + r.right) / 2;
+          const y = (r.top + r.bottom) / 2;
+          return [y - 21.5, y + 21.5].some((yy) => { const hit = d.elementFromPoint(x, yy); return !hit || !e.contains(hit); });
+        }).map((e) => e.id + ' ' + Math.round(e.getBoundingClientRect().height));
+        check(tag + 'each control in the one row takes a tap 44 px high', short.length === 0, JSON.stringify(short));
+      }
+      // Two lines of names on a small or low stage where one would leave many of İzmir's notes without a name.
+      if (['320×520', '640×360'].includes(fw + '×' + fh)) {
+        const none = fl.bars.filter((b) => b.line < 0).length / fl.bars.length;
+        check(tag + 'two lines of names, few notes without one', L.lines === 2 && none <= 0.03, JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
       }
     }
+    {
+      // The thumb's hole on the flow's recorder is on the back, seen through the wood: a dashed ring, empty inside.
+      const ring = app.flow.recBox.querySelector('.rec-hole[data-hole="0"] .rec-back');
+      const cs = ring && w.getComputedStyle(ring);
+      check('flow: the thumb\'s hole a dashed ring, empty inside', !!cs && cs.strokeDasharray !== 'none' && cs.fill === 'none' && parseFloat(cs.strokeWidth) > 1,
+        JSON.stringify(cs && [cs.strokeDasharray, cs.fill, cs.strokeWidth]));
+    }
+    {
+      // The names' colours (the next one's ink, the later ones' grey, the warning colour of a note out of range) at
+      // 4.5:1 or more against the view's background, in both themes.
+      const g = d.createElement('canvas').getContext('2d');
+      const lum = (colour) => {
+        g.fillStyle = '#000';
+        g.fillStyle = colour;
+        const hex = g.fillStyle.slice(1);
+        const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+        const [r, gr, b] = [0, 2, 4].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+        return 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+      };
+      const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+      const root = d.documentElement;
+      const theme = root.dataset.theme;
+      const got = [];
+      const digit = [];
+      try {
+        for (const t of ['light', 'dark']) {
+          root.dataset.theme = t;
+          const css = w.getComputedStyle(app.flow.box);
+          const bg = css.getPropertyValue('--flow-bg').trim();
+          for (const name of ['--ink', '--muted', '--warn']) got.push([t, name, +ratio(css.getPropertyValue(name).trim(), bg).toFixed(2)]);
+          // The count-in's faint digit: grey on the light background (the accent's pale blue would blend with the
+          // later columns' soft blue dots there), the accent on the dark one.
+          g.fillStyle = '#000';
+          g.fillStyle = css.getPropertyValue(t === 'light' ? '--muted' : '--accent').trim();
+          const want = g.fillStyle;
+          g.fillStyle = '#000';
+          g.fillStyle = w.getComputedStyle(app.flow.countEl).color;
+          digit.push([t, g.fillStyle === want, g.fillStyle]);
+        }
+      } finally {
+        root.dataset.theme = theme;
+        app.flow.refreshTheme();
+      }
+      check('flow names: 4.5:1 or more against the background, in both themes', got.length === 6 && got.every((x) => x[2] >= 4.5), JSON.stringify(got));
+      check('flow count-in: its digit grey on the light background, the accent on the dark one', digit.length === 2 && digit.every((x) => x[1]), JSON.stringify(digit));
+    }
+    {
+      // Names are measured once per size and song: a second layout of the song measures none of them again.
+      const fl = app.flow;
+      const g = fl.ctx;
+      let measured = 0;
+      const measure = g.measureText;
+      g.measureText = function () { measured++; return measure.apply(this, arguments); };
+      try { fl._layout(); } finally { delete g.measureText; }
+      eq('flow layout: a second layout measures no name again', measured, 0);
+    }
+    // Names while the song's fastest run plays, at a few sizes, on every frame: each centred under its own column,
+    // waiting whole right of the body as its column goes into the holes, or waiting behind the name before it on its
+    // line (a word space, L.nameSep, after that one's bold room), never left of its column; on at most the layout's
+    // lines and none over another; faded only coming in at the right edge, or (with its part left of the body or of
+    // the name before it cut off, and faded by what is left of it, gone before less than half shows) the next note's
+    // going into the body and one with no line of its own coming out; the next note's always there and in bold, the
+    // one after it always there; all of them between the body and the rows' end and inside the canvas; no name drawn,
+    // gone and drawn again within 250 ms (it would seem to blink), and none changing its line. And over the whole song,
+    // few notes without a name. İzmir at six sizes, Aziziye on three phones. With `loop`, the two bars from the one
+    // with the song's closest notes play round and round (three times): at each wrap too, and no name moves more than
+    // 3 px further than its column in a frame (they stood off their columns at the wrap and jumped).
+    const namesRun = (fw, fh, frames, loop) => simulate(async ({ P, flow, vsync }) => {
+      const id = app.state.song.id;
+      const tag = 'flow names ' + id + ' ' + fw + '×' + fh + (loop ? ' looping two bars' : '');
+      const bars = flow.bars;
+      const L = flow.L;
+      const looks = L.cls.looks;
+      const hb = L.cls.hw[0];
+      const unnamed = bars.filter((b) => b.line < 0).length / bars.length;
+      const k = bars.findIndex((b, i) => i + 1 < bars.length && bars[i + 1].w0 - b.w0 <= flow.minStep + 1e-9);
+      if (loop) {
+        const ms = app.state.tl.measures;
+        const m = ms.findIndex((x) => x.endW > bars[k].w0 + 1e-9) + 1;
+        P.setLoop({ on: true, from: m, to: Math.min(m + 1, ms.length) });
+        const r = P.loopRange();
+        P.seek(bars.find((b) => b.w0 >= r[0] - 1e-9).index);
+        frames = Math.ceil(3 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60);
+      } else P.seek(bars[Math.max(0, k - 4)].index);
+      vsync(30);
+      P.play({ countIn: false });
+      const bad = [];
+      const seen = new Map();
+      const blinks = [];
+      let hops = 0;
+      let jumps = 0;
+      const jx = [];
+      let n = 0;
+      // Each drawn name's centre and its column's in the frame before, to see none pushed back (away from the body,
+      // against the music) other than one coming out from behind the name before it, which moves so on its way out;
+      // and none jumping. A loop may show a bar twice: each copy is told by where its note is in the music.
+      let last = new Map();
+      const key = (c) => c.b.index + ':' + Math.round(((c.x - L.lineX) / L.px + flow.target + flow.off) * 1000);
+      // Each name to its column: _drawNames asks _labelled once for every column, in order, before drawing its name.
+      let blits = [];
+      let col = -1;
+      flow._labelled = function (b) { col++; return Object.getPrototypeOf(this)._labelled.call(this, b); };
+      flow._blit = function (spr, x, y, a, clip) { blits.push({ k: col, spr, x, y, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+      try {
+        for (; n < frames && P.playing; n++) {
+          blits = [];
+          col = -1;
+          vsync(1);
+          const t = n * 1000 / 60;
+          const edge = L.cutX - 2 - L.fadeR * 0.6;
+          const cols = [];
+          // A column drawn as the loop plays it goes by its bar's ring values (see _ring).
+          for (let c = 0; c < flow.nCols; c++) {
+            const b = flow.pBar[c];
+            cols.push({ x: flow.pX[c], b, o: flow.pRing[c] && b.ring ? b.ring : b, rank: flow.iNext >= 0 ? c - flow.iNext : 9 });
+          }
+          for (const c of cols) c.key = key(c);
+          const all = blits.map((r) => {
+            const c = cols[r.k];
+            const v = r.spr === flow.labels[c.b.lid].spr[0] ? 0 : 1;
+            return { c, v, x: r.x, vis: r.clip === undefined ? r.x : Math.max(r.x, r.clip), a: r.a, end: r.x + 2 * r.spr.hw, mid: r.x + r.spr.hw,
+              base: Math.round(r.y + looks[v].head), bottom: r.y + looks[v].h };
+          });
+          const drawn = all.filter((m) => m.a > 0.02 && m.end - m.vis > 0.5);
+          const going = (c) => c.rank === 0 && c.o.give > 0 && c.x - L.lineX - 0.5 < c.o.exit;
+          const coming = (c) => c.rank === 1 && c.o.line < 0;
+          // The next note's name going into the body has faded out once less than half of it shows; the names behind
+          // it on its line still wait behind where it is, and move up smoothly as it goes.
+          const g0 = cols.find((c) => c.rank === 0);
+          const ghost = g0 && going(g0) && !drawn.some((m) => m.c === g0) ? {
+            line: g0.o.line >= 0 ? g0.o.line : g0.o.alt,
+            end: Math.max(g0.x, L.nameMinX + hb[g0.b.lid]) - g0.o.give * (1 - Math.min(1, Math.max(0, (g0.x - L.lineX - 0.5) / g0.o.exit))) + hb[g0.b.lid]
+          } : null;
+          const problems = [];
+          const lines = new Set(drawn.map((m) => m.base));
+          if (lines.size > L.lines) problems.push('lines ' + [...lines].join(','));
+          for (const base of lines) {
+            const row = drawn.filter((m) => m.base === base).sort((p, q) => p.vis - q.vis);
+            row.forEach((m, i) => {
+              if (i && m.vis < row[i - 1].end - 0.5) problems.push('over ' + m.c.b.name);
+              const cut = m.vis > m.x + 0.01;
+              const own = Math.abs(m.mid - m.c.x) <= 0.75;
+              const wall = Math.abs(m.mid - (L.nameMinX + hb[m.c.b.lid])) <= 0.75 && m.c.x < m.mid;
+              const queued = i > 0 && Math.abs(m.x - (row[i - 1].mid + hb[row[i - 1].c.b.lid] + L.nameSep)) <= 0.75 && m.c.x < m.mid;
+              const behind = !i && ghost && Math.round((base - L.nameBase) / L.cls.pitch) === ghost.line && Math.abs(m.x - (ghost.end + L.nameSep)) <= 0.75 && m.c.x < m.mid;
+              const moves = going(m.c) || coming(m.c);
+              if (!moves && !own && !wall && !queued && !behind) problems.push('off ' + m.c.b.name + ' ' + Math.round(m.mid) + ' col ' + Math.round(m.c.x));
+              if (cut && !moves) problems.push('cut ' + m.c.b.name);
+              // Cut off, no more than what is left of it allows: none at half, whole only uncut.
+              const share = (m.end - m.vis) / (m.end - m.x);
+              if (cut && (share < 0.5 || m.a > 2 * share - 1 + 0.02)) problems.push('scrap ' + m.c.b.name + ' ' + share.toFixed(2) + ' ' + m.a.toFixed(2));
+              if (m.a < 0.98 && m.end <= edge - 0.5 && !moves) problems.push('faded ' + m.c.b.name + ' ' + m.a.toFixed(2));
+              const before = last.get(m.c.key);
+              if (before && !before.coming && m.mid - before.mid > 0.75 && !coming(m.c)) problems.push('back ' + m.c.b.name + ' ' + (m.mid - before.mid).toFixed(1));
+              if (loop && before && m.mid - before.mid < m.c.x - before.x - 3) { jumps++; if (jx.length < 4) jx.push(m.c.b.name + ' ' + (m.mid - before.mid - (m.c.x - before.x)).toFixed(1) + ' at frame ' + n); }
+            });
+          }
+          last = new Map(drawn.map((m) => [m.c.key, { mid: m.mid, x: m.c.x, coming: coming(m.c) }]));
+          if (drawn.some((m) => m.vis < L.nameMinX - 0.5 || m.end > L.cutX + 0.5 || m.bottom > L.ch + 0.5)) problems.push('out');
+          const lead = (rank) => cols.find((c) => c.rank === rank);
+          const bold = drawn.filter((m) => m.v === 0);
+          const n0 = lead(0);
+          const n1 = lead(1);
+          if (n0 && !going(n0) && (bold.length !== 1 || bold[0].c !== n0 || bold[0].a < 0.98)) problems.push('bold ' + bold.length);
+          // Whole as soon as it is in from the right edge.
+          if (n1 && n1.x < L.cutX - L.fadeR - 40 && !coming(n1) && !drawn.some((m) => m.v === 1 && m.c === n1 && m.a > 0.98)) problems.push('after next');
+          // Per note: drawn, gone and drawn again; and its line, while drawn.
+          for (const c of cols) {
+            if (c.x + 40 > edge) continue;
+            const m = drawn.find((q) => q.c === c);
+            let st = seen.get(c.key);
+            if (!st) seen.set(c.key, st = { shown: false, gone: null, base: null });
+            if (m) {
+              if (st.gone !== null && t - st.gone <= 250) blinks.push(c.b.name + ' ' + Math.round(t - st.gone) + ' ms');
+              if (st.base !== null && st.gone === null && st.base !== m.base) hops++;
+              st.shown = true;
+              st.gone = null;
+              st.base = m.base;
+            } else if (st.shown && st.gone === null) st.gone = t;
+          }
+          if (problems.length && bad.length < 3) bad.push(JSON.stringify({ problems, at: drawn.map((m) => [m.c.b.name, m.c.rank, Math.round(m.vis), Math.round(m.end), m.base, +m.a.toFixed(2)]) }));
+        }
+      } finally {
+        delete flow._blit;
+        delete flow._labelled;
+      }
+      check(tag + ': each name under its column, by the body or behind the one before it, none over another or pushed back, the next one\'s and the one after it always there', n > 100 && bad.length === 0,
+        n + ' frames, ' + L.lines + ' lines, ' + (unnamed * 100).toFixed(1) + ' % of the notes without a name; ' + bad.join(' '));
+      check(tag + ': no name gone and back within 250 ms, none changing its line', n > 100 && blinks.length === 0 && hops === 0,
+        n + ' frames; blinks ' + blinks.length + (blinks.length ? ' (' + blinks.slice(0, 4).join(', ') + ')' : '') + ', line changes ' + hops);
+      if (loop) {
+        check(tag + ': three rounds, no name jumping at a wrap or anywhere else', n >= frames - 1 && jumps === 0 && P.loopCount >= 2,
+          n + ' frames, ' + P.loopCount + ' wraps; jumps ' + jumps + (jx.length ? ' (' + jx.join(', ') + ')' : ''));
+        return;
+      }
+      check(tag + ': few notes without a name', unnamed <= (L.lines > 1 ? 0.03 : 0.25), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
+      // Two names waiting one behind the other read as two words: a word space between them, of 4 px at least.
+      check(tag + ': a word space between two names on a line', L.nameSep >= Math.max(4, 0.25 * L.cls.size), L.nameSep + ' px at ' + L.cls.size + ' px');
+      // The song's first note has no note one or two before it: its slides are still numbers.
+      const nan = bars.filter((b) => ![b.give, b.exit, b.rise].every(Number.isFinite)).map((b) => b.index);
+      check(tag + ': every note\'s slides are numbers, the first one\'s too', nan.length === 0, JSON.stringify(nan.slice(0, 4)));
+      // A second line where one would leave many of İzmir's notes without a name: on a small phone, though the
+      // names then take more than a fifth of its stage; but not on a phone lying down, where one line names them.
+      const want = id === 'izmir-marsi' && { '320×568': 2, '844×390': 1 }[fw + '×' + fh];
+      if (want) check(tag + ': ' + want + (want > 1 ? ' lines, as one would leave many notes without a name' : ' line, as it names nearly every note'),
+        L.lines === want, L.lines + ' lines, stage ' + flow.height + ' px high, names ' + L.nameH + ' px');
+    });
+    for (const [song, sizes, frames, loop] of [['izmir-marsi', [[1400, 900], [390, 844], [360, 640], [844, 390], [320, 844], [320, 568]], 300],
+      ['aziziye-marsi', [[390, 844], [360, 640], [320, 568]], 300], ['izmir-marsi', [[390, 844], [360, 640]], 0, true]]) {
+      if (app.state.song.id !== song) app.openSong(song);
+      for (const [fw, fh] of sizes) {
+        f.width = fw;
+        f.height = fh;
+        await wait(150);
+        app.flow._resize();
+        await namesRun(fw, fh, frames, loop);
+      }
+    }
+    app.openSong('izmir-marsi');
     // The score view on the same short screen keeps its heading with the switch, and the top bar has no copy.
     f.width = 740;
     f.height = 300;
@@ -1188,6 +2066,29 @@
     await wait(300);
     app.setView('score');
     check('app: back to the score', d.getElementById('flow').hidden && !d.querySelector('.score-panel').classList.contains('is-flow'), 'flow still open');
+    // The score view's recorder keeps its own text sizes, unmoved: what the flow enlarges is its own drawing.
+    const scoreNum = w.getComputedStyle(d.querySelector('#flute .rec-hole:not([data-hole="0"]) .rec-num'));
+    const scoreHand = w.getComputedStyle(d.querySelector('#flute .rec-hand'));
+    eq('app: the score view\'s recorder text is as before', [scoreNum.fontSize, scoreNum.transform, scoreNum.translate, scoreHand.fontSize, scoreHand.translate],
+      ['13px', 'none', 'none', '10.5px', 'none']);
+    // And none of the flow's own: its thumb on the left with its link (no ring on the body), its numbers on the right,
+    // its hand labels.
+    {
+      const pit = d.querySelector('#flute .rec-hole[data-hole="0"] .rec-pit');
+      const link = d.querySelector('#flute .rec-link');
+      eq('app: the score view\'s recorder has nothing of the flow\'s', [+pit.getAttribute('cx'), +pit.getAttribute('cy'), +link.getAttribute('x1') < 112, +d.querySelector('#flute .rec-hole[data-hole="1"] .rec-num').getAttribute('x') > 112,
+        d.querySelectorAll('#flute .rec-hand').length, d.querySelectorAll('#flute .rec-bracket').length, d.querySelectorAll('#flow .rec-hand, #flow .rec-bracket').length, d.querySelectorAll('#flute .rec-back').length],
+        [62, 262, true, true, 2, 2, 0, 0]);
+    }
+    // While the flow view is open the score and the side panel wait; back in the score they show the current note.
+    app.setView('flow');
+    await wait(50);
+    for (let k = 0; k < 3; k++) app.stepNote(1);
+    const flowEv = app.state.tl.events[app.state.cursor];
+    app.setView('score');
+    const lit = [...d.querySelectorAll('#score .bf-on')];
+    eq('app: back in the score, the current note is lit and named', [lit.length === flowEv.els.length && flowEv.els.every((x) => lit.includes(x)), d.getElementById('nowName').textContent],
+      [true, BF.notes.noteName(flowEv.midi, flowEv.letter)]);
 
     app.openSong('frere-jacques');
     eq('app: another song', [app.state.song.id, app.player.notes.length], ['frere-jacques', 32]);

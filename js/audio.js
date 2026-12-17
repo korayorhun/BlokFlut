@@ -14,6 +14,9 @@
   const PARTIALS = [0, 1, 0.16, 0.11, 0.035, 0.03, 0.012, 0.008, 0.004];
   const ATTACK = 0.02;
   const RELEASE = 0.05;
+  // How long latency() keeps a figure in the first second after the context starts (milliseconds): less than a frame
+  // at 60 Hz, so that the asks of one frame share a read and the next frame reads anew.
+  const LAT_FRAME_MS = 12;
 
   function holdParam(param, time) {
     if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(time);
@@ -27,6 +30,11 @@
       this.voices = new Set();
       this.melodyLevel = 0.8;
       this.clickLevel = 0.6;
+      // latency() is asked about three times per frame; see there.
+      this.lat = 0;
+      this.latAt = -Infinity;
+      this.latNew = performance.now() + 1000;
+      if (ctx.addEventListener) ctx.addEventListener('statechange', () => { this.latAt = -Infinity; this.latNew = performance.now() + 1000; });
       this._build();
     }
 
@@ -81,8 +89,24 @@
 
     now() { return this.ctx.currentTime; }
 
-    /** Seconds between scheduling a sound and hearing it. */
-    latency() { return (this.ctx.outputLatency || 0) + (this.ctx.baseLatency || 0); }
+    /**
+     * Seconds between scheduling a sound and hearing it. Read anew at most every half second, and at once
+     * after the context starts, stops or resumes: the outputLatency getter takes the audio graph's lock, and
+     * the views ask on every frame (three times while the flow plays). In the first second after such a change
+     * the figure is kept for a frame only, and an output latency of 0 not at all: the output may not have started
+     * yet, and Chrome reads 0 at first and climbs to the real figure over a few frames (0, 48, then 72 ms on a
+     * laptop); keeping 0 would show the first notes early, and keeping a figure from the climb for half a second
+     * made the notes step back when it was read again.
+     */
+    latency() {
+      const t = performance.now();
+      if (!(t - this.latAt < 500)) {
+        const out = this.ctx.outputLatency || 0;
+        this.lat = out + (this.ctx.baseLatency || 0);
+        this.latAt = t >= this.latNew ? t : out ? t - 500 + LAT_FRAME_MS : -Infinity;
+      }
+      return this.lat;
+    }
 
     setMelodyLevel(v) {
       this.melodyLevel = v;

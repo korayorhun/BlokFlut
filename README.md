@@ -6,7 +6,7 @@ Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi delik
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
-![Akış görünümü: notalar sağdan sola akar; alttaki flüt çalan notanın parmak pozisyonunu, halkalarla da sıradaki notada değişecek delikleri gösterir](img/screenshot-flow.png)
+![Akış görünümü: solda dik duran flüt; notalar sağdan sola, kapatılacak deliklerin hizasında mavi noktalar olarak gelip çalındıkları anda deliklere girer](img/screenshot-flow.png)
 
 ## Kurulum
 
@@ -29,7 +29,12 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
 5. **Dinle** (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer.
-6. **Akış** (başlığın sağında): notalar sağdan sola akar, mavi çizgiye geldiği anda çalınır; çubuk ne kadar uzunsa nota o kadar uzun sürer. Çalan nota mavidir, adı çizginin hemen üstünde yazar; sıradaki nota mavi çerçevelidir. İnce seslerde notanın adının önünde küçük yazıyla “ince” ya da “çok ince” yazar. Flüt çalan notanın parmak pozisyonunu gösterir; sus yerlerinde ve baştaki sayımda gelecek notanınkini soluk gösterir. Parmak değişmeden az önce değişecek deliğin çevresinde halka belirir: mavi halka “bu deliği kapat”, koyu halka “parmağını kaldır”, kesik mavi halka “başparmakla yarım kapat” demektir; hızlı geçişlerde halka çıkmaz. Adı kırmızı yazılan nota flütün aralığı dışındadır; Ayarlar → Ton'dan şarkıyı bir oktav kaydırabilirsin. Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin. Geniş ve yüksek ekranda flüt solda dik durur; daha küçük ekranda notalar üstte, flüt altta durur. Telefon yan dururken şarkının başlığı akışa yer açmak için gizlenir; Nota–Akış düğmesi en üstteki çubuğa geçer.
+6. **Akış** (başlığın sağında): notalar sağdan sola akar ve çalınacağı anda soldaki dik flütün deliklerine girer.
+   - Her nota, kapatacağın deliklerin hizasında birer mavi noktadır; delikler nota bitene kadar mavi kalır. Kesik çizgili halka (0), flütün arkasındaki başparmak deliğidir.
+   - Yarım dolu nokta: başparmakta deliği tırnakla yarım kapat. 6 ve 7 ikiz deliktir; yarım dolu noktada yalnız büyük deliği kapat.
+   - Sıradaki nota parlak, sonrakiler soluk görünür. Notanın adı altında yazar; ince seslerde adın üstünde küçük “ince” ya da “çok ince” yazar. Adı kırmızı olan notayı bu flüt çalamaz: Ayarlar → **Ton**'dan şarkıyı bir oktav kaydırabilirsin.
+   - **Dinle** açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.
+   - Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin; Nota–Akış düğmesi o sırada en üstteki çubukta durur.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 

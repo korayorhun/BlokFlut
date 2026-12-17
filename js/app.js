@@ -318,16 +318,20 @@
     const tl = state.tl;
     if (!tl) return;
     state.cursor = i;
-    for (const x of state.lit) x.classList.remove('bf-on');
-    state.lit = [];
     const e = i >= 0 ? tl.events[i] : null;
     // The flow view hides the side panel and the score: they are brought up to date when they show again
     // (applyView), rather than on every note while nobody sees them.
     const panel = !(flow && flow.visible);
     state.panelStale = !panel;
+    if (panel) {
+      for (const x of state.lit) x.classList.remove('bf-on');
+      state.lit = [];
+    }
     if (e) {
-      for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
-      if (panel) followLine(e);
+      if (panel) {
+        for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
+        followLine(e);
+      }
       if (player.playing) hideCount();
     }
     let nowEv = null;
@@ -404,9 +408,15 @@
   function updatePos(e) {
     const total = state.tl.measures.length;
     const m = e ? e.measure : 1;
-    let text = 'Ölçü ' + m + '/' + total;
-    if (player.playing && player.loop.on) text += ' · tur ' + (player.loopCount + 1);
-    $('posOut').textContent = text;
+    const text = 'Ölçü ' + m + '/' + total;
+    // A loop's round goes after the bar (app.css: beside it, in the flow view under it, so that it never makes the
+    // transport wrap to another row, which would rescale the flow while it plays).
+    const round = player.playing && player.loop.on ? 'tur ' + (player.loopCount + 1) : '';
+    // Per note, so only when it changes: Chrome replaces the text node and lays out the whole page even for
+    // the same text (and setting hidden again, as hideCount would, restyles).
+    const o = $('posOut');
+    if (o.textContent !== text) o.textContent = text;
+    if ((o.dataset.round || '') !== round) o.dataset.round = round;
   }
 
   function followLine(e) {
@@ -429,7 +439,10 @@
     o.textContent = String(n);
     o.hidden = false;
   }
-  function hideCount() { $('countOverlay').hidden = true; }
+  function hideCount() {
+    const o = $('countOverlay');
+    if (!o.hidden) o.hidden = true;
+  }
 
   /** Shows a note on the recorder and plays it without moving the position. */
   function previewNote(midi, letter) {
@@ -683,8 +696,8 @@
 
   // ------------------------------------------------------------------ score or flow view
 
-  // The view switch in the song heading, and its copy in the top bar, which app.css shows instead where the
-  // flow view hides the heading (a short landscape screen). Two groups: radios sharing a name share one choice.
+  // The view switch in the song heading, and its copy in the top bar, which app.css shows instead in the flow
+  // view, where the heading steps aside. Two groups: radios sharing a name share one choice.
   const VIEW_RADIOS = 'input[name="view"], input[name="viewTop"]';
 
   function applyView(view) {

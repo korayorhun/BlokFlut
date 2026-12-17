@@ -1,90 +1,116 @@
 /*
- * BlokFlüt — flow view: the song as one lane of note pills that travels from right to left into a playing
- * line, next to the app's wooden recorder.
+ * BlokFlüt — flow view: the notes come from the right onto the holes of the app's wooden recorder.
  *
- * The lane answers "which note comes": one pill per note, as long as the note lasts, its name inside. The pill
- * on the line is filled with the accent colour and its name stands still just above the line for as long as
- * it sounds; the next pill is outlined. The recorder answers "what to press": it is the drawing of the score
- * view (BF.recorder) and holds the sounding note's fingering; in a rest and during the count-in it shows the
- * coming fingering faintly, and shortly before a change it rings every hole that changes (BF.recorder's
- * cues). One accent colour, no grid, no axis.
+ * The recorder stands at the left, as in the score view, with its thumb hole drawn on the body's axis a little less
+ * than a hole spacing above hole 1, as a dashed ring: the hole is on the back, seen through the wood (BF.recorder,
+ * thumb: 'axis'). Its foot joint is drawn turned so that hole 7 is in line with the others (foot: 'axis'). Every hole
+ * has a row at its height. A note is a column of equal dots, one in the row of each hole it closes, all on one
+ * vertical line; where the hole is only half closed (a pinched thumb, or only the larger circle of a double hole),
+ * the dot is a thin ring with its lower half filled, as the fingering chart draws it. All the dots of a column reach
+ * their holes together, at the moment the note is heard, and go into them: those holes turn blue on the recorder and
+ * stay so while the note sounds. Under every column goes its note's name, centred, with its register word ("ince")
+ * on a small line above it; where names would run into each other they take turns on a second line. The next column
+ * is drawn at full strength with its name in bold, the later ones softer.
  *
- * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the
- * movement and leaves the picture unchanged. The position comes from the audio clock (Player.heard), which
- * advances in small blocks; _advance() smooths that and glides over jumps such as a step or a pause.
+ * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the movement
+ * and leaves the picture unchanged. The position comes from the audio clock (Player.heard), which advances in
+ * small blocks; _advance() smooths that and glides over jumps such as a step or a pause.
  *
- * Cost: the canvas covers only the lane's band. A frame fills it, draws the pills as a few batched paths and
- * copies the names from a sprite sheet that is made once per song, size and theme. The recorder is SVG and
- * is touched only when what it shows changes. Nothing is drawn while nothing moves.
+ * Cost: one transparent canvas over the rows. A frame clears it, draws the guides and the dots as a few batched
+ * paths and copies the names from a sprite sheet that is made once per song, size and theme. The recorder is SVG
+ * and is touched only when what it shows changes. Nothing is drawn while nothing moves.
  */
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
+  const TAU = 2 * Math.PI;
   const EPS = 1e-6;
   const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const GLIDE_SEC = 0.09;
-  // The onset pulse, and the shortest note (seconds at the playing speed) that gets one: in a faster run a
-  // pulse would start again before the last one ended, round every note.
-  const PULSE_SEC = 0.42;
-  const PULSE_MIN = 0.42;
+  // Within this distance of a note's start (screen pixels) the picture counts as being there: the glide ends, the
+  // note's column has gone into its holes and the recorder shows its fingering. One distance for all three, so that a
+  // step changes the fingering once (with two, the old one came back for a frame or two at the end of the glide).
+  const NEAR_PX = 0.5;
+  // A start with a count-in puts the music a bar back: the columns appear there, fading in over this time, rather
+  // than gliding a bar to the right against the flow.
+  const APPEAR_SEC = 0.2;
+  // The brightening of the holes when a note lands (the effects setting), and the shortest note (seconds at the
+  // playing speed) that gets one: in a fast run it would start again before the last one had faded.
+  const FLASH_SEC = 0.32;
+  const FLASH_MIN = 0.42;
+  // The green of a note the microphone has heard.
   const OK_SEC = 0.7;
-  const GAP = 2;
-  const MIN_PILL = 6;
-  // Rings for the coming fingering, in seconds at the playing speed: from CUE_AFTER past the onset, and at
-  // most CUE_LEAD before the next note, until it starts. None at all when that leaves less than CUE_SHOW (a
-  // ring that short only flashes), and none before a rest, whose faint fingering already shows what comes.
-  // CUE_AFTER is also the shortest time the rings stay off between two notes: at 0.1 s they blinked at every
-  // note of a run of eighths (0.45 s each at 70 %); at 0.2 s such a run has none, and slower notes get theirs
-  // after a clear pause.
-  const CUE_AFTER = 0.2;
-  const CUE_LEAD = 0.6;
-  const CUE_SHOW = 0.3;
-  // The upright recorder stands beside the lane only when it can be drawn at least this large; smaller, the
-  // lane runs on top and the recorder lies under it, where it can be larger. Entering takes more than
-  // staying, so that a window a few pixels shorter (a bookmarks bar, a zoom step) does not turn the picture.
-  const SIDE_ENTER = 0.75;
-  const SIDE_STAY = 0.7;
-  // The lying recorder is drawn at most this large, and the lane gives up height for it below LIE_MIN, down
-  // to pills of MIN_PILL_H; height left over at LIE_MAX makes the pills taller, up to TOP_PILL_H.
-  const LIE_MAX = 1.3;
-  const LIE_MIN = 0.55;
-  const MIN_PILL_H = 36;
-  const TOP_PILL_H = 120;
-  // On a portrait stage (a phone held upright) the recorder stands under the lane, unless it would be drawn
-  // less than this share of the size it has lying (a short phone).
-  const STAND_SHARE = 0.85;
+  // The app's starting speed, and the music in view ahead of the holes at it: about 3 seconds, less where the
+  // song's closest notes need more room on a small screen (see _fit).
+  const REF_SPEED = 0.7;
+  const AHEAD_SEC = 3;
+  // The least room between two dots in a row, against a dot's size (3 px for the smallest dots): close notes stay
+  // apart at a glance.
+  const GAP_SHARE = 0.3;
+  // The later columns' strength against the next one's.
+  const SOFT = 0.6;
+  // Below this scale the whole recorder is too small to read (holes under about 10 px across): the view then
+  // shows the part with the holes, and the stage's edges cut off the head and the foot.
+  const CROP_BELOW = 0.6;
   // Transparent margin round every sprite (CSS pixels), so that antialiased edges are never cut.
   const PAD = 2;
-  // The height of one line of the rings' legend (its marks, .flow-legend svg in app.css).
-  const LEGEND_H = 20;
+  // The names: the next one's size against the later ones', a register word's against its name's, and the share of
+  // the stage's height that two lines of names may take at most (else they keep to one): a fifth, or three tenths
+  // where one line would leave more than DENSE_DROPPED of the notes (one in about thirty) without a name, as a dense
+  // song does on a small or low screen; the dots get a little smaller for it.
+  const NEXT_GROW = 1.28;
+  const REG_SHARE = 0.75;
+  const NAMES_SHARE = 0.2;
+  const NAMES_SHARE_DENSE = 0.3;
+  const DENSE_DROPPED = 0.03;
+  // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
+  // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
+  // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
+  // SLIDE_PER_GIVE times as far as it slides where that is longer, so that it goes at most two thirds faster than its
+  // column (over a small dot's few pixels it would dart); one comes out from behind the name before it over at most
+  // SLIDE_DOTS dots' width (see _gives).
+  const SEP_SHARE = 0.3;
+  const SEP_LEAST = 5;
+  const SLIDE_DOTS = 2.5;
+  const SLIDE_PER_GIVE = 1.5;
+  // A loop's names are laid out over this many rounds at most before their lines must repeat (see _ring).
+  const RING_SETTLE = 4;
+  // The listening chip's looks (.flow-heard in app.css), tried in this order: two lines, stacked (the tuner under
+  // the note, for a narrow view) and one line without its label (for a low one); and the room it keeps from the
+  // dots, the names and the recorder.
+  const CHIP_LOOKS = ['', 'stacked', 'compact'];
+  const CHIP_CLEAR = 4;
+  // About the widest note the chip shows (the app's heard text: a name with a sharp, the cents, 'sent').
+  const CHIP_WIDEST = 'Sol♯ +50 sent';
+  // Displays whose vsync is shorter than this (in ms: faster than about 105 Hz, such as 120 and 144 Hz screens)
+  // draw a playing view on every other one; see _skipVsync.
+  const FAST_VSYNC_MS = 9.5;
   // What strips() gives outside a loop, every frame: shared rather than made anew, as callers only read it.
   const WHOLE = Object.freeze([Object.freeze([0, -Infinity, Infinity])]);
-  // A pill's part in the current frame.
+  // A column in the current frame: gone into its holes, before the start of a count-in (neither is drawn), the
+  // next one to land, later ones.
   const GONE = 0;
   const EARLY = 1;
-  const ACTIVE = 2;
-  const NEXT = 3;
-  const QUIET = 4;
-  // A name's sprites: large (in the next pill), the size of every other pill, the same without its register
-  // word and, smaller still, the bare name (for pills too short for the whole name), and the sounding note's,
-  // above the line in the accent colour.
-  const BIG = 0;
-  const SMALL = 1;
-  const SHORT = 2;
-  const NOW = 3;
-  const TINY = 4;
-  // Font classes of _measure: large, small, the sounding note's, tiny.
-  const K_BIG = 0;
-  const K_SMALL = 1;
-  const K_NOW = 2;
-  const K_TINY = 3;
+  const NEXT = 2;
+  const LATER = 3;
+  // A name's two looks: the next column's and the later ones'.
+  const BOLD = 0;
+  const QUIET = 1;
+  // The recorder as this view draws it: the thumb's hole and hole 7 on the body's axis, in line with the other
+  // holes, the numbers on the side away from the notes, no hand labels.
+  const REC_OPTIONS = Object.freeze({ orientation: 'vertical', hands: false, numbers: 'left', thumb: 'axis', foot: 'axis' });
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // The holes' numbers, the later names (the next one's is NEXT_GROW times larger) and the room between the lowest
+  // dots and the names, on screen, at scale s.
+  const numPx = (s) => clamp(8.5 + 2.5 * s, 10, 12);
+  const namePx = (s) => clamp(Math.round(11 + 5 * s), 14, 20);
+  const nameGapPx = (s) => clamp(Math.round(6 * s + 1), 5, 10);
 
   /** The notes to draw. A tied note is one bar: its event already carries the total length. */
   function noteBars(events) {
     const N = BF.notes;
-    return events.filter((e) => e.kind === 'note').map((e) => {
+    const bars = events.filter((e) => e.kind === 'note').map((e) => {
       const inRange = N.inRange(e.midi);
       const reg = inRange ? N.registerLabel(e.midi) : '';
       return {
@@ -96,44 +122,27 @@
         // The register word of the app's note chips: none for the low notes.
         reg: reg === 'kalın' ? '' : reg,
         out: !inRange,
-        altered: N.spell(e.midi, e.letter).acc !== 0,
-        fingering: N.fingering(e.midi)
+        fingering: N.fingering(e.midi),
+        // The line its name goes on at the current size, or -1 for none, and the line it takes as the next note or
+        // the one after it where it has none (see _assign, _alts); how far its name goes into the body on its last
+        // `exit` pixels to the holes, and on how many it comes out where it has no line (see _gives, _drawNames).
+        line: -1,
+        alt: 0,
+        give: 0,
+        exit: 1,
+        rise: 1,
+        // Where the notes one and two before it start: there it becomes the next one and the one after the next.
+        prev: -Infinity,
+        from: -Infinity,
+        // The same values as a loop plays the bar (its first note after its last), or null (see _ring).
+        ring: null
       };
     });
-  }
-
-  /**
-   * For each of the eight holes, the stretches [w0, w1] it stays covered (half = thumb pinched or only the
-   * larger of a double hole). Notes that follow each other without a rest share one stretch when the finger
-   * does not move between them. The view no longer draws hole lanes; this stays as part of BF.flow's public
-   * contract (and its tests), for other views that may want them.
-   */
-  function fingerBars(bars) {
-    const lanes = Array.from({ length: 8 }, () => []);
-    for (const b of bars) {
-      if (!b.fingering) continue;
-      for (let h = 0; h < 8; h++) {
-        const s = b.fingering[h];
-        if (s === 'o') continue;
-        const half = s === 'h';
-        const last = lanes[h][lanes[h].length - 1];
-        if (last && last.half === half && b.w0 - last.w1 < 1e-3) last.w1 = Math.max(last.w1, b.w1);
-        else lanes[h].push({ w0: b.w0, w1: b.w1, half });
-      }
+    for (let i = 1; i < bars.length; i++) {
+      bars[i].prev = bars[i - 1].w0;
+      bars[i].from = bars[i - 1].prev;
     }
-    return lanes;
-  }
-
-  /**
-   * Pixels per whole note: the song's short notes get at least minPx (room for a name), within limits that
-   * keep between minSec and 7 seconds of music (at full speed) ahead of the playing line. A short lane, as
-   * on a phone, passes a smaller minSec so that its notes stay wide enough to read.
-   */
-  function scaleFor(bars, aheadPx, msPerWhole, minPx, minSec) {
-    const perSec = 1000 / msPerWhole;
-    const lengths = bars.map((b) => b.w1 - b.w0).filter((d) => d > EPS).sort((a, b) => a - b);
-    const short = lengths.length ? lengths[Math.floor(lengths.length * 0.15)] : 0.25;
-    return clamp((minPx || 44) / short, aheadPx / (7 * perSec), aheadPx / ((minSec || 2.5) * perSec));
+    return bars;
   }
 
   /** Index of the first bar that starts at or after w; bars are sorted by start. */
@@ -143,17 +152,6 @@
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
       if (bars[mid].w0 < w) lo = mid + 1; else hi = mid;
-    }
-    return lo;
-  }
-
-  /** Index of the first value at or after w in a sorted list of numbers. */
-  function lowerBound(list, w) {
-    let lo = 0;
-    let hi = list.length;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (list[mid] < w) lo = mid + 1; else hi = mid;
     }
     return lo;
   }
@@ -171,92 +169,102 @@
     return self.loopCache.range;
   }
 
-  /** Adds a pill to the current path, so that many pills can share one fill. */
-  function addPill(ctx, x, y, w, h, r) {
-    r = Math.max(0, Math.min(r, w / 2, h / 2));
-    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+  /**
+   * A loop switched on (or moved) while playing before its start: the music plays on into it and goes round
+   * only at its end (Player._replan), so the copy that holds that first round also holds the bars before the
+   * loop. Returns that copy's number (0 until the first wrap, -1 after it, and so on), or null for none. Like
+   * loopRangeOf, kept on `self`, which may be a bare object with a player.
+   */
+  function leadCopyOf(self, range) {
+    const p = self.player;
+    // It belongs to the start that played into the loop: a stop, another range or a new start ends it (play()
+    // begins inside the loop). The player counts its starts, as this view may have drawn no frame in between:
+    // hidden, or paused before the loop, where strips() never gets here.
+    if (!p.playing || range !== self.leadRange || p.starts !== self.leadStart) self.leadRange = null;
+    // Playing before the loop is a lead-in only after the count-in, during which the picture also closes in on
+    // the loop from before it. Asked of the player: the last frame may be from before this start.
+    if (p.playing && self.target < range[0] - EPS && !p.heard(self.leadHeard).counting) {
+      self.leadRange = range;
+      self.leadLoops = p.loopCount;
+      self.leadStart = p.starts;
+    }
+    return self.leadRange === range ? self.leadLoops - p.loopCount : null;
   }
 
-  function pillPath(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    addPill(ctx, x, y, w, h, r);
+  /** A CSS colour as [r, g, b], read back through a canvas context (which writes it out as hex or rgba()). */
+  function rgbOf(ctx, color) {
+    ctx.fillStyle = '#000';
+    ctx.fillStyle = color;
+    const s = String(ctx.fillStyle);
+    if (s[0] === '#') return [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16));
+    const m = s.match(/[\d.]+/g);
+    return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
   }
 
   class Flow {
     /**
      * hooks.onPick(index): a note was tapped. hooks.onScrub(index): the picture is being dragged and this
-     * note is now nearest to the playing line.
+     * note is now nearest to the holes.
      */
     constructor(container, player, hooks) {
       this.player = player;
       this.hooks = Object.assign({ onPick() {}, onScrub() {} }, hooks);
       this.box = container;
-      // The score view's recorder, with rings for the coming fingering. It lets the pointer through, so that
-      // a drag anywhere in the view moves the song.
+      // The score view's recorder, upright at the left. It lets the pointer through, so that a drag anywhere in
+      // the view moves the song.
       this.recBox = document.createElement('div');
       this.recBox.className = 'flow-rec';
       container.appendChild(this.recBox);
-      this.rec = BF.recorder.create(this.recBox, { orientation: 'vertical', cues: true });
-      // What the recorder shows (see _press); undefined until the first frame, so that it is set once.
-      this.recShown = undefined;
-      this.recGhost = false;
-      this.recCue = undefined;
-      this.canvas = document.createElement('canvas');
-      this.canvas.setAttribute('role', 'img');
-      this.canvas.setAttribute('aria-label', 'Akış: nota adları sağdan sola akar, mavi çizgiye gelince çalınır');
-      container.appendChild(this.canvas);
-      // Opaque: the view paints its own background, so the browser need not blend it with the page.
-      this.ctx = this.canvas.getContext('2d', { alpha: false });
-      // Made here once and redrawn only for a new song, size or theme: playing creates no canvas.
-      this.atlas = document.createElement('canvas');
-      this.fadeLeft = document.createElement('canvas');
-      this.fadeRight = document.createElement('canvas');
-      this.chip = this._makeChip();
-      container.appendChild(this.chip);
-      this.legend = this._makeLegend();
-      container.appendChild(this.legend);
-      this.legendShown = false;
-      this.legendLooks = '';
-      // The count-in number sits on the line, which in the wide layout is too close to the canvas edge for a
-      // circle: an element over the view, touched only when the number changes.
+      this.rec = BF.recorder.create(this.recBox, REC_OPTIONS);
+      this.spots = BF.recorder.holesFor(REC_OPTIONS);
+      // The count-in's number, large and faint behind the columns: an element touched only when it changes.
       this.countEl = document.createElement('div');
       this.countEl.className = 'flow-count';
       this.countEl.hidden = true;
       this.countEl.setAttribute('aria-hidden', 'true');
       container.appendChild(this.countEl);
       this.countShown = 0;
-      // The side panel, which says the note aloud to a screen reader, is hidden in this view: the note on
-      // the line is said here instead, once per note.
+      this.canvas = document.createElement('canvas');
+      this.canvas.setAttribute('role', 'img');
+      this.canvas.setAttribute('aria-label', 'Akış: notalar sağdan gelip flütün deliklerine varır; vardığı an çalınır');
+      container.appendChild(this.canvas);
+      // Transparent: the recorder and the count-in's number lie under it.
+      this.ctx = this.canvas.getContext('2d');
+      // Made here once and redrawn only for a new song, size or theme: playing creates no canvas.
+      this.atlas = document.createElement('canvas');
+      this.fade = document.createElement('canvas');
+      this.chip = this._makeChip();
+      container.appendChild(this.chip);
+      // The side panel, which says the note aloud to a screen reader, is hidden in this view: the note at the
+      // holes is said here instead, once per note.
       this.live = document.createElement('div');
       this.live.className = 'sr-only';
       this.live.setAttribute('aria-live', 'polite');
       container.appendChild(this.live);
       this.spoken = null;
-      // The onset pulse. A setting of the app rather than prefers-reduced-motion: the view is motion by
-      // choice, and Windows reports "reduced" in every remote desktop session.
+      // The brightening of the holes. A setting of the app rather than prefers-reduced-motion: the view is motion
+      // by choice, and Windows reports "reduced" in every remote desktop session.
       this.effects = true;
       this.visible = false;
       this.names = true;
       this.bars = [];
       this.labels = [];
       this.painted = null;
-      this.measureStarts = new Float64Array(0);
+      this.minStep = Infinity;
       this.endW = 0;
       this.msPerWhole = 2000;
       this.target = 0;
       this.off = 0;
       this.loops = 0;
       this.wasPlaying = false;
+      this.fresh = false;
       this.heard = null;
       this.heardBox = {};
       // Counting in: a start with a count-in bar, before its first note (not the short lead of every start).
       this.counting = false;
+      // The columns' fade-in after a start with a count-in (see _advance), in seconds; APPEAR_SEC when none runs.
+      this.appear = APPEAR_SEC;
+      this.fadeIn = 1;
       this.drag = null;
       // 0: no frame asked for; -1: inside a frame, where a kick only asks for one more; else the request id.
       this.raf = 0;
@@ -267,28 +275,50 @@
       this.dpr = 1;
       this.dprQuery = null;
       this.L = null;
-      // The layout last chosen ('side', 'lie' or 'stand'), which the next one leans towards.
-      this.mode = '';
       this.color = null;
       this.active = null;
       this.hits = [];
       this.hitPool = [];
-      this.widestSmall = 0;
       this.countBeats = null;
       this.countBarW = 0;
-      this.pulseIndex = -1;
-      this.pulseBar = null;
-      this.pulseAge = 0;
-      this.okIndex = -1;
-      this.okAge = 0;
-      // What lies on and after the line, in the picture (F) and at the target position (G); see _find.
-      this.F = { cur: null, curAt: 0, curEnd: 0, next: null, nextAt: 0, active: null, activeAt: NaN, counting: false, startW: 0 };
+      this.flashBar = null;
+      this.flashAge = 0;
+      this.okBar = null;
+      this.okAge = OK_SEC;
+      // What the recorder shows (see _press); undefined until the first frame, so that it is set once.
+      this.recShown = undefined;
+      // Pacing on fast displays (see _skipVsync): the threshold (tests set it); for the last eight vsync gaps,
+      // whether each was a fast one, how many were and how many have been measured; the time of the last vsync
+      // and whether it was skipped.
+      this.fastVsyncMs = FAST_VSYNC_MS;
+      this.fastGaps = new Uint8Array(8);
+      this.fastN = 0;
+      this.gapAt = 0;
+      this.gapN = 0;
+      this.vsyncAt = 0;
+      this.skipped = false;
+      // The loop copy that holds a lead-in, the start it belongs to and what the player hears for it
+      // (leadCopyOf), and font metrics per size for this song (_fontClass).
+      this.leadRange = null;
+      this.leadLoops = 0;
+      this.leadStart = 0;
+      this.leadHeard = {};
+      this.fontCache = new Map();
+      // What lies at and after the holes, in the picture (F) and at the target position (G); see _find.
+      this.F = { cur: null, next: null, nextAt: 0, active: null, counting: false, startW: 0 };
       this.G = Object.assign({}, this.F);
-      // The pills of the current frame, kept between frames.
+      // The columns of the current frame, kept between frames (with whether each is drawn as the loop plays it, see
+      // _ring), and per line of names the right edge of the last name drawn in it (_drawNames).
       this.pBar = [];
-      this.pX0 = new Float64Array(64);
-      this.pX1 = new Float64Array(64);
+      this.pX = new Float64Array(64);
       this.pKind = new Uint8Array(64);
+      this.pRing = new Uint8Array(64);
+      this.nCols = 0;
+      this.iNext = -1;
+      this.nameEnds = new Float64Array(2);
+      // The loop's range and the layout that the bars' ring values were made for (_ring).
+      this.ringRange = null;
+      this.ringL = null;
       this._tick = (t) => this._frame(t);
       this._onDpr = () => { this._watchDpr(); this._resize(); };
       this._bindPointer();
@@ -301,29 +331,39 @@
       // Each bar points at its name's sprites by number, so drawing needs no string keys.
       const ids = new Map();
       this.labels = [];
+      this.fontCache.clear();
       for (const b of this.bars) {
         const key = b.reg + ' ' + b.name + (b.out ? ' !' : '');
         let id = ids.get(key);
         if (id === undefined) {
           id = this.labels.length;
           ids.set(key, id);
-          this.labels.push({ name: b.name, reg: b.reg, out: b.out, ink: [], at: [], nameInk: [], nameAt: [], spr: [] });
+          this.labels.push({ name: b.name, reg: b.reg, out: b.out, spr: [] });
         }
         b.lid = id;
       }
-      this.measureStarts = Float64Array.from((tl.measures || []).map((m) => m.startW).filter((w) => w > EPS));
+      // The shortest distance between two notes' starts: their columns must not touch (see _fit).
+      this.minStep = Infinity;
+      for (let k = 1; k < this.bars.length; k++) {
+        const d = this.bars[k].w0 - this.bars[k - 1].w0;
+        if (d > EPS) this.minStep = Math.min(this.minStep, d);
+      }
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.names = names;
-      // The count-in bar as the player clicks it (see Player.play), to number it on the line.
+      // The count-in bar as the player clicks it (see Player.play), to number it.
       this.countBarW = tl.uneven ? tl.uneven.barW : Math.max(1, tl.beatsPerMeasure || 4) * tl.beatW;
       this.countBeats = BF.player.beatsOf({ startW: 0, endW: this.countBarW }, tl.beatW, tl.uneven).map((b) => b.w);
-      this.pulseIndex = -1;
-      this.pulseBar = null;
-      this.okIndex = -1;
+      this.flashBar = null;
+      this.okBar = null;
+      this.okAge = OK_SEC;
       this.spoken = null;
       this.target = this.player.pos;
       this.off = 0;
+      // A new or re-laid song has nothing to glide from: the first frame takes the music where it is by then, as
+      // when the view is shown. The app puts its place back after loading, before the browser paints (renderScore).
+      this.fresh = true;
+      this.appear = APPEAR_SEC;
       this._layout();
       // A laid-out canvas is blank until painted: paint it before the browser shows it.
       if (this.visible) this.draw();
@@ -338,6 +378,9 @@
       }
       this.target = this.player.heard().w;
       this.off = 0;
+      // Its first frame takes the music where it is by then, without a glide from here (see _advance).
+      this.fresh = true;
+      this.appear = APPEAR_SEC;
       this._readColors();
       // The box was hidden: lay it out again even when its size looks the same.
       this._resize(true);
@@ -353,7 +396,7 @@
     listen(on) {
       this.chip.hidden = !on;
       if (on) this.hear('—', false, 50);
-      this._showLegend();
+      if (this.L) { this._placeChip(); this.kick(); }
     }
 
     /** What the microphone hears: the side panel's text, whether it is the note to play, the needle (0–100). */
@@ -378,30 +421,21 @@
       return chip;
     }
 
-    /**
-     * What the rings mean, shown under the recorder while the music stands and rings are on show: only the
-     * kinds on show, so that it says no more than the picture does.
-     */
-    _makeLegend() {
-      const box = document.createElement('div');
-      box.className = 'flow-legend';
-      box.hidden = true;
-      box.setAttribute('aria-hidden', 'true');
-      const item = (look, text) => '<span data-look="' + look + '"><svg viewBox="0 0 20 20"><circle class="lg-wood" cx="10" cy="10" r="9.8"/>' +
-        '<circle class="lg-pit" cx="10" cy="10" r="3.4"/><circle class="rec-cue show cue-' + look + '" cx="10" cy="10" r="6.6"/></svg>' + text + '</span>';
-      box.innerHTML = item('down', 'kapat') + item('up', 'kaldır') + item('half', 'yarım kapat');
-      this.legendItems = {};
-      for (const s of box.children) this.legendItems[s.dataset.look] = s;
-      return box;
-    }
-
     _readColors() {
       const css = getComputedStyle(this.box);
       const v = (name) => css.getPropertyValue(name).trim();
-      this.color = {
-        bg: v('--flow-bg'), rail: v('--flow-rail'), sep: v('--flow-sep'), pill: v('--flow-pill'), pillInk: v('--flow-pill-ink'),
-        accent: v('--accent'), accentInk: v('--accent-ink'), ok: v('--ok'), warn: v('--warn')
-      };
+      const C = { bg: v('--flow-bg'), sep: v('--flow-sep'), ink: v('--ink'), muted: v('--muted'), hole: v('--hole-on'), ok: v('--ok'), warn: v('--warn') };
+      // The later columns' softer blue, made opaque over the view's background, so that a guide does not show
+      // through a dot.
+      const a = rgbOf(this.ctx, C.hole);
+      const b = rgbOf(this.ctx, C.bg);
+      C.soft = 'rgb(' + a.map((c, i) => Math.round(c * SOFT + b[i] * (1 - SOFT))).join(',') + ')';
+      // The brightening's look depends on the background (see _drawGlow): its lightness, and the covers' blue at full
+      // brightness, a tenth of the way to white, which lightens them without washing them out.
+      C.light = (0.2126 * b[0] + 0.7152 * b[1] + 0.0722 * b[2]) / 255 > 0.5;
+      const top = Math.max(1, ...a);
+      C.flash = 'rgb(' + a.map((c) => Math.round(c * 255 / top + (255 - c * 255 / top) * 0.1)).join(',') + ')';
+      this.color = C;
     }
 
     /** Follows the screen's pixel density, which changes when the window moves to another screen. */
@@ -425,296 +459,548 @@
       this.kick();
     }
 
+    /** Whether a bar's name is drawn: every one, or with names turned off a note out of range (its only mark). */
+    _labelled(b) {
+      return this.names || b.out;
+    }
+
     /**
-     * Places the lane and the recorder. Wide and tall enough, the recorder stands at the left as tall as the
-     * stage and the lane meets it at its finger holes. Otherwise the lane runs on top with the recorder under
-     * it: standing on a portrait stage, lying on a landscape one (and on a portrait one too short for it to
-     * stand at a readable size).
+     * Places the recorder, upright at the left and as tall as the stage allows with the names under it, and works
+     * out the rows (one at the height of each hole), the dots' size, the scale and the names' lines. Positions in L
+     * are in the canvas's pixels; the canvas covers the rows, the names under them and the holes (for their
+     * brightening).
      */
     _layout() {
       const W = this.width;
       const H = this.height;
       if (!W || !H) return;
       const R = BF.recorder;
-      const V = R.EXTENT.vertical;
-      const Z = R.EXTENT.horizontal;
+      const E = R.EXTENT.vertical;
       const vb = R.BOX.vertical;
-      const hb = R.BOX.horizontal;
-      // Between holes 3 and 4, where the two hands part, and the thumb hole, where the fingering begins.
-      const laneU = (R.HOLES[3].u + R.HOLES[4].u) / 2;
-      const thumbU = R.HOLES[0].u;
-      const vH = V.bottom - V.top;
-      const vW = V.right - V.left;
-      const zH = Z.bottom - Z.top;
-      const zW = Z.right - Z.left;
       const L = this.L = {};
-      const m = clamp(Math.round(Math.min(W, H) * 0.025), 8, 18);
-      const gap = clamp(Math.round(W * 0.008), 8, 14);
-      const sSide = (H - 2 * m) / vH;
-      const sideAhead = W - (m + vW * sSide + gap);
-      let mode = sSide >= (this.mode === 'side' ? SIDE_STAY : SIDE_ENTER) && sideAhead >= Math.max(300, W * 0.5) ? 'side' : 'lie';
-      let s;
-      let recLeft;
-      let recTop;
-      if (mode === 'side') {
-        this._band(clamp(Math.round(H * 0.14), 52, 130));
-        s = sSide;
-        recLeft = m - (V.left - vb[0]) * s;
-        recTop = m - (V.top - vb[1]) * s;
-        // The line right at the drawing's edge: what the lane brings is what the recorder shows.
-        const edge = Math.round(m + vW * s);
-        L.cx = edge + 2;
-        L.lineX = edge + gap - L.cx;
-        L.cy = Math.round(clamp(m + (laneU - V.top) * s - L.laneY, 0, H - L.bandH));
-        L.fadeL = 0;
-      } else {
-        // The lane on top. The pills take a share of the height, less on a narrow stage (their names have to
-        // fit their length), and give some back while the lying recorder would be too small to read.
-        let ph = clamp(Math.round(Math.min(H * 0.18, W * 0.16)), MIN_PILL_H, 110);
-        let room;
-        for (;;) {
-          this._band(ph);
-          room = H - L.bandH - 2.5 * m;
-          const sLie = Math.min(LIE_MAX, (W - 2 * m) / zW, room / zH);
-          const sStand = Math.min(room / vH, (W - 2 * m) / vW);
-          mode = H >= W && sStand >= sLie * STAND_SHARE ? 'stand' : 'lie';
-          s = mode === 'stand' ? sStand : sLie;
-          if (mode === 'stand' || s >= LIE_MIN || ph <= MIN_PILL_H) break;
-          ph = Math.max(MIN_PILL_H, ph - 4);
-        }
-        // Never below the stage: on a very short one the recorder is drawn smaller rather than cut off.
-        s = Math.max(0, s);
-        const recH = (mode === 'stand' ? vH : zH) * s;
-        if (mode === 'lie' && s >= LIE_MAX) {
-          // The recorder at its largest leaves height over: the pills take it, up to a margin.
-          const most = Math.min(TOP_PILL_H, Math.round(W * 0.16));
-          while (ph + 2 <= most) {
-            this._band(ph + 2);
-            if (H - L.bandH - 2.5 * m - recH < 2 * m) { this._band(ph); break; }
-            ph += 2;
-          }
-          room = H - L.bandH - 2.5 * m;
-        }
-        // Height still to spare: the lane and the recorder sit a little above the middle.
-        const spare = Math.max(0, room - recH);
-        L.cx = 0;
-        L.cy = Math.round(m / 2 + spare * 0.4);
-        const below = L.cy + L.bandH + m;
-        if (mode === 'stand') {
-          // The body under the line, so that a note falls from the line into the recorder; the line near the
-          // left, so that most of the lane lies ahead.
-          const want = Math.round(clamp(W * 0.16, 56, 150));
-          const left = clamp(want - (V.mid - V.left) * s, m, W - m - vW * s);
-          recLeft = left - (V.left - vb[0]) * s;
-          recTop = below - (V.top - vb[1]) * s;
-          L.lineX = Math.round(left + (V.mid - V.left) * s);
-        } else {
-          recLeft = m - (Z.left - hb[0]) * s;
-          recTop = below - (Z.top - hb[1]) * s;
-          // The line over the thumb hole, where the fingering begins.
-          L.lineX = Math.round(recLeft + (thumbU - hb[0]) * s);
-        }
-        L.fadeL = Math.max(16, Math.round(L.lineX * 0.75));
+      L.m = clamp(Math.round(Math.min(W, H) * 0.025), 6, 16);
+      // The names' size follows the scale, which the names' room changes in turn: a few passes settle both. The size
+      // only shrinks from pass to pass and a second line of names, once needed, stays, so the passes end.
+      const named = this.bars.some((b) => this._labelled(b));
+      let font = namePx((H - 2 * L.m) / (E.bottom - E.top));
+      let lines = named ? 1 : 0;
+      let used = 0;
+      for (let pass = 0; pass < 10; pass++) {
+        L.cls = this._fontClass(font);
+        this._fit(lines);
+        used = named ? this._assign(1) : 0;
+        if (used && this._twoLines()) used = this._assign(2);
+        const f = Math.min(font, namePx(L.scale));
+        const n = Math.max(lines, used);
+        if (f === font && n === lines) break;
+        font = f;
+        lines = n;
       }
-      this.mode = L.mode = mode;
-      L.m = m;
-      L.cw = W - L.cx;
-      L.fadeR = Math.round(clamp(W * 0.06, 24, 72));
-      L.scale = s;
-
+      const r = this.recBox.style;
+      r.left = L.recLeft.toFixed(2) + 'px';
+      r.top = L.recTop.toFixed(2) + 'px';
+      r.width = (vb[2] * L.scale).toFixed(2) + 'px';
+      r.height = (vb[3] * L.scale).toFixed(2) + 'px';
+      r.setProperty('--rec-num', (numPx(L.scale) / L.scale).toFixed(2) + 'px');
       const c = this.canvas;
       c.style.left = L.cx + 'px';
       c.style.top = L.cy + 'px';
       c.style.width = L.cw + 'px';
-      c.style.height = L.bandH + 'px';
+      c.style.height = L.ch + 'px';
       c.width = Math.max(1, Math.round(L.cw * this.dpr));
-      c.height = Math.max(1, Math.round(L.bandH * this.dpr));
-      const orientation = mode === 'lie' ? 'horizontal' : 'vertical';
-      this.rec.setOrientation(orientation);
-      const box = R.BOX[orientation];
-      const r = this.recBox.style;
-      r.left = recLeft.toFixed(2) + 'px';
-      r.top = recTop.toFixed(2) + 'px';
-      r.width = (box[2] * s).toFixed(2) + 'px';
-      r.height = (box[3] * s).toFixed(2) + 'px';
-      // Rings at least 2 px wide on screen; upright, the drawing is often smaller than in the side panel, so
-      // its numbers and hand labels grow back towards a readable size (there is room for that across it).
-      const k = Math.max(s, 0.2);
-      r.setProperty('--cue-w', Math.max(3.5, 2.2 / k).toFixed(2) + 'px');
-      r.setProperty('--rec-num', (orientation === 'vertical' ? clamp(12 / k, 13, 17) : 13).toFixed(1) + 'px');
-      r.setProperty('--rec-hand', (orientation === 'vertical' ? clamp(11 / k, 10.5, 14) : 10.5).toFixed(1) + 'px');
-      L.rec = {
-        left: recLeft + ((orientation === 'vertical' ? V.left : Z.left) - box[0]) * s,
-        top: recTop + ((orientation === 'vertical' ? V.top : Z.top) - box[1]) * s,
-        right: recLeft + ((orientation === 'vertical' ? V.right : Z.right) - box[0]) * s,
-        bottom: recTop + ((orientation === 'vertical' ? V.bottom : Z.bottom) - box[1]) * s
-      };
-
+      c.height = Math.max(1, Math.round(L.ch * this.dpr));
+      // The count-in's number: in the middle of the rows' way, behind them.
       const ce = this.countEl.style;
-      ce.left = L.cx + L.lineX - 1 + 'px';
-      ce.top = L.cy + Math.round((L.pillTop - L.countD) / 2) + 'px';
-      ce.width = ce.height = L.countD + 'px';
-      ce.fontSize = Math.round(L.countD * 0.58) + 'px';
-      this._placeCorner();
-
-      const ahead = L.cw - L.lineX;
-      const minPx = this.names && this.labels.length ? this.widestSmall + 2 * L.padSmall + 2 * GAP : 44;
-      L.px = scaleFor(this.bars, ahead, this.msPerWhole, minPx, clamp(ahead / 480, 0.9, 2.5));
+      const from = L.cx + L.bodyRight + 8;
+      const size = Math.round(clamp(Math.min((W - from) * 0.32, (L.rowY[7] - L.rowY[0]) * 0.5), 56, 240));
+      ce.left = Math.round((from + W) / 2 - size / 2) + 'px';
+      ce.top = Math.round(L.cy + (L.rowY[0] + L.rowY[7]) / 2 - size / 2) + 'px';
+      ce.width = ce.height = size + 'px';
+      ce.fontSize = Math.round(size * 0.8) + 'px';
+      this._placeChip();
       this._restyle();
     }
 
-    /**
-     * The lane's band for a pill height: the name sizes, every name's width, and from top to bottom the row
-     * for names above the lane, the rail with its pills, and room below for the onset pulse.
-     */
-    _band(ph) {
-      const L = this.L;
-      L.pillH = ph;
-      L.inset = Math.round(ph * 0.12);
-      L.radius = Math.round(ph * 0.28);
-      L.fontBig = Math.round(ph * 0.42);
-      L.fontSmall = clamp(Math.round(ph * 0.27), 14, 22);
-      L.fontNow = clamp(Math.round(ph * 0.32), 15, 34);
-      L.fontTiny = Math.max(12, Math.round(L.fontSmall * 0.64));
-      L.padBig = Math.round(L.fontBig * 0.3);
-      L.padSmall = Math.max(4, Math.round(L.fontSmall * 0.3));
-      L.padTiny = 3;
-      this._measure();
-      const small = L.cls[K_SMALL];
-      const now = L.cls[K_NOW];
-      // One baseline for every name above the lane.
-      L.baseAbove = 4 + Math.max(now.asc, small.asc);
-      L.railTop = L.baseAbove + Math.max(now.desc, small.desc) + 4;
-      L.pillTop = L.railTop + L.inset;
-      L.railH = ph + 2 * L.inset;
-      L.laneY = L.pillTop + ph / 2;
-      L.bandH = L.railTop + L.railH + Math.max(6, Math.round(ph * 0.24) + 2 - L.inset);
-      // The count-in circle fills the row above the lane, down to the pill's top edge.
-      L.countD = Math.max(18, L.pillTop - 4);
+    /** The names' block: its lines, each with room for a register word, and the sprites' margins; 0 for none. */
+    _block(lines) {
+      const c = this.L.cls;
+      return lines ? c.looks[BOLD].h + (lines - 1) * c.pitch + 2 * PAD : 0;
+    }
+
+    /** The scale at which the whole recorder fits the stage, with this many lines of names under its lowest dots. */
+    _wholeScale(lines) {
+      const R = BF.recorder;
+      const E = R.EXTENT.vertical;
+      const room = this.height - 2 * this.L.m;
+      const s = room / (E.bottom - E.top);
+      if (!lines) return s;
+      // The names reach below the foot's end where it is shorter than they are tall.
+      const lowU = this.spots[7].u + this.spots[1].r + R.COVER;
+      return Math.min(s, (room - nameGapPx(s) + PAD - this._block(lines)) / (lowU - E.top));
     }
 
     /**
-     * The name sizes (a register word in a smaller, lighter type before the note name, on one baseline) and
-     * every name's ink width in each, with and without its register word. Heights are shared within a size,
-     * so that names line up.
+     * Whether a second line of names may be had: in a fifth of the stage (three tenths where one line, as _assign
+     * has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
      */
-    _measure() {
-      const L = this.L;
-      const g = this.ctx;
-      const size = [L.fontBig, L.fontSmall, L.fontNow, L.fontTiny];
-      const regShare = [0.5, 0.78, 0.62, 1];
-      L.cls = size.map((sz, k) => ({ size: sz, reg: Math.max(12, Math.round(sz * regShare[k])), weight: k === K_SMALL || k === K_TINY ? 750 : 800 }));
-      for (let k = 0; k < size.length; k++) {
-        const c = L.cls[k];
-        c.font = c.weight + ' ' + c.size + 'px ' + FONT;
-        c.regFont = '600 ' + c.reg + 'px ' + FONT;
-        c.gap = Math.round(c.size * 0.22);
-        g.font = c.font;
-        const cap = g.measureText('H');
-        c.cap = cap.actualBoundingBoxAscent || c.size * 0.7;
-        let asc = c.cap;
-        let desc = 0;
-        for (const lab of this.labels) {
-          let x = 0;
-          let regX = 0;
-          if (lab.reg) {
-            g.font = c.regFont;
-            const mr = g.measureText(lab.reg);
-            asc = Math.max(asc, mr.actualBoundingBoxAscent);
-            desc = Math.max(desc, mr.actualBoundingBoxDescent);
-            regX = mr.actualBoundingBoxLeft;
-            x = mr.actualBoundingBoxLeft + mr.actualBoundingBoxRight + c.gap;
-          }
-          g.font = c.font;
-          const mn = g.measureText(lab.name);
-          asc = Math.max(asc, mn.actualBoundingBoxAscent);
-          desc = Math.max(desc, mn.actualBoundingBoxDescent);
-          // Where fillText starts the register word and the name, so that the ink begins at 0.
-          lab.at[k] = [regX, x + mn.actualBoundingBoxLeft];
-          lab.ink[k] = x + mn.actualBoundingBoxLeft + mn.actualBoundingBoxRight;
-          lab.nameAt[k] = mn.actualBoundingBoxLeft;
-          lab.nameInk[k] = mn.actualBoundingBoxLeft + mn.actualBoundingBoxRight;
-        }
-        c.asc = Math.ceil(asc);
-        c.desc = Math.ceil(desc);
-        c.h = c.asc + c.desc + 2 * PAD;
+    _twoLines() {
+      let dropped = 0;
+      let labelled = 0;
+      for (const b of this.bars) {
+        if (!this._labelled(b)) continue;
+        labelled++;
+        if (b.line < 0) dropped++;
       }
-      this.widestSmall = 0;
-      for (const lab of this.labels) this.widestSmall = Math.max(this.widestSmall, lab.ink[K_SMALL]);
+      const share = dropped > DENSE_DROPPED * labelled ? NAMES_SHARE_DENSE : NAMES_SHARE;
+      if (this._block(2) > share * this.height) return false;
+      return this._wholeScale(0) < CROP_BELOW || this._wholeScale(2) >= CROP_BELOW;
     }
 
     /**
-     * The corners for what the music does not move: the listening chip and the rings' legend (never both at
-     * once, see _showLegend). Upright beside the lane, the chip goes top right and the legend under the lane at
-     * the line. With the lane on top, each goes beside the recorder if it has room there, else under it. Failing
-     * both (a phone on its side, where the recorder takes the width), the chip goes into the band's far end,
-     * over the lane, and the legend into the row above the lane, on one line at its right end: the names there
-     * stand at its left end, by the line.
+     * Lays the view out for the names' size in L.cls and this many lines of names (0 for none): the recorder's scale
+     * and place, the canvas, the rows, the dots and the scale of time, and where the names go.
      */
-    _placeCorner() {
+    _fit(lines) {
+      const W = this.width;
+      const H = this.height;
+      const R = BF.recorder;
+      const E = R.EXTENT.vertical;
+      const vb = R.BOX.vertical;
+      const spots = this.spots;
       const L = this.L;
       const m = L.m;
-      const chip = this.chip.style;
-      const lg = this.legend.style;
-      chip.right = m + 'px';
-      chip.top = '';
-      lg.left = lg.top = lg.right = lg.bottom = '';
-      this.legend.classList.remove('on-lane');
-      L.legend = true;
-      const bandBottom = L.cy + L.bandH;
-      if (L.mode === 'side') {
-        chip.top = m + 'px';
-        lg.left = L.cx + L.lineX + 4 + 'px';
-        lg.top = bandBottom + 6 + 'px';
-        L.legend = this.height - bandBottom > 40;
-        return;
+      const c = L.cls;
+      const block = this._block(lines);
+      // A dot is as large as a hole's cover; the lowest dots are hole 7's.
+      const dotU = spots[1].r + R.COVER;
+      const lowU = spots[7].u + dotU;
+      // The whole recorder; on a low stage only its holes, from the thumb's hole (or its number beside it, if that is
+      // taller) down to the names.
+      let s = this._wholeScale(lines);
+      let topU = E.top;
+      L.crop = s < CROP_BELOW;
+      if (L.crop) {
+        let sc = s * 1.5;
+        for (let k = 0; k < 3; k++) {
+          topU = spots[0].u - Math.max(spots[0].r + R.COVER, 0.5 * numPx(sc) / sc) - 3;
+          const below = lines ? nameGapPx(sc) + block - PAD : 6;
+          sc = (H - 2 * m - below) / (lowU - topU);
+        }
+        s = sc;
       }
-      const rec = L.rec;
-      const beside = this.width - m - rec.right - 18;
-      const under = this.height - rec.bottom - m;
-      if (beside >= 200) chip.top = bandBottom + m + 'px';
-      else if (under >= 48) chip.top = Math.round(rec.bottom + m) + 'px';
-      else chip.top = L.cy + 3 + 'px';
-      if (beside >= 120) {
-        // Wraps within the room beside the recorder, its last line level with the recorder's bottom.
-        lg.left = Math.round(rec.right + 18) + 'px';
-        lg.right = m + 'px';
-        lg.bottom = Math.max(m, Math.round(this.height - rec.bottom)) + 'px';
-      } else if (under >= 24) {
-        lg.left = m + 'px';
-        lg.right = m + 'px';
-        lg.top = Math.round(rec.bottom + m) + 'px';
-      } else {
-        this.legend.classList.add('on-lane');
-        lg.right = m + 'px';
-        lg.top = L.cy + Math.max(0, Math.round((L.railTop - LEGEND_H) / 2)) + 'px';
+      L.scale = s;
+      const numU = numPx(s) / s;
+      // Left: the holes' numbers, beside the body.
+      let leftU = Infinity;
+      for (let i = 0; i < 8; i++) leftU = Math.min(leftU, E.mid - R.halfWidth(spots[i].u) - 15);
+      leftU -= 0.36 * numU + 1;
+      const recLeft = L.recLeft = m - (leftU - vb[0]) * s;
+      const recTop = L.recTop = m - (topU - vb[1]) * s;
+      const X = (x) => recLeft + (x - vb[0]) * s;
+      const Y = (u) => recTop + (u - vb[1]) * s;
+      const D0 = 2 * dotU * s;
+      // The canvas: from left of the holes' covers (for their brightening) to the stage's right edge, and from above
+      // the thumb's hole down to the names, or to the lowest dots.
+      const glow = 5;
+      const thumbOut = (spots[0].r + R.COVER) * s;
+      const nameTop = Y(spots[7].u) + D0 / 2 + nameGapPx(s) - PAD;
+      const top = Math.max(0, Math.floor(Y(spots[0].u) - thumbOut - glow - 1));
+      const bottom = Math.min(H, Math.ceil(lines ? nameTop + block : Y(spots[7].u) + D0 / 2 + glow + 1));
+      const cx = Math.max(0, Math.floor(X(E.mid + R.DOUBLE.big.dv - R.DOUBLE.big.r - R.COVER) - glow - 1));
+      L.cx = cx;
+      L.cy = top;
+      L.cw = W - cx;
+      L.ch = Math.max(1, bottom - top);
+      L.rowY = spots.map((h) => Y(h.u) - top);
+      L.holeX = spots.map((h) => X(E.mid + h.v) - cx);
+      // Every hole is on the body's axis (REC_OPTIONS), and so is every column: straight, its dots on one line.
+      L.lineX = L.holeX[1];
+      // Each row's guide starts just right of the body and runs to the right edge.
+      L.guideX = spots.map((h) => X(E.mid + R.halfWidth(h.u)) + 3 - cx);
+      // The recorder under the canvas, for taps: the body, which has all the holes.
+      L.bodyRight = X(E.mid + 26.5) - cx;
+      // The holes' covers, for their brightening, per hole.
+      L.holes = spots.map((h) => {
+        const parts = h.double ? [R.DOUBLE.big, R.DOUBLE.small] : [{ dv: 0, r: h.r }];
+        return parts.map((d) => ({ x: X(E.mid + h.v + d.dv) - cx, y: Y(h.u) - top, r: (d.r + R.COVER) * s, small: d === R.DOUBLE.small }));
+      });
+      L.fadeR = Math.round(clamp(W * 0.05, Math.max(24, D0 + 4), 64));
+      // The scale: about AHEAD_SEC seconds of music at the starting speed from the holes to the right edge. Where
+      // the song's closest notes would then come nearer than GAP_SHARE of a dot, the dots get a little smaller, down
+      // to four fifths of a hole's cover (so that a dot still fills its hole), and past that the music in view gets
+      // shorter.
+      const ahead = L.cw - L.lineX - L.fadeR * 0.5;
+      let px = ahead / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole);
+      const gapOf = (d) => Math.max(3, d * GAP_SHARE);
+      const step = this.minStep * px;
+      let D = D0;
+      if (step < D0 + gapOf(D0)) {
+        const least = Math.min(D0, Math.max(9, 0.8 * D0));
+        // The largest dot that keeps its gap within the step.
+        D = Math.min(step / (1 + GAP_SHARE), step - 3);
+        if (D < least) { D = least; px = (least + gapOf(least)) / this.minStep; }
       }
+      L.px = px;
+      L.dot = D;
+      L.gap = gapOf(D);
+      L.ringW = Math.max(1.5, D * 0.1);
+      // The names: centred under their columns on `lines` lines, the first just under the lowest dots; none comes
+      // nearer the body than nameMinX.
+      L.lines = lines;
+      L.nameH = block;
+      L.nameY = nameTop - top;
+      L.nameBase = L.nameY + PAD + c.looks[BOLD].head;
+      L.nameSpace = Math.round(c.size * 0.6);
+      L.nameSep = Math.max(SEP_LEAST, Math.round(c.size * SEP_SHARE));
+      let bodyU = 0;
+      for (let u = (nameTop - recTop) / s + vb[1]; u <= (nameTop + block - recTop) / s + vb[1] + 1; u += 2) bodyU = Math.max(bodyU, R.halfWidth(u));
+      L.nameMinX = X(E.mid + bodyU) + 4 - cx;
+      L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + D / 2;
+    }
+
+    /**
+     * Which line each note's name goes on, once per size, so that names do not move from line to line while they
+     * pass. Along the song, each takes the first line where it keeps clear of the name before it there, also once
+     * that one is the next note's (bold) name; and of the name just before it, which stays by the body while its
+     * column goes into the holes, so that the note after the next one keeps its name too. A name that can keep clear
+     * of the first only has a line too (it waits behind the next one's, see _drawNames); one that two lines cannot
+     * hold has none (-1), and is drawn only as the next note's or the one after it, on a line kept here (alt, see
+     * _alts), so that it never changes while drawn. Returns how many lines are used. A loop plays its bars in
+     * another order, and gets its own values when it is drawn (_ring); a new layout makes those anew too.
+     */
+    _assign(maxLines) {
+      const used = this._lineUp(this.bars, maxLines);
+      if (maxLines > 1) this._alts(this.bars);
+      this._gives(this.bars);
+      this.ringL = null;
+      return used;
+    }
+
+    /**
+     * _assign's pass over a run of notes in the order they are played: the song's bars, or a loop's round after
+     * round (_ring). Reads each one's start (w0) and name (lid, out) and writes its line and its alt; returns how
+     * many lines are used. Whether a note is named is asked here directly rather than of _labelled, which drawing
+     * asks once per column (the tests and the checks count columns by it) and _ring runs inside a frame.
+     */
+    _lineUp(seq, maxLines) {
+      const L = this.L;
+      const hw = L.cls.hw;
+      const px = L.px;
+      const space = L.nameSpace;
+      const hold = L.nameMinX - L.lineX;
+      const named = this.names;
+      const lastX = [-Infinity, -Infinity];
+      const lastHb = [0, 0];
+      const lastI = [-2, -2];
+      let used = 0;
+      let lastLine = 1;
+      for (let i = 0; i < seq.length; i++) {
+        const b = seq[i];
+        b.line = -1;
+        if (!named && !b.out) continue;
+        b.alt = maxLines > 1 ? 1 - lastLine : 0;
+        const x = b.w0 * px;
+        const hq = hw[QUIET][b.lid];
+        let pick = -1;
+        for (let tier = 0; tier < 2 && pick < 0; tier++) {
+          for (let k = 0; k < maxLines; k++) {
+            const d = x - lastX[k];
+            if (d < lastHb[k] + hq + space) continue;
+            if (!tier && lastI[k] === i - 1 && d < hold + 2 * lastHb[k] + hq + space) continue;
+            pick = k;
+            break;
+          }
+        }
+        if (pick < 0) { lastLine = b.alt; continue; }
+        b.line = lastLine = pick;
+        lastX[pick] = x;
+        lastHb[pick] = hw[BOLD][b.lid];
+        lastI[pick] = i;
+        used = Math.max(used, pick + 1);
+      }
+      return used;
+    }
+
+    /**
+     * The line a name with no line of its own comes out on, as the one after the next note's: the line the name
+     * before it leaves free, where it comes out by the body, unless the names on that line would then be pushed back
+     * (away from the body, against the music) further than on the line of the name before it, where this one comes
+     * out from behind that name, which then slides into the body before it (see _gives). Over a run of notes in
+     * played order, as _lineUp.
+     */
+    _alts(seq) {
+      const L = this.L;
+      const hw = L.cls.hw;
+      const wall = L.nameMinX;
+      const sep = L.nameSep;
+      const named = this.names;
+      let prev = null;
+      for (let i = 0; i < seq.length; i++) {
+        const b = seq[i];
+        if (!named && !b.out) continue;
+        if (b.line < 0 && prev) {
+          const own = prev.line >= 0 ? prev.line : prev.alt;
+          // As the name before it reaches the holes (this one then out whole): where a column stands, where this one
+          // stands on each line, and how far past their columns the names on each line would have to stand. On the
+          // line of the one before it, this one comes out as that one slides into the body, both over the step
+          // between their notes, so that it stands by the body then; where the step is longer than they take, it is
+          // out a while before, behind that one still whole.
+          const at = (f) => L.lineX + NEAR_PX + (f.w0 - prev.w0) * L.px;
+          const hb = hw[BOLD][b.lid];
+          const inStep = (b.prev - b.from) * L.px <= SLIDE_DOTS * L.dot;
+          const stand = [0, 0];
+          stand[1 - own] = Math.max(at(b), wall + hb);
+          stand[own] = Math.max(at(b), inStep ? wall + hb : wall + 2 * hw[BOLD][prev.lid] + sep + hw[QUIET][b.lid]);
+          // A name it pushes pushes the one behind it in turn: the push on a line is summed along its queue, up to the
+          // first name that stays free (its own column far enough on), behind which nothing moves.
+          const push = [0, 0];
+          const end = [stand[0] + hb, stand[1] + hb];
+          const done = [false, false];
+          for (let j = i + 1; j < seq.length && !(done[0] && done[1]); j++) {
+            const f = seq[j];
+            const x = at(f);
+            if (x > L.cw) break;
+            if (f.line < 0 || done[f.line]) continue;
+            const k = f.line;
+            const need = end[k] + sep + hw[QUIET][f.lid] - x;
+            if (need <= 0) { done[k] = true; continue; }
+            push[k] += need;
+            end[k] = x + need + hw[BOLD][f.lid];
+          }
+          b.alt = push[own] < push[1 - own] ? own : 1 - own;
+        }
+        prev = b;
+      }
+    }
+
+    /**
+     * The next note's name waits whole by the body until its column reaches the holes, and goes with it. Where it
+     * would then still keep the name behind it on its line waiting (see _drawNames), that one would jump to its
+     * own column as it goes: instead it slides into the body and fades on its last few pixels to the holes, just so
+     * far (give) that the one behind stands free by then, and that one moves up smoothly behind it. The way it
+     * slides on (exit) is SLIDE_DOTS dots, or SLIDE_PER_GIVE times its give where that is longer, and no longer
+     * than the step from the note before, so that it stands whole again when it becomes the next one; a name with no
+     * line of its own comes out from behind the one before it over that step too, at most SLIDE_DOTS dots (rise).
+     * Per note, over a run of notes in played order, as _lineUp: once per layout along the song, and for a loop as
+     * it goes round (_ring).
+     */
+    _gives(seq) {
+      const L = this.L;
+      const hw = L.cls.hw;
+      const wall = L.nameMinX;
+      const sep = L.nameSep;
+      const named = this.names;
+      const most = SLIDE_DOTS * L.dot;
+      for (let i = 0; i < seq.length; i++) {
+        const b = seq[i];
+        const way = (b.w0 - b.prev) * L.px;
+        b.give = 0;
+        b.exit = Math.max(1, Math.min(most, way));
+        // The song's first note has no note one or two before it (both -Infinity, whose difference is no number).
+        const step = b.prev - b.from;
+        b.rise = Math.max(1, Math.min(most, Number.isFinite(step) ? step * L.px : most));
+        if (!named && !b.out) continue;
+        const line = b.line >= 0 ? b.line : b.alt;
+        const hb = hw[BOLD][b.lid];
+        for (let j = i + 1; j < seq.length; j++) {
+          const f = seq[j];
+          const ahead = (f.w0 - b.w0) * L.px;
+          if (ahead > L.cw) break;
+          if ((!named && !f.out) || (f.line >= 0 ? f.line : j === i + 1 ? f.alt : -1) !== line) continue;
+          // The name behind on its line, as it stands when b's column reaches the holes.
+          const free = Math.max(L.lineX + NEAR_PX + ahead, wall + hw[BOLD][f.lid]) - hw[QUIET][f.lid] - sep;
+          b.give = clamp(wall + 2 * hb - free, 0, 2 * hb + sep);
+          b.exit = Math.max(1, Math.min(way, Math.max(most, SLIDE_PER_GIVE * b.give)));
+          break;
+        }
+      }
+    }
+
+    /**
+     * The names' lines and slides for a loop's bars as the loop plays them: after its last note comes its first.
+     * Along the song (_assign) the note before the loop's first one is another, and the loop's last one is followed
+     * by the bar after the loop, so at every wrap the names by the body would stand off their columns and then jump.
+     * Laid out here round after round, until the lines repeat (each name keeps one line in every round), and on over
+     * a whole stage ahead of that round, whose values go to its bars (b.ring, with `from` back in the bar's own
+     * place). The loop's copies draw with them (_columns, _drawNames); the copy that holds a lead-in, which plays the
+     * bars before the loop into it, keeps the song's. Made on the first frame that draws a new range or layout.
+     */
+    _ring(range) {
+      const L = this.L;
+      const bars = this.bars;
+      this.ringRange = range;
+      this.ringL = L;
+      for (const b of bars) b.ring = null;
+      const i0 = firstFrom(bars, range[0] - EPS);
+      const n = firstFrom(bars, range[1] - EPS) - i0;
+      const len = range[1] - range[0];
+      if (!L.lines || n < 1 || len < EPS) return;
+      const rounds = RING_SETTLE + Math.ceil(L.cw / (len * L.px)) + 1;
+      const seq = new Array(rounds * n);
+      for (let r = 0, k = 0; r < rounds; r++) {
+        for (let j = 0; j < n; j++, k++) {
+          const b = bars[i0 + j];
+          seq[k] = { lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1 };
+        }
+      }
+      for (let k = 1; k < seq.length; k++) {
+        seq[k].prev = seq[k - 1].w0;
+        seq[k].from = seq[k - 1].prev;
+      }
+      this._lineUp(seq, L.lines);
+      // The first round laid out as the one before it: every later one is the same. A loop whose lines never settle
+      // (they would have to alternate between rounds) takes its last settling round's, and at its wrap a name may
+      // wait behind another for a moment.
+      let settled = RING_SETTLE - 1;
+      for (let r = 1; r < RING_SETTLE; r++) {
+        let same = true;
+        for (let j = 0; j < n && same; j++) same = seq[r * n + j].line === seq[(r - 1) * n + j].line;
+        if (same) { settled = r; break; }
+      }
+      // Every round takes those lines, and the alt of a name without one follows them as in _lineUp.
+      let lastLine = 1;
+      for (let k = 0; k < seq.length; k++) {
+        const s = seq[k];
+        s.line = seq[settled * n + (k % n)].line;
+        if (!this.names && !s.out) continue;
+        s.alt = L.lines > 1 ? 1 - lastLine : 0;
+        lastLine = s.line >= 0 ? s.line : s.alt;
+      }
+      if (L.lines > 1) this._alts(seq);
+      this._gives(seq);
+      for (let j = 0; j < n; j++) {
+        const s = seq[settled * n + j];
+        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, from: s.from - settled * len };
+      }
+    }
+
+    /**
+     * The names' font at one size, with every name of the song measured in it: in each look (the next note's, bold
+     * and NEXT_GROW times larger, and the later ones') its half width and where to draw it so that its ink is
+     * centred, and the look's height with room for a register word above the name. Kept per song (load() clears
+     * them), so that laying the view out again measures nothing.
+     */
+    _fontClass(sz) {
+      let c = this.fontCache.get(sz);
+      if (c) return c;
+      const g = this.ctx;
+      const hasReg = this.labels.some((lab) => lab.reg && (this.names || lab.out));
+      c = { size: sz, looks: [], hw: [[], []] };
+      for (const v of [BOLD, QUIET]) {
+        const wordPx = v === BOLD ? Math.round(sz * NEXT_GROW) : sz;
+        const regPx = Math.round(wordPx * REG_SHARE);
+        const look = { word: (v === BOLD ? '750 ' : '600 ') + wordPx + 'px ' + FONT, reg: '650 ' + regPx + 'px ' + FONT, wx: [], rx: [] };
+        g.font = look.word;
+        let wa = g.measureText('H').actualBoundingBoxAscent || wordPx * 0.7;
+        let wd = 0;
+        let ra = 0;
+        let rd = 0;
+        for (const lab of this.labels) {
+          g.font = look.word;
+          const mw = g.measureText(lab.name);
+          wa = Math.max(wa, mw.actualBoundingBoxAscent);
+          wd = Math.max(wd, mw.actualBoundingBoxDescent);
+          // Drawn from x, the ink runs from x - left to x + right: drawn from -(right - left) / 2, it is centred on 0.
+          look.wx.push(-(mw.actualBoundingBoxRight - mw.actualBoundingBoxLeft) / 2);
+          let half = (mw.actualBoundingBoxLeft + mw.actualBoundingBoxRight) / 2;
+          if (lab.reg) {
+            g.font = look.reg;
+            const mr = g.measureText(lab.reg);
+            ra = Math.max(ra, mr.actualBoundingBoxAscent);
+            rd = Math.max(rd, mr.actualBoundingBoxDescent);
+            look.rx.push(-(mr.actualBoundingBoxRight - mr.actualBoundingBoxLeft) / 2);
+            half = Math.max(half, (mr.actualBoundingBoxLeft + mr.actualBoundingBoxRight) / 2);
+          } else {
+            look.rx.push(0);
+          }
+          c.hw[v].push(half);
+        }
+        // From the label's top: the register word's baseline, the name's, and the label's height. Every label of the
+        // song keeps the register word's room, so that the names of a line share one baseline.
+        const regH = hasReg ? Math.ceil(ra) + Math.ceil(rd) + Math.max(1, Math.round(regPx * 0.15)) : 0;
+        look.regBase = Math.ceil(ra);
+        look.head = regH + Math.ceil(wa);
+        look.h = look.head + Math.ceil(wd);
+        c.looks.push(look);
+      }
+      // From one line of names to the next.
+      c.pitch = c.looks[BOLD].h + Math.max(2, Math.round(sz * 0.2));
+      this.fontCache.set(sz, c);
+      return c;
+    }
+
+    /**
+     * The listening chip goes where the rows, the names and the recorder leave room, right of the body: above the
+     * thumb's row, below the names or in the empty band between rows 6 and 7 (the lower joint), in its usual look,
+     * stacked (narrow) or on one line (low), measured as it is drawn. Only where none of these fits does it sit top
+     * right with every row ending before it (never only some: a column missing a dot reads as another fingering);
+     * the columns and their taps then end there too.
+     */
+    _placeChip() {
+      const L = this.L;
+      const chip = this.chip;
+      L.cutX = L.cw;
+      if (chip.hidden) return;
+      const st = chip.style;
+      const m = L.m;
+      const clear = CHIP_CLEAR;
+      const left = L.cx + L.bodyRight + clear;
+      const right = this.width - m;
+      const spots = [
+        [m, L.cy + L.rowY[0] - L.dot / 2 - clear, 0],
+        [L.cy + L.hitBottom + clear, this.height - m, 1],
+        [L.cy + L.rowY[6] + L.dot / 2 + clear, L.cy + L.rowY[7] - L.dot / 2 - clear, 0.5]
+      ];
+      st.right = m + 'px';
+      st.bottom = '';
+      // Measured with about the widest note it shows, so that no heard note widens it (leftwards: it is pinned on
+      // the right) into the recorder or past the rows' end.
+      const shown = this.chipNote.textContent;
+      this.chipNote.textContent = CHIP_WIDEST;
+      let least = null;
+      let top = -1;
+      for (const look of CHIP_LOOKS) {
+        chip.className = look ? 'flow-heard ' + look : 'flow-heard';
+        const w = chip.offsetWidth;
+        const h = chip.offsetHeight;
+        if (h <= this.height - 2 * m && (!least || w < least.w)) least = { look, w };
+        if (right - w < left) continue;
+        const spot = spots.find(([a, b]) => b - a >= h);
+        // At the top, at the bottom, or in the middle of the band.
+        if (spot) { top = Math.round(spot[0] + (spot[1] - spot[0] - h) * spot[2]); break; }
+      }
+      if (top < 0) {
+        const last = least || { look: 'compact', w: 0 };
+        chip.className = last.look ? 'flow-heard ' + last.look : 'flow-heard';
+        if (!least) last.w = chip.offsetWidth;
+        top = m;
+        L.cutX = Math.max(L.lineX + L.dot, this.width - m - last.w - 12 - L.cx);
+      }
+      st.top = top + 'px';
+      this.chipNote.textContent = shown;
     }
 
     /** Throws away everything drawn with the old colours or sizes. */
     _restyle() {
       if (!this.L || !this.color || !this.width) return;
       this._paintSprites();
-      this._fade(this.fadeRight, this.L.fadeR, false);
-      if (this.L.fadeL) this._fade(this.fadeLeft, this.L.fadeL, true);
+      this._paintFade();
     }
 
     /**
-     * Draws every name of the song in each of its looks onto one sprite sheet at the screen's pixel density,
-     * so that a frame only copies pixels and every glyph stays whole.
+     * Draws every name of the song in both its looks onto one sprite sheet at the screen's pixel density, so that a
+     * frame only copies pixels and every glyph stays whole: the next column's in bold ink, the later ones' in the
+     * muted grey, a note out of the recorder's range in the warning colour. A register word goes on a small line
+     * above its name, both centred on the column.
      */
     _paintSprites() {
       const { L, color: C, dpr } = this;
+      const c = L.cls;
       const jobs = [];
-      if (this.names) {
-        for (const lab of this.labels) {
-          lab.spr = [];
-          jobs.push({ lab, v: BIG, k: K_BIG, w: lab.ink[K_BIG] });
-          jobs.push({ lab, v: SMALL, k: K_SMALL, w: lab.ink[K_SMALL] });
-          if (lab.reg) jobs.push({ lab, v: SHORT, k: K_SMALL, w: lab.nameInk[K_SMALL] });
-          jobs.push({ lab, v: NOW, k: K_NOW, w: lab.ink[K_NOW] });
-          jobs.push({ lab, v: TINY, k: K_TINY, w: lab.nameInk[K_TINY] });
-        }
+      for (let i = 0; i < this.labels.length; i++) {
+        const lab = this.labels[i];
+        lab.spr = [];
+        if (this._labelled(lab)) for (const v of [BOLD, QUIET]) jobs.push({ lab, i, v });
       }
       // Shelf packing in device pixels.
       const maxW = 2048;
@@ -723,8 +1009,9 @@
       let row = 0;
       let width = 1;
       for (const j of jobs) {
-        j.sw = Math.ceil((Math.ceil(j.w) + 2 * PAD) * dpr);
-        j.sh = Math.ceil(L.cls[j.k].h * dpr);
+        j.hw = c.hw[j.v][j.i];
+        j.sw = Math.ceil((2 * j.hw + 2 * PAD) * dpr);
+        j.sh = Math.ceil((c.looks[j.v].h + 2 * PAD) * dpr);
         if (x && x + j.sw > maxW) { x = 0; y += row + 2; row = 0; }
         j.sx = x;
         j.sy = y;
@@ -738,45 +1025,33 @@
       const g = a.getContext('2d');
       g.textBaseline = 'alphabetic';
       for (const j of jobs) {
-        const sprite = { sx: j.sx, sy: j.sy, sw: j.sw, sh: j.sh, w: j.sw / dpr, h: j.sh / dpr };
         g.setTransform(dpr, 0, 0, dpr, j.sx, j.sy);
         const lab = j.lab;
-        const c = L.cls[j.k];
-        g.fillStyle = lab.out ? C.warn : j.v === NOW ? C.accent : C.pillInk;
-        if (j.v === SHORT || j.v === TINY) {
-          g.font = c.font;
-          g.fillText(lab.name, PAD + lab.nameAt[j.k], PAD + c.asc);
-        } else {
-          if (lab.reg) {
-            g.font = c.regFont;
-            g.globalAlpha = 0.72;
-            g.fillText(lab.reg, PAD + lab.at[j.k][0], PAD + c.asc);
-            g.globalAlpha = 1;
-          }
-          g.font = c.font;
-          g.fillText(lab.name, PAD + lab.at[j.k][1], PAD + c.asc);
+        const look = c.looks[j.v];
+        const mid = PAD + j.hw;
+        g.fillStyle = lab.out ? C.warn : j.v === BOLD ? C.ink : C.muted;
+        if (lab.reg) {
+          g.font = look.reg;
+          g.fillText(lab.reg, mid + look.rx[j.i], PAD + look.regBase);
         }
-        lab.spr[j.v] = sprite;
+        g.font = look.word;
+        g.fillText(lab.name, mid + look.wx[j.i], PAD + look.head);
+        lab.spr[j.v] = { sx: j.sx, sy: j.sy, sw: j.sw, sh: j.sh, w: j.sw / dpr, h: j.sh / dpr, hw: j.hw };
       }
-      for (const lab of this.labels) if (!lab.reg) lab.spr[SHORT] = lab.spr[SMALL];
-      this.painted = this.names ? this.labels : null;
+      this.painted = this.labels;
     }
 
-    /** A strip that fades the lane into the background; made per layout and theme, drawn each frame. */
-    _fade(c, w, solidLeft) {
-      c.width = Math.max(1, Math.ceil(w * this.dpr));
-      c.height = Math.max(1, Math.ceil(this.L.bandH * this.dpr));
+    /** A strip that fades the rows out at the stage's right edge; made per layout, drawn each frame. */
+    _paintFade() {
+      const c = this.fade;
+      c.width = Math.max(1, Math.ceil(this.L.fadeR * this.dpr));
+      c.height = 1;
       const g = c.getContext('2d');
-      g.fillStyle = this.color.bg;
-      g.fillRect(0, 0, c.width, c.height);
-      // Keep the colour and ramp its opacity, so that no colour notation needs taking apart.
-      g.globalCompositeOperation = 'destination-in';
       const grad = g.createLinearGradient(0, 0, c.width, 0);
-      grad.addColorStop(0, solidLeft ? '#000' : 'rgba(0,0,0,0)');
-      grad.addColorStop(1, solidLeft ? 'rgba(0,0,0,0)' : '#000');
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, '#000');
       g.fillStyle = grad;
-      g.fillRect(0, 0, c.width, c.height);
-      g.globalCompositeOperation = 'source-over';
+      g.fillRect(0, 0, c.width, 1);
     }
 
     /** Starts drawing; the loop stops by itself once nothing moves. */
@@ -799,29 +1074,57 @@
         // Not laid out yet (a box of no size): the resize observer starts drawing once there is room.
         if (!this.visible || !this.L) return;
         if (Math.min(window.devicePixelRatio || 1, 2) !== this.dpr) this._resize();
+        if (this._skipVsync(now)) { again = true; return; }
         const dt = this.last ? clamp((now - this.last) / 1000, 0, 1) : 0;
         this.last = now;
         // Let the player report what became audible first, so a loop wrap is known before the position is read.
         if (this.player.playing) this.player.frame();
         this._advance(dt);
-        if (this.pulseIndex >= 0 && (this.pulseAge += dt) >= PULSE_SEC) this.pulseIndex = -1;
-        if (this.okIndex >= 0 && (this.okAge += dt) >= OK_SEC) this.okIndex = -1;
+        if (this.flashBar && (this.flashAge += dt) >= FLASH_SEC) this.flashBar = null;
+        if (this.okAge < OK_SEC) this.okAge += dt;
+        if (this.appear < APPEAR_SEC) this.appear += dt;
         this.draw();
-        again = this.player.playing || !!this.drag || this.pulseIndex >= 0 || this.okIndex >= 0 || this.off !== 0;
+        again = this.player.playing || !!this.drag || !!this.flashBar || this.okAge < OK_SEC || this.off !== 0 || this.appear < APPEAR_SEC;
       } finally {
         // Exactly one loop: whatever happened in this frame, at most one next frame is asked for, here.
         this.raf = this.visible && (again || this.kicked) ? requestAnimationFrame(this._tick) : 0;
       }
     }
 
+    /**
+     * On a display faster than about 105 Hz (six of the last eight vsyncs) a playing view is drawn on every other
+     * vsync. A drawn frame costs the same canvas commit whatever moved, and the extra frames only halve steps that
+     * a 60 Hz screen shows anyway. The position still comes from the audio clock on every drawn frame, and `last`
+     * stays on the drawn frame, so the glide and the brightening keep their timing. The loop itself runs on every
+     * vsync, so that the gaps measured here are the display's (never its own halving) and the app's loop keeps
+     * taking the player's events. A press or drag, a glide and a stop draw on every vsync.
+     */
+    _skipVsync(now) {
+      const gap = this.vsyncAt ? now - this.vsyncAt : 0;
+      this.vsyncAt = now;
+      if (gap > 0 && gap < 100) {
+        // The count is kept as the gaps come in, so that a frame reads no list of times.
+        const k = this.gapAt;
+        const fast = gap < this.fastVsyncMs ? 1 : 0;
+        this.fastN += fast - this.fastGaps[k];
+        this.fastGaps[k] = fast;
+        this.gapAt = (k + 1) & 7;
+        if (this.gapN < 8) this.gapN++;
+      }
+      this.skipped = !this.skipped && this.gapN >= 8 && this.fastN >= 6 && this.player.playing && !this.drag && this.off === 0 && this.last > 0;
+      return this.skipped;
+    }
+
     _advance(dt) {
       const p = this.player;
       const heard = this.heard = p.heard(this.heardBox);
       // Every start has a short lead before its first note is heard, which the player reports as counting.
-      // Without a count-in bar that is no count: the picture holds at the start, so the note on the line
-      // stays the one shown (and its fingering solid) instead of stepping back for a moment.
+      // Without a count-in bar that is no count: the picture holds at the start, so the note at the holes stays
+      // the one shown (and its fingering) instead of stepping back for a moment.
       const lead = heard.counting && !p.withCountIn;
-      this.counting = heard.counting && !lead;
+      const counting = heard.counting && !lead;
+      const countStart = counting && !this.counting;
+      this.counting = counting;
       const w = lead ? Math.max(heard.w, heard.startW) : heard.w;
       const before = this.target + this.off;
       const wrapped = p.loopCount !== this.loops;
@@ -833,9 +1136,25 @@
         this.off = 0;
         return;
       }
+      // Just shown or loaded: the notes are where the music is, from the first frame.
+      if (this.fresh) {
+        this.fresh = false;
+        this.target = w;
+        this.off = 0;
+        return;
+      }
+      // A start with a count-in puts the music a bar before the note it starts from. The columns appear there and
+      // fade in, rather than gliding a bar to the right against the flow; then they close in on the holes with the
+      // count.
+      if (countStart) {
+        this.target = w;
+        this.off = 0;
+        this.appear = 0;
+        return;
+      }
       this.off *= Math.exp(-dt / GLIDE_SEC);
       // The glide ends exactly, so that the loop can stop.
-      if (Math.abs(this.off) * this.L.px < 0.3) this.off = 0;
+      if (Math.abs(this.off) * this.L.px < NEAR_PX) this.off = 0;
       if (steady) {
         const guess = this.target + dt * heard.rate;
         const late = w - guess;
@@ -850,47 +1169,57 @@
     }
 
     /**
-     * A note starts: with effects on, a short pulse around its pill, for notes long enough to see it end.
-     * `kind` 'ok' (the microphone heard the note) is feedback rather than decoration, so it shows even with
-     * effects off.
+     * A note starts: with effects on, its holes brighten for a moment, for notes long enough to see it end.
+     * `kind` 'ok' (the microphone heard the note) is feedback rather than decoration: its holes glow green, also
+     * with effects off.
      */
     strike(index, kind) {
       if (!this.visible || !this.L) return;
-      if (kind === 'ok') { this.okIndex = index; this.okAge = 0; this.kick(); return; }
-      if (!this.effects) return;
       const b = this.bars.find((x) => x.index === index);
-      if (!b || (b.w1 - b.w0) * this.msPerWhole / 1000 / (this.player.speed || 1) < PULSE_MIN) return;
-      this.pulseBar = b;
-      this.pulseIndex = index;
-      this.pulseAge = 0;
+      if (kind === 'ok') { this.okBar = b || null; this.okAge = 0; this.kick(); return; }
+      if (!this.effects) return;
+      if (!b || !b.fingering || (b.w1 - b.w0) * this.msPerWhole / 1000 / (this.player.speed || 1) < FLASH_MIN) return;
+      this.flashBar = b;
+      this.flashAge = 0;
       this.kick();
     }
 
     /**
-     * The copies of the song to draw as [offset, from, to]: the song once, or the looped bars side by side
-     * as often as they fit. Earlier rounds appear only once they have been played. The list is kept and only
-     * made anew when the copies in view change.
+     * The copies of the song to draw as [offset, from, to]: the song once, or the looped bars one after another
+     * as often as they fit. Earlier rounds appear only once they have been played; a first round reached from
+     * before the loop (see leadCopyOf) keeps the bars that led into it. The list is kept and only made anew
+     * when the copies in view change.
      */
     strips(left, right) {
       const p = this.player;
-      if (!p.loop.on || this.drag) return WHOLE;
+      // A drag shows the whole song; a press that has not moved keeps the loop, so that a tap lands on the copy
+      // it was aimed at.
+      if (!p.loop.on || (this.drag && this.drag.moved)) return WHOLE;
       const range = loopRangeOf(this);
       const a = range[0];
       const b = range[1];
       const len = b - a;
       const inside = p.playing || (p.pos >= a - EPS && p.pos < b - EPS);
       if (!inside || len < EPS) return WHOLE;
-      const first = p.playing && p.loopCount > 0 ? Math.max(-8, Math.floor((left - a) / len)) : 0;
+      let first = p.playing && p.loopCount > 0 ? Math.max(-8, Math.floor((left - a) / len)) : 0;
+      let lead = leadCopyOf(this, range);
+      if (lead !== null) {
+        // No copies before the one with the lead-in: those rounds were never played. Once it has passed out of
+        // view, the loop is an ordinary one again.
+        first = Math.max(lead, -8, Math.floor((left - a) / len));
+        if (first > lead) { this.leadRange = null; lead = null; }
+      }
       const last = Math.min(40, Math.floor((right - a) / len));
       const k0 = Math.min(0, first);
       const k1 = Math.max(0, last);
       const kept = this.stripList;
-      if (kept && kept.k0 === k0 && kept.k1 === k1 && kept.range === range) return kept;
+      if (kept && kept.k0 === k0 && kept.k1 === k1 && kept.range === range && kept.lead === lead) return kept;
       const out = [];
-      for (let k = k0; k <= k1; k++) out.push([k * len, a, b]);
+      for (let k = k0; k <= k1; k++) out.push([k * len, k === lead ? -Infinity : a, b]);
       out.k0 = k0;
       out.k1 = k1;
       out.range = range;
+      out.lead = lead;
       this.stripList = out;
       return out;
     }
@@ -900,31 +1229,48 @@
       if (!L || !C || !this.width) return;
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       const pos = this.target + this.off;
-      const left = pos - L.lineX / L.px;
-      const right = pos + (L.cw - L.lineX) / L.px;
+      const left = pos - NEAR_PX / L.px;
+      // Up to the rows' end (the right edge, or the listening chip where it has no room of its own): the last column
+      // in view may stand half beyond it.
+      const right = pos + (L.cutX - L.lineX + L.dot / 2) / L.px;
       const strips = this.strips(left, right);
+      if (strips !== WHOLE && (strips.range !== this.ringRange || this.ringL !== L)) this._ring(strips.range);
       const F = this._find(pos, strips, this.F);
       this.active = F.active;
       this._drawCount();
-      this._drawLane(pos, strips, left, right, F);
+      ctx.clearRect(0, 0, L.cw, L.ch);
+      this._columns(pos, strips, left, right, F);
+      this._drawGuides();
+      // The columns (not the rows' guides) fade in after a start with a count-in.
+      this.fadeIn = this.appear < APPEAR_SEC ? this.appear / APPEAR_SEC : 1;
+      if (this.fadeIn < 1) ctx.globalAlpha = this.fadeIn;
+      this._drawDots();
+      ctx.globalAlpha = 1;
+      if (L.lines && this.painted === this.labels) this._drawNames();
+      this._drawGlow();
+      this._fadeEdge();
       this._press(strips, F);
-      this._showLegend();
       if (F.active !== this.spoken) {
         this.spoken = F.active;
         if (F.active) this.live.textContent = (F.active.reg ? F.active.reg + ' ' : '') + F.active.name;
       }
     }
 
+    /** How near to a note's start (in W) the picture counts as being at it: NEAR_PX, and the float's slack. */
+    _tol() {
+      return EPS * 10 + NEAR_PX / this.L.px;
+    }
+
     /**
-     * Finds the note on the line (active), the last one that started (cur) and the next one to start,
-     * across the loop copies. While counting in, or stopped before the song, nothing is on the line and the
-     * first note to play comes next.
+     * Finds the note sounding at the holes (active) and the next one to land, across the loop copies. While
+     * counting in, or stopped before the song, nothing sounds and the first note to play comes next; stopped
+     * before the song, its column waits on the holes.
      */
     _find(pos, strips, out) {
       const bars = this.bars;
       const p = this.player;
       const counting = this.counting && p.playing;
-      const tol = EPS * 10 + 0.5 / this.L.px;
+      const tol = this._tol();
       out.counting = counting;
       out.startW = counting ? this.heard.startW : -Infinity;
       out.cur = null;
@@ -933,9 +1279,9 @@
       let curAt = -Infinity;
       let curEnd = -Infinity;
       let nextAt = Infinity;
-      if (counting || (!p.playing && p.cursor < 0 && !this.drag)) {
-        // Stopped, the next note is looked up where the picture comes to rest, so that the outline does not
-        // wander over the pills while the picture glides back to the start.
+      if (counting || (!p.playing && p.cursor < 0 && !(this.drag && this.drag.moved))) {
+        // Stopped, the next note is looked up where the picture comes to rest, so that it does not change while
+        // the picture glides back to the start.
         const j = firstFrom(bars, counting ? out.startW - EPS : this.target - tol);
         if (j < bars.length) { out.next = bars[j]; nextAt = bars[j].w0; }
       } else {
@@ -958,385 +1304,300 @@
         }
         if (out.cur && curEnd > pos + EPS) out.active = out.cur;
       }
-      out.curAt = curAt;
-      out.curEnd = curEnd;
       out.nextAt = nextAt;
-      out.activeAt = out.active ? curAt : NaN;
       return out;
     }
 
     /**
-     * The recorder: the sounding note's fingering, with rings for the next one shortly before it is due (or
-     * all the time while stopped); in a rest, the count-in or before the song, the coming fingering, faint.
-     * It follows the target rather than the gliding picture, so that a step shows at once. The SVG is
-     * touched only when this changes.
+     * The recorder: the sounding note's fingering, none in a rest, the count-in or before the song, and none for a
+     * note out of its range rather than one that looks real. It follows the target rather than the gliding
+     * picture, so that a step shows at once; the picture takes over within NEAR_PX of it, where both find the same
+     * note. The SVG is touched only when this changes.
      */
     _press(strips, F) {
-      const p = this.player;
-      const T = Math.abs(this.off) * this.L.px > 0.5 ? this._find(this.target, strips, this.G) : F;
-      let shown = null;
-      let ghost = false;
-      let cue = null;
-      if (T.active) {
-        // Out of the recorder's range: no fingering at all rather than one that looks real.
-        shown = T.active.fingering;
-        const next = T.next;
-        if (shown && next && next.fingering) {
-          if (!p.playing) cue = next.fingering;
-          else if (T.nextAt - T.curEnd < EPS) {
-            // Played on, the rings come only where the next note follows at once (see CUE_AFTER).
-            const wps = (p.speed || 1) * 1000 / this.msPerWhole;
-            const from = Math.max(T.curAt + CUE_AFTER * wps, T.nextAt - CUE_LEAD * wps);
-            if (T.nextAt - from >= CUE_SHOW * wps && this.target >= from && this.target < T.nextAt) cue = next.fingering;
-          }
-        }
-      } else {
-        shown = T.next ? T.next.fingering : null;
-        ghost = true;
-      }
-      if (shown === this.recShown && ghost === this.recGhost && cue === this.recCue) return;
+      const T = Math.abs(this.off) * this.L.px > NEAR_PX ? this._find(this.target, strips, this.G) : F;
+      const shown = T.active ? T.active.fingering : null;
+      if (shown === this.recShown) return;
       this.recShown = shown;
-      this.recGhost = ghost;
-      this.recCue = cue;
-      this.rec.setFingering(shown, { ghost, cue });
-      // The kinds of ring on show, for the legend.
-      let looks = '';
-      if (cue && shown && !ghost) {
-        const R = BF.recorder;
-        for (let i = 0; i < 8; i++) {
-          const parts = R.HOLES[i].double ? ['big', 'small'] : ['single'];
-          for (const kind of parts) {
-            const d = R.cueOf(kind, shown[i], cue[i]);
-            if (d && looks.indexOf(d) < 0) looks += d + ' ';
-          }
-        }
-      }
-      if (looks !== this.legendLooks) {
-        this.legendLooks = looks;
-        for (const look in this.legendItems) this.legendItems[look].hidden = looks.indexOf(look) < 0;
-      }
+      this.rec.setFingering(shown);
     }
 
-    /** The legend shows while the music stands with rings on show, unless the chip has its corner. */
-    _showLegend() {
-      const want = !!(this.L && this.L.legend && this.legendLooks && !this.player.playing && !this.drag && this.chip.hidden);
-      if (want === this.legendShown) return;
-      this.legendShown = want;
-      this.legend.hidden = !want;
-    }
-
-    _drawLane(pos, strips, left, right, F) {
-      const { ctx, L, color: C, bars, dpr } = this;
-      const cw = L.cw;
-      const lx = L.lineX;
+    /**
+     * The columns in view, once, for the passes below: each note's x on the holes' line (where it is at its onset),
+     * its part and whether its name goes as the loop plays it (a loop's copy other than one with a lead-in, see
+     * _ring). Fills the hit list for taps.
+     */
+    _columns(pos, strips, left, right, F) {
+      const { L, bars } = this;
       const px = L.px;
-      const ph = L.pillH;
-      const top = L.pillTop;
-      const R = L.radius;
-      const ok = this.okIndex >= 0 ? 1 - this.okAge / OK_SEC : 0;
-      ctx.fillStyle = C.bg;
-      ctx.fillRect(0, 0, cw, L.bandH);
-      ctx.fillStyle = C.rail;
-      ctx.fillRect(0, L.railTop, cw, L.railH);
-      this._drawMarks(pos, strips, left, right);
-      // The playing line, behind the pills: the sounding one covers it and keeps its colour clean.
-      const lineX = Math.round(lx * dpr) / dpr - 1.5;
-      ctx.fillStyle = C.accent;
-      ctx.fillRect(lineX, L.railTop - 6, 3, L.railH + 12);
-      if (ok > 0) {
-        ctx.globalAlpha = ok;
-        ctx.fillStyle = C.ok;
-        ctx.fillRect(lineX, L.railTop - 6, 3, L.railH + 12);
-        ctx.globalAlpha = 1;
-      }
-
-      // The pills in view, once, for the passes below.
-      let n = 0;
-      let iActive = -1;
-      let iNext = -1;
+      const lx = L.lineX;
+      const tol = this._tol();
+      const r = L.dot / 2;
       const hits = this.hits;
       const pool = this.hitPool;
+      let n = 0;
+      this.iNext = -1;
       for (let s = 0; s < strips.length; s++) {
         const shift = strips[s][0];
         const from = strips[s][1];
         const to = strips[s][2];
-        let i = Math.max(0, firstFrom(bars, Math.max(from, left - shift)) - 1);
-        for (; i < bars.length; i++) {
+        const ring = strips !== WHOLE && from !== -Infinity ? 1 : 0;
+        for (let i = firstFrom(bars, Math.max(from, left - shift) - EPS); i < bars.length; i++) {
           const b = bars[i];
           if (b.w0 < from - EPS) continue;
           const w0 = b.w0 + shift;
           if (b.w0 >= to - EPS || w0 > right) break;
-          const w1 = Math.min(b.w1, to) + shift;
-          if (w1 < left) continue;
-          const x0 = lx + (w0 - pos) * px + GAP;
-          const x1 = Math.max(x0 + MIN_PILL, lx + (w1 - pos) * px - GAP);
-          let kind = QUIET;
-          if (b === F.active && Math.abs(w0 - F.activeAt) < EPS) { kind = ACTIVE; iActive = n; }
-          else if (x1 <= lx + 0.5) kind = GONE;
+          let kind = LATER;
+          if (b === F.next && Math.abs(w0 - F.nextAt) < EPS) kind = NEXT;
+          else if (w0 <= pos + tol) kind = GONE;
           else if (F.counting && w0 < F.startW - EPS) kind = EARLY;
-          else if (b === F.next && Math.abs(w0 - F.nextAt) < EPS) { kind = NEXT; iNext = n; }
+          if (kind === GONE || kind === EARLY) continue;
           if (n === this.pKind.length) this._grow();
+          const x = lx + (w0 - pos) * px;
           this.pBar[n] = b;
-          this.pX0[n] = x0;
-          this.pX1[n] = x1;
+          this.pX[n] = x;
           this.pKind[n] = kind;
-          const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y: 0 });
+          this.pRing[n] = ring;
+          if (kind === NEXT) this.iNext = n;
+          const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0 });
           hit.index = b.index;
-          hit.x0 = x0;
-          hit.x1 = x1;
-          hit.y = L.laneY;
+          hit.x0 = x - r - 2;
+          hit.x1 = x + r + 2;
+          // From the thumb's row where the note closes the thumb's hole: its dot is part of the column.
+          hit.y0 = (b.fingering && b.fingering[0] !== 'o' ? L.rowY[0] : L.rowY[1]) - r;
+          hit.y1 = L.hitBottom;
           hits[n] = hit;
           n++;
         }
       }
       hits.length = n;
-
-      // Played notes, and those before the start of a count-in: one faint shape each, in one fill.
-      let any = false;
-      ctx.beginPath();
-      for (let k = 0; k < n; k++) {
-        if (this.pKind[k] > EARLY) continue;
-        addPill(ctx, this.pX0[k], top, this.pX1[k] - this.pX0[k], ph, R);
-        any = true;
-      }
-      if (any) {
-        ctx.globalAlpha = 0.38;
-        ctx.fillStyle = C.pill;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-      any = false;
-      ctx.beginPath();
-      for (let k = 0; k < n; k++) {
-        if (this.pKind[k] < NEXT) continue;
-        addPill(ctx, this.pX0[k], top, this.pX1[k] - this.pX0[k], ph, R);
-        any = true;
-      }
-      if (any) {
-        ctx.fillStyle = C.pill;
-        ctx.fill();
-      }
-      if (iActive >= 0) {
-        const x0 = this.pX0[iActive];
-        const x1 = this.pX1[iActive];
-        pillPath(ctx, x0, top, x1 - x0, ph, R);
-        ctx.fillStyle = this.pBar[iActive].out ? C.warn : C.accent;
-        ctx.fill();
-        // The part already played is dimmed: what is left right of the line is how long to hold.
-        if (x0 < lx) {
-          ctx.save();
-          ctx.clip();
-          ctx.globalAlpha = 0.55;
-          ctx.fillStyle = C.bg;
-          ctx.fillRect(x0, top, Math.min(lx, x1) - x0, ph);
-          ctx.restore();
-        }
-      }
-      if (iNext >= 0) {
-        const x0 = this.pX0[iNext];
-        const x1 = this.pX1[iNext];
-        pillPath(ctx, x0 + 1, top + 1, x1 - x0 - 2, ph - 2, R - 1);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = C.accent;
-        ctx.stroke();
-      }
-      // The note the microphone has just heard flashes green.
-      if (ok > 0) {
-        for (let k = 0; k < n; k++) {
-          if (this.pBar[k].index !== this.okIndex) continue;
-          pillPath(ctx, this.pX0[k], top, this.pX1[k] - this.pX0[k], ph, R);
-          ctx.globalAlpha = ok * 0.85;
-          ctx.fillStyle = C.ok;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-      }
-      if (this.names && this.painted === this.labels) this._drawNames(n, iActive);
-      if (this.pulseIndex >= 0) this._drawPulse(pos, strips);
-      ctx.drawImage(this.fadeRight, cw - L.fadeR, 0, L.fadeR, L.bandH);
-      if (L.fadeL) ctx.drawImage(this.fadeLeft, 0, 0, L.fadeL, L.bandH);
+      this.nCols = n;
     }
 
     _grow() {
       const n = this.pKind.length * 2;
-      const x0 = new Float64Array(n);
-      const x1 = new Float64Array(n);
+      const x = new Float64Array(n);
       const kind = new Uint8Array(n);
-      x0.set(this.pX0);
-      x1.set(this.pX1);
+      const ring = new Uint8Array(n);
+      x.set(this.pX);
       kind.set(this.pKind);
-      this.pX0 = x0;
-      this.pX1 = x1;
+      ring.set(this.pRing);
+      this.pX = x;
       this.pKind = kind;
+      this.pRing = ring;
     }
 
-    /** Bar lines as faint ticks across the rail, and the loop's start as a pair of small accent marks. */
-    _drawMarks(pos, strips, left, right) {
+    /** The rows' guides: one device pixel thin and faint, from the body to the right edge. */
+    _drawGuides() {
       const { ctx, L, color: C, dpr } = this;
-      const ms = this.measureStarts;
-      const px = L.px;
-      const lx = L.lineX;
-      if (ms.length) {
-        ctx.beginPath();
-        for (let s = 0; s < strips.length; s++) {
-          const shift = strips[s][0];
-          const from = strips[s][1];
-          const to = strips[s][2];
-          for (let i = lowerBound(ms, Math.max(from, left - shift) - EPS); i < ms.length; i++) {
-            if (ms[i] >= to - EPS || ms[i] + shift > right) break;
-            ctx.rect(Math.round((lx + (ms[i] + shift - pos) * px) * dpr) / dpr, L.railTop, 1, L.railH);
-          }
-        }
-        ctx.fillStyle = C.sep;
-        ctx.fill();
-      }
-      const p = this.player;
-      if (!p.loop.on) return;
       ctx.beginPath();
-      if (strips === WHOLE) this._loopMark(loopRangeOf(this)[0], pos);
-      else for (let s = 0; s < strips.length; s++) this._loopMark(strips[s][1] + strips[s][0], pos);
-      ctx.fillStyle = C.accent;
+      for (let i = 0; i < 8; i++) {
+        const y = Math.round(L.rowY[i] * dpr - 0.5) / dpr;
+        ctx.rect(L.guideX[i], y, L.cutX - L.guideX[i], 1 / dpr);
+      }
+      ctx.fillStyle = C.sep;
       ctx.fill();
     }
 
     /**
-     * The loop's start: a small triangle pointing in from each edge of the rail, in the margin above and below
-     * the pills, so that it reads as a mark on the track rather than as a second playing line.
+     * The dots: one for every hole a note closes, in its row. Later columns first, softer, then the next one at
+     * full strength; each pass fills its whole dots as one path and draws its half-filled ones (_halfDots) in the
+     * same colour.
      */
-    _loopMark(w, pos) {
-      const L = this.L;
-      const ctx = this.ctx;
-      const x = Math.round((L.lineX + (w - pos) * L.px) * this.dpr) / this.dpr;
-      const h = Math.max(5, L.inset);
-      if (x < -h || x > L.cw + h) return;
-      const top = L.railTop;
-      const bottom = L.railTop + L.railH;
-      ctx.moveTo(x - h * 0.8, top);
-      ctx.lineTo(x + h * 0.8, top);
-      ctx.lineTo(x, top + h);
-      ctx.closePath();
-      ctx.moveTo(x - h * 0.8, bottom);
-      ctx.lineTo(x + h * 0.8, bottom);
-      ctx.lineTo(x, bottom - h);
-      ctx.closePath();
-    }
-
-    /**
-     * Names. The sounding note's stands just above the line for as long as it sounds (or the count-in's
-     * number does), in one place and one size. The next note's goes inside its pill, large if it fits, else
-     * small, else just above the pill; every other pill has the small size, left-aligned at the note's
-     * start, without its register word and then in a smaller type when the pill is too short for the whole
-     * name. The right edge's fade lets a name come in with its pill, and only whole.
-     */
-    _drawNames(n, iActive) {
-      const L = this.L;
-      let used = -Infinity;
-      if (iActive >= 0) used = this._nameNow(iActive);
-      else if (this.countShown) used = L.lineX + L.countD;
-      for (let k = 0; k < n; k++) {
-        const kind = this.pKind[k];
-        if (kind === GONE || kind === ACTIVE) continue;
-        const lab = this.labels[this.pBar[k].lid];
-        const x0 = this.pX0[k];
-        const width = this.pX1[k] - x0;
-        if (kind === NEXT) {
-          if (lab.ink[K_BIG] + 2 * L.padBig <= width) this._inside(lab, BIG, K_BIG, x0 + L.padBig, 1);
-          else if (lab.ink[K_SMALL] + 2 * L.padSmall <= width) this._inside(lab, SMALL, K_SMALL, x0 + L.padSmall, 1);
-          else {
-            // Above the pill; if the sounding note's name pushes it past the pill, shorter, or inside after all.
-            const x = Math.max(x0 + 2, used + 12);
-            if (x <= x0 + width - 6) this._above(lab, SMALL, lab.ink[K_SMALL], x);
-            else if (!this._short(lab, x0, width, 1)) this._above(lab, SHORT, lab.nameInk[K_SMALL], x);
+    _drawDots() {
+      const { ctx, L, color: C } = this;
+      const n = this.nCols;
+      const r = L.dot / 2;
+      const cut = L.cutX + r;
+      for (let pass = 0; pass < 2; pass++) {
+        const kind = pass ? NEXT : LATER;
+        let whole = false;
+        let half = false;
+        ctx.beginPath();
+        for (let k = 0; k < n; k++) {
+          if (this.pKind[k] !== kind) continue;
+          const f = this.pBar[k].fingering;
+          if (!f) continue;
+          const dx = this.pX[k] - L.lineX;
+          for (let i = 0; i < 8; i++) {
+            const st = f[i];
+            if (st === 'o') continue;
+            if (st === 'h') { half = true; continue; }
+            const x = L.holeX[i] + dx;
+            if (x > cut) continue;
+            ctx.moveTo(x + r, L.rowY[i]);
+            ctx.arc(x, L.rowY[i], r, 0, TAU);
+            whole = true;
           }
-          continue;
         }
-        const fade = kind === EARLY ? 0.45 : 1;
-        if (lab.ink[K_SMALL] + 2 * L.padSmall <= width) this._inside(lab, SMALL, K_SMALL, x0 + L.padSmall, fade);
-        else this._short(lab, x0, width, fade);
+        const color = pass ? C.hole : C.soft;
+        if (whole) { ctx.fillStyle = color; ctx.fill(); }
+        if (half) this._halfDots(kind, color);
       }
     }
 
-    /** The bare name inside a short pill, small or else tiny; false if neither fits. */
-    _short(lab, x0, width, fade) {
+    /**
+     * Half-closed holes (a pinched thumb, or only the larger circle of a double hole), drawn as the fingering chart
+     * (BF.recorder.mini) draws them: the whole circle as a thin outline, its lower half filled. In the column's line
+     * like every other dot.
+     */
+    _halfDots(kind, color) {
+      const { ctx, L } = this;
+      const n = this.nCols;
+      const lw = L.ringW;
+      const rr = L.dot / 2 - lw / 2;
+      const cut = L.cutX + rr;
+      for (let part = 0; part < 2; part++) {
+        ctx.beginPath();
+        for (let k = 0; k < n; k++) {
+          if (this.pKind[k] !== kind) continue;
+          const f = this.pBar[k].fingering;
+          if (!f) continue;
+          const dx = this.pX[k] - L.lineX;
+          for (let i = 0; i < 8; i++) {
+            if (f[i] !== 'h') continue;
+            const x = L.holeX[i] + dx;
+            if (x > cut) continue;
+            ctx.moveTo(x + rr, L.rowY[i]);
+            // The outline whole, then from the right through the bottom to the left: the lower half.
+            ctx.arc(x, L.rowY[i], rr, 0, part ? Math.PI : TAU);
+            if (part) ctx.closePath();
+          }
+        }
+        if (part) { ctx.fillStyle = color; ctx.fill(); } else { ctx.lineWidth = lw; ctx.strokeStyle = color; ctx.stroke(); }
+      }
+    }
+
+    /**
+     * Names under the columns, each centred on its own, on the line _assign gave it; each keeps its line while it is
+     * drawn. The next note's name is always there, in bold, and so is the one after it: by the body they wait whole
+     * right of it while their columns go into the holes, so that they can be read even in a fast run, where the next
+     * column is never far from them. A name that comes up to the one before it on its line waits behind it, a word
+     * space (L.nameSep) away, rather than giving way: one that went and came back would seem to blink. So that it
+     * never jumps when that one goes, the next note's name slides into the body as far as it must on its last pixels
+     * (see _gives), and a name with no line of its own (only the next note's and the one after it are drawn, on a
+     * line kept for them, see _assign) comes out from behind the name before it as it becomes the one after the
+     * next; both only while the music moves (stopped, they stand whole), and both fade by what is left in view, so
+     * that no sliver of a glyph shows at the body or behind a name. Every name keeps the bold name's room on its
+     * right and waits by the body where the bold one would, so that nothing moves when the one after the next becomes
+     * the next. A column drawn as the loop plays it takes its bar's ring values (_ring).
+     */
+    _drawNames() {
       const L = this.L;
-      if (lab.nameInk[K_SMALL] + 2 * L.padSmall <= width) this._inside(lab, SHORT, K_SMALL, x0 + L.padSmall, fade);
-      else if (lab.nameInk[K_TINY] + 2 * L.padTiny <= width) this._inside(lab, TINY, K_TINY, x0 + L.padTiny, fade);
-      else return false;
-      return true;
+      const c = L.cls;
+      const n = this.nCols;
+      const ends = this.nameEnds;
+      const wall = L.nameMinX;
+      const sep = L.nameSep;
+      ends[0] = ends[1] = wall - sep;
+      const moving = this.player.playing || this.off !== 0 || !!(this.drag && this.drag.moved);
+      for (let k = 0; k < n; k++) {
+        const b = this.pBar[k];
+        if (!this._labelled(b)) continue;
+        const o = this.pRing[k] && b.ring ? b.ring : b;
+        const rank = this.iNext >= 0 && k >= this.iNext ? k - this.iNext : 2;
+        const line = o.line >= 0 ? o.line : rank < 2 ? o.alt : -1;
+        if (line < 0) continue;
+        const v = rank ? QUIET : BOLD;
+        const hb = c.hw[BOLD][b.lid];
+        const hw = c.hw[v][b.lid];
+        // Nothing of it left of the body or of the name before it on its line.
+        const from = Math.max(wall, ends[line] + sep);
+        let x = Math.max(this.pX[k], wall + hb, from + hw);
+        let a = this._enter(x + hw);
+        // Going into the body (see _gives); or, with no line of its own, coming out from behind the name before it
+        // (or the body) on the first `rise` pixels after the note two before it has gone in, fading in as it comes.
+        if (moving && !rank && o.give > 0) {
+          x -= o.give * (1 - clamp((this.pX[k] - L.lineX - NEAR_PX) / o.exit, 0, 1));
+        } else if (moving && rank === 1 && o.line < 0) {
+          const out = clamp(((b.w0 - o.from) * L.px - (this.pX[k] - L.lineX - NEAR_PX)) / o.rise, 0, 1);
+          x -= (2 * hb + sep) * (1 - out);
+          a *= out;
+        }
+        // A name coming out from behind the one before it keeps the names behind it no further left than that did.
+        ends[line] = Math.max(ends[line], x + hb);
+        // Cut off at the body or at the name before it, a name fades by what is left of it: gone before less than half
+        // shows, as a part of a glyph would read as another letter.
+        if (x - hw < from) a *= clamp((x - from) / hw, 0, 1);
+        if (a <= 0) continue;
+        this._blit(this.labels[b.lid].spr[v], x - hw, L.nameBase + line * c.pitch - c.looks[v].head, a * this.fadeIn, x - hw < from ? from : undefined);
+      }
     }
 
-    _inside(lab, look, k, x, fade) {
-      const a = this._enter(x + (look === SHORT || look === TINY ? lab.nameInk[k] : lab.ink[k])) * fade;
-      if (a > 0) this._blit(lab.spr[look], x, this._inY(k), a);
-    }
-
-    _above(lab, look, ink, x) {
-      const a = this._enter(x + ink);
-      if (a > 0) this._blit(lab.spr[look], x, this._aboveY(K_SMALL), a);
-    }
-
-    /** A name comes in whole: not while it would run past the right edge, then fading in with its pill. */
+    /** A name comes in whole at the right edge (or before the listening chip), fading in. */
     _enter(right) {
-      const room = this.L.cw - 2 - right;
+      const room = this.L.cutX - 2 - right;
       return room <= 0 ? 0 : Math.min(1, room / (this.L.fadeR * 0.6));
     }
 
-    /** The sounding note's name, just right of the line above the lane. Returns where it ends. */
-    _nameNow(k) {
-      const L = this.L;
-      const lab = this.labels[this.pBar[k].lid];
-      const x = L.lineX + 4;
-      this._blit(lab.spr[NOW], x, this._aboveY(K_NOW), 1);
-      return x + lab.ink[K_NOW];
-    }
-
-    /** Top of a name sprite inside a pill: capitals centred on the pill. */
-    _inY(k) {
-      const c = this.L.cls[k];
-      return this.L.laneY + c.cap / 2 - c.asc - PAD;
-    }
-
-    /** Top of a name sprite above the lane: every such name on one baseline just over the rail. */
-    _aboveY(k) {
-      return this.L.baseAbove - this.L.cls[k].asc - PAD;
-    }
-
-    /** Copies a sprite whose ink starts at x, pixel for pixel. */
-    _blit(sp, x, y, alpha) {
+    /** Copies a name's sprite, its label's box at (x, y), pixel for pixel; with `clip`, only the part right of it. */
+    _blit(sp, x, y, alpha, clip) {
       const dpr = this.dpr;
       const ctx = this.ctx;
+      const dx = Math.round((x - PAD) * dpr);
+      const cut = clip === undefined ? 0 : clamp(Math.ceil(clip * dpr) - dx, 0, sp.sw);
+      if (cut === sp.sw) return;
       if (alpha !== 1) ctx.globalAlpha = alpha;
-      ctx.drawImage(this.atlas, sp.sx, sp.sy, sp.sw, sp.sh, Math.round((x - PAD) * dpr) / dpr, Math.round(y * dpr) / dpr, sp.w, sp.h);
+      ctx.drawImage(this.atlas, sp.sx + cut, sp.sy, sp.sw - cut, sp.sh, (dx + cut) / dpr, Math.round((y - PAD) * dpr) / dpr, (sp.sw - cut) / dpr, sp.h);
       if (alpha !== 1) ctx.globalAlpha = 1;
     }
 
-    _drawPulse(pos, strips) {
+    /**
+     * The holes a note lands on, brightening for a moment (effects on), and green where the microphone heard it.
+     * White brightens the blue covers on the dark background; on the light one it would wash them out, so there
+     * they brighten towards their own blue at full brightness.
+     */
+    _drawGlow() {
       const { ctx, L, color: C } = this;
-      const k = this.pulseAge / PULSE_SEC;
-      const b = this.pulseBar;
-      if (!b) return;
-      let w0 = b.w0;
-      // In a loop the pulse belongs to the copy that is on the line.
-      for (let s = 0; s < strips.length; s++) {
-        const at = b.w0 + strips[s][0];
-        if (Math.abs(at - pos) < Math.abs(w0 - pos)) w0 = at;
+      if (this.flashBar && this._holePath(this.flashBar.fingering, (1 + 3 * this.flashAge / FLASH_SEC) * L.scale)) {
+        const k = 1 - this.flashAge / FLASH_SEC;
+        ctx.globalAlpha = (C.light ? 0.55 : 0.36) * k * k;
+        ctx.fillStyle = C.light ? C.flash : '#fff';
+        ctx.fill();
       }
-      const x0 = L.lineX + (w0 - pos) * L.px + GAP;
-      const x1 = Math.max(x0 + MIN_PILL, L.lineX + (w0 + b.w1 - b.w0 - pos) * L.px - GAP);
-      const grow = 2 + k * Math.round(L.pillH * 0.22);
-      ctx.globalAlpha = (1 - k) * 0.7;
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = C.accent;
-      pillPath(ctx, x0 - grow, L.pillTop - grow, x1 - x0 + 2 * grow, L.pillH + 2 * grow, L.radius + grow);
-      ctx.stroke();
+      if (this.okBar && this.okAge < OK_SEC && this._holePath(this.okBar.fingering, 2 * L.scale)) {
+        ctx.globalAlpha = 0.55 * (1 - this.okAge / OK_SEC);
+        ctx.fillStyle = C.ok;
+        ctx.fill();
+      }
       ctx.globalAlpha = 1;
     }
 
+    /** A path round the covers a fingering closes, grown by `grow` pixels; false for none. */
+    _holePath(f, grow) {
+      if (!f) return false;
+      const ctx = this.ctx;
+      const holes = this.L.holes;
+      let any = false;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        if (f[i] === 'o') continue;
+        const parts = holes[i];
+        for (let j = 0; j < parts.length; j++) {
+          const c = parts[j];
+          if (f[i] === 'h' && c.small) continue;
+          const r = c.r + grow;
+          ctx.moveTo(c.x + r, c.y);
+          ctx.arc(c.x, c.y, r, 0, TAU);
+          any = true;
+        }
+      }
+      return any;
+    }
+
+    /** The rows fade out at the right edge, or before the listening chip where it has no room of its own. */
+    _fadeEdge() {
+      const { ctx, L } = this;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(this.fade, L.cutX - L.fadeR, 0, L.fadeR, L.ch);
+      ctx.globalCompositeOperation = 'source-over';
+      if (L.cutX < L.cw) ctx.clearRect(L.cutX, 0, L.cw - L.cutX, L.ch);
+    }
+
     /**
-     * The count-in, as a number in a circle on the line, above the lane where the first note's name will
-     * stand. It is worked out from the player every frame (so it also shows when the view opens in the
-     * middle of a count-in) and follows the audio clock rather than the smoothed picture, so the number
-     * changes with the click.
+     * The count-in, as a large faint number in the middle of the rows' way. It is worked out from the player
+     * every frame (so it also shows when the view opens in the middle of a count-in) and follows the audio clock
+     * rather than the smoothed picture, so the number changes with the click.
      */
     _drawCount() {
       const h = this.heard;
@@ -1368,12 +1629,13 @@
       return best;
     }
 
-    /** Dragging anywhere in the view, over the recorder too, moves the song; a tap on a pill goes there. */
+    /** Dragging anywhere in the view, over the recorder too, moves the song; a tap on a column goes there. */
     _bindPointer() {
       const box = this.box;
       box.addEventListener('pointerdown', (e) => {
         if (e.button || !this.L) return;
-        this.drag = { id: e.pointerId, x: e.clientX, from: this.target, w: this.target, moved: false };
+        // The column under the finger is taken as it goes down: while playing, the view moves on before it lifts.
+        this.drag = { id: e.pointerId, x: e.clientX, from: this.target, w: this.target, moved: false, pick: this._pickAt(e) };
         try { box.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer has nothing to capture */ }
       });
       box.addEventListener('pointermove', (e) => {
@@ -1392,7 +1654,7 @@
         if (!d || d.id !== e.pointerId) return;
         this.drag = null;
         if (!d.moved) {
-          if (e.type === 'pointerup') this._pick(e);
+          if (e.type === 'pointerup' && d.pick >= 0) this.hooks.onPick(d.pick);
           return;
         }
         this.kick();
@@ -1401,21 +1663,26 @@
       box.addEventListener('pointercancel', done);
     }
 
-    _pick(e) {
+    /**
+     * The note of the column nearest to a pointer, within 28 px, or -1. Only right of the recorder (it lets the
+     * pointer through, and a press on its holes is no tap on a note) and before the rows' end, where they end
+     * before the listening chip.
+     */
+    _pickAt(e) {
+      const L = this.L;
       const box = this.canvas.getBoundingClientRect();
       const x = e.clientX - box.left;
       const y = e.clientY - box.top;
+      if (y < 0 || x > Math.min(box.width, L.cutX) || y > box.height || x < L.bodyRight) return -1;
       let best = 28;
       let index = -1;
       for (const h of this.hits) {
-        const dx = Math.max(h.x0 - x, 0, x - h.x1);
-        const dy = Math.max(Math.abs(h.y - y) - this.L.pillH / 2, 0);
-        const d = Math.hypot(dx, dy);
+        const d = Math.hypot(Math.max(h.x0 - x, 0, x - h.x1), Math.max(h.y0 - y, 0, y - h.y1));
         if (d < best) { best = d; index = h.index; }
       }
-      if (index >= 0) this.hooks.onPick(index);
+      return index;
     }
   }
 
-  BF.flow = { Flow, noteBars, fingerBars, scaleFor };
+  BF.flow = { Flow, noteBars };
 })(typeof window !== 'undefined' ? window : globalThis);
