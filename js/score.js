@@ -300,7 +300,14 @@
     let plain = abc;
     for (const g of groups.slice().reverse()) plain = plain.slice(0, g.at) + plain.slice(g.at + g.text.length);
     let text = ABCJS.strTranspose(plain, parseTunes(plain), shift);
-    const moved = writtenElements(parseTunes(text)[0]);
+    let moved = writtenElements(parseTunes(text)[0]);
+    // Between two keys on the same letter it may land an octave off: B♭ minor down eleven semitones comes out as
+    // B minor one semitone up.
+    const octaves = elements.length && moved.length ? Math.round((moved[0].pitches[0].pitch - elements[0].pitches[0].pitch - shift * 7 / 12) / 7) : 0;
+    if (octaves) {
+      text = ABCJS.strTranspose(text, parseTunes(text), -12 * octaves);
+      moved = writtenElements(parseTunes(text)[0]);
+    }
     for (const g of groups.reverse()) {
       const from = elements[g.index];
       const to = moved[g.index];

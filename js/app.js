@@ -293,7 +293,7 @@
     const tl = BF.score.render($('score'), state.prep.text, { width });
     state.tl = tl;
     inst.prepare(tl.events);
-    if (tl.range) panel.setRange(tl.range.min, tl.range.max);
+    if (tl.range) panel.setRange(tl.range.min, tl.range.max, tl.events);
     player.load(tl, state.prep.info.msPerWhole);
     flow.load(tl, state.prep.info.msPerWhole, settings.names);
     applyLoop();
@@ -320,7 +320,8 @@
     const bits = [];
     if (p.info.composer) bits.push(p.info.composer);
     const k = keyName(p.info.key);
-    if (k) bits.push(k);
+    // A lesson's line may end with its key already.
+    if (k && !bits.join('').endsWith(k)) bits.push(k);
     bits.push(p.info.meter.num + '/' + p.info.meter.den);
     bits.push(tl.measures.length + ' ölçü');
     if (tl.range) bits.push(rangeText(tl));

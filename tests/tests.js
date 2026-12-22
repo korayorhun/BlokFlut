@@ -15,7 +15,11 @@
   };
   const near = (name, got, want, tol) => check(name, Math.abs(got - want) <= tol, 'got ' + got + ', want ' + want + ' ±' + tol);
   const out = document.getElementById('out');
+  // ?only=<pattern> runs the groups whose names match, so that several browsers can share the work.
+  const only = new URLSearchParams(location.search).get('only');
+  const wanted = only ? new RegExp(only) : null;
   async function test(group, fn) {
+    if (wanted && !wanted.test(group)) return;
     // Progress stays visible if a group never finishes (the runner then shows where it stopped).
     const failedSoFar = results.filter((r) => !r.ok).map((r) => 'FAIL ' + r.name + '\n     ' + r.detail);
     out.textContent = ['running… ' + group + ' (' + results.length + ' checks so far)'].concat(failedSoFar).join('\n');
@@ -287,11 +291,23 @@
         const wide = Math.max(...now) - Math.min(...now) > x.max - x.min;
         if (!wide && !now.every((m) => x.inRange(m))) bad.push(s.id + ' out of range by ' + k);
         if (x.fit.octaves && k % 12) bad.push(s.id + ' in another key');
-        if (x.fit.keys) { const f = I.movedFifths(I.fifthsOf(s.key), k); if ((x.fit.keys[f] || 0) <= 3) easy++; } else easy++;
+        // The key as it stands in the score.
+        if (x.fit.keys) { const f = I.fifthsOf(I.movedKey(s.key, k - x.concert)); if ((x.fit.keys[f] || 0) <= 2) easy++; } else easy++;
       }
       eq('songs: every one in the range of the ' + x.id, bad, []);
       check('songs: nearly all in a key that is easy on the ' + x.id, easy >= 0.95 * shared.length, easy + ' of ' + shared.length);
     }
+    // Moved in the score as it was worked out, in every key: abcjs lands an octave off between some of them.
+    const slipped = [];
+    for (const s of BF.library.songs.filter((y) => !y.instrument)) {
+      const was = noteMidis(BF.score.parse(s.abc));
+      for (const id of ['guitar', 'baritone']) {
+        const q = BF.score.prepare(s.abc, { instrument: I.get(id) });
+        const off = new Set(noteMidis(BF.score.parse(q.text)).map((m, i) => m - was[i] - q.shift));
+        if (off.size !== 1 || !off.has(0)) slipped.push(s.id + ' ' + id + ' by ' + [...off].join(','));
+      }
+    }
+    eq('songs: every note moved by the same amount', slipped, []);
     const p = BF.score.prepare(izmir, { instrument: I.get('trumpet') });
     eq('songs: a trumpet reads a tone above what sounds, the song\'s own move apart', [p.shift - p.move, noteMidis(BF.score.parse(p.text))[0] - noteMidis(BF.score.parse(izmir))[0]], [2, p.shift]);
     eq('songs: without the automatic move only the instrument\'s own reading is left', BF.score.prepare(izmir, { instrument: I.get('guitar'), autoOctave: false }).shift, 12);
@@ -407,6 +423,67 @@
     mini.innerHTML = BF.views.keys.mini(piano, 70);
     const on = mini.querySelectorAll('.m-key-on');
     check('keyboard: the small picture marks the key', on.length === 1 && on[0].getAttribute('height') === '20', mini.innerHTML.slice(0, 200));
+    box.remove();
+  });
+
+  // ------------------------------------------------------------------ the neck beside the score, and its small pictures
+  await test('neck', () => {
+    const guitar = I.get('guitar');
+    const mandolin = I.get('mandolin');
+    const G = BF.fretboard.layNeck(guitar, { nut: 40, end: 500, first: 30, gap: 20, frets: 12 });
+    const cells = G.wires.slice(1).map((x, i) => x - G.wires[i]);
+    check('neck: the frets get closer as on a real one', cells.every((d, i) => !i || Math.abs(cells[i - 1] / d - Math.pow(2, 1 / 12)) < 1e-9) && G.wires[12] < 500 && G.wires[12] > 480, JSON.stringify(cells));
+    check('neck: a string is pressed just behind the wire', G.spots.slice(1).every((x, i) => x > (G.wires[i] + G.wires[i + 1]) / 2 && x < G.wires[i + 1] - cells[i] * 0.2), JSON.stringify(G.spots));
+    eq('neck: a line for each string, the thinnest on top', [G.y.length, G.y[0], G.y[5]], [6, 30, 130]);
+
+    const box = document.createElement('div');
+    document.getElementById('paper').appendChild(box);
+    const P = BF.views.strings.panel(box, guitar, { orientation: 'vertical' });
+    const frets = () => [...box.querySelectorAll('.fb-num')].map((t) => t.textContent).join(' ');
+    // What is lit: the dot with its number and place, the open string's name, the strings.
+    const seen = () => {
+      const at = (g) => g.getAttribute('transform').match(/[-\d.]+/g).map(Number);
+      const out = [];
+      for (const cls of ['fb-spot', 'fb-open']) {
+        const g = box.querySelector('.' + cls);
+        const how = g.classList.contains('is-on') ? 'on' : g.classList.contains('is-next') ? 'next' : '';
+        if (how) out.push([cls, how, g.textContent, at(g)]);
+      }
+      return out;
+    };
+    const strings = [...box.querySelectorAll('.fb-name')].map((t) => [t.textContent, Number(t.getAttribute('y'))]);
+    eq('neck: the strings\' names', strings.map((s) => s[0]), guitar.strings.names);
+    eq('neck: the first position', frets(), '1 2 3 4 5');
+    P.show({ midi: 69 }); // La: the third string at its second fret
+    let s = seen();
+    eq('neck: a dot with its fret\'s number', s.map((x) => x.slice(0, 3)), [['fb-spot', 'on', '2']]);
+    {
+      const wires = [...box.querySelectorAll('.fb-num')].map((t) => Number(t.getAttribute('x')));
+      check('neck: under its number, on its string', Math.abs(s[0][3][0] - wires[1]) < 0.2 && Math.abs(s[0][3][1] - strings[2][1]) < 6, JSON.stringify([s[0][3], wires, strings]));
+      const lit = [...box.querySelectorAll('.fb-lit.is-on')];
+      check('neck: the string swings from the finger on', lit.length === 1 && Number(lit[0].getAttribute('x')) > s[0][3][0] && Number(lit[0].getAttribute('width')) > 100, lit.length + ' lit');
+    }
+    P.show({ midi: 71 });
+    s = seen();
+    eq('neck: an open string is lit at its name', s.map((x) => x.slice(0, 3)), [['fb-open', 'on', 'Si']]);
+    P.show({ midi: 71 }, { ghost: true });
+    eq('neck: the next one while nothing sounds is pale', [seen()[0][1], box.querySelectorAll('.fb-lit.is-on').length], ['next', 0]);
+    P.show({ midi: 69, pos: { string: 3, fret: 7, finger: 1, place: 7 } });
+    eq('neck: a place higher up brings its frets', [seen()[0][2], frets()], ['7', '1 2 3 4 5 6 7']);
+    P.setRange(52, 76, [{ kind: 'note', midi: 52 }, { kind: 'rest' }, { kind: 'note', midi: 76 }]);
+    eq('neck: and a song without any has the first position again', frets(), '1 2 3 4 5');
+    P.show(null);
+    eq('neck: nothing pressed', seen(), []);
+    const tall = box.querySelector('svg').viewBox.baseVal.height;
+    P.setOrientation('horizontal');
+    check('neck: lower on a narrow screen', box.querySelector('svg').viewBox.baseVal.height < 0.8 * tall, box.querySelector('svg').viewBox.baseVal.height + ' of ' + tall);
+    box.textContent = '';
+    BF.views.strings.panel(box, mandolin, {}).show({ midi: 63 });
+    eq('neck: a mandolin has four pairs, both of a pair lit', [box.querySelectorAll('.fb-name').length, box.querySelectorAll('.fb-lit').length, box.querySelectorAll('.fb-lit.is-on').length, frets()], [4, 8, 2, '1 2 3 4 5 6 7']);
+
+    const mini = (inst, midi, ev) => { box.innerHTML = BF.views.strings.mini(inst, midi, ev); return [box.querySelectorAll('.m-string').length, !!box.querySelector('.m-nut'), box.querySelector('.m-num') ? box.querySelector('.m-num').textContent : '', box.querySelectorAll('.m-open').length]; };
+    eq('neck: the small picture: fret, open string, a place past the fifth fret without the nut', [mini(guitar, 69), mini(guitar, 71), mini(mandolin, 76 + 7)], [[6, true, '2', 0], [6, true, '', 1], [4, false, '7', 0]]);
+    eq('neck: the small picture of a note the instrument has not', mini(guitar, 40), [6, true, '', 0]);
     box.remove();
   });
 
@@ -2400,6 +2477,40 @@
   });
 
   // ------------------------------------------------------------------ the app with another instrument
+  /** The app's player and flow with the clock and the frames in the test's hand; free() gives them back. */
+  function inHand(w) {
+    const app = w.BF.app;
+    const P = app.player;
+    const sounded = [];
+    const eng = new FakeEngine();
+    eng.playNote = (m) => { sounded.push(m); return {}; };
+    const saved = { engine: P.engine, autoTick: P.autoTick, raf: w.requestAnimationFrame, caf: w.cancelAnimationFrame };
+    P.autoTick = false;
+    P.setEngine(eng);
+    const frames = [];
+    let ids = 0;
+    w.requestAnimationFrame = (cb) => { frames.push({ id: ++ids, cb }); return ids; };
+    w.cancelAnimationFrame = (id) => { const k = frames.findIndex((x) => x.id === id); if (k >= 0) frames.splice(k, 1); };
+    if (app.flow.raf > 0) { saved.caf.call(w, app.flow.raf); app.flow.raf = 0; }
+    return {
+      P, eng, sounded, frames,
+      vsync(n) { for (let k = 0; k < n; k++) { eng.t += 1 / 60; P.tick(); for (const x of frames.splice(0)) x.cb(eng.t * 1000); } },
+      pointer(type, x, y) {
+        const c = app.flow.canvas;
+        const r = c.getBoundingClientRect();
+        c.dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+      },
+      free() {
+        if (P.playing) P.pause();
+        P.setEngine(saved.engine);
+        P.autoTick = saved.autoTick;
+        w.requestAnimationFrame = saved.raf;
+        w.cancelAnimationFrame = saved.caf;
+      }
+    };
+  }
+  const STAGES = [[1400, 900], [1280, 593], [768, 1024], [844, 390], [640, 360], [390, 844], [320, 568]];
+
   await test('app: piano', async () => {
     const f = await loadFrame('../index.html?test&theme=dark&inst=piano#/piyano-04', 1280, 800);
     await wait(300);
@@ -2456,30 +2567,15 @@
         w.BF.pitch.Listener = Real;
       }
     }
-    const sounded = [];
-    const eng = new FakeEngine();
-    eng.playNote = (m) => { sounded.push(m); return {}; };
-    const P = app.player;
-    const saved = { engine: P.engine, autoTick: P.autoTick };
-    P.autoTick = false;
-    P.setEngine(eng);
-
-    // The flow, with frames and the clock in the test's hand.
     app.openSong('izmir-marsi');
     app.setView('flow');
     const flow = app.flow;
-    const frames = [];
-    const realRaf = w.requestAnimationFrame;
-    const realCaf = w.cancelAnimationFrame;
-    let ids = 0;
-    w.requestAnimationFrame = (cb) => { frames.push({ id: ++ids, cb }); return ids; };
-    w.cancelAnimationFrame = (id) => { const k = frames.findIndex((x) => x.id === id); if (k >= 0) frames.splice(k, 1); };
-    if (flow.raf > 0) { realCaf.call(w, flow.raf); flow.raf = 0; }
-    const vsync = (n) => { for (let k = 0; k < n; k++) { eng.t += 1 / 60; P.tick(); for (const x of frames.splice(0)) x.cb(eng.t * 1000); } };
+    const hand = inHand(w);
+    const { P, eng, sounded, frames, vsync, pointer } = hand;
     const blueAt = (x, y) => { const dpr = flow.dpr; const p = flow.ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data; return p[3] > 200 && p[2] > p[0] + 60; };
     try {
       eq('piano flow: its stage is dark, the side panel and the heading step aside', [flow.box.classList.contains('is-keys'), $('flute').getClientRects().length, d.querySelector('.score-head').getClientRects().length], [true, 0, 0]);
-      for (const [fw, fh] of [[1400, 900], [1280, 593], [768, 1024], [844, 390], [640, 360], [390, 844], [320, 568]]) {
+      for (const [fw, fh] of STAGES) {
         f.width = fw;
         f.height = fh;
         await wait(120);
@@ -2526,7 +2622,6 @@
       flow._resize();
       vsync(40);
       flow.draw();
-      const pointer = (type, x, y) => { const r = flow.canvas.getBoundingClientRect(); flow.canvas.dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: r.left + x, clientY: r.top + y, bubbles: true })); };
       const ahead = flow.hits.find((h) => h.index > app.state.cursor + 1 && h.y1 - h.y0 > 8);
       pointer('pointerdown', (ahead.x0 + ahead.x1) / 2, (ahead.y0 + ahead.y1) / 2);
       pointer('pointerup', (ahead.x0 + ahead.x1) / 2, (ahead.y0 + ahead.y1) / 2);
@@ -2559,14 +2654,158 @@
       app.useInstrument('alto');
       eq('choice: the flow changes with the instrument, and leaves nothing behind', [app.flow !== flow, app.flow.visible, app.flow.box.classList.contains('is-keys'), app.flow.box.querySelectorAll('canvas').length, !!app.flow.box.querySelector('.flow-rec svg')], [true, true, false, 1, true]);
     } finally {
-      if (P.playing) P.pause();
-      P.setEngine(saved.engine);
-      P.autoTick = saved.autoTick;
-      w.requestAnimationFrame = realRaf;
-      w.cancelAnimationFrame = realCaf;
+      hand.free();
     }
     f.remove();
   });
+
+  for (const id of ['guitar', 'mandolin']) {
+    await test('app: ' + id, async () => {
+      const inst = I.get(id);
+      const f = await loadFrame('../index.html?test&theme=dark&inst=' + id + '#/' + (id === 'guitar' ? 'gitar-05/2' : 'mandolin-06/3'), 1280, 800);
+      await wait(300);
+      const w = f.contentWindow;
+      const d = f.contentDocument;
+      const app = w.BF.app;
+      const $ = (x) => d.getElementById(x);
+      const flowOf = () => app.flow;
+      eq(id + ': started with its lesson', [w.__bfErrors, app.instrument.id, $('instName').textContent, $('chartTitle').textContent, d.querySelector('.app').dataset.family], [[], id, inst.name, inst.chart, 'strings']);
+      // The note in the address: on the guitar La at the third string's second fret, on the mandolin the open La.
+      eq(id + ': the note\'s place in words and on the neck', [$('nowSub').textContent, d.querySelectorAll('#flute svg.fb').length, d.querySelectorAll('#flute .fb-lit.is-on').length],
+        [id === 'guitar' ? 'La4 · 3. tel, 2. perde · 1 vuruş' : 'La4 · 2. tel, boş · 1 vuruş', 1, id === 'guitar' ? 1 : 2]);
+      check(id + ': which finger, and what the other hand does', id === 'guitar' ? /orta parmağınla \(2\)/.test($('nowTips').textContent) && /işaret ve orta/.test($('nowTips').textContent) : /Boş tel/.test($('nowTips').textContent) && /[Pp]ena/.test($('nowTips').textContent), $('nowTips').textContent);
+      const keys = $('songMeta').textContent.match(/(majör|minör)/g) || [];
+      eq(id + ': the lesson\'s key told once', keys.length, 1);
+      const helpFor = [...d.querySelectorAll('#dlgHelp [data-for]')].filter((x) => !x.hidden).map((x) => x.dataset.for);
+      check(id + ': help speaks of strings only', helpFor.length >= 4 && helpFor.every((x) => x.split(' ').some((y) => y === 'strings' || y === id)), helpFor.join(' | '));
+      $('btnChart').click();
+      eq(id + ': a chart of every note, each with its picture', [d.querySelectorAll('.chart-cell').length, d.querySelectorAll('.chart-cell svg.mini-frets').length], [inst.chartRange[1] - inst.chartRange[0] + 1, inst.chartRange[1] - inst.chartRange[0] + 1]);
+      $('dlgChart').close();
+
+      app.openSong('izmir-marsi');
+      app.setView('flow');
+      const flow = flowOf();
+      const hand = inHand(w);
+      const { P, eng, sounded, frames, vsync, pointer } = hand;
+      // How much of a spot (r pixels to every side), or of a circle's line, is blue.
+      const isBlue = (p, k) => p[k + 3] > 150 && p[k + 2] > p[k] + 50;
+      const blueShare = (x, y, r) => {
+        const n = Math.max(1, Math.round(2 * r * flow.dpr));
+        const p = flow.ctx.getImageData(Math.round((x - r) * flow.dpr), Math.round((y - r) * flow.dpr), n, n).data;
+        let k = 0;
+        for (let i = 0; i < p.length; i += 4) if (isBlue(p, i)) k++;
+        return k / (n * n);
+      };
+      const blueRing = (x, y, r) => {
+        let k = 0;
+        for (let i = 0; i < 24; i++) k += blueShare(x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12), 0.5) > 0 ? 1 : 0;
+        return k / 24;
+      };
+      try {
+        const most = Math.max(...flow.bars.map((b) => b.fingering.fret));
+        for (const [fw, fh] of STAGES) {
+          f.width = fw;
+          f.height = fh;
+          await wait(120);
+          flow._resize();
+          vsync(40);
+          flow.draw();
+          const L = flow.L;
+          const G = flow.neck;
+          const tag = id + ' flow ' + fw + '×' + fh + ': ';
+          const view = flow.box.getBoundingClientRect();
+          check(tag + 'fills the stage, the page no wider than the screen', view.width > w.innerWidth - 40 && Math.abs(L.cw - flow.box.clientWidth) < 1 && d.documentElement.scrollWidth <= w.innerWidth, [view.width, L.cw, d.documentElement.scrollWidth, w.innerWidth].join(' '));
+          check(tag + 'the song list beside the view switch, not under it', [d.querySelector('.topbar .seg-top')].every((s) => { const a = $('songSelect').getBoundingClientRect(); const b = s.getBoundingClientRect(); return a.right <= b.left + 0.5 || a.bottom <= b.top + 0.5; }), 'they overlap');
+          check(tag + 'the whole neck and the names in the stage', G.top >= 16 && G.bottom <= flow.height && L.cy + L.nameY >= G.bottom - 4 && L.cy + L.nameY + L.nameH <= flow.height + 5, JSON.stringify([G.top, G.bottom, L.cy + L.nameY, L.nameH, flow.height]));
+          check(tag + 'every fret of the song on it, over a third to a half of the stage', G.frets >= most && G.end / flow.width > 0.32 && G.end / flow.width < 0.51 && G.cell > 0.5 * L.dot, JSON.stringify([G.frets, most, G.end, flow.width, G.cell, L.dot]));
+          const sec = (L.cw - L.lineX) / L.px * flow.msPerWhole / 1000 / 0.7;
+          check(tag + 'one and a half to three and a half seconds ahead', sec > 1.5 && sec < 3.6, sec.toFixed(2));
+          // Discs on one string keep clear of each other, in the whole song; on a phone they may overlap by a fifth.
+          const last = [];
+          let least = Infinity;
+          for (const b of flow.bars) {
+            const s = b.fingering.string;
+            if (last[s] !== undefined) least = Math.min(least, (b.w0 - last[s]) * L.px);
+            last[s] = b.w0;
+          }
+          check(tag + 'the discs on one string keep apart', least >= (fw > 800 && fh > 400 ? L.dot + 2 : 0.8 * L.dot - 1e-6) && L.dot >= 13, least.toFixed(1) + ' for discs of ' + L.dot.toFixed(1));
+          // On a pressed note: the disc has gone from the notes' way to its place, which is blue; the next place is ringed.
+          for (const open of [false, true]) {
+            const at = flow.bars.findIndex((b, i) => i > 6 && !b.fingering.fret === open && flow.bars[i + 1] && flow.bars[i + 1].fingering.fret && Math.abs(flow.bars[i + 1].w0 - b.w1) < 1e-6 && flow.bars[i + 1].fingering.string !== b.fingering.string);
+            const b = flow.bars[at];
+            const p = b.fingering;
+            P.seek(b.index);
+            vsync(60);
+            flow.draw();
+            const goal = open ? L.head : G.spots[p.fret];
+            near(tag + (open ? 'an open string\'s ring ends at the string\'s name' : 'the disc ends where the string is pressed'), flow._over(L.lineX, b), goal, 0.01);
+            const spot = blueShare(goal, L.rowY[p.string], open ? flow.pill.h * 0.42 : L.dot * 0.34);
+            check(tag + (open ? 'the name is blue' : 'the place is blue'), spot > 0.45, spot.toFixed(2));
+            const lit = blueShare((G.wires[p.fret] + G.wires[p.fret + 1]) / 2, L.rowY[p.string] + (flow.lines[p.string].off || 0), 0.5);
+            check(tag + 'and so is the string from there on', lit > 0, 'not blue');
+            const q = flow.bars[at + 1].fingering;
+            const ring = [blueRing(G.spots[q.fret], L.rowY[q.string], L.dot / 2 - 1.5), blueShare(G.spots[q.fret], L.rowY[q.string], L.dot / 5)];
+            check(tag + 'the next place is ringed', ring[0] > 0.8 && ring[1] < 0.1, ring.map((x) => x.toFixed(2)).join(' '));
+          }
+          // The way over the neck: without a jump where it begins, and never back.
+          const far = flow.bars.find((b) => b.fingering.fret === 1 || !b.fingering.fret);
+          let ok = Math.abs(flow._over(G.end, far) - G.end) < 1e-6;
+          for (let k = 0, x = Infinity; k <= 40; k++) { const y = flow._over(G.end - L.zone * k / 40, far); ok = ok && y <= x; x = y; }
+          check(tag + 'a disc goes over the neck steadily', ok, 'it jumps or goes back');
+          flow.listen(true);
+          flow.hear('Sol♯ +50 sent', false, 61);
+          vsync(2);
+          flow.draw();
+          const chip = flow.chip.getBoundingClientRect();
+          const N = flow.neck;
+          check(tag + 'the listening chip inside the stage, clear of the neck, the discs and the names', chip.width > 0 && chip.left >= view.left && chip.right <= view.right && chip.bottom <= view.bottom && flow.L.cutX === flow.L.cw &&
+            (chip.bottom <= view.top + N.y[0] - flow.L.dot / 2 || chip.top >= view.top + Math.max(N.bottom, flow.L.cy + flow.L.hitBottom)) && (chip.left >= view.left + N.end || chip.top >= view.top + N.bottom),
+            JSON.stringify([chip.left - view.left, chip.top - view.top, chip.width, chip.height, N.y[0], N.bottom, flow.L.cutX, flow.L.cw]));
+          flow.listen(false);
+          eq(tag + 'and the neck as before without it', [flow.neck.top, flow.neck.bottom], [G.top, G.bottom]);
+        }
+        // Steering: a disc that is tapped is gone to, a drag to the left goes forward.
+        f.width = 1280;
+        f.height = 800;
+        await wait(120);
+        flow._resize();
+        vsync(40);
+        flow.draw();
+        const ahead = flow.hits.find((h) => h.index > app.state.cursor + 1 && h.x0 > flow.L.edge);
+        pointer('pointerdown', (ahead.x0 + ahead.x1) / 2, ahead.y0 + flow.L.dot / 2);
+        pointer('pointerup', (ahead.x0 + ahead.x1) / 2, ahead.y0 + flow.L.dot / 2);
+        eq(id + ' flow: a tapped disc is gone to', app.state.cursor, ahead.index);
+        vsync(60);
+        const before = flow.target;
+        pointer('pointerdown', 900, 60);
+        pointer('pointermove', 600, 60);
+        const dragged = flow.drag.w;
+        pointer('pointerup', 600, 60);
+        check(id + ' flow: dragged to the left, the notes come nearer', Math.abs(dragged - before - 300 / flow.L.px) < 0.01, [before, dragged, 300 / flow.L.px].join(' '));
+        // Playing: the string swings as its note lands, and comes to rest; without the effects it stays still.
+        app.settings.sparks = flow.effects = true;
+        P.setEngine(eng); // a tap in the flow starts the real sound
+        P.rewind();
+        P.play({ countIn: false });
+        vsync(60);
+        check(id + ' flow: notes sound at the instrument\'s pitch as they land, their strings swing', sounded[0] === flow.bars[0].midi + inst.concert && !!flow.struck && flow.struckAge < 1.2, JSON.stringify([sounded.slice(0, 3), flow.bars[0].midi, flow.struckAge]));
+        P.pause();
+        vsync(260);
+        check(id + ' flow: the string comes to rest, and the drawing too', flow.raf === 0 && frames.length === 0, [flow.raf, frames.length].join(' '));
+        flow.struck = null;
+        flow.effects = false;
+        P.play({ countIn: false });
+        vsync(90);
+        eq(id + ' flow: no swinging with the effects turned off', flow.struck, null);
+        P.pause();
+        vsync(60);
+        eq(id + ' flow: no script errors', w.__bfErrors, []);
+      } finally {
+        hand.free();
+      }
+      f.remove();
+    });
+  }
 
   // ------------------------------------------------------------------ service worker (only with ?sw)
   // Installs the real service worker, checks the offline cache, then removes both again, so a normal

@@ -23,7 +23,7 @@
   --ok: #1e8e4e;
   --warn: #c0392b;
   --flow-bg: #fffdf8;
-  --flow-sep: #dccfb8;
+  --flow-sep: #dccfb8; --fb-string: #ab9d85;
   /* The count-in's large faint digit: grey here, where the accent's pale blue would blend with the soft dots. */
   --flow-count: var(--muted);
   --backdrop: rgba(20, 16, 10, 0.4);
@@ -54,7 +54,7 @@
   --ok: #45d18a;
   --warn: #ff7d6e;
   --flow-bg: #0d1015;
-  --flow-sep: #2c3540;
+  --flow-sep: #2c3540; --fb-string: #626e7c;
   --flow-count: var(--accent);
   --backdrop: rgba(0, 0, 0, 0.55);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.4);
@@ -83,7 +83,7 @@
     --ok: #45d18a;
     --warn: #ff7d6e;
     --flow-bg: #0d1015;
-    --flow-sep: #2c3540;
+    --flow-sep: #2c3540; --fb-string: #626e7c;
     --flow-count: var(--accent);
     --backdrop: rgba(0, 0, 0, 0.55);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.4);
@@ -278,13 +278,44 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .mini-keys .m-white { fill: #fbf9f3; stroke: #8d8678; stroke-width: 0.6; }
 .mini-keys .m-black { fill: #24262b; stroke: #24262b; stroke-width: 0.4; }
 .mini-keys .m-key-on { fill: var(--hole-on); stroke: var(--hole-on); stroke-width: 0.6; }
+/* ---------------------------------------------------------------- the neck of the string instruments (js/fretboard.js) */
+.fb { display: block; }
+/* The neck's shadow reaches out of its picture. */
+.flute .fb { width: 100%; height: auto; overflow: visible; }
+.fb-wood { filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.34)); }
+.fb-grain { fill: none; stroke: rgba(12, 5, 2, 0.34); stroke-width: 0.9; }
+.fb-grain.light { stroke: rgba(255, 214, 160, 0.09); stroke-width: 1.2; }
+.fb-edge { fill: rgba(255, 226, 182, 0.34); }
+.fb-edge.low { fill: rgba(0, 0, 0, 0.4); }
+.fb-inlay { fill: #e9e2d2; opacity: 0.86; }
+.fb-far { stop-color: var(--fb-string); }
+.fb-plate { fill: #2f190c; opacity: 0.82; }
+.fb-name { fill: #f6e6c9; font-weight: 700; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.fb-num { fill: var(--muted); font-weight: 650; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.fb-lit { fill: var(--hole-on); opacity: 0; transition: opacity 0.1s ease; }
+.fb-lit.is-on { opacity: 1; }
+.fb-spot, .fb-open { opacity: 0; transition: opacity 0.1s ease; }
+.fb-spot circle, .fb-open rect { fill: var(--hole-on); stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.2; }
+.fb-spot text, .fb-open text { fill: #fff; font-weight: 800; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.fb-spot.is-on, .fb-open.is-on { opacity: 1; }
+.fb-spot.is-next, .fb-open.is-next { opacity: 0.5; }
+.flow-neck { position: absolute; inset: 0; pointer-events: none; }
+.flow-neck svg { width: 100%; height: 100%; }
+.mini-frets .m-string { stroke: var(--line-strong); stroke-width: 0.8; }
+.mini-frets .m-fret { stroke: var(--faint); stroke-width: 0.8; }
+.mini-frets .m-nut { stroke: var(--muted); stroke-width: 2.2; }
+.mini-frets .m-spot { fill: var(--hole-on); }
+.mini-frets .m-ring { stroke: var(--hole-on); stroke-width: 1.4; }
+.mini-frets .m-open { fill: none; stroke: var(--hole-on); stroke-width: 1.6; }
+.mini-frets .m-num { fill: #fff; font: 800 9.6px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
+.mini-frets { overflow: visible; }
 /* Wide drawings (a keyboard, a neck, valves) lie over the note's name instead of standing beside it. */
 .app:not([data-family="holes"]) .flute-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 16px 16px 12px; gap: 12px; }
 .app:not([data-family="holes"]) .flute-panel .flute { height: auto; }
 .app:not([data-family="holes"]) .flute-panel .flute svg { width: 100%; }
-.nn svg.mini-keys { width: 58px; height: 36px; }
-.sn svg.mini-keys { width: 42px; height: 26px; }
-.chart-cell svg.mini-keys { width: 66px; height: 41px; margin: 4px 0; }
+.nn svg:is(.mini-keys, .mini-frets) { width: 58px; height: 36px; }
+.sn svg:is(.mini-keys, .mini-frets) { width: 42px; height: 26px; }
+.chart-cell svg:is(.mini-keys, .mini-frets) { width: 66px; height: 41px; margin: 4px 0; }
 
 /* ---------------------------------------------------------------- score */
 .score-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; position: relative; }
@@ -368,6 +399,10 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
   .app.flow-on .topbar .brand { display: none; }
   .app.flow-on .topbar .seg-top span { padding: 5px 9px; font-size: 13px; }
 }
+/* On a tablet held upright the song list would lie under the switch: the instrument's picture is enough there. */
+@media (min-width: 761px) and (max-width: 900px) and (min-height: 501px) {
+  .app.flow-on .inst-btn #instName { display: none; }
+}
 /* A phone held upright has no room for all three in one row: the switch gets a row of its own, across the width. */
 @media (max-width: 480px) {
   .app.flow-on .topbar { flex-wrap: wrap; row-gap: 6px; }
@@ -388,10 +423,13 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 }
 /* The flow takes the height the transport leaves it. On a narrow phone the transport's rows stay the same as the
    position's digits grow (the position and the settings go beside the toggles, not beside the play buttons, where
-   a long song's position does not fit), and on a phone on its side the controls keep to one row. Only in the flow
-   view: the score view's transport stays as it is. */
+   a long song's position does not fit), and on a phone on its side the controls keep to one row. */
 @media (max-width: 349px) {
-  .app.flow-on .tp-end { order: 5; }
+  .app .tp-end { order: 5; }
+}
+/* A small phone held upright: the score needs the height that the list of the song's notes takes. */
+@media (max-width: 480px) and (max-height: 600px) {
+  .stage:not(.flow-on) .song-notes { display: none; }
 }
 /* A loop's round (js/app.js updatePos) goes under the bar, in a smaller size, so that it never widens the position:
    the transport would wrap to another row and the flow would scale down while it plays. */
@@ -772,10 +810,12 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .app:not([data-family="holes"]) .now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-content: center; }
   .app:not([data-family="holes"]) .now-name { font-size: 30px; }
   .app:not([data-family="holes"]) .now-sub { grid-column: 1; line-height: 1.25; }
+  /* A string and its fret take two lines, an open string one: the panel must not jump from note to note. */
+  .app[data-family="strings"] .now-sub { min-height: 2.5em; }
   .app:not([data-family="holes"]) .next { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   .app:not([data-family="holes"]) .next-notes { flex-wrap: nowrap; gap: 6px; }
   .app:not([data-family="holes"]) .heard { grid-column: 1 / -1; margin-top: 6px; }
-  .nn svg.mini-keys { width: 45px; height: 28px; }
+  .nn svg:is(.mini-keys, .mini-frets) { width: 45px; height: 28px; }
 }
 @media (max-width: 349px) {
   .inst-btn .inst-arrow { display: none; }

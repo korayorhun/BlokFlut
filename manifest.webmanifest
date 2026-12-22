@@ -1,7 +1,7 @@
 {
   "name": "BlokFlüt — enstrüman çalışma",
   "short_name": "BlokFlüt",
-  "description": "Blok flüt ve piyano için nota, parmak ve hız ayarıyla adım adım çalışma uygulaması.",
+  "description": "Blok flüt, piyano, klasik gitar ve mandolin için nota, parmak ve hız ayarıyla adım adım çalışma uygulaması.",
   "lang": "tr",
   "dir": "ltr",
   "id": "./",

@@ -51,8 +51,8 @@
   // ------------------------------------------------------------------ moving a song to suit an instrument
 
   /**
-   * How many semitones to move a song that is written (for this instrument, at the pitch it is known in) with these
-   * notes and this key. A note out of the instrument's range costs the most; then notes outside the part of it that is
+   * How many semitones to move a song whose notes are, at the pitch it is known in, written like this for the
+   * instrument; `key` is the one that sounds. A note out of the instrument's range costs the most; then notes outside the part of it that is
    * comfortable for a learner, a signature that is awkward on the instrument (fit.keys: the cost per number of
    * sharps or flats) and, least, leaving the song's own key or octave. An instrument with fit.octaves keeps every
    * song in its key.
@@ -61,7 +61,7 @@
     if (!midis.length) return 0;
     const F = inst.fit;
     const n = midis.length;
-    const fifths = fifthsOf(key);
+    const fifths = movedFifths(fifthsOf(key), -inst.concert);
     const mid = (inst.comfortMin + inst.comfortMax) / 2;
     const mean = midis.reduce((s, m) => s + m, 0) / n;
     const lowest = Math.min(...midis);
@@ -290,7 +290,6 @@
   });
 
   define({
-    soon: true,
     id: 'guitar', family: 'strings', sound: 'guitar',
     name: 'Klasik gitar', about: 'Notalar tellerin üstünde akar', full: 'Klasik gitar', of: 'gitarın', to: 'gitara', mine: 'gitarını',
     chart: 'Klasik gitar: notaların yerleri', chartShort: 'Perde tablosu', outText: 'gitarın aralığı dışında',
@@ -304,7 +303,10 @@
     strings: {
       open: [76, 71, 67, 62, 57, 52], names: ['Mi', 'Si', 'Sol', 'Re', 'La', 'Mi'], frets: 15,
       // One finger per fret: how far from the hand's place each finger reaches.
-      fingers: [1, 2, 3, 4], courses: 1
+      fingers: [1, 2, 3, 4], courses: 1,
+      // How it is drawn: the frets that are always shown, how thick each string is, from which one on they are wound,
+      // and the frets marked on the board (a classical guitar's has no marks).
+      shown: 5, gauges: [2, 2.4, 2.9, 2.6, 3.1, 3.7], wound: 3, nylon: true, inlays: []
     },
     arrange(midis) { return arrangeStrings(this, midis); },
     prepare: prepareStrings,
@@ -315,7 +317,6 @@
   });
 
   define({
-    soon: true,
     id: 'mandolin', family: 'strings', sound: 'mandolin',
     name: 'Mandolin', about: 'Notalar tellerin üstünde akar', full: 'Mandolin', of: 'mandolinin', to: 'mandoline', mine: 'mandolinini',
     chart: 'Mandolin: notaların yerleri', chartShort: 'Perde tablosu', outText: 'mandolinin aralığı dışında',
@@ -327,7 +328,8 @@
     strings: {
       open: [76, 69, 62, 55], names: ['Mi', 'La', 'Re', 'Sol'], frets: 15,
       // The frets are close together: a finger looks after two of them, as on a violin.
-      fingers: [1, 1, 2, 2, 3, 3, 4], courses: 2
+      fingers: [1, 1, 2, 2, 3, 3, 4], courses: 2,
+      shown: 7, gauges: [1.3, 1.6, 2.2, 2.9], wound: 2, nylon: false, inlays: [3, 5, 7, 10, 12, 15]
     },
     arrange(midis) { return arrangeStrings(this, midis); },
     prepare: prepareStrings,

@@ -1,11 +1,13 @@
 # BlokFlüt
 
-Blok flüt ve piyano için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
+Blok flüt, piyano, klasik gitar ve mandolin için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
 
 | Enstrüman | Akışta notalar | Adım adım | Şarkıların tonu |
 |---|---|---|---|
 | **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım | yazıldığı gibi; sığmayan bir oktav kayar |
 | **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım (sağ el) | yazıldığı gibi; sağ ele rahat gelen oktavda |
+| **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım | gitara kolay gelen tona kendiliğinden kaydırılır |
+| **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım | mandoline kolay gelen tona kendiliğinden kaydırılır |
 
 İçinde marşlar (**İzmir Marşı**, **Osman Paşa Marşı**, **Gençlik Marşı**, **Hoş Gelişler Ola**, **Ceddin Deden**, **Ey Şanlı Ordu**, **Gafil Ne Bilir**, **Genç Osman**, **Estergon Kal'ası**, **Sivastopol Marşı**, **Sancak Marşı**, **Ordunun Duası**, **Cihad-ı Ekber Marşı**, **Şehzade Sultan Süleyman Marşı**, **Alay Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, İstiklal Marşı'nın 1924'teki **ilk bestesi**, Osmanlı saray marşları **Mahmudiye**, **Mecidiye** ve **Aziziye**, **Kaçanik Marşı** kısa sürümü), **klasik eserler** ve her enstrümanın kendi **Adım adım** yolu var. Klasikler zorluğa göre üçe ayrılır (kolay, orta, zor): Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Nokturn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı. Blok flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
 
@@ -16,6 +18,8 @@ Blok flüt ve piyano için adım adım çalışma uygulaması: nota, nereye basa
 ![Akış görünümü: solda dik duran flüt; notalar sağdan sola, kapatılacak deliklerin hizasında mavi noktalar olarak gelip çalındıkları anda deliklere girer](img/screenshot-flow.png)
 
 ![Piyanoda akış: notalar yukarıdan tuşlara düşer, değdikleri tuş mavi yanar](img/screenshot-piano.png)
+
+![Gitarda akış: solda gitarın sapı; perde numaralı yuvarlaklar tellerin üstünde sağdan gelir, çalındıkları anda sapta basılacak yere varır](img/screenshot-guitar.png)
 
 ## Kurulum
 
@@ -33,7 +37,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 
 ## Kullanım
 
-1. En üstten enstrümanını, sonra şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki resim, çalman gereken notayı gösterir: piyanoda basacağın tuş mavidir; flütte dolu delik kapalı, boş delik açıktır. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
+1. En üstten enstrümanını, sonra şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki resim, çalman gereken notayı gösterir: piyanoda basacağın tuş mavidir; gitarda ve mandolinde mavi nokta basacağın teli ve perdeyi gösterir (içindeki sayı perdedir, mavi olan telin adıysa tel boş çalınır); flütte dolu delik kapalı, boş delik açıktır. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
 2. → ve ← ile notaları tek tek gez; her adımda nota çalar.
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
@@ -48,6 +52,9 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
    - Çubuğun boyu notanın süresidir: çubuk bitene kadar tuşu basılı tut. Kısa çubukta bas ve bırak.
    - Parlak çubuk sıradaki notadır; tuşunda küçük bir nokta durur. Koyu ve dar çubuklar siyah tuşlardır.
    - Işık ve kıvılcımları Ayarlar → **Akışta ışık efekti**'nden kapatabilirsin.
+8. **Akış**, gitarda ve mandolinde: notalar tellerin üstünde sağdan sola akar ve çalınacağı anda sapa varır.
+   - Yuvarlağın sırası teli, içindeki sayı perdeyi gösterir; **0** boş teldir. En üstteki en ince teldir.
+   - Vardığı anda basılacak yer mavi olur ve tel titrer; boş telde telin adı mavi olur. İnce halka, sıradaki notanın yeridir.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 
@@ -111,6 +118,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/instruments.js` | Enstrümanlar: aralık, parmak, öğütler, şarkıyı enstrümana uydurma |
 | `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve flüt |
 | `js/keyboard.js` | Piyano: klavye ve yukarıdan düşen notalar |
+| `js/fretboard.js` | Gitar ve mandolin: sap ve tellerin üstünde akan notalar |
 | `js/audio.js` | Flüt sesi ve metronom (Web Audio) |
 | `js/voices.js`, `audio/` | Öteki enstrümanların sesi ve kayıtları ([kaynaklar](audio/LICENSES.md)) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |

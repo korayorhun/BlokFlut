@@ -369,12 +369,7 @@
         }
         b.lid = id;
       }
-      // The shortest distance between two notes' starts: their columns must not touch (see _fit).
-      this.minStep = Infinity;
-      for (let k = 1; k < this.bars.length; k++) {
-        const d = this.bars[k].w0 - this.bars[k - 1].w0;
-        if (d > EPS) this.minStep = Math.min(this.minStep, d);
-      }
+      this.minStep = this._closest();
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.names = names;
@@ -395,6 +390,16 @@
       // A laid-out canvas is blank until painted: paint it before the browser shows it.
       if (this.visible) this.draw();
       this.kick();
+    }
+
+    /** The shortest distance between two notes' starts: their columns must not touch (see _fit). */
+    _closest() {
+      let least = Infinity;
+      for (let k = 1; k < this.bars.length; k++) {
+        const d = this.bars[k].w0 - this.bars[k - 1].w0;
+        if (d > EPS) least = Math.min(least, d);
+      }
+      return least;
     }
 
     show(on) {
@@ -981,6 +986,18 @@
       return c;
     }
 
+    /** Where the listening chip may go: from y, to y, at the top (0) or the bottom (1) of that, and how far left. */
+    _chipSpots(clear) {
+      const L = this.L;
+      const left = L.cx + L.bodyRight + clear;
+      const spots = [
+        [L.m, L.cy + L.rowY[0] - L.dot / 2 - clear, 0, left],
+        [L.cy + L.hitBottom + clear, this.height - L.m, 1, left]
+      ];
+      if (L.band) spots.push([L.cy + L.rowY[L.band[0]] + L.dot / 2 + clear, L.cy + L.rowY[L.band[1]] - L.dot / 2 - clear, 0.5, left]);
+      return spots;
+    }
+
     /**
      * The listening chip goes where the rows, the names and the recorder leave room, right of the body: above the
      * thumb's row, below the names or in the empty band between rows 6 and 7 (the lower joint), in its usual look,
@@ -995,14 +1012,8 @@
       if (chip.hidden) return;
       const st = chip.style;
       const m = L.m;
-      const clear = CHIP_CLEAR;
-      const left = L.cx + L.bodyRight + clear;
       const right = this.width - m;
-      const spots = [
-        [m, L.cy + L.rowY[0] - L.dot / 2 - clear, 0],
-        [L.cy + L.hitBottom + clear, this.height - m, 1]
-      ];
-      if (L.band) spots.push([L.cy + L.rowY[L.band[0]] + L.dot / 2 + clear, L.cy + L.rowY[L.band[1]] - L.dot / 2 - clear, 0.5]);
+      const spots = this._chipSpots(CHIP_CLEAR);
       st.right = m + 'px';
       st.bottom = '';
       // Measured with about the widest note it shows, so that no heard note widens it (leftwards: it is pinned on
@@ -1016,8 +1027,7 @@
         const w = chip.offsetWidth;
         const h = chip.offsetHeight;
         if (h <= this.height - 2 * m && (!least || w < least.w)) least = { look, w };
-        if (right - w < left) continue;
-        const spot = spots.find(([a, b]) => b - a >= h);
+        const spot = spots.find(([a, b, , left]) => b - a >= h && right - w >= left);
         // At the top, at the bottom, or in the middle of the band.
         if (spot) { top = Math.round(spot[0] + (spot[1] - spot[0] - h) * spot[2]); break; }
       }
@@ -1303,6 +1313,7 @@
       this._drawGuides();
       // The columns (not the rows' guides) fade in after a start with a count-in.
       this.fadeIn = this.appear < APPEAR_SEC ? this.appear / APPEAR_SEC : 1;
+      this._drawUnder(strips, F);
       if (this.fadeIn < 1) ctx.globalAlpha = this.fadeIn;
       this._drawDots();
       ctx.globalAlpha = 1;
@@ -1312,6 +1323,9 @@
       this._press(strips, F);
       this._speak(F);
     }
+
+    /** What a view of its own draws under the notes: on the recorder's canvas there is nothing but them. */
+    _drawUnder() {}
 
     /** Says the note at the holes to a screen reader, once per note. */
     _speak(F) {
