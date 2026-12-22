@@ -64,7 +64,7 @@ G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !
     id: 'alay-marsi',
     group: 'Marşlar',
     title: 'Alay Marşı',
-    tip: 'Noktalı ritmi canlı çal: kısa notayı uzun tutma, bir sonraki vuruşa yasla. B bölümü tiz Do ve Re\'ye çıkar; başparmak deliğini yarım aç ve bu geçişleri önce yavaş çalış.',
+    tip: 'Noktalı ritmi canlı çal: kısa notayı uzun tutma, bir sonraki vuruşa yasla. İkinci bölüm tiz Do ve Re\'ye çıkar; başparmak deliğini yarım aç ve bu geçişleri önce yavaş çalış.',
     abc: String.raw`X:1
 T:Alay Marşı
 C:Rıfat Bey (1820–1888)
@@ -3843,15 +3843,14 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
 
   // The recorder's groups, and those of the other instruments, whose own pieces come before what they share with it.
   const GROUPS = ['Marşlar', 'Adım adım', 'Klasik · kolay', 'Klasik · orta', 'Klasik · zor', 'Melodiler'];
-  const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Dünya marşları', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
-  // Which of the songs above suit another instrument as well: ids by the instrument's, and the group its marches come
-  // under (its own song file says both).
-  const shared = {}, marches = {};
+  const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Dünya marşları', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
+  // Which of the songs above suit another instrument as well: ids by the instrument's (its own song file says them).
+  const shared = {};
 
   /**
    * The songs for an instrument, in the order of its list. The melodies of this file are the recorder's; another
-   * instrument has its own pieces and takes over the marches and tunes that suit it. On the piano and the guitar, which
-   * play more than a melody, the marches that have no version of their own yet stand in a group that says so.
+   * instrument has its own pieces and takes over the marches and tunes that suit it. The piano and the guitar, which
+   * play more than a melody, have a version of their own of every march and take over nothing.
    */
   function songsFor(instrument) {
     const mine = songs.filter((s) => s.instrument === instrument);
@@ -3859,14 +3858,13 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
     if (instrument === 'alto') return songs.filter((s) => !s.instrument || s.instrument === instrument);
     if (!shared[instrument]) return mine.concat(common);
     const taken = shared[instrument].map((id) => common.find((s) => s.id === id)).filter(Boolean)
-      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? marches[instrument] : 'Ünlü ezgiler' }));
+      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler' }));
     const all = mine.concat(taken);
     return OWN_GROUPS.flatMap((g) => all.filter((s) => s.group === g));
   }
 
-  function share(instrument, ids, marchGroup) {
+  function share(instrument, ids) {
     shared[instrument] = ids;
-    marches[instrument] = marchGroup || 'Marşlar';
   }
 
   BF.library = { songs, add, songsFor, shared, share, groups: GROUPS, ownGroups: OWN_GROUPS };

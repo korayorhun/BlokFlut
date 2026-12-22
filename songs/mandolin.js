@@ -144,7 +144,7 @@ D3G/A/ A4 | G2D2 G,4 |]
     id: 'mandolin-barbella-menuet-do-major',
     group: 'Orta parçalar',
     title: 'Barbella · Menuet, Do majör (iki mandolin için sonat, 2. bölüm)',
-    tip: 'Alttaki Sol, Re telinin 5. perdesindedir ve ezginin altında hep geri gelir: önce yalnız üst sesleri çal, ezgiyi öğren, sonra Sol\'ü ekle. 13. ve 17. ölçülerdeki çift seste Fa\'yı La telinin 8., La\'yı Mi telinin 5. perdesinde bas.',
+    tip: 'Alttaki Sol, Re telinin 5. perdesindedir ve ezginin altında hep geri gelir: önce yalnız üst sesleri çal, ezgiyi öğren, sonra Sol\'ü ekle. 21. ve 25. ölçülerdeki çift seste Fa\'yı La telinin 8., La\'yı Mi telinin 5. perdesinde bas.',
     abc: String.raw`X:1
 T:Barbella · Menuet, Do majör (iki mandolin için sonat, 2. bölüm)
 C:Emanuele Barbella (1718–1777)

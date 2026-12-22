@@ -220,6 +220,31 @@
     paper.remove();
   });
 
+  await test('two voices on a staff', () => {
+    const paper = document.createElement('div');
+    document.body.appendChild(paper);
+    // Two voices in the right hand: the names of both stand over the staff.
+    const VOICES = ['X:1', 'M:4/4', 'L:1/8', '%%score {(R R2) | L}', 'V:R clef=treble stem=up', 'V:R2 clef=treble stem=down', 'V:L clef=bass', 'K:C',
+      '[V:R] z4 ^c2^d2 | z3 ^f z2 ^f2 | ^c2^d2 z4 | ^c2^d2 ^e2^f2 |]', '[V:R2] [Bd]4 x^B x^B | [GB]3 G x^A x^A | x^Gx^A [EG]4 | x^Gx^A x^Bx^c |]', '[V:L] C,8 | C,8 | C,8 | C,8 |]', ''].join('\n');
+    // Where the signs of the rests stand over the staff's first line; the last number is how far a dot is from its rest.
+    const rests = (names) => {
+      const p = BF.score.prepare(VOICES, { instrument: I.get('piano'), written: true, names });
+      BF.score.render(paper, p.text, { width: 420, poly: p.poly });
+      return [...paper.querySelectorAll('.abcjs-rest')].filter((x) => x.getBBox().width).map((x) => {
+        const middle = (y) => { const r = y.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+        const sign = middle(x.querySelector('[data-name^="rests"]'));
+        const dot = x.querySelector('[data-name="dots.dot"]');
+        return [Math.round(sign - x.closest('.abcjs-staff-wrapper').querySelector('.abcjs-staff').getBoundingClientRect().top), dot ? Math.abs(middle(dot) - sign) < x.getBoundingClientRect().height * 0.3 : null];
+      });
+    };
+    const bare = rests(false);
+    eq('two voices: a rest stands where it does without names, its dot beside it', [bare.map((x) => x[1]), rests(true)], [[null, true, null, null], bare]);
+    const boxes = [...paper.querySelectorAll('.abcjs-annotation')].map((t) => ({ t: t.textContent, b: t.getBBox() }));
+    const over = boxes.flatMap((x, i) => boxes.slice(i + 1).filter((y) => Math.abs(x.b.y - y.b.y) < 5 && Math.min(x.b.x + x.b.width, y.b.x + y.b.width) - Math.max(x.b.x, y.b.x) > 0.5).map((y) => x.t + '/' + y.t));
+    eq('two voices: no name lies on another one', [boxes.length > 15, over], [true, []]);
+    paper.remove();
+  });
+
   // Every built-in song, not only İzmir: a new march must fit the recorder once the app picks its octave,
   // draw the notes it plays, name every written note and survive transposing.
   /** A song as its instrument gets it: fits, is drawn as it is played, with its names, and survives another key. */
@@ -293,7 +318,6 @@
   await test('lists', () => {
     const { songs, songsFor, shared, ownGroups } = BF.library;
     const ids = songs.map((s) => s.id);
-    const alone = 'Marşlar · yalnız ezgi';
     eq('lists: every piece has an id of its own', ids.filter((x, i) => ids.indexOf(x) !== i), []);
     eq('lists: the recorder keeps its own and everything shared', songsFor('alto').map((s) => s.id), songs.filter((s) => !s.instrument || s.instrument === 'alto').map((s) => s.id));
     const marches = songs.filter((s) => !s.instrument && s.group === 'Marşlar').map((s) => s.id);
@@ -309,10 +333,9 @@
       // Each march once: in the instrument's own version, or as the shared melody.
       const mine = own.filter((s) => s.group === 'Marşlar').map((s) => s.id.split('-mars-')[1]);
       eq('lists: every march once on the ' + x.id, marches.filter((m) => Number(has.has(m)) + mine.filter((o) => m === o || m.startsWith(o + '-')).length !== 1), []);
-      // A melody alone is not what the piano and the guitar are played for. The piano has every march for two hands; the guitar
-      // still shares some, under a name that says so.
+      // A melody alone is not what the piano and the guitar are played for: they have every march in a version of their own.
       const groups = [...new Set(list.filter((s) => !s.instrument).map((s) => s.group))];
-      eq('lists: what the ' + x.id + ' shares, and under which name', groups, { piano: [], guitar: [alone] }[x.id] || ['Marşlar', 'Ünlü ezgiler']);
+      eq('lists: what the ' + x.id + ' shares, and under which name', groups, { piano: [], guitar: [] }[x.id] || ['Marşlar', 'Ünlü ezgiler']);
     }
   });
 

@@ -335,7 +335,7 @@ K:G
     id: 'piyano-mars-ordunun-duasi',
     group: 'Marşlar',
     title: 'Ordunun Duası',
-    tip: 'Sol el hep dörtlük basar, çoğu kez önce tek kalın ses, sonra çift ses. 7. ölçüde iki el birlikte basamak basamak iner: sağda Mi♭–Re–Do, solda Do–Si♭–La; bu ölçüyü önce iki elle çok yavaş çal.',
+    tip: 'Sol el hep dörtlük basar, çoğu kez önce tek kalın ses, sonra çift ses. 9. ölçüde iki el birlikte basamak basamak iner: sağda Mi♭–Re–Do, solda Do–Si♭–La; bu ölçüyü önce iki elle çok yavaş çal.',
     abc: String.raw`X:1
 T:Ordunun Duası
 C:Ali Rıfat Çağatay (1867–1935) · piyano düzenlemesi
@@ -412,7 +412,7 @@ K:F
     id: 'piyano-mars-gafil-ne-bilir',
     group: 'Marşlar',
     title: 'Gafil Ne Bilir (Mehter Marşı)',
-    tip: 'Sol el hep dörtlük basar ve çoğu zaman basamak basamak yürür: önce yalnız onu, kalın sesleri sayarak çal. 3. dizede sağ elde Mi♭ ile Fa♯ yan yanadır; orada sol el Re\'yi davul gibi tekrarlar.',
+    tip: 'Sol el hep dörtlük basar ve çoğu zaman basamak basamak yürür: önce yalnız onu, kalın sesleri sayarak çal. Ortadaki bölümde sağ elde Mi♭ ile Fa♯ yan yanadır; orada sol el Re\'yi davul gibi tekrarlar.',
     abc: String.raw`X:1
 T:Gafil Ne Bilir (Mehter Marşı)
 C:Muallim İsmail Hakkı Bey (1865–1927) · piyano düzenlemesi
@@ -835,7 +835,7 @@ K:F
     id: 'piyano-mars-alay',
     group: 'Marşlar',
     title: 'Alay Marşı',
-    tip: 'İkinci yarısı ilk yarısının aynısıdır: ilk 68 ölçüyü öğrenince bütün marşı çalarsın. B bölümünde sağ el bir oktav yukarı çıkar; o geçişi elin yerini bakmadan bulana kadar ayrı çalış.',
+    tip: 'İkinci yarısı ilk yarısının aynısıdır: ilk yarıyı öğrenince bütün marşı çalarsın. 21. ölçüde sağ el bir oktav yukarı çıkar; o geçişi elin yerini bakmadan bulana kadar ayrı çalış.',
     abc: String.raw`X:1
 T:Alay Marşı
 C:Rıfat Bey (1820–1888) · piyano düzenlemesi
@@ -998,7 +998,7 @@ K:F
     id: 'piyano-mars-sivastopol',
     group: 'Marşlar',
     title: 'Sivastopol Marşı',
-    tip: 'Sol el önce tek kalın ses, sonra üçlü akor çalar; 4. ve 20. ölçülerde ise ezgiyi sağ elle birlikte oktavlarla koşar. Bu koşuyu önce yalnız serçe parmağının çaldığı alt seslerle, yavaş çalış, sonra başparmağı ekle.',
+    tip: 'Sol el önce tek kalın ses, sonra üçlü akor çalar; 4. ve 28. ölçülerde ise ezgiyi sağ elle birlikte oktavlarla koşar. Bu koşuyu önce yalnız serçe parmağının çaldığı alt seslerle, yavaş çalış, sonra başparmağı ekle.',
     abc: String.raw`X:1
 T:Sivastopol Marşı
 C:Rifat Bey (1820–1888) · piyano düzenlemesi

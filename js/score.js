@@ -814,6 +814,132 @@
   }
 
   /**
+   * Where two voices share a staff, abcjs moves a rest clear of the note that the other voice has at that moment, but
+   * takes the note's name for a part of it, so the rest ends up beyond the names; of a dotted rest it moves the dot
+   * alone. Here such a rest gets the place that the note itself leaves it: the same reckoning as in abcjs 6.7.3, without
+   * the names, and with the dot beside the rest.
+   */
+  function settleRests(tune) {
+    const STEP = 3.875; // from one step of the staff to the next
+    const CLEAR = 2;
+    // The height of a line's first name is 0; a finger number, which does belong to the note, has none at all.
+    const isName = (part) => part.type === 'chord' || (part.type === 'text' && (part.chordHeightAbove !== undefined || part.chordHeightBelow !== undefined));
+    const down = (x, steps) => { if (x && Math.abs(steps) > 0.1) x.setAttribute('transform', 'translate(0 ' + (steps * STEP).toFixed(2) + ')'); };
+    for (const line of tune.lines) {
+      const group = line.staffGroup;
+      for (const staff of (group && group.staffs) || []) {
+        if (staff.voices.length < 2) continue;
+        const moments = new Map();
+        for (const voice of staff.voices) {
+          let at = 0;
+          for (const x of group.voices[voice].children) {
+            if (x.abcelem.el_type !== 'note') continue;
+            const key = Math.round(at * 1000);
+            if (!moments.has(key)) moments.set(key, []);
+            moments.get(key).push(x);
+            at += x.duration;
+          }
+        }
+        for (const together of moments.values()) {
+          const first = together[0], last = together[together.length - 1];
+          const over = !!first.abcelem.rest;
+          const [rest, note] = over ? [first, last] : [last, first];
+          if (!rest.abcelem.rest || rest.abcelem.rest.type !== 'rest' || note.abcelem.rest || !rest.elemset[0]) continue;
+          const sign = rest.children.find((x) => /^rests/.test(x.name));
+          const parts = note.children.filter((x) => !isName(x));
+          if (!sign || !parts.length) continue;
+          const home = rest.abcelem.averagepitch;
+          const moved = sign.pitch - home;
+          const right = over ? Math.max(0, Math.max(...parts.map((x) => x.top)) + CLEAR - (sign.bottom - moved))
+            : Math.min(0, Math.min(...parts.map((x) => x.bottom)) - CLEAR - (sign.top - moved));
+          down(rest.elemset[0], moved - right);
+          const dot = rest.children.find((x) => x.name === 'dots.dot');
+          // A dot stands in a space, never on a line.
+          if (dot) down(rest.elemset[0].querySelector('[data-name="dots.dot"]'), dot.pitch - (home % 2 ? home : home + 1) - moved);
+        }
+      }
+    }
+  }
+
+  /**
+   * abcjs keeps the names of one voice just clear of each other, and does not look at those of a second voice on the same
+   * staff. Where names lie on each other or stand too close, they move aside, both as little as possible; the names of a
+   * chord stay in line. Where that would take a name too far from its note, one of the two goes a row away from the staff
+   * instead, if there is room in a row that is in use.
+   */
+  function spreadNames(el) {
+    const GAP = 4; // between two names, where there is room for it
+    const REACH = 9; // how far a name may stand from its place
+    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
+      const lines = staff.querySelector('.abcjs-staff');
+      if (!lines) continue;
+      const frame = lines.getBBox();
+      const groups = new Map();
+      const rows = new Map();
+      for (const t of staff.querySelectorAll('.abcjs-annotation')) {
+        const note = t.closest('.abcjs-note') || t;
+        if (!groups.has(note)) groups.set(note, { by: 0, names: [], lifted: false });
+        const name = { t, y: Number(t.getAttribute('y')), x: Number(t.getAttribute('x')), w: t.getComputedTextLength(), group: groups.get(note) };
+        name.group.names.push(name);
+        if (!rows.has(name.y)) rows.set(name.y, []);
+        rows.get(name.y).push(name);
+      }
+      const left = (n) => n.x + n.group.by;
+      const inOrder = (row) => row.sort((p, q) => left(p) - left(q));
+      /** How much two names are too close for a gap. */
+      const close = (a, b, gap) => (left(a) <= left(b) ? left(a) + a.w - left(b) : left(b) + b.w - left(a)) + gap;
+      const moveAside = (gap, reach) => {
+        for (let turn = 0, moved = true; moved && turn < 12; turn++) {
+          moved = false;
+          for (const row of rows.values()) {
+            for (let i = 1; i < row.length; i++) {
+              const a = row[i - 1], b = row[i];
+              const by = close(a, b, gap);
+              if (by < 0.2 || a.group === b.group) continue;
+              // The page ends right behind the staff: a name there may not go further.
+              const room = Math.max(0, frame.x + frame.width + 6 - left(b) - b.w);
+              const toRight = Math.max(0, Math.min(by / 2, reach - b.group.by, room));
+              const toLeft = Math.max(0, Math.min(by - toRight, reach + a.group.by));
+              if (toRight + toLeft < 0.1) continue;
+              b.group.by += toRight;
+              a.group.by -= toLeft;
+              moved = true;
+            }
+          }
+        }
+      };
+      /** The rows on the names' side of the staff, the nearest first. */
+      const side = (y) => [...rows.keys()].filter((k) => (k < frame.y) === (y < frame.y)).sort((p, q) => Math.abs(p - frame.y) - Math.abs(q - frame.y));
+      const lift = (group) => {
+        if (group.lifted) return false;
+        const to = group.names.map((n) => { const all = side(n.y); return all[all.indexOf(n.y) + 1]; });
+        if (!group.names.every((n, i) => to[i] !== undefined && rows.get(to[i]).every((x) => x.group === group || close(x, n, GAP) < 0.2))) return false;
+        group.lifted = true;
+        for (const n of group.names) rows.set(n.y, rows.get(n.y).filter((x) => x !== n));
+        group.names.forEach((n, i) => { n.y = to[i]; rows.get(n.y).push(n); inOrder(rows.get(n.y)); });
+        return true;
+      };
+      rows.forEach(inOrder);
+      moveAside(GAP, REACH / 2);
+      for (const y of [...rows.keys()]) {
+        for (let i = 1; i < rows.get(y).length; i++) {
+          const a = rows.get(y)[i - 1], b = rows.get(y)[i];
+          if (close(a, b, GAP) > 1 && a.group !== b.group && (lift(b.group) || lift(a.group))) i = 0;
+        }
+      }
+      moveAside(GAP, REACH / 2);
+      moveAside(1, REACH);
+      for (const { by, names, lifted } of groups.values()) {
+        if (!by && !lifted) continue;
+        for (const n of names) {
+          n.t.setAttribute('y', n.y);
+          for (const x of [n.t, ...n.t.children]) x.setAttribute('x', (n.x + by).toFixed(2));
+        }
+      }
+    }
+  }
+
+  /**
    * abcjs places slurs and ties without looking at the names above the staff, so a high one runs through them.
    * The arcs go behind the rest of their line, and a patch in the page's colour (see app.css) covers them under a name.
    */
@@ -867,7 +993,9 @@
   function draw(el, text, params) {
     const tunes = withNameLines(() => ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params)));
     hideOldSignatures(el);
+    tunes.forEach(settleRests);
     markFingers(el);
+    spreadNames(el);
     clearNames(el);
     return tunes;
   }
