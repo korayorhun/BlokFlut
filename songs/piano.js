@@ -49,6 +49,52 @@ K:E phr
   });
 
   add({
+    id: 'piyano-mars-sehzade-suleyman',
+    group: 'Marşlar',
+    title: 'Şehzade Sultan Süleyman Marşı',
+    tip: 'Sol el her ölçüde iki dörtlük çalar, çoğu kez bir kalın ses, bir çift ses. 3. ölçüde sağ elde üçleme varken sol el eşit iki vuruş çalar; üçlemeyi iki vuruşa yayarak say.',
+    abc: String.raw`X:1
+T:Şehzade Sultan Süleyman Marşı
+C:Muallim Kâzım Uz (1873–1943) · piyano düzenlemesi
+M:2/4
+L:1/16
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Şehzade Sultan Süleyman Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Şehzade Sultan Süleyman, Segâh - Nim Sofyan, Muallim Kazım Bey", elle yazılmış tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 151
+% Telif: besteci 9 Ocak 1943'te öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok. Makam segâh, karar sesi Si; sol el Sol majörden eşlik eder, Si onun üçüncü sesidir.
+% Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% 1. bölüm
+[V:RH] B3^A B3c | d6 z2 | (3d2e2d2 c2d2 | e6 z2 |
+[V:LH] G,,4 [D,B,]4 | B,,4 [D,G,]4 | G,4 F,4 | E,4 [G,B,]4 |
+[V:RH] e4 e2g2 | f3e d4 | B4 c3d | B6 z2 :|
+[V:LH] C,4 [G,C]4 | D,4 [F,A,]4 | G,,4 D,4 | G,,4 [D,B,]4 :|
+% 2. bölüm
+[V:RH] |: B3c d4 | d6 z2 | ^c3d e3d | d6 z2 |
+[V:LH] |: G,,4 [D,B,]4 | B,,4 [D,G,]4 | A,,4 [G,^C]4 | D,4 [F,A,]4 |
+[V:RH] d2g2 g4 | (d4 e4) | (d3e d3)c |1 B6 z2 :|
+[V:LH] G,,4 [D,B,]4 | B,,4 C,4 | D,4 [F,C]4 |1 G,,4 [D,B,]4 :|
+[V:RH] [2 (B4 e4) |: e3e e4 | e6 z2 | d3e (f3e) |
+[V:LH] [2 G,,4 E,4 |: C,4 [G,C]4 | C,4 [G,C]4 | D,4 [A,C]4 |
+[V:RH] d6 z2 | d3g g4 | (d4 e4) | (d3e d3)c |
+[V:LH] D,4 [F,A,]4 | G,,4 [D,B,]4 | B,,4 C,4 | D,4 [F,C]4 |
+[V:RH] [1 (B4 e4) :|2 B6 z2 |: d3c B4 | d3c B4 |
+[V:LH] [1 G,,4 B,,4 :|2 G,,4 [D,B,]4 |: G,,4 [D,B,]4 | B,,4 [D,G,]4 |
+[V:RH] e3d e3g | (f3e d4) | g3f (e3g) | (f3e) d2d2 |
+[V:LH] C,4 [G,C]4 | D,4 [F,A,]4 | E,4 C,4 | D,4 [F,A,]4 |
+[V:RH] B3B c2d2 | B6 z2 :|
+[V:LH] G,,4 D,4 | G,,4 [D,B,]4 :|
+`
+  });
+
+  add({
     id: 'piyano-mars-genclik',
     group: 'Marşlar',
     title: 'Gençlik Marşı (Dağ Başını Duman Almış)',
@@ -286,6 +332,132 @@ K:G
   });
 
   add({
+    id: 'piyano-mars-ordunun-duasi',
+    group: 'Marşlar',
+    title: 'Ordunun Duası',
+    tip: 'Sol el hep dörtlük basar, çoğu kez önce tek kalın ses, sonra çift ses. 7. ölçüde iki el birlikte basamak basamak iner: sağda Mi♭–Re–Do, solda Do–Si♭–La; bu ölçüyü önce iki elle çok yavaş çal.',
+    abc: String.raw`X:1
+T:Ordunun Duası
+C:Ali Rıfat Çağatay (1867–1935) · piyano düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Gm
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Ordunun Duası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Ordunun Duası, nihavend marş", elle çizilmiş tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 163
+% Telif: besteci 1935'te öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok, sol minör.
+% Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Yılmam ölümden
+[V:RH] G3d d2e2 d2d2 e2^f2 | (d4 e2)(^f2 g4) (f2e2) |: d3a g2a2 ^f3e d2g2 | (^f3e ef)(ed) d4 z4 :|
+[V:LH] G,,4 [G,B,]4 [D,B,]4 [D,C]4 | B,,4 [D,C]4 [D,B,]4 [D,C]4 |: D,4 [D,B,]4 D,4 [D,B,]4 | D,4 [D,C]4 D,4 C,4 :|
+[V:RH] f3f f2f2 f3e d2g2 | (f3e d2)e2 (g4 f2e2) | e3e e2e2 d2d2 c2c2 | (B4 A2)G2 d4 z4 |
+[V:LH] B,,4 [F,B,]4 [F,B,]4 G,,4 | B,,4 [F,B,]4 E,4 D,4 | C,4 [G,C]4 B,,4 A,,4 | G,,4 C,4 D,4 [^F,A,]4 |
+[V:RH] c2d2 e2f2 d2c2 B2d2 | (B3A G2)^F2 G4 z4 | g2g2 d2d2 (d4 e2^f2) | d2d2 e2^f2 g4 z4 |
+[V:LH] A,,4 [F,C]4 B,,4 G,,4 | D,4 [D,C]4 G,,4 [D,B,]4 | G,,4 [G,B,]4 D,4 [D,C]4 | [D,B,]4 [D,C]4 G,,4 [D,B,]4 |
+[V:RH] a2g2 (^fe)d2 e4 z4 | g2d2 e2g2 d4 z4 | (e6 dc) (c6 B2) | (d6 cB) (B6 A2) |
+[V:LH] D,4 [^F,C]4 C,4 [G,C]4 | B,,4 C,4 D,4 [^F,A,]4 | C,4 [G,C]4 A,,4 [F,C]4 | B,,4 [F,B,]4 D,4 [D,^F,]4 |
+[V:RH] d2B2 A2G2 d4 z4 | (e6 dc) (c6 B2) | (d6 cB) (B4 A2G2) | d2B2 A2d2 G4 z4 |]
+[V:LH] G,,4 C,4 D,4 [^F,A,]4 | C,4 [G,C]4 A,,4 [F,C]4 | B,,4 [F,B,]4 D,4 D,4 | [D,B,]4 [D,C]4 [G,B,]4 G,,4 |]
+`
+  });
+
+  add({
+    id: 'piyano-mars-cihadi-ekber',
+    group: 'Marşlar',
+    title: 'Cihad-ı Ekber Marşı (Mehter Marşı)',
+    tip: 'Sağ elde bir vuruşa üç eşit nota düşen üçlemeler vardır, sol el o sırada tek dörtlük basar: önce yalnız sağ eli eşit say. Bas Re–Do–Si♭ diye inerken ezgi de Fa–Mi–Re diye iner; o ölçüde iki eli birlikte çalış.',
+    abc: String.raw`X:1
+T:Cihad-ı Ekber Marşı (Mehter Marşı)
+C:Muallim İsmail Hakkı Bey (1866–1927) · piyano düzenlemesi
+M:4/4
+L:1/8
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Cihad-ı Ekber Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Acemaşiran Cihadı Ekber Marşı", elle yazılmış tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 146
+% Telif: besteci 1927'de öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok, Fa majör.
+% Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş
+[V:RH] f>c f>c f>g a2 | (3bag (3fed (3ded c2 | f>c f>c f>g a2 | (3bag (3fed (3cde f2 |
+[V:LH] F,,2 [C,A,]2 F,,2 [C,A,]2 | B,,2 D,2 G,,2 [E,G,]2 | F,,2 [C,A,]2 F,,2 [C,A,]2 | B,,2 D,2 [E,B,]2 F,,2 |
+% 1. bölüm
+[V:RH] |: (3cBc (3dcB (3BAB (3cBA |1 (3AGA (3BAG F>d c2 :|2 (3AGA (3BAG F>F F2 |: c2 d>e f4 |
+[V:LH] |: A,,2 B,,2 C,2 F,2 |1 F,2 C,2 D,2 C,2 :|2 F,2 C,2 F,2 F,,2 |: A,,2 C,2 F,2 [A,C]2 |
+[V:RH] c2 d>e f4 | f2 e>f d4 | c>d e>d d4 | f2 e>d c4 |
+[V:LH] A,,2 C,2 F,2 [A,C]2 | D,2 C,2 B,,2 [F,B,]2 | C,2 A,,2 D,2 [F,A,]2 | B,,2 C,2 A,,2 [F,C]2 |
+[V:RH] d>c B>A G2 c2 | c2 B>c A3 F | G2 A>G F4 :: c2 d>e f4 |
+[V:LH] B,,2 G,,2 C,2 [E,G,]2 | A,,2 C,2 F,2 [A,C]2 | C,2 [E,G,]2 F,2 F,,2 :: A,,2 C,2 F,2 C,2 |
+[V:RH] g2 ^fa g4 | f2 e>f d4 | c>d e>d d4 | f2 e>d c4 |
+[V:LH] G,,2 D,2 G,2 [B,D]2 | D,2 C,2 B,,2 [F,B,]2 | C,2 A,,2 D,2 [F,A,]2 | B,,2 C,2 A,,2 [F,C]2 |
+[V:RH] d>c B>A G2 c2 | c2 B>c A3 F | G2 A>G F4 :|
+[V:LH] B,,2 G,,2 C,2 [E,G,]2 | A,,2 C,2 F,2 [A,C]2 | C,2 [E,G,]2 F,2 F,,2 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-gafil-ne-bilir',
+    group: 'Marşlar',
+    title: 'Gafil Ne Bilir (Mehter Marşı)',
+    tip: 'Sol el hep dörtlük basar ve çoğu zaman basamak basamak yürür: önce yalnız onu, kalın sesleri sayarak çal. 3. dizede sağ elde Mi♭ ile Fa♯ yan yanadır; orada sol el Re\'yi davul gibi tekrarlar.',
+    abc: String.raw`X:1
+T:Gafil Ne Bilir (Mehter Marşı)
+C:Muallim İsmail Hakkı Bey (1865–1927) · piyano düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=92
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Gafil Ne Bilir" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Mehterhâne-i Hâkanî Marşı, makamı mahur, usulü sofyan, Muallim İsmail Hakkı Bey", basılı tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 157
+% Telif: besteci 1927'de öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok, Sol majör.
+% Belirsiz: hız kaynakta yazmıyor, 92 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş (ara nağme)
+[V:RH] g4 d4 g4 z2ga | b3a a3g agfe f4 | a4 f4 a4 z2ab | c'3b b3a bagf g4 |
+[V:LH] G,,4 [G,B,]4 G,,4 [G,B,]4 | G,,4 E,4 A,,4 D,4 | D,4 [F,A,]4 D,4 [F,A,]4 | A,,4 B,,4 D,4 G,4 |
+[V:RH] d2g2 g4 d2f2 f4 | e2ed e2f2 d2d2 d4 | c2e2 e4 B2d2 d4 | A2Ac B2A2 G2G2 G4 |
+[V:LH] G,,4 [D,B,]4 D,4 [A,C]4 | C,4 D,4 G,,4 [D,B,]4 | A,,4 [E,C]4 G,,4 [D,B,]4 | C,4 D,4 G,,4 [D,B,]4 |
+% 1. dize
+[V:RH] |: g4 g4 f2a2 g4 | f3e e2f2 d8 | b3a g2b2 a4 d2ef | g8 z8 :|
+[V:LH] |: G,,4 [D,B,]4 D,4 G,4 | D,4 A,,4 D,4 [F,A,]4 | G,4 E,4 D,4 C,4 | B,,4 [D,G,]4 G,,4 [D,B,]4 :|
+% 2. dize
+[V:RH] |: g4 g4 a2g2 f4 | e3d d2c2 e8 | d3e =f2e2 d3c c2B2 | B8 d4 z4 |
+[V:LH] |: G,4 E,4 A,,4 D,4 | C,4 B,,4 A,,4 [E,C]4 | G,,4 [D,=F,]4 G,,4 [D,G,]4 | G,,4 [D,B,]4 B,,4 [D,G,]4 |
+[V:RH] d4 d4 edcB A4 | c4 B2A2 G8 | A3G A2c2 B3G A2F2 | G8 z8 :|
+[V:LH] B,,4 G,,4 C,4 D,4 | A,,4 D,4 E,4 [G,B,]4 | C,4 [E,G,]4 B,,4 D,4 | G,,4 [D,B,]4 G,,4 z4 :|
+% 3. ve 4. dize
+[V:RH] |: d4 d4 _e2f2 d4 | f3_e e2d2 e8 | d4 d2^c2 _B3A B2^c2 | d8 z8 |
+[V:LH] |: D,4 [A,D]4 D,4 [A,D]4 | D,4 [F,A,]4 C,4 [G,C]4 | D,4 A,,4 G,,4 A,,4 | D,4 [F,A,]4 D,4 C,4 |
+[V:RH] d4 d4 e2f2 d4 | e3d e2f2 g8 | b3a g2b2 a4 d2ef | g8 z8 :|
+[V:LH] B,,4 G,,4 C,4 B,,4 | C,4 D,4 E,4 [G,B,]4 | G,4 E,4 D,4 C,4 | B,,4 [D,G,]4 G,,4 [D,B,]4 :|
+% 5. ve 6. dize
+[V:RH] |: g4 g4 a2g2 f4 | e3d d2c2 e8 | d3e =f2e2 d3c c3B | B8 d4 z4 |
+[V:LH] |: G,4 E,4 A,,4 D,4 | C,4 B,,4 A,,4 [E,C]4 | G,,4 [D,=F,]4 G,,4 [D,G,]4 | G,,4 [D,B,]4 B,,4 [D,G,]4 |
+[V:RH] d4 d4 edcB A4 | c4 B2A2 G8 | A3G A2c2 B3G A2F2 | G8 z8 :|
+[V:LH] B,,4 G,,4 C,4 D,4 | A,,4 D,4 E,4 [G,B,]4 | C,4 [E,G,]4 B,,4 D,4 | G,,4 [D,B,]4 G,,4 z4 :|
+`
+  });
+
+  add({
     id: 'piyano-mars-genc-osman',
     group: 'Marşlar',
     title: 'Genç Osman (Mehter Marşı)',
@@ -330,6 +502,155 @@ K:Am
 [V:LH] A,,4 [C,A,]4 | A,,2A,,2 [C,A,]4 | A,,4 [C,A,]4 | F,,4 [C,F,]4 | C,4 A,,4 |
 [V:RH] f3f f2f_e | _e2ed edc2 | Bcd2 cBA2 | B4 A^GA2 |]
 [V:LH] D,4 [F,A,]2[F,A,]2 | C,4 [C,G,]4 | D,4 A,,4 | E,4 [A,,A,]4 |]
+`
+  });
+
+  add({
+    id: 'piyano-mars-izmir',
+    group: 'Marşlar',
+    title: 'İzmir Marşı',
+    tip: 'Sol elin kalıbı çoğu yerde aynıdır: önce tek kalın ses, sonra iki ses birden, hepsi eşit sekizlik; önce yalnız onu çalış. Trioya dönmeden önceki üç ölçüde bas Re\'den Fa♯\'e basamak basamak iner: orada iki eli çok yavaş birleştir.',
+    abc: String.raw`X:1
+T:İzmir Marşı
+C:Mehmet Ali Bey (1825–1895) · piyano düzenlemesi
+M:2/4
+L:1/16
+Q:1/4=114
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Gm
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "İzmir Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: Mehmet Ali Bey'in el yazması 1. si
+% bemol klarnet partisi (MSBMA 40); E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal 9/1 (2026),
+% s. 85-108, Nota 2.
+% Telif: Mehmet Ali Bey 1895'te öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı (bandonun eşliği alınmadı). Ezginin sustuğu ölçülerde eşlik sürer.
+% Ton: aktarım yok, sol minör.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş
+[V:RH] !f!{de^f}g4 ^f3e | d6 de | (ed)(dc) (cB)(BA) | G2 z2 !>!^f4 |
+[V:LH] G,4 ^F,3E, | D,6 D,E, | E,2D,2 C,2B,,2 | G,,2z2 !>![D,A,C]4 |
+[V:RH] !>!g2 z2 z4 | z8 |: G4- G(AB^c | d8) |
+[V:LH] !>![G,B,D]2z2 D,2z2 | G,,2z2 D,2z2 |: G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] (ed^cB) (=cBAG) | G6 (3GAG | ^F6 G2 | (A6 c2) |
+[V:LH] G,,2[G,B,]2 C,2[E,G,]2 | D,2[G,B,]2 G,,2[G,B,]2 | D,2[A,C]2 A,,2[A,C]2 | D,2[^F,C]2 A,,2[^F,C]2 |
+[V:RH] (c3B) (B3A) | A4- A(d^FA) | G6 (3BcB | A6 d2 |
+[V:LH] D,2[^F,C]2 G,,2[G,B,]2 | D,2[^F,A,]2 D,2[^F,A,]2 | G,,2[G,B,]2 D,2[G,B,]2 | D,2[^F,A,]2 D,2[^F,A,]2 |
+[V:RH] (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG |
+[V:LH] G,,2[G,B,]2 C,2[E,G,]2 | D,2[^F,A,]2 D,2z2 | D,2[^F,C]2 G,,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] A2 d2 !>!^F3A | G2 G2 G2 z2 :: (B3A) (B3A) | G6 (3GAG |
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 :: G,,2[G,B,]2 D,2[G,B,]2 | E,2[G,B,]2 E,2[G,B,]2 |
+[V:RH] (^F3G) (A3c) | (B3A) G2 z2 | (d3c) (cdcB) | A6 AB |
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2A,,2 | B,,2[F,B,]2 C,2[F,A,]2 | F,2[A,C]2 C,2[A,C]2 |
+[V:RH] c2 d2 !>!^F3A | G2 G2 G2 z2 :| z8 | z8 |
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 :| G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+% Trio
+[V:RH] |: !p!{^f}g8 | {^f}g4 {^f}g4 | (gaga g3)d | (gaga g3)d |
+[V:LH] |: G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] ^f4 ^f4 | ^f4 ^f4 | (^fa)(ag) (g^f)(^fe) | (eg)(g^f) (^fe)(ed) |
+[V:LH] D,2[A,C]2 A,,2[A,C]2 | D,2[A,C]2 A,,2[A,C]2 | D,2[A,C]2 A,,2[A,C]2 | C,2[E,G,]2 D,2[^F,A,]2 |
+[V:RH] !>!e4 !>!e4 | !>!e4 !>!e4 | (de^fg ag^fe) | (^fed^c d4) |
+[V:LH] C,2[G,C]2 E,2[G,C]2 | C,2[G,C]2 C,2[G,C]2 | D,2[A,C]2 D,2[A,C]2 | D,2[^F,A,]2 D,2C,2 |
+[V:RH] (de)(ed) (d3c) | (cd)(dc) (c3B) | (AB)ce (dc)BA | G2 G2 G2 z2 :|
+[V:LH] B,,2[G,B,]2 B,,2[G,B,]2 | C,2[G,C]2 E,2[G,C]2 | D,2[^F,C]2 A,,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 :|
+% D bölümü (bando arası)
+[V:RH] !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) |
+[V:LH] [G,,G,]4 [G,,G,]4 | G,,2[G,B,]2 D,2[A,C]2 | [G,,G,]4 [G,,G,]4 | G,,2[G,B,]2 D,2[A,C]2 |
+[V:RH] (^fe)(ed) (dcBc) | (d6 ^f2) | (^fe)(ed) (dcBc) | d6 z2 |
+[V:LH] D,2[^F,A,]2 G,,2[G,B,]2 | D,2[^F,A,]2 D,2[A,C]2 | D,2[^F,A,]2 G,,2[G,B,]2 | D,2[^F,A,]2 D,2z2 |
+[V:RH] !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) | !f!b4 b4 | !p!(c'b)(ba) (ag)(g^f) |
+[V:LH] [G,,G,]4 [G,,G,]4 | G,,2[G,B,]2 D,2[A,C]2 | [G,,G,]4 [G,,G,]4 | G,,2[G,B,]2 D,2[A,C]2 |
+[V:RH] a6 g2 | (^fag^f) (eg^fe) | (d^fed) (cedc) | (BdcB) (AcBA) |
+[V:LH] D,2[A,C]2 D,2[A,C]2 | D,4 C,4 | B,,4 A,,4 | G,,4 ^F,,4 |
+% Trio
+[V:RH] !p!{^f}g8 | {^f}g4 {^f}g4 | (gaga g3)d | (gaga g3)d |
+[V:LH] G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] ^f4 ^f4 | ^f4 ^f4 | (^fa)(ag) (g^f)(^fe) | (eg)(g^f) (^fe)(ed) |
+[V:LH] D,2[A,C]2 A,,2[A,C]2 | D,2[A,C]2 A,,2[A,C]2 | D,2[A,C]2 A,,2[A,C]2 | C,2[E,G,]2 D,2[^F,A,]2 |
+[V:RH] !>!e4 !>!e4 | !>!e4 !>!e4 | (de^fg ag^fe) | (^fed^c d4) |
+[V:LH] C,2[G,C]2 E,2[G,C]2 | C,2[G,C]2 C,2[G,C]2 | D,2[A,C]2 D,2[A,C]2 | D,2[^F,A,]2 D,2C,2 |
+[V:RH] (de)(ed) (d3c) | (cd)(dc) (c3B) | (AB)ce (dc)BA | G2 G2 G2 z2 |
+[V:LH] B,,2[G,B,]2 B,,2[G,B,]2 | C,2[G,C]2 E,2[G,C]2 | D,2[^F,C]2 A,,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 |
+% Giriş (geçiş)
+[V:RH] !f!{de^f}g4 ^f3e | d6 de | (ed)(dc) (cB)(BA) | G2 z2 !>!^f4 |
+[V:LH] G,4 ^F,3E, | D,6 D,E, | E,2D,2 C,2B,,2 | G,,2z2 !>![D,A,C]4 |
+[V:RH] !>!g2 z2 z4 | z8 |: G4- G(AB^c | d8) |
+[V:LH] !>![G,B,D]2z2 D,2z2 | G,,2z2 D,2z2 |: G,,2[G,B,]2 D,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] (ed^cB) (=cBAG) | G6 (3GAG | ^F6 G2 | (A6 c2) |
+[V:LH] G,,2[G,B,]2 C,2[E,G,]2 | D,2[G,B,]2 G,,2[G,B,]2 | D,2[A,C]2 A,,2[A,C]2 | D,2[^F,C]2 A,,2[^F,C]2 |
+[V:RH] (c3B) (B3A) | A4- A(d^FA) | G6 (3BcB | A6 d2 |
+[V:LH] D,2[^F,C]2 G,,2[G,B,]2 | D,2[^F,A,]2 D,2[^F,A,]2 | G,,2[G,B,]2 D,2[G,B,]2 | D,2[^F,A,]2 D,2[^F,A,]2 |
+[V:RH] (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG |
+[V:LH] G,,2[G,B,]2 C,2[E,G,]2 | D,2[^F,A,]2 D,2z2 | D,2[^F,C]2 G,,2[G,B,]2 | G,,2[G,B,]2 D,2[G,B,]2 |
+[V:RH] A2 d2 !>!^F3A | G2 G2 G2 z2 :: (B3A) (B3A) | G6 (3GAG |
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 :: G,,2[G,B,]2 D,2[G,B,]2 | E,2[G,B,]2 E,2[G,B,]2 |
+[V:RH] (^F3G) (A3c) | (B3A) G2 z2 | (d3c) (cdcB) | A6 AB |
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2A,,2 | B,,2[F,B,]2 C,2[F,A,]2 | F,2[A,C]2 C,2[A,C]2 |
+[V:RH] c2 d2 !>!^F3A | G2 G2 G2 z2 :|
+[V:LH] D,2[A,C]2 D,2[^F,C]2 | G,,2[G,B,]2 G,,2z2 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-amalimiz-efkarimiz',
+    group: 'Marşlar',
+    title: 'Amalimiz Efkarımız',
+    tip: 'İlk ölçüde iki el aynı ezgiyi bir oktav arayla çalar: önce ayrı ayrı, sonra birlikte çalış. Son bölümde sağ elin noktalı notaları hızlanır, sol el sekizliklerle bir kalın ses, bir çift ses çalar; orayı yarı hızda öğren.',
+    abc: String.raw`X:1
+T:Amalimiz Efkarımız
+C:Rıfat Bey (1820–1888) · piyano düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=70
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D phr
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Amalimiz Efkarımız" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Rıfat Bey'in 1. si bemol trompet (kornet) partisi (MSBMA 55); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 4
+% Telif: Rıfat Bey 1888'de öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok; makam hicaz ailesinden, karar sesi Re.
+% Hızlı son bölüm kitaplıktaki gibi yarı sürelerle yazılıdır. Bandonun eşliği alınmadı.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş
+[V:RH] D3^F AGFE D3F AGFE | D2{^c}d2 D2{^c}d2 D2z2 ^c4 | d7^c d4 A4 | B7A G4 ^F4 |
+[V:LH] D,3^F, A,G,F,E, D,3F, A,G,F,E, | D,,2D,2 D,,2D,2 D,,2z2 [A,,G,]4 | D,4 [^F,A,]4 D,4 [^F,A,]4 | G,,4 [D,B,]4 C,4 D,4 |
+[V:RH] G4 A4 B4 ^c4 | d4 ^c3e d2z2 D4 |: d4 c3A B4 G4 | A7^F D4 D4 |
+[V:LH] G,,4 ^F,,4 G,,4 A,,4 | D,4 A,,4 D,4 D,,4 |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 |
+[V:RH] d7A G3^F E3F | D4 D3D D4 D4 :| A4 =B3c A4 c4 | =B3A G3^F =E4 _E4 |
+[V:LH] B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :| D,4 G,,4 D,4 [^F,C]4 | G,,4 D,4 C,4 C,4 |
+[V:RH] D4 D3D =E3G ^F3A | G4 G3G G4 G4 | A4 B3A G4 A4 | B3c d3A B4 A4 |
+[V:LH] G,,4 =B,,4 C,4 D,4 | G,,4 [D,G,]4 [D,G,]4 G,,4 | ^F,,4 G,,4 E,4 D,4 | G,,4 ^F,4 G,4 D,4 |
+[V:RH] B4 ^c4 d4 ^c3e | d4 D3D D4 D4 |: d4 c3A B4 G4 | A7^F D4 D4 |
+[V:LH] G,,4 A,,4 B,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 |
+[V:RH] d7A G3^F E3F | D4 D3D D4 D4 :| d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+[V:LH] B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :| G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
+[V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
+[V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 | D3^F AGFE D3F AGFE | D2{^c}d2 D2{^c}d2 D2z2 ^c4 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | D,3^F, A,G,F,E, D,3F, A,G,F,E, | D,,2D,2 D,,2D,2 D,,2z2 [A,,G,]4 |
+% 1. bölüm
+[V:RH] d7^c d4 A4 | B7A G4 ^F4 | G4 A4 B4 ^c4 | d4 ^c3e d2z2 D4 |
+[V:LH] D,4 [^F,A,]4 D,4 [^F,A,]4 | G,,4 [D,B,]4 C,4 D,4 | G,,4 ^F,,4 G,,4 A,,4 | D,4 A,,4 D,4 D,,4 |
+% 2. bölüm
+[V:RH] |: d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+[V:LH] |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 | B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :|
+% 3. bölüm
+[V:RH] A4 =B3c A4 c4 | =B3A G3^F =E4 _E4 | D4 D3D =E3G ^F3A | G4 G3G G4 G4 |
+[V:LH] D,4 G,,4 D,4 [^F,C]4 | G,,4 D,4 C,4 C,4 | G,,4 =B,,4 C,4 D,4 | G,,4 [D,G,]4 [D,G,]4 G,,4 |
+[V:RH] A4 B3A G4 A4 | B3c d3A B4 A4 | B4 ^c4 d4 ^c3e | d4 D3D D4 D4 |
+[V:LH] ^F,,4 G,,4 E,4 D,4 | G,,4 ^F,4 G,4 D,4 | G,,4 A,,4 B,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 |
+% 2. bölüm
+[V:RH] |: d4 c3A B4 G4 | A7^F D4 D4 | d7A G3^F E3F | D4 D3D D4 D4 :|
+[V:LH] |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 | B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :|
+% 4. bölüm (hızlı)
+[V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |
+[V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 |]
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |]
 `
   });
 
@@ -384,6 +705,129 @@ K:F
 [V:LH] |: B,,4 [F,B,]4 | C,4 _E,4 | D,4 C,4 | B,,4 A,,4 |
 [V:RH] B4 d4 | c4 B4 | A4 (G3A) | F4 z4 :|
 [V:LH] G,,4 B,,4 | A,,4 G,,4 | F,,4 C,4 | F,,4 F,4 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-neside-i-zafer',
+    group: 'Marşlar',
+    title: 'Neşide-i Zafer Marşı',
+    tip: 'Sol el hep dörtlük basar; zor olan sağ eldir: Re♭–Mi ve Sol♭–La gibi geniş adımlar siyah ve beyaz tuş arasında gider. İkinci yarı ilk yarının aynısıdır: ilk 76 ölçüyü öğrenince bütün marşı çalarsın.',
+    abc: String.raw`X:1
+T:Neşide-i Zafer Marşı
+C:Leyla Saz (1850–1936) · piyano düzenlemesi
+M:2/4
+L:1/16
+Q:1/4=83
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Neşide-i Zafer Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Leyla Saz'ın el yazması 1. si bemol klarnet partisi (MSBMA 53); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 3
+% Telif: Leyla Saz 1936'da öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok; makam hicazkâr, karar sesi Fa.
+% Armoni: makamın Fa, Sol♭, La, Si♭, Do, Re♭, Mi sesleri; karara çoğu yerde Si♭ minörden, yer yer Do basından gelinir.
+% Bandonun eşliği alınmadı.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş
+[V:RH] !f!f4 f3f | f4 (e_dcB) | (A3_G) (GAGF) | F8 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 |
+% 1. bölüm
+[V:RH] !p!f4 f4 | (fgfe) f4 | f4 g2_a2 | (gf)(fe) f4 |
+[V:LH] F,,4 [C,A,]4 | A,,4 [C,F,]4 | F,,4 [C,_A,]4 | C,4 F,4 |
+[V:RH] f4 g2_a2 | (g3f) (efge) | f6(e2 | fgfe f4) |
+[V:LH] _D,4 C,4 | C,4 [G,B,]4 | F,4 [A,C]4 | A,,4 [C,F,]4 |
+% 2. bölüm
+[V:RH] f4 f4 | (fgfe) f4 | f4 (g_agf) | (efe_d) c4 |
+[V:LH] F,,4 [C,A,]4 | A,,4 [C,F,]4 | F,,4 [C,_A,]4 | C,4 [E,G,]4 |
+[V:RH] (c4 _d2gf) | e3_d (dedc) | c6(B2 | cBAB c4) |
+[V:LH] C,4 [G,B,]4 | C,4 [E,B,]4 | F,,4 [C,A,]4 | F,4 C,4 |
+% 3. bölüm
+[V:RH] (e3f) f4 | (a_g)(gf) (f3e) | e3_d d2(dc) | (fe_dc) B4 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | C,4 B,,4 | A,,4 B,,4 |
+[V:RH] c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+[V:LH] A,,4 B,,4 | C,4 F,,4 | B,,4 F,4 | F,,4 B,,4 |
+% 4. bölüm
+[V:RH] c3_d _e3=d | ._e2.e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 |
+[V:LH] A,,4 F,,4 | A,,4 [F,C]4 | B,,4 [_D,F,]4 | A,,4 B,,4 |
+[V:RH] c4 (e_dcB) | (A3_G) (GAGF) | F6(f_e) | (_ed)(d^c) d4 |
+[V:LH] A,,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 | G,,4 D,4 |
+% 5. bölüm
+[V:RH] (^c3d) d4 | (d3_e) (e3d) | (d3^c) (c2d2) | (^cBA^G) A4 |
+[V:LH] D,4 [F,A,]4 | D,4 G,,4 | D,4 A,,4 | A,,4 [E,^C]4 |
+[V:RH] (A4 B2^c2) | (d2^cd) (_efed) | d6(_e2 | f_ede f4) |
+[V:LH] A,,4 [E,G,]4 | D,4 G,,4 | D,4 [F,A,]4 | B,,4 F,,4 |
+% 6. bölüm
+[V:RH] (_e3f) .f2.f2 | (f2b2) (b3_a) | _a3g g2(gf) | (f_edc) B4 |
+[V:LH] F,,4 [C,A,]4 | B,,4 [_D,F,]4 | F,,4 C,4 | D,4 B,,4 |
+[V:RH] (c3d) _e2((3gfe) | (_e3d) (dedc) | c6(B2 | cBAB c4) |
+[V:LH] A,,4 [F,C]4 | B,,4 [D,F,]4 | F,,4 [C,A,]4 | F,4 C,4 |
+% 7. bölüm
+[V:RH] (e3f) f4 | (a_g)(gf) (f3e) | (e3_d) (d2dc) | (fe_dc) B4 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | C,4 B,,4 | A,,4 B,,4 |
+[V:RH] c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+[V:LH] A,,4 B,,4 | C,4 F,,4 | B,,4 F,4 | F,,4 B,,4 |
+% 8. bölüm
+[V:RH] (c3_d) (_e3=d) | _e2e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 |
+[V:LH] A,,4 F,,4 | A,,4 [F,C]4 | B,,4 [_D,F,]4 | A,,4 B,,4 |
+[V:RH] c4 (e_dcB) | (A3_G) (GAGF) | F6(c_d) | (cBA_G) F4 |
+[V:LH] A,,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 | B,,4 F,,4 |
+% 9. bölüm
+[V:RH] |: z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 |
+[V:LH] |: F,,4 [C,F,]4 | F,,4 B,,4 | A,,4 [C,F,]4 | A,,4 B,,4 |
+[V:RH] z2(c_d) (e2f2) | (_g2fe) (_dcB2) | z2(c_d) (cB)(BA) | (A_G)(GF) F4 :|
+[V:LH] C,4 [G,B,]4 | C,4 B,,4 | A,,4 C,4 | C,4 F,,4 :|
+% Giriş (baştan)
+[V:RH] !f!f4 f3f | f4 (e_dcB) | (A3_G) (GAGF) | F8 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 |
+% 1. bölüm
+[V:RH] !p!f4 f4 | (fgfe) f4 | f4 g2_a2 | (gf)(fe) f4 |
+[V:LH] F,,4 [C,A,]4 | A,,4 [C,F,]4 | F,,4 [C,_A,]4 | C,4 F,4 |
+[V:RH] f4 g2_a2 | (g3f) (efge) | f6(e2 | fgfe f4) |
+[V:LH] _D,4 C,4 | C,4 [G,B,]4 | F,4 [A,C]4 | A,,4 [C,F,]4 |
+% 2. bölüm
+[V:RH] f4 f4 | (fgfe) f4 | f4 (g_agf) | (efe_d) c4 |
+[V:LH] F,,4 [C,A,]4 | A,,4 [C,F,]4 | F,,4 [C,_A,]4 | C,4 [E,G,]4 |
+[V:RH] (c4 _d2gf) | e3_d (dedc) | c6(B2 | cBAB c4) |
+[V:LH] C,4 [G,B,]4 | C,4 [E,B,]4 | F,,4 [C,A,]4 | F,4 C,4 |
+% 3. bölüm
+[V:RH] (e3f) f4 | (a_g)(gf) (f3e) | e3_d d2(dc) | (fe_dc) B4 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | C,4 B,,4 | A,,4 B,,4 |
+[V:RH] c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+[V:LH] A,,4 B,,4 | C,4 F,,4 | B,,4 F,4 | F,,4 B,,4 |
+% 4. bölüm
+[V:RH] c3_d _e3=d | ._e2.e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 |
+[V:LH] A,,4 F,,4 | A,,4 [F,C]4 | B,,4 [_D,F,]4 | A,,4 B,,4 |
+[V:RH] c4 (e_dcB) | (A3_G) (GAGF) | F6(f_e) | (_ed)(d^c) d4 |
+[V:LH] A,,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 | G,,4 D,4 |
+% 5. bölüm
+[V:RH] (^c3d) d4 | (d3_e) (e3d) | (d3^c) (c2d2) | (^cBA^G) A4 |
+[V:LH] D,4 [F,A,]4 | D,4 G,,4 | D,4 A,,4 | A,,4 [E,^C]4 |
+[V:RH] (A4 B2^c2) | (d2^cd) (_efed) | d6(_e2 | f_ede f4) |
+[V:LH] A,,4 [E,G,]4 | D,4 G,,4 | D,4 [F,A,]4 | B,,4 F,,4 |
+% 6. bölüm
+[V:RH] (_e3f) .f2.f2 | (f2b2) (b3_a) | _a3g g2(gf) | (f_edc) B4 |
+[V:LH] F,,4 [C,A,]4 | B,,4 [_D,F,]4 | F,,4 C,4 | D,4 B,,4 |
+[V:RH] (c3d) _e2((3gfe) | (_e3d) (dedc) | c6(B2 | cBAB c4) |
+[V:LH] A,,4 [F,C]4 | B,,4 [D,F,]4 | F,,4 [C,A,]4 | F,4 C,4 |
+% 7. bölüm
+[V:RH] (e3f) f4 | (a_g)(gf) (f3e) | (e3_d) (d2dc) | (fe_dc) B4 |
+[V:LH] F,,4 [C,A,]4 | F,4 C,4 | C,4 B,,4 | A,,4 B,,4 |
+[V:RH] c4 (_dedc) | (c3B A2c2) | B6(F2 | _GFGA B4) |
+[V:LH] A,,4 B,,4 | C,4 F,,4 | B,,4 F,4 | F,,4 B,,4 |
+% 8. bölüm
+[V:RH] (c3_d) (_e3=d) | _e2e2 (e3_d) | (_d3c) (c2d2) | (fe_dc) B4 |
+[V:LH] A,,4 F,,4 | A,,4 [F,C]4 | B,,4 [_D,F,]4 | A,,4 B,,4 |
+[V:RH] c4 (e_dcB) | (A3_G) (GAGF) | F6(c_d) | (cBA_G) F4 |
+[V:LH] A,,4 C,4 | F,,4 B,,4 | F,,4 [C,A,]4 | B,,4 F,,4 |
+% 9. bölüm
+[V:RH] |: z2AA A2A2 | (cB)(BA) B4 | z2cc c2c2 | (e_d)(dc) d4 |
+[V:LH] |: F,,4 [C,F,]4 | F,,4 B,,4 | A,,4 [C,F,]4 | A,,4 B,,4 |
+[V:RH] z2(c_d) (e2f2) | (_g2fe) (_dcB2) | z2(c_d) (cB)(BA) | (A_G)(GF) F4 :|
+[V:LH] C,4 [G,B,]4 | C,4 B,,4 | A,,4 C,4 | C,4 F,,4 :|
 `
   });
 
@@ -495,6 +939,62 @@ K:F
   });
 
   add({
+    id: 'piyano-mars-mahmudiye',
+    group: 'Marşlar',
+    title: 'Mahmudiye Marşı',
+    tip: 'Sol el bir kalın ses, bir çift ses çalar: aradaki sıçramayı tuşlara bakmadan bulana kadar onu tek başına çalış. Trioda sağ el bir vuruşta dört nota birden iner (Sol–Fa–Mi–Re); orada sol eli hafif tut.',
+    abc: String.raw`X:1
+T:Mahmudiye Marşı
+C:Giuseppe Donizetti Paşa (1788–1856) · piyano düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:F
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Mahmudiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Sultan's March, composed by Donizetti", Londra, Lewis & Co., 1853, https://archive.org/details/sultansmarch00doni ; oktav yeri "Marş-ı Sultanî" baskısından, https://nationalanthems.info/ote.htm
+% Telif: Donizetti 1856'da öldü, baskı 1853; ezgi serbest. Baskıların arp ve piyano eşlikleri alınmadı.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok, Fa majör.
+% Belirsiz: hız sayı olarak yazmıyor ("Marziale"), 108 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% 1. bölüm
+[V:RH] |: c3c | f6ed c3=Bc3d | (c8 A3)c' b3a | b3a b4 z3d' c'3=b |
+[V:LH] |: z4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | A,,4 [C,F,]4 F,4 [F,C]4 | B,,4 [D,F,]4 G,,4 [D,F,]4 |
+[V:RH] c'3=b c'4 z4 c3c | f6ed c3=Bc3d | (c8 A2)zf e3d | g3e c4- c3e d3=B |
+[V:LH] C,4 [E,G,]4 C,4 [E,G,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | F,,4 [F,A,]4 A,,4 =B,,4 | C,4 [E,G,]4 C,4 G,,4 |
+[V:RH] c3e c3e c4 :: z4 | c4 c3c c4 c4 | _d8 c2z2 z4 |
+[V:LH] C,4 [E,G,]4 C,4 :: z4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | B,,4 [_D,F,]4 F,,4 [C,A,]4 |
+[V:RH] c4 c3c c4 c4 | =B8 c2z2 c3c | f6ed c3=Bc3d | (c8 A2)zd c3=B |
+[V:LH] F,,4 [C,A,]4 F,,4 [C,A,]4 | G,,4 [D,F,]4 C,4 [E,G,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | A,,4 [C,F,]4 D,4 G,,4 |
+[V:RH] c3f A4- A3c B3G | F3a f3a f4 :: A3B | c6dc =B2c2d2c2 |
+[V:LH] C,4 [F,A,]4 C,4 [E,B,]4 | F,,4 [C,A,]4 F,,4 :: z4 | F,,4 [C,A,]4 F,,4 [C,A,]4 |
+[V:RH] f6c2 A4 A3B | c2d4c2 B2c4B2 | A4 (gfed c4) A3B | c6dc =B2c2d2c2 |
+[V:LH] A,,4 [C,F,]4 F,,4 [C,A,]4 | F,,4 [C,A,]4 C,4 [E,G,]4 | F,,4 [F,A,]4 F,,4 [C,A,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 |
+[V:RH] a4 (gfed c4) c3d | e3fe3f e3dc3=B | A4 e3c A4 :: A3_B |
+[V:LH] F,4 [A,C]4 A,,4 [C,F,]4 | A,,4 [E,C]4 E,4 [E,^G,]4 | A,,4 [C,A,]4 A,,4 :: z4 |
+[V:RH] G6A2 B3cd3c | c6A2 F4 A3d | c4 B3G B4 A3F | G6AG ^F2G2A2B2 |
+[V:LH] C,4 [E,B,]4 C,4 [E,B,]4 | F,,4 [F,A,]4 F,,4 [C,A,]4 | C,4 [E,G,]4 C,4 F,,4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] c6dc =B2c2d2c2 | c2z2 a4 (3a2g2f2 (3f2e2d2 | d4 c3A c4 B3G | (G8 F4) :|
+[V:LH] F,,4 [C,A,]4 F,,4 [C,A,]4 | F,,4 [C,A,]4 A,,4 B,,4 | B,,4 [C,F,]4 C,4 [E,B,]4 | C,4 [E,B,]4 F,,4 :|
+% Baştan, birer kez
+[V:RH] c3c | f6ed c3=Bc3d | (c8 A3)c' b3a | b3a b4 z3d' c'3=b |
+[V:LH] z4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | A,,4 [C,F,]4 F,4 [F,C]4 | B,,4 [D,F,]4 G,,4 [D,F,]4 |
+[V:RH] c'3=b c'4 z4 c3c | f6ed c3=Bc3d | (c8 A2)zf e3d | g3e c4- c3e d3=B |
+[V:LH] C,4 [E,G,]4 C,4 [E,G,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | F,,4 [F,A,]4 A,,4 =B,,4 | C,4 [E,G,]4 C,4 G,,4 |
+[V:RH] c3e c3e c4 z4 | c4 c3c c4 c4 | _d8 c2z2 z4 | c4 c3c c4 c4 |
+[V:LH] C,4 [E,G,]4 C,4 z4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | B,,4 [_D,F,]4 F,,4 [C,A,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 |
+[V:RH] =B8 c2z2 c3c | f6ed c3=Bc3d | (c8 A2)zd c3=B | c3f A4- A3c B3G |
+[V:LH] G,,4 [D,F,]4 C,4 [E,G,]4 | F,,4 [C,A,]4 F,,4 [C,A,]4 | A,,4 [C,F,]4 D,4 G,,4 | C,4 [F,A,]4 C,4 [E,B,]4 |
+[V:RH] F3a f3a f4 |]
+[V:LH] F,,4 [C,A,]4 F,,4 |]
+`
+  });
+
+  add({
     id: 'piyano-mars-sivastopol',
     group: 'Marşlar',
     title: 'Sivastopol Marşı',
@@ -536,6 +1036,221 @@ K:G
 [V:LH] (C,2C).C C2B,2 | A,G,G,A, !>!B,4 | G,2.B,2 D,2.[G,B,]2 | [G,,G,][A,,A,][B,,B,][C,C] [D,D][C,C].[D,D]2 |
 [V:RH] z2cc c2B2 | AGGA B4 | G2GB AGFA | G4 z4 :|
 [V:LH] C,2CC C2B,2 | A,G,G,A, !>!B,4 | G,2.B,2 D,2(.[G,B,]2 | [G,B,]4) z4 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-mecidiye',
+    group: 'Marşlar',
+    title: 'Mecidiye Marşı',
+    tip: '2. bölümün başında sol el her vuruşta iki ses birden basar: Mi♭–Do, sonra Re–Si; eli açmadan ikisi arasında kay. Ardından sağ el sekiz notayla yarım yarım tırmanır, sol el orada davul gibi Sol ile Re\'yi çalar.',
+    abc: String.raw`X:1
+T:Mecidiye Marşı
+C:Giuseppe Donizetti Paşa (1788–1856) · piyano düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=108
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Cm
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Mecidiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% eski bir el yazması notanın tıpkıbasımı, E. Üngör, Türk Marşları, s. 86-87, https://nationalanthems.info/ote-61.htm
+% Telif: Donizetti 1856'da öldü, beste 1839; ezgi serbest. Kaynaktaki eşlik alınmadı, çünkü yazanı belli değil.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: kitaplıktaki gibi do minör ve do majör (kaynakta tam beşli pes).
+% Belirsiz: hız sayı olarak yazmıyor ("Tempo di Marcia"), 108 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% 1. bölüm
+[V:RH] |: (c3e) | g4 g3g a4 (c'3a) | g12 (g3c') | (c'4 =b3)=a (a4 g3)^f |
+[V:LH] |: z4 | C,4 [E,G,]4 F,4 [A,C]4 | E,4 [G,C]4 C,4 [E,G,]4 | C,4 G,,4 D,4 E,4 |
+[V:RH] (e3f) (g3e) c4 (c3e) | (g6ab) c'4 c'3c' | (b6c'd') e'4 (e3f) | g4 g3g (b3a) (f3g) |
+[V:LH] C,4 [E,G,]4 C,4 [E,G,]4 | E,4 [G,B,]4 A,,4 [E,C]4 | B,,4 [F,A,]4 E,4 [G,B,]4 | E,4 [E,B,]4 D,4 B,,4 |
+[V:RH] e4 e3e e4 :: g3g | g4 g3g g4 g3g | g4 g3g g4 g3g |
+[V:LH] E,4 [G,B,]4 E,4 :: z4 | [E,C]4 [D,=B,]4 [E,C]4 [D,=B,]4 | [E,C]4 [D,=B,]4 [E,C]4 [D,=B,]4 |
+[V:RH] (g4 f3e) (e4 d3c) | G2A2=A2B2 =B2c2^c2d2 | (e6dc) (=B6cd) | c4 c'8 c'4- |
+[V:LH] E,4 D,4 C,4 =A,,4 | G,,4 D,4 G,,4 D,4 | C,4 [E,G,]4 G,,4 [D,F,]4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] c'4 (b3a) (g3f) (d3e) | c4 c'3c' c'4 :: [K:C] (c3e) | g4 g3g (g4 a3g) |
+[V:LH] F,4 [F,C]4 G,4 G,,4 | C,4 [E,G,]4 C,4 :: [K:C] z4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] c'4 (e3g) c4 (a3g) | f4 (B3d) G4 (g3f | e4) G2c2 e2G2c2e2 | g4 g3g (g4 a3g) |
+[V:LH] C,4 [G,C]4 C,4 [G,C]4 | G,,4 [D,F,]4 G,,4 [F,B,]4 | C,4 [E,G,]4 C,4 [E,G,]4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] [1 c'4 (e3g) c4 (c'3b) | (ab)ag (^fg)fe (de)dc (Bc)BA | G4 g3g g4 :|2 c'4 e3e e4 (f3e) |
+[V:LH] [1 C,4 [G,C]4 C,4 z4 | D,4 [A,C]4 D,4 D,4 | G,,4 [D,B,]4 G,,4 :|2 C,4 [G,C]4 C,4 [G,C]4 |
+[V:RH] a4 (d3e) f4 (a3b | c'2)de fgab c'4 |: e3e | e4 (f3^d e4) (f3d |
+[V:LH] F,4 [A,C]4 D,4 G,,4 | C,4 G,,4 C,4 |: z4 | C,4 [G,C]4 C,4 [G,C]4 |
+[V:RH] e4) e3e e4 ^f4 | g4 (_a3^f) g4 (a3f) | g4 g3g g4 (c3e) | g4 g3g g4 (a3g) |
+[V:LH] C,4 [G,C]4 C,4 D,4 | G,,4 [D,B,]4 G,,4 [D,B,]4 | G,,4 [D,B,]4 G,,4 z4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] c'4 e3e e4 (f3e) | a4 (d3e) f4 (A3B) | c2de fgab c'4 :|
+[V:LH] C,4 [G,C]4 C,4 [G,C]4 | F,4 [A,C]4 D,4 G,,4 | C,4 G,,4 C,4 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-aziziye',
+    group: 'Marşlar',
+    title: 'Aziziye Marşı',
+    tip: 'Girişteki yarım yarım inişte sol el yalnız ilk vuruşu basar: sağ elin parmaklarını orada yavaşça yerleştir. 1. bölümde ezgi uzun notalarda bir üst sese kayar (Re–Mi♭, Fa♯–Sol); sol el altında eşit dörtlükleri sürdürür.',
+    abc: String.raw`X:1
+T:Aziziye Marşı
+C:Callisto Guatelli Paşa (1819–1899) · piyano düzenlemesi
+M:C|
+L:1/16
+Q:1/4=160
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Cm
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Aziziye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% S. Okçu ve M. Yanar, "Callisto Guatelli'nin Sultan Abdülaziz'in Müzikal Kimliği Üzerindeki Etkileri", Yegah Musicology Journal 7/3 (2024), s. 409-411, Nota 4.
+% Telif: Guatelli 1899'da öldü; ezgi serbest. Kaynaktaki eşlik alınmadı, çünkü yazanı belli değil.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok, do minör. Kitaplıktaki gibi giriş, 1. ve 2. bölüm (kaynakta "Fine"ye kadar).
+% Belirsiz: hız sayı olarak yazmıyor ("Tempo di marcia"), 160 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş
+[V:RH] c4 (c2e2) a4 g4 | (^f4 g4) z8 | e4 (c2d2) e4 (d2c2) | (=B2d2) G8 z4 |
+[V:LH] C,4 [E,G,]4 F,4 E,4 | [D,C]4 [D,=B,]4 G,,4 z4 | C,4 [E,G,]4 C,4 [E,G,]4 | G,,4 [D,=B,]4 [D,=B,]4 G,,4 |
+[V:RH] c4 (c2e2) (a4 g4) | (=f4 a4) z8 | z2 g2^f2=f2 =e2_e2d2_d2 | c4 z4 z8 |
+[V:LH] C,4 [E,G,]4 F,4 E,4 | F,4 [F,C]4 F,4 z4 | [G,,G,]4 z4 z8 | C,4 G,,4 C,,4 z4 |
+% 1. bölüm
+[V:RH] |: G2c2 (d8 e4) | c2e2 (^f8 g4) | a2=b2 (d'8 c'4) | (c'2g)z g8 g4 |
+[V:LH] |: C,4 [E,G,]4 C,4 [G,C]4 | C,4 [E,C]4 C,4 [E,G,]4 | G,,4 [F,=B,]4 [F,=B,]4 C,4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] (f2d'2) (g8 f4) | (e2c'2) (f8 e4) | (d2=b2) (e8 d4) | (c2=B2c2d2) G4 z4 |
+[V:LH] G,,4 [F,=B,]4 D,4 [F,=B,]4 | C,4 [E,G,]4 C,4 [E,G,]4 | G,,4 [D,=B,]4 G,,4 [F,=B,]4 | C,4 D,4 G,,4 z4 |
+[V:RH] G2c2 (d8 e4) | c2e2 (^f8 g4) | a2=b2c'2b2 (d'2c'2)f2a2 | (a2g)z g8 g4 |
+[V:LH] C,4 [E,G,]4 C,4 [G,C]4 | C,4 [E,C]4 C,4 [E,G,]4 | G,,4 [D,F,]4 F,4 [A,C]4 | C,4 [E,G,]4 C,4 [E,G,]4 |
+[V:RH] (g2b2) a4- a2f2e2d2 | (^f2a2) g4- g2e2d2c2 | (g2^f2)g2a2 (g2^f2)e2d2 | (c2e2)g2c'2 c4 z4 :|
+[V:LH] F,4 [A,C]4 F,4 [A,C]4 | E,4 [G,C]4 C,4 [E,G,]4 | G,,4 [D,=B,]4 G,,4 [D,=B,]4 | C,4 [E,G,]4 C,4 z4 :|
+% 2. bölüm
+[V:RH] |: (b6d'2) c'4 a4 | g4 c'4 b8 | (B2g2)f2=e2 f6A2 | (G2c2)B2=A2 B8 |
+[V:LH] |: B,,4 [F,A,]4 D,4 [F,A,]4 | E,4 [G,B,]4 E,4 [G,B,]4 | B,,4 [A,D]4 D,4 [F,A,]4 | E,4 [G,B,]4 E,4 [G,B,]4 |
+[V:RH] (b6d'2) c'4 a4 | g4 c'4 b8 | (A2c2)=B2A2 (_B6G2) | (G2e2)d2^c2 (d6G2) |
+[V:LH] B,,4 [F,A,]4 D,4 [F,A,]4 | E,4 [G,B,]4 E,4 [G,B,]4 | A,,4 [E,A,]4 E,4 [G,B,]4 | G,,4 [G,=B,]4 G,,4 [G,=B,]4 |
+[V:RH] (G2e2)d2^c2 (d6G2) | (G2f2)e2d2 (e6A2) | (G2g2)f2=e2 (f6G2) | (G2a2)g2^f2 g2g2g2g2 |
+[V:LH] G,,4 [G,=B,]4 G,,4 [G,=B,]4 | C,4 [E,G,]4 C,4 C,4 | G,,4 [G,=B,]4 G,,4 [G,=B,]4 | G,,4 [D,=B,]4 G,,4 z4 |
+[V:RH] (g2b2) a4- a2f2e2d2 | ^f2a2 g4- g2e2d2c2 | g2e2f2d2 e2c2d2=B2 | c4 e2g2 c'4 z4 :|
+[V:LH] F,4 [A,C]4 F,4 [A,C]4 | E,4 [G,C]4 C,4 [E,G,]4 | E,4 D,4 C,4 G,,4 | C,4 G,,4 C,,4 z4 :|
+`
+  });
+
+  add({
+    id: 'piyano-mars-kacanik',
+    group: 'Marşlar',
+    title: 'Kaçanik Marşı (kısa)',
+    tip: 'Girişte sağ el trompet çağrısını çalar, sol el altında hep Si♭ ile Fa\'yı davul gibi basar. 1. bölüm beş bemollüdür: önce sağ elin on altılıklarını dört dört, siyah tuşların yerini bularak çalış.',
+    abc: String.raw`X:1
+T:Kaçanik Marşı (kısa)
+C:İbrahim Mehmet Ali (1874–1936) · piyano düzenlemesi
+M:2/4
+L:1/16
+Q:1/4=112
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Bbm
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Kaçanik Marşı (kısa)" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% İbrahim Mehmet Ali'nin el yazması mi bemol klarnet partisi ve trompet partisinin girişi (MSBMA 233); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 7 ve 8
+% Telif: besteci 1936'da öldü; ezgi serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok; si bemol minör, trio mi bemol majör.
+% Kısa sürüm: giriş, 1. bölüm ve trio (kitaplıktaki gibi).
+% Belirsiz: marşın kaydı bulunamadı, hız varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Giriş (trompet)
+[V:RH] B3F | B2F6- | F2z2 =d3B | =d2B6- |
+[V:LH] z4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 |
+[V:RH] B2z2 F3B | =d8- | =d2z2 F3B | =d8- |
+[V:LH] [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 |
+[V:RH] =d2z2 z2FF | B2=d2 B2FF | B2F2 B2FF | B2=d2 B2FF |
+[V:LH] [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 |
+[V:RH] B2F2 B4 | F3F B3B | F3F B3B | F2FF F2F2 |
+[V:LH] [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 |
+[V:RH] B4 F4 | F3F B3B | F3F B3B | F2FF F2F2 |
+[V:LH] [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 | [B,,F,]4 B,,4 |
+[V:RH] B2z2 z2(3fg=a | b4 d'c'd'e' | d'c'b4=ab | c'3d' e=deg |
+[V:LH] [B,,F,]4 z4 | B,,4 [F,D]4 | B,,4 [D,F,]4 | F,,4 [E,=A,]4 |
+[V:RH] f=ef4ef | g2=ag f2=ef | =efd4ed | d'c'c'b b=aag |
+[V:LH] B,,4 [D,F,]4 | F,,4 B,,4 | B,,4 [F,D]4 | B,,4 F,4 |
+[V:RH] gff=e f_edc | B4 dcde | dcB4=AB | c3d e=deg |
+[V:LH] F,,4 [E,=A,]4 | B,,4 [F,D]4 | B,,4 [D,F,]4 | F,,4 [E,=A,]4 |
+[V:RH] f=ef4ef | g3f g2fg | =abc'4ba | c'b=ag fedc |
+[V:LH] B,,4 [F,D]4 | E,4 [E,G,]4 | F,,4 [E,=A,]4 | F,,4 [E,=A,]4 |
+[V:RH] B2{c}B=A B2(3fg=a | b4 d'c'd'e' | d'c'b4=ab | c'3d' e=deg |
+[V:LH] B,,2[F,D]2 B,,2z2 | B,,4 [F,D]4 | B,,4 [D,F,]4 | F,,4 [E,=A,]4 |
+[V:RH] f=ef4ef | g2=ag f2=ef | =efd4ed | d'c'c'b b=aag |
+[V:LH] B,,4 [D,F,]4 | F,,4 B,,4 | B,,4 [F,D]4 | B,,4 F,4 |
+[V:RH] gff=e f_edc | B4 dcde | dcB4=AB | c3d e=deg |
+[V:LH] F,,4 [E,=A,]4 | B,,4 [F,D]4 | B,,4 [D,F,]4 | F,,4 [E,=A,]4 |
+[V:RH] f=ef4ef | g3f g2fg | =abc'4ba | c'b=ag fedc |
+[V:LH] B,,4 [F,D]4 | E,4 [E,G,]4 | F,,4 [E,=A,]4 | F,,4 [E,=A,]4 |
+[V:RH] B2{c}B=A B2z2 | [K:Eb] e8 | e3d e3f | g6e2 |
+[V:LH] B,,2[F,D]2 B,,2z2 | [K:Eb] E,4 [G,B,]4 | E,4 [G,B,]4 | E,4 [G,B,]4 |
+[V:RH] B4 B3B | a8 | a3g f3e | g6^fg |
+[V:LH] E,4 [G,B,]4 | B,,4 [F,A,]4 | B,,4 [F,A,]4 | E,4 [G,B,]4 |
+[V:RH] g4 g3g | c'6b2 | b2fg a4 | (3a2e2f2 g4 |
+[V:LH] E,4 [G,B,]4 | A,,4 [E,C]4 | B,,4 [F,A,]4 | B,,4 E,4 |
+[V:RH] g2z^f g2za | g6f2 | f'e'c'd' f'3d' | c'8 |
+[V:LH] E,4 [G,B,]4 | E,4 [G,B,]4 | B,,4 [F,B,]4 | F,4 [=A,C]4 |
+[V:RH] c'4 z4 | c'3b b4 | a8 | g3b b4 |
+[V:LH] F,4 B,,4 | E,4 [G,B,]4 | B,,4 [F,A,]4 | E,4 [G,B,]4 |
+[V:RH] g8 | g3f f3e | e3d d3c | c3B d3c |
+[V:LH] E,4 [G,B,]4 | B,,4 C,4 | G,,4 A,,4 | E,4 F,4 |
+[V:RH] c3B B3c | c3B B4 | A8 | g3b b4 |
+[V:LH] B,,4 [F,A,]4 | E,4 [G,B,]4 | B,,4 [D,F,]4 | E,4 [G,B,]4 |
+[V:RH] g8 | g3f f3e | e3d d3c | c3B g2df |
+[V:LH] E,4 [G,B,]4 | B,,4 C,4 | G,,4 A,,4 | E,4 B,,4 |
+[V:RH] e2ee e2z2 |]
+[V:LH] E,2[G,B,]2 E,2z2 |]
+`
+  });
+
+  add({
+    id: 'piyano-mars-estergon-kalasi',
+    group: 'Marşlar',
+    title: 'Estergon Kal\'ası',
+    tip: 'Ölçü 2+2+2+3 sayılır: son vuruş bir sekizlik uzundur. Önce yalnız sol eli çalıp bu sayımı otur. Ezgi on altılıklarla inerken bas Sol–Fa♯–Mi–Si diye iner: o ölçüyü iki elle çok yavaş çalış.',
+    abc: String.raw`X:1
+T:Estergon Kal'ası
+C:Anonim · Rumeli serhat türküsü · piyano düzenlemesi
+M:2+2+2+3/8
+L:1/16
+Q:1/4=76
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Estergon Kal'ası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% "Estergon Kal'ası, hicaz serhat türküsü, aksak", el yazısı tek sesli nota (yazan: "Everes"); B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 153
+% Telif: söz ve ezgi anonim (M. Güneş, Türkbilig 21, 2011, s. 184; F. Bayram, Avrasya Etüdleri 56, 2019, s. 205); serbest.
+% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Ton: aktarım yok; makam hicaz, karar sesi Si.
+% Kaynakta "Davul" yazılı 4., 18. ve 29. ölçülerde ezgi susar; burada davulun yerine sol el kalın Si'yi vurur.
+% Belirsiz: hız kaynakta yazmıyor, 76 varsayımdır.
+% Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
+% İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
+% Aranağme (saz)
+[V:RH] |: B4 ^G2A2 B2B2 !fermata!b6 | ba2b agga gfef e^dcB c2 | e4 e>^dcd c3B B6 | c4 z4 z4 z4 z2 |
+[V:LH] |: B,,4 [F,B,]4 B,,4 [F,B,]6 | G,4 F,4 E,4 B,,6 | E,4 B,,4 A,,4 B,,6 | A,,4 B,,4 B,,2B,,2 B,,2B,,2B,,2 |
+[V:RH] z4 ^G2A2 B4 b6 | ba2b agga gfef e^dcB cB | e2e2 e^dcd c3B B6 |1 B6 Bc BA^GA Bc^dB cA :|
+[V:LH] B,,4 [F,B,]4 B,,4 [F,B,]6 | G,4 F,4 E,4 B,,6 | E,4 B,,4 A,,4 B,,6 |1 B,,4 [F,B,]4 B,,4 [F,B,]6 :|
+[V:RH] [2 B6 fg fee^d e3B cd || e4 a2gf fee^d e6 | B4 c>^dcB BAA^G A4 z2 | ^def^g a2=gf gfed edcBA2 |
+[V:LH] [2 B,,4 [F,B,]4 B,,4 E,6 || E,4 [G,B,]4 B,,4 [E,G,]6 | E,4 B,,4 E,4 A,,6 | B,,4 F,4 E,4 C,6 |
+[V:RH] e8 e^dcd c4 BA | A6 Bc BA^GA Bc^dB cA |: B4 ^G2A2 B4 b6 | ba2b agga gfef e>^dcB c2 |
+[V:LH] E,4 [G,B,]4 B,,4 A,,6 | A,,4 [E,A,]4 B,,4 [F,B,]6 |: B,,4 [F,B,]4 B,,4 [F,B,]6 | G,4 F,4 E,4 B,,6 |
+[V:RH] [1 e4 e>^dcd c3B B6 | c4 z4 z4 z4 z2 :|2 e4 e^dcd c3B B6 | B6 fg fee^d e3B cd ||
+[V:LH] [1 E,4 B,,4 A,,4 B,,6 | A,,4 B,,4 B,,2B,,2 B,,2B,,2B,,2 :|2 E,4 B,,4 A,,4 B,,6 | B,,4 [F,B,]4 B,,4 E,6 ||
+% "Gönül yâr peşinde"
+[V:RH] e4 a2gf fee^d e6 | B4 c2cB BAA^G A4 z2 | ^def^g a2=gf gfed edcBA2 | e8 e>^dcd c4 BA |
+[V:LH] E,4 [G,B,]4 B,,4 [E,G,]6 | E,4 B,,4 E,4 A,,6 | B,,4 F,4 E,4 C,6 | E,4 [G,B,]4 B,,4 A,,6 |
+[V:RH] A6 Bc BA^GA Bc^dB cA |: B4 ^G2A2 BB3 !fermata!b6 | ba2b agga gfef e^dcB c2 | e4 e>^dcd c3B B6 |
+[V:LH] A,,4 [E,A,]4 B,,4 [F,B,]6 |: B,,4 [F,B,]4 B,,4 [F,B,]6 | G,4 F,4 E,4 B,,6 | E,4 B,,4 A,,4 B,,6 |
+[V:RH] c4 z4 z4 z4 z2 | z4 ^G2A2 B4 b6 | ba2b agga gfef e^dcB cB | e2e2 e^dcd c3B B6 |
+[V:LH] A,,4 B,,4 B,,2B,,2 B,,2B,,2B,,2 | B,,4 [F,B,]4 B,,4 [F,B,]6 | G,4 F,4 E,4 B,,6 | E,4 B,,4 A,,4 B,,6 |
+[V:RH] [1 B6 Bc BA^GA Bc^dB cA :|2 B6 z12 |]
+[V:LH] [1 B,,4 [F,B,]4 B,,4 [F,B,]6 :|2 B,,4 [F,B,]4 B,,4 z6 |]
 `
   });
 
@@ -1762,10 +2477,6 @@ K:Am
 `
   });
 
-  // The melodies of library.js that suit it as well, in this order.
-  BF.library.share('piano', [
-    'izmir-marsi', 'estergon-kalasi', 'mecidiye-marsi', 'mahmudiye-marsi', 'aziziye-marsi', 'ordunun-duasi',
-    'neside-i-zafer', 'kacanik-marsi', 'gafil-ne-bilir', 'amalimiz-efkarimiz', 'cihadi-ekber-marsi',
-    'sehzade-suleyman-marsi'
-  ], 'Marşlar · yalnız ezgi');
+  // Nothing of library.js: its marches all stand above, written for this instrument.
+  BF.library.share('piano', []);
 })(typeof window !== 'undefined' ? window : globalThis);

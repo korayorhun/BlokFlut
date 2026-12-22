@@ -309,9 +309,10 @@
       // Each march once: in the instrument's own version, or as the shared melody.
       const mine = own.filter((s) => s.group === 'Marşlar').map((s) => s.id.split('-mars-')[1]);
       eq('lists: every march once on the ' + x.id, marches.filter((m) => Number(has.has(m)) + mine.filter((o) => m === o || m.startsWith(o + '-')).length !== 1), []);
-      // A melody alone is not what the piano and the guitar are played for: of these only marches, under a name that says so.
+      // A melody alone is not what the piano and the guitar are played for. The piano has every march for two hands; the guitar
+      // still shares some, under a name that says so.
       const groups = [...new Set(list.filter((s) => !s.instrument).map((s) => s.group))];
-      eq('lists: what the ' + x.id + ' shares, and under which name', groups, x.id === 'piano' || x.id === 'guitar' ? [alone] : ['Marşlar', 'Ünlü ezgiler']);
+      eq('lists: what the ' + x.id + ' shares, and under which name', groups, { piano: [], guitar: [alone] }[x.id] || ['Marşlar', 'Ünlü ezgiler']);
     }
   });
 
@@ -2874,6 +2875,7 @@
         w.BF.pitch.Listener = Real;
       }
     }
+    w.BF.library.share('piano', ['izmir-marsi']); // a melody for one hand, which the piano's own list does not have
     app.openSong('izmir-marsi');
     app.setView('flow');
     const flow = app.flow;
@@ -2995,7 +2997,7 @@
     const app = w.BF.app;
     const groups = () => [...d.querySelectorAll('#songSelect optgroup')].map((g) => g.label).slice(0, -2);
     eq('lists: a link opens a piece of the piano', [w.__bfErrors, app.state.song.id, app.state.full.split, d.getElementById('btnPart').hidden], [[], 'piyano-fur-elise', 'hands', false]);
-    eq('lists: the piano\'s groups', groups(), ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar']);
+    eq('lists: the piano\'s groups', groups(), ['Adım adım', 'Marşlar', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar']);
     const at = async (hash) => { w.location.hash = hash; await wait(150); return [app.instrument.id, app.state.song.id]; };
     eq('lists: a link to another instrument\'s piece brings that instrument along', await at('#/gitar-tarrega-alhambra'), ['guitar', 'gitar-tarrega-alhambra']);
     eq('lists: one to a melody that the guitar does not have, the recorder', await at('#/bach-air'), ['alto', 'bach-air']);
