@@ -17,6 +17,9 @@
   --accent-soft: rgba(31, 111, 209, 0.12);
   --hole-on: #1f6fd1;
   --hole-edge: rgba(8, 28, 64, 0.45);
+  /* Two hands: the right one's (or the melody's) blue is the app's, the left one's (or the bass's) this orange; -ink for
+     letters. */
+  --hand-left: #e0761a; --hand-left-ink: #b0500a; --hand-right-ink: #1f6fd1;
   --rec-pit: #2b1a0d;
   --rec-pit-rim: #7b4f27;
   --note-name: #a3461c;
@@ -48,6 +51,7 @@
   --accent-soft: rgba(91, 157, 255, 0.16);
   --hole-on: #4f95ff;
   --hole-edge: rgba(210, 228, 255, 0.55);
+  --hand-left: #f0892f; --hand-left-ink: #ffab66; --hand-right-ink: #7fb2ff;
   --rec-pit: #1f1209;
   --rec-pit-rim: #6b4423;
   --note-name: #f2a76f;
@@ -77,6 +81,7 @@
     --accent-soft: rgba(91, 157, 255, 0.16);
     --hole-on: #4f95ff;
     --hole-edge: rgba(210, 228, 255, 0.55);
+    --hand-left: #f0892f; --hand-left-ink: #ffab66; --hand-right-ink: #7fb2ff;
     --rec-pit: #1f1209;
     --rec-pit-rim: #6b4423;
     --note-name: #f2a76f;
@@ -217,6 +222,15 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .now-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 750; }
 .now-name { font-size: 58px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
 .now-name.out { color: var(--warn); }
+/* Several notes at once: a line for each hand, the notes from the lowest up, those that only sound on softer. */
+.now-name.many { display: grid; gap: 7px; font-size: 27px; line-height: 1.12; letter-spacing: 0; }
+.now-name .part { display: flex; align-items: baseline; gap: 10px; }
+.now-name .part i { flex: none; min-width: 42px; font-style: normal; font-size: 12px; font-weight: 750; letter-spacing: 0.04em; color: var(--muted); }
+.now-name .names { display: flex; flex-wrap: wrap; gap: 0 9px; }
+.now-name .names b { font-weight: 800; }
+.now-name .names .held { opacity: 0.42; font-weight: 700; }
+:is(.now-name, .nn) .right { color: var(--hand-right-ink); }
+:is(.now-name, .nn) .left { color: var(--hand-left-ink); }
 .now-sub { color: var(--muted); font-weight: 650; }
 .now-tips { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
 .now-tips li { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
@@ -230,6 +244,8 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 }
 .nn svg { width: 26px; height: 88px; }
 .nn b { font-size: 13px; }
+.nn.many { align-content: start; }
+.nn.many b { line-height: 1.15; }
 .nn i { font-style: normal; font-weight: 650; font-size: 0.82em; color: var(--muted); }
 
 .heard { display: grid; gap: 4px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--line-strong); }
@@ -274,11 +290,14 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .kbd-on { fill: var(--hole-on); opacity: 0; transition: opacity 0.1s ease; }
 .kbd-key.is-on .kbd-on { opacity: 0.94; }
 .kbd-key.is-next .kbd-on { opacity: 0.34; }
+.kbd-key.is-left .kbd-on { fill: var(--hand-left); }
+.kbd-key.is-held .kbd-on { opacity: 0.5; }
 .kbd-name { fill: #8f887a; font: 650 8.5px system-ui, -apple-system, "Segoe UI", sans-serif; }
 .kbd-key.is-on .kbd-name { fill: #fff; }
 .mini-keys .m-white { fill: #fbf9f3; stroke: #8d8678; stroke-width: 0.6; }
 .mini-keys .m-black { fill: #24262b; stroke: #24262b; stroke-width: 0.4; }
 .mini-keys .m-key-on { fill: var(--hole-on); stroke: var(--hole-on); stroke-width: 0.6; }
+.mini-keys .m-key-on.left { fill: var(--hand-left); stroke: var(--hand-left); }
 /* ---------------------------------------------------------------- the neck of the string instruments (js/fretboard.js) */
 .fb { display: block; }
 /* The neck's shadow reaches out of its picture. */
@@ -299,6 +318,8 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .fb-spot circle, .fb-open rect { fill: var(--hole-on); stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.2; }
 .fb-spot text, .fb-open text { fill: #fff; font-weight: 800; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .fb-spot.is-on, .fb-open.is-on { opacity: 1; }
+.fb-lit.is-left, .fb-spot.is-left circle, .fb-open.is-left rect { fill: var(--hand-left); }
+:is(.fb-lit, .fb-spot, .fb-open).is-on.is-held { opacity: 0.55; }
 .fb-spot.is-next, .fb-open.is-next { opacity: 0.5; }
 /* ---------------------------------------------------------------- the valves of the brass instruments (js/valves.js) */
 .vb { display: block; }
@@ -331,6 +352,8 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .mini-frets .m-spot { fill: var(--hole-on); }
 .mini-frets .m-ring { stroke: var(--hole-on); stroke-width: 1.4; }
 .mini-frets .m-open { fill: none; stroke: var(--hole-on); stroke-width: 1.6; }
+.mini-frets .m-spot.left { fill: var(--hand-left); }
+.mini-frets :is(.m-ring, .m-open).left { stroke: var(--hand-left); }
 .mini-frets .m-num { fill: #fff; font: 800 9.6px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
 .mini-frets { overflow: visible; }
 /* Wide drawings (a keyboard, a neck, valves) lie over the note's name instead of standing beside it. */
@@ -490,10 +513,16 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .score svg { display: block; }
 .score .abcjs-annotation { fill: var(--note-name); font-weight: 700; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .score .bf-under-name { fill: var(--bg); }
+.score .bf-finger { fill: var(--muted); font: 600 12.5px system-ui, -apple-system, "Segoe UI", sans-serif; }
 .score .abcjs-lyric { fill: var(--muted); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .score .abcjs-note, .score .abcjs-rest { cursor: pointer; }
 .score .bf-on { color: var(--accent); }
 .score .bf-on .abcjs-annotation { fill: var(--accent); }
+/* Two hands, or a melody and a bass: their names in their colours, and of the one that is not practised only a shade. */
+.score.is-split .abcjs-annotation { fill: var(--hand-right-ink); }
+.score.is-split .bf-left .abcjs-annotation { fill: var(--hand-left-ink); }
+.score.is-split .bf-on.bf-left { color: var(--hand-left); }
+.score[data-part="right"] .bf-left, .score[data-part="left"] :is(.abcjs-note, .abcjs-rest, .abcjs-beam-elem, .abcjs-slur, .abcjs-tie):not(.bf-left) { opacity: 0.32; }
 .score-error { padding: 24px; color: var(--warn); }
 .count-overlay {
   position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
@@ -519,6 +548,11 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .sn.out { color: var(--warn); }
 
 /* ---------------------------------------------------------------- transport */
+/* Which hand is practised: the icon's two shapes (index.html) take their colours from here, and the one that is not
+   practised fades. */
+.part-btn { --left-ink: var(--hand-left); --right-ink: var(--hole-on); }
+.part-btn[data-part="right"] { --left-ink: var(--faint); --left-show: 0.45; border-color: var(--hole-on); }
+.part-btn[data-part="left"] { --right-ink: var(--faint); --right-show: 0.45; border-color: var(--hand-left); }
 .transport {
   display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap;
   padding: 10px 16px; padding-bottom: max(10px, env(safe-area-inset-bottom));
@@ -895,7 +929,9 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .tp-label, .toggle span, .tp-bpm { display: none; }
   .toggle { padding: 5px 8px; }
   .tp-out { min-width: 38px; }
-  #speed { width: 90px; }
+  /* With the repeated part and the hands' button the row is full: the slider gives way. */
+  .tp-speed { min-width: 0; }
+  #speed { width: 90px; min-width: 44px; }
   .popover { bottom: 56px; max-height: calc(100dvh - 66px); }
   .toast { bottom: 60px; }
   dialog.dlg-video { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }

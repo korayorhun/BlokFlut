@@ -18,6 +18,10 @@
   const ARTICULATION = 0.9;
   const MIN_SPEED = 0.3;
   const MAX_SPEED = 1.5;
+  // How loud a note is beside others that start with it: a chord as a whole may be louder than one note, but not by as
+  // much as it has notes; and the left hand (or the bass) stays under the melody.
+  const CHORD = -0.35;
+  const UNDER = 0.8;
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -110,6 +114,26 @@
 
     _spw(speed) { return this.msPerWhole / 1000 / (speed || this.speed); }
 
+    /**
+     * Sounds everything that starts at an event, at time t. `lengthOf(durW)` gives the seconds a note of that length
+     * lasts here. A pitch that two voices share is one key or string: it sounds once, for the longer of the two.
+     */
+    _sound(e, t, lengthOf) {
+      const eng = this.engine;
+      if (!e.notes || e.notes.length === 1) {
+        eng.playNote(e.midi + this.concert, t, lengthOf(e.durW) * this.articulation);
+        return;
+      }
+      const level = Math.pow(e.notes.length, CHORD);
+      const lead = Math.min(...e.notes.map((n) => n.part));
+      for (const n of e.notes) {
+        const same = e.notes.filter((x) => x.midi === n.midi);
+        if (same[0] !== n) continue;
+        const durW = Math.max(...same.map((x) => x.durW));
+        eng.playNote(n.midi + this.concert, t, lengthOf(durW) * this.articulation, { level: level * (n.part > lead ? UNDER : 1) });
+      }
+    }
+
     loopRange() {
       const ms = this.measures;
       if (!ms.length) return [0, this.endW];
@@ -199,7 +223,7 @@
           if (e.startW >= segEnd - EPS) break;
           const t = timeOf(e.startW);
           if (t >= horizon) break;
-          if (e.kind === 'note') eng.playNote(e.midi + this.concert, t, Math.min(e.durW, segEnd - e.startW) * spw * this.articulation);
+          if (e.kind === 'note') this._sound(e, t, (durW) => Math.min(durW, segEnd - e.startW) * spw);
           this._queue.push({ t, index: this._nextEv });
           this._nextEv++;
         }
@@ -377,12 +401,11 @@
       return idx;
     }
 
-    /** Plays one event's note right now at the current speed (capped at two seconds). */
+    /** Plays what starts at one event right now at the current speed (capped at two seconds). */
     sound(index) {
       const e = this.events[index];
       if (!e || e.kind !== 'note' || !this.engine) return;
-      const eng = this.engine;
-      eng.playNote(e.midi + this.concert, eng.now() + 0.02, Math.min(e.durW * this._spw(), 2) * this.articulation);
+      this._sound(e, this.engine.now() + 0.02, (durW) => Math.min(durW * this._spw(), 2));
     }
 
     setSpeed(s) {

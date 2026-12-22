@@ -107,37 +107,39 @@
   const namePx = (s) => clamp(Math.round(11 + 5 * s), 14, 20);
   const nameGapPx = (s) => clamp(Math.round(6 * s + 1), 5, 10);
 
+  /** The bar of a note `n` that starts with event `e`; where an event has only one, it is that note itself. */
+  function barOf(I, e, n) {
+    const inRange = I.inRange(n.midi);
+    return {
+      index: e.index,
+      w0: e.startW,
+      w1: e.startW + n.durW,
+      midi: n.midi,
+      name: BF.notes.noteName(n.midi, n.letter),
+      // The register word of the app's note chips: none for the instrument's usual notes.
+      reg: inRange ? I.word(n.midi) : '',
+      out: !inRange,
+      fingering: I.fingering(n.midi, n),
+      // The line its name goes on at the current size, or -1 for none, and the line it takes as the next note or
+      // the one after it where it has none (see _assign, _alts); how far its name goes into the body on its last
+      // `exit` pixels to the holes, and on how many it comes out where it has no line (see _gives, _drawNames).
+      line: -1,
+      alt: 0,
+      give: 0,
+      exit: 1,
+      rise: 1,
+      // Where the notes one and two before it start: there it becomes the next one and the one after the next.
+      prev: -Infinity,
+      from: -Infinity,
+      // The same values as a loop plays the bar (its first note after its last), or null (see _ring).
+      ring: null
+    };
+  }
+
   /** The notes to draw. A tied note is one bar: its event already carries the total length. */
   function noteBars(events, instrument) {
-    const N = BF.notes;
     const I = instrument || BF.instruments.get('alto');
-    const bars = events.filter((e) => e.kind === 'note').map((e) => {
-      const inRange = I.inRange(e.midi);
-      return {
-        index: e.index,
-        w0: e.startW,
-        w1: e.startW + e.durW,
-        midi: e.midi,
-        name: N.noteName(e.midi, e.letter),
-        // The register word of the app's note chips: none for the instrument's usual notes.
-        reg: inRange ? I.word(e.midi) : '',
-        out: !inRange,
-        fingering: I.fingering(e.midi, e),
-        // The line its name goes on at the current size, or -1 for none, and the line it takes as the next note or
-        // the one after it where it has none (see _assign, _alts); how far its name goes into the body on its last
-        // `exit` pixels to the holes, and on how many it comes out where it has no line (see _gives, _drawNames).
-        line: -1,
-        alt: 0,
-        give: 0,
-        exit: 1,
-        rise: 1,
-        // Where the notes one and two before it start: there it becomes the next one and the one after the next.
-        prev: -Infinity,
-        from: -Infinity,
-        // The same values as a loop plays the bar (its first note after its last), or null (see _ring).
-        ring: null
-      };
-    });
+    const bars = events.filter((e) => e.kind === 'note').map((e) => barOf(I, e, e));
     for (let i = 1; i < bars.length; i++) {
       bars[i].prev = bars[i - 1].w0;
       bars[i].from = bars[i - 1].prev;
@@ -353,19 +355,22 @@
       this.spots = BF.recorder.holesFor(REC_OPTIONS);
     }
 
+    /** The song's bars, sorted by their start: one for each moment. A view of its own may want one for every note. */
+    _bars(tl) { return noteBars(tl.events, this.inst); }
+
     load(tl, msPerWhole, names) {
-      this.bars = noteBars(tl.events, this.inst);
+      this.bars = this._bars(tl);
       // Each bar points at its name's sprites by number, so drawing needs no string keys.
       const ids = new Map();
       this.labels = [];
       this.fontCache.clear();
       for (const b of this.bars) {
-        const key = b.reg + ' ' + b.name + (b.out ? ' !' : '');
+        const key = b.reg + ' ' + b.name + (b.out ? ' !' : '') + (b.bass ? ' b' : '');
         let id = ids.get(key);
         if (id === undefined) {
           id = this.labels.length;
           ids.set(key, id);
-          this.labels.push({ name: b.name, reg: b.reg, out: b.out, spr: [] });
+          this.labels.push({ name: b.name, reg: b.reg, out: b.out, bass: !!b.bass, spr: [] });
         }
         b.lid = id;
       }
@@ -456,7 +461,7 @@
     _readColors() {
       const css = getComputedStyle(this.box);
       const v = (name) => css.getPropertyValue(name).trim();
-      const C = { bg: v('--flow-bg'), sep: v('--flow-sep'), ink: v('--ink'), muted: v('--muted'), hole: v('--hole-on'), ok: v('--ok'), warn: v('--warn') };
+      const C = { bg: v('--flow-bg'), sep: v('--flow-sep'), ink: v('--ink'), muted: v('--muted'), hole: v('--hole-on'), ok: v('--ok'), warn: v('--warn'), left: v('--hand-left-ink'), bass: v('--hand-left') };
       // The later columns' softer blue, made opaque over the view's background, so that a guide does not show
       // through a dot.
       const a = rgbOf(this.ctx, C.hole);
@@ -1091,7 +1096,7 @@
         const lab = j.lab;
         const look = c.looks[j.v];
         const mid = PAD + j.hw;
-        g.fillStyle = lab.out ? C.warn : j.v === BOLD ? C.ink : C.muted;
+        g.fillStyle = lab.out ? C.warn : lab.bass ? C.left : j.v === BOLD ? C.ink : C.muted;
         if (lab.reg) {
           g.font = look.reg;
           g.fillText(lab.reg, mid + look.rx[j.i], PAD + look.regBase);
@@ -1854,9 +1859,13 @@
       if (!this.L || !this.color || !this.width) return;
       const C = this.color;
       const bg = rgbOf(this.ctx, C.bg);
-      const blue = rgbOf(this.ctx, C.hole);
       const dark = !C.light;
-      this.tone = { bg, blue, dark, lit: dark ? mix(blue, WHITE, 0.25) : blue, light: mix(blue, WHITE, 0.45) };
+      // The shades of the melody, and of a bass (in place of the blue there is the left hand's orange).
+      this.tones = [[C.hole, [4, 14, 60], [10, 20, 60]], [C.bass, [70, 22, 0], [70, 30, 0]]].map(([color, rim, deep]) => {
+        const blue = rgbOf(this.ctx, color);
+        return { bg, blue, dark, rim, deep, lit: dark ? mix(blue, WHITE, 0.25) : blue, light: mix(blue, WHITE, 0.45) };
+      });
+      this.tone = this.tones[0];
       this._paintDiscs();
     }
 
@@ -1873,8 +1882,8 @@
      * Paints a disc round (x, y) with a number in it: the next note's full and glowing, a later one's pale with a rim.
      * `hollow`: a ring, for nothing to press; `tall`: how much higher than wide it is.
      */
-    _disc(g, x, y, text, next, hollow, tall = 0) {
-      const { tone: T, dpr } = this;
+    _disc(g, x, y, text, next, hollow, tall = 0, T = this.tone) {
+      const { dpr } = this;
       const { bg, blue, dark } = T;
       const D = this.L.dot;
       const r = D / 2;
@@ -1901,7 +1910,7 @@
         const fill = g.createLinearGradient(0, y - r, 0, y + r);
         fill.addColorStop(0, css(mix(blue, WHITE, 0.2)));
         fill.addColorStop(0.55, css(blue));
-        fill.addColorStop(1, css(mix(blue, [4, 14, 60], 0.22)));
+        fill.addColorStop(1, css(mix(blue, T.rim, 0.22)));
         g.fillStyle = fill;
       } else {
         g.fillStyle = css(mix(bg, blue, dark ? 0.34 : 0.17));
@@ -1913,7 +1922,7 @@
       g.strokeStyle = next ? css(mix(blue, WHITE, 0.55), 0.85) : css(mix(bg, blue, dark ? 0.72 : 0.55));
       shape(w / 2);
       g.stroke();
-      this._digits(g, text, x, y, size, next ? '#fff' : css(dark ? mix(blue, WHITE, 0.62) : mix(blue, [10, 20, 60], 0.12)));
+      this._digits(g, text, x, y, size, next ? '#fff' : css(dark ? mix(blue, WHITE, 0.62) : mix(blue, T.deep, 0.12)));
     }
 
     strike(index, kind) {
@@ -1942,12 +1951,12 @@
     }
 
     /** A ring that runs out from a landing, round a disc or (`tall`) a longer shape. */
-    _ripple(x, y, r, t, tall = 0) {
+    _ripple(x, y, r, t, tall = 0, T = this.tone) {
       const { ctx } = this;
       const R = r * (1.05 + 1.05 * t);
       ctx.globalAlpha = 0.7 * (1 - t);
       ctx.lineWidth = 1 + 2 * (1 - t);
-      ctx.strokeStyle = css(this.tone.light);
+      ctx.strokeStyle = css(T.light);
       ctx.beginPath();
       ctx.roundRect(x - R, y - R - tall / 2, 2 * R, 2 * R + tall, R);
       ctx.stroke();
@@ -1962,7 +1971,7 @@
   // The other instruments' views share these.
   const K = Object.freeze({ GONE, EARLY, NEXT, LATER, BOLD, QUIET, TAU, EPS, FONT, NEAR_PX, PAD, SOFT, OK_SEC, FLASH_SEC, FLASH_MIN, REF_SPEED, AHEAD_SEC, APPEAR_SEC, WHOLE, HALO });
 
-  BF.flow = { Flow, SideFlow, noteBars, K, clamp, rgbOf, mix, css, firstFrom, numPx, namePx, nameGapPx };
+  BF.flow = { Flow, SideFlow, noteBars, barOf, K, clamp, rgbOf, mix, css, firstFrom, numPx, namePx, nameGapPx };
   BF.views = BF.views || {};
   BF.views.holes = {
     Flow,

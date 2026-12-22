@@ -1087,11 +1087,11 @@ e f g2 | f e d2 | c d e f | g e c2 |]
   add({
     id: 'adim-06',
     group: 'Adım adım',
-    title: 'Adım 6 · Daha Dün Annemizin',
+    title: 'Adım 6 · Küçük Hans',
     tip: 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi satır sonlarında al.',
     abc: String.raw`X:1
-T:Adım 6 · Daha Dün Annemizin
-C:Alman halk ezgisi (Hänschen klein) · beş nota
+T:Adım 6 · Küçük Hans
+C:Alman çocuk şarkısı (Hänschen klein) · beş nota
 M:4/4
 L:1/4
 Q:1/4=100
@@ -1161,11 +1161,11 @@ c B A G | A B c2 | c B A G | F4 |]
   add({
     id: 'adim-10',
     group: 'Adım adım',
-    title: 'Adım 10 · Parla Parla Küçük Yıldız',
+    title: 'Adım 10 · Daha Dün Annemizin',
     tip: 'Fa\'dan Do\'ya sıçrarken sağ elin dört parmağını aynı anda kaldır; biri geç kalırsa arada başka bir ses duyulur.',
     abc: String.raw`X:1
-T:Adım 10 · Parla Parla Küçük Yıldız
-C:Fransız halk ezgisi (Ah! vous dirai-je, maman) · Fa majör
+T:Adım 10 · Daha Dün Annemizin
+C:Fransız halk ezgisi (Ah! vous dirai-je, maman; Parla Parla Küçük Yıldız) · Fa majör
 M:4/4
 L:1/4
 Q:1/4=92
@@ -3841,5 +3841,33 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   // The steps teach the recorder's fingers; the other instruments have their own (lessons.js).
   for (const s of songs) if (s.group === 'Adım adım') s.instrument = 'alto';
 
-  BF.library = { songs, add, groups: ['Marşlar', 'Adım adım', 'Klasik · kolay', 'Klasik · orta', 'Klasik · zor', 'Melodiler'] };
+  // The recorder's groups, and those of the other instruments, whose own pieces come before what they share with it.
+  const GROUPS = ['Marşlar', 'Adım adım', 'Klasik · kolay', 'Klasik · orta', 'Klasik · zor', 'Melodiler'];
+  const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
+  // Which of the songs above suit another instrument as well: ids by the instrument's, and the group its marches come
+  // under (its own song file says both).
+  const shared = {}, marches = {};
+
+  /**
+   * The songs for an instrument, in the order of its list. The melodies of this file are the recorder's; another
+   * instrument has its own pieces and takes over the marches and tunes that suit it. On the piano and the guitar, which
+   * play more than a melody, the marches that have no version of their own yet stand in a group that says so.
+   */
+  function songsFor(instrument) {
+    const mine = songs.filter((s) => s.instrument === instrument);
+    const common = songs.filter((s) => !s.instrument);
+    if (instrument === 'alto') return songs.filter((s) => !s.instrument || s.instrument === instrument);
+    if (!shared[instrument]) return mine.concat(common);
+    const taken = shared[instrument].map((id) => common.find((s) => s.id === id)).filter(Boolean)
+      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? marches[instrument] : 'Ünlü ezgiler' }));
+    const all = mine.concat(taken);
+    return OWN_GROUPS.flatMap((g) => all.filter((s) => s.group === g));
+  }
+
+  function share(instrument, ids, marchGroup) {
+    shared[instrument] = ids;
+    marches[instrument] = marchGroup || 'Marşlar';
+  }
+
+  BF.library = { songs, add, songsFor, shared, share, groups: GROUPS, ownGroups: OWN_GROUPS };
 })(typeof window !== 'undefined' ? window : globalThis);

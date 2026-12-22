@@ -2,28 +2,44 @@
 
 Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
 
-| Enstrüman | Akışta notalar | Adım adım | Şarkıların tonu |
-|---|---|---|---|
-| **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım | yazıldığı gibi; sığmayan bir oktav kayar |
-| **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım (sağ el) | yazıldığı gibi; sağ ele rahat gelen oktavda |
-| **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım | gitara kolay gelen tona kendiliğinden kaydırılır |
-| **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım | mandoline kolay gelen tona kendiliğinden kaydırılır |
-| **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım | trompete kolay gelen tona kendiliğinden kaydırılır |
-| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın | 12 adım | baritona kolay gelen tona kendiliğinden kaydırılır; sol anahtarıyla yazılır |
-
-İçinde marşlar (**İzmir Marşı**, **Osman Paşa Marşı**, **Gençlik Marşı**, **Hoş Gelişler Ola**, **Ceddin Deden**, **Ey Şanlı Ordu**, **Gafil Ne Bilir**, **Genç Osman**, **Estergon Kal'ası**, **Sivastopol Marşı**, **Sancak Marşı**, **Ordunun Duası**, **Cihad-ı Ekber Marşı**, **Şehzade Sultan Süleyman Marşı**, **Alay Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, İstiklal Marşı'nın 1924'teki **ilk bestesi**, Osmanlı saray marşları **Mahmudiye**, **Mecidiye** ve **Aziziye**, **Kaçanik Marşı** kısa sürümü), **klasik eserler** ve her enstrümanın kendi **Adım adım** yolu var. Klasikler zorluğa göre üçe ayrılır (kolay, orta, zor): Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Nokturn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı. Blok flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
-
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
+
+| Enstrüman | Akışta notalar | Kendi notaları |
+|---|---|---|
+| **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım, marşlar ve kolaydan zora klasikler |
+| **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım; iki elle çalınan 10 marş ve 24 piyano parçası |
+| **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım; melodisi ve bası birlikte 12 marş ve 11 gitar parçası |
+| **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Mozart'tan ve 18. yüzyılın mandolin müziğinden 9 parça |
+| **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; trompetin bilinen ezgileri ve boru çağrılarından 14 parça |
+| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın | 12 adım; bando soloları ve şarkılardan 13 parça |
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
 ![Akış görünümü: solda dik duran flüt; notalar sağdan sola, kapatılacak deliklerin hizasında mavi noktalar olarak gelip çalındıkları anda deliklere girer](img/screenshot-flow.png)
 
-![Piyanoda akış: notalar yukarıdan tuşlara düşer, değdikleri tuş mavi yanar](img/screenshot-piano.png)
+![Piyanoda akış: notalar yukarıdan tuşlara düşer; sağ elin tuşları mavi, sol elin tuşları turuncu yanar](img/screenshot-piano.png)
 
-![Gitarda akış: solda gitarın sapı; perde numaralı yuvarlaklar tellerin üstünde sağdan gelir, çalındıkları anda sapta basılacak yere varır](img/screenshot-guitar.png)
+![Gitarda akış: solda gitarın sapı; perde numaralı yuvarlaklar tellerin üstünde sağdan gelir, çalındıkları anda sapta basılacak yere varır; melodi mavi, bas turuncudur](img/screenshot-guitar.png)
 
 ![Trompette akış: solda üç piston; numaralı yuvarlaklar sağdan gelir, çalındıkları anda pistonların düğmelerini içeri iter; pistonsuz nota uzun bir halkadır](img/screenshot-trumpet.png)
+
+## Notalar
+
+Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra marşlar ve o enstrümanın kendi parçaları (kolay, orta, zor), en sonda ona yakışan ünlü ezgiler gelir. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
+
+- **Piyano:** Bach'ın Do majör Prelüd'ü, Anna Magdalena Defteri'nden iki Menuet ve Musette, Mozart'ın Alla Turca'sı ve çocukken yazdığı Menuet, Beethoven'ın Für Elise'si ve Ay Işığı, Schumann'ın Gençlik Albümü'nden altı, Burgmüller'in Op. 100'ünden beş, Çaykovski'nin Çocuk Albümü'nden iki parça, Clementi'nin Sonatin'i, Satie'nin Gymnopédie'si, Streabbog'un Vals'i.
+- **Klasik gitar:** Tárrega'nın Recuerdos de la Alhambra'sı, Bach'ın Re minör Prelüd'ü ve Mi minör Bourrée'si; Carulli, Aguado, Mertz ve Coste'den etüt, vals ve danslar.
+- **Mandolin:** Mozart'ın Komm, liebe Zither'i ve Don Giovanni'deki serenadın mandolin partisi; Gervasio, Barbella ve Cocchi'nin mandolin için yazdıklarından bölümler.
+- **Trompet:** Charpentier'nin Te Deum'u, Clarke'ın Danimarka Prensi'nin Marşı, Mouret'nin Rondeau'su, Händel'in Hornpipe'ı, La Réjouissance'ı ve Zafer Korosu, Arban'ın Venedik Karnavalı, Last Post, Taps, Amazing Grace, When the Saints.
+- **Bariton:** Holst'un 2. Süit'indeki bariton solosu ve Jüpiter ilahisi, Vaccai'nin ilk dersi; Bishop, Schubert, Schumann, Brahms, Dvořák, Fauré, Massenet ve Leoncavallo'dan şarkılar.
+
+Bir enstrümanın kendi parçaları yazıldığı tonda durur. Ortak marşlar ve ezgiler enstrümana kolay gelen tona ve oktava kendiliğinden kaydırılır (Ayarlar → **Ton**). Bariton burada trompet gibi sol anahtarıyla yazılır.
+
+**Marşlar:** İzmir Marşı, Osman Paşa Marşı, Gençlik Marşı, Hoş Gelişler Ola, Ceddin Deden, Ey Şanlı Ordu, Gafil Ne Bilir, Genç Osman, Estergon Kal'ası, Sivastopol Marşı, Sancak Marşı, Ordunun Duası, Cihad-ı Ekber Marşı, Şehzade Sultan Süleyman Marşı, Alay Marşı, Amalimiz Efkarımız, Neşide-i Zafer, İstiklal Marşı'nın 1924'teki ilk bestesi, Osmanlı saray marşları Mahmudiye, Mecidiye ve Aziziye, Kaçanik Marşı kısa sürümü. Piyanoda ve gitarda iki elle ya da basıyla yazılmış olanlar **Marşlar**, henüz yalnız melodisi olanlar **Marşlar · yalnız ezgi** grubundadır.
+
+**Blok flütün klasikleri** kolay, orta ve zor diye üçe ayrılır: Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Nokturn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı.
+
+Blok flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider.
 
 ## Kurulum
 
@@ -53,15 +69,18 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
    - **Dinle** açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.
    - Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin; Nota–Akış düğmesi o sırada en üstteki çubukta durur.
 7. **Akış**, piyanoda: notalar yukarıdan düşer ve çalınacağı anda tuşuna değer.
+   - Sağ elin notaları mavi, sol elinkiler turuncudur.
    - Çubuğun boyu notanın süresidir: çubuk bitene kadar tuşu basılı tut. Kısa çubukta bas ve bırak.
    - Parlak çubuk sıradaki notadır; tuşunda küçük bir nokta durur. Koyu ve dar çubuklar siyah tuşlardır.
    - Işık ve kıvılcımları Ayarlar → **Akışta ışık efekti**'nden kapatabilirsin.
 8. **Akış**, gitarda ve mandolinde: notalar tellerin üstünde sağdan sola akar ve çalınacağı anda sapa varır.
    - Yuvarlağın sırası teli, içindeki sayı perdeyi gösterir; **0** boş teldir. En üstteki en ince teldir.
    - Vardığı anda basılacak yer mavi olur ve tel titrer; boş telde telin adı mavi olur. İnce halka, sıradaki notanın yeridir.
+   - Gitarda bas notaları turuncudur; melodi mavi kalır.
 9. **Akış**, trompette ve baritonda: notalar sağdan sola akar ve çalınacağı anda pistonların düğmelerini içeri iter.
    - Her yuvarlak, basacağın bir pistondur; içindeki sayı pistonun numarasıdır, **1** ağızlığa en yakın olandır. Uzun boş halka (**0**) pistonsuz notadır.
    - Aynı pistonla birkaç nota çıkar: hangisi olduğunu altındaki ad söyler. Kalın seslerde adın üstünde küçük “kalın”, ince seslerde “ince” yazar.
+10. **İki el** (piyanoda) ve **Melodi + bas** (gitarda), alttaki düğmelerin arasında: her basışta sırayla yalnız sağ el, yalnız sol el ve yeniden ikisi birlikte çalışılır; seçmediğin el soluk görünür ve çalınmaz. Seçim her parça için ayrı hatırlanır.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 
@@ -86,6 +105,7 @@ Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses ka
 | + − | Hızı %5 artır / azalt |
 | M | Metronom |
 | L | Döngü |
+| E | Piyanoda iki el / sağ el / sol el; gitarda melodi + bas / melodi / bas |
 | A | Nota / akış görünümü |
 | N | Nota adlarını göster / gizle |
 | ? | Yardım |
@@ -133,12 +153,13 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/pitch.js` | Mikrofonla perde algılama |
 | `js/video.js` | Dinleyerek çalış: YouTube oynatıcısı, tekrar eden bölüm, duyulan notalar |
 | `js/app.js` | Arayüz |
-| `songs/library.js` | Şarkılar |
+| `songs/library.js` | Blok flütün şarkıları, marşlar ve enstrümanların listeleri |
 | `songs/lessons.js` | Öteki enstrümanların Adım adım yolları |
+| `songs/piano.js`, `guitar.js`, `mandolin.js`, `trumpet.js`, `baritone.js` | Her enstrümanın kendi parçaları ([kaynaklar](songs/LICENSES.md)) ve ortak listeden ona uyanlar |
 | `sw.js`, `manifest.webmanifest` | Kurulum, internetsiz çalışma, güncelleme |
 
 ## Lisans
 
 [MIT](LICENSE.txt) © 2026 Koray Orhun.
 
-Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). Piyano sesi [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) kayıtlarındandır (Alexander Holm, CC BY 3.0; kısaltıldı); bütün seslerin kaynakları [audio/LICENSES.md](audio/LICENSES.md) dosyasındadır. Uygulamadaki bütün notalar kamu malı eserlerdir: bestecileri 70 yıldan uzun süre önce öldü ya da ezgi anonimdir. Her şarkının kaynağı ABC'sindeki yorumlarda yazar. Marşlar Millî Savunma Bakanlığı Müzik Arşivi'nin özgün partilerinden, eski el yazmalarından ve basılı notalardan; klasikler Mutopia Project, OpenScore ve MuseScore'daki serbest dizgilerden (Public Domain, CC0) ve archive.org'daki telif süresi dolmuş baskılardan alındı. Şu dizgiler atıf ister, yalnız eserin notaları kullanıldı: Händel ve Marcello (Björn Sothmann, CC BY-SA 3.0), Vivaldi (smailliw, CC BY-SA 3.0), Dvořák (Keith OHara, CC BY-SA 3.0), Pachelbel (Michael Fischer v. Mollard, CC BY 4.0); hepsi Mutopia Project. Beethoven'ın 5., 9. ve Pastoral senfonilerinde ezginin hangi çalgıda olduğuna bakarken OpenScore / Hauptstimme projesinin işaretlerinden de yararlanıldı (Mark Gotham ve arkadaşları, CC BY-SA). Telifi süren eserler eklenmez; onlar için **Nota ekle** kullanılır, eklenen nota yalnız o cihazda kalır.
+Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). Piyano sesi [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) kayıtlarındandır (Alexander Holm, CC BY 3.0; kısaltıldı); bütün seslerin kaynakları [audio/LICENSES.md](audio/LICENSES.md) dosyasındadır. Uygulamadaki bütün notalar kamu malı eserlerdir: bestecileri 70 yıldan uzun süre önce öldü ya da ezgi anonimdir. Her şarkının kaynağı ABC'sindeki yorumlarda yazar; piyano, gitar, mandolin, trompet ve bariton parçalarının baskıları, dizenleri ve lisansları [songs/LICENSES.md](songs/LICENSES.md) dosyasında listelidir (CC BY ve CC BY-SA dizgilerden alınanlar aynı lisansla durur). Marşlar Millî Savunma Bakanlığı Müzik Arşivi'nin özgün partilerinden, eski el yazmalarından ve basılı notalardan; klasikler Mutopia Project, OpenScore ve MuseScore'daki serbest dizgilerden (Public Domain, CC0) ve archive.org'daki telif süresi dolmuş baskılardan alındı. Şu dizgiler atıf ister, yalnız eserin notaları kullanıldı: Händel ve Marcello (Björn Sothmann, CC BY-SA 3.0), Vivaldi (smailliw, CC BY-SA 3.0), Dvořák (Keith OHara, CC BY-SA 3.0), Pachelbel (Michael Fischer v. Mollard, CC BY 4.0); hepsi Mutopia Project. Beethoven'ın 5., 9. ve Pastoral senfonilerinde ezginin hangi çalgıda olduğuna bakarken OpenScore / Hauptstimme projesinin işaretlerinden de yararlanıldı (Mark Gotham ve arkadaşları, CC BY-SA). Telifi süren eserler eklenmez; onlar için **Nota ekle** kullanılır, eklenen nota yalnız o cihazda kalır.

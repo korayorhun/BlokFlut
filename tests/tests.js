@@ -28,6 +28,10 @@
   const I = BF.instruments;
   const izmir = BF.library.songs.find((s) => s.id === 'izmir-marsi').abc;
   const noteMidis = (tl) => tl.events.filter((e) => e.kind === 'note').map((e) => e.midi);
+  /** The same with everything that starts together. */
+  const soundsOf = (tl) => tl.events.filter((e) => e.kind === 'note').map((e) => (e.notes ? e.notes.map((n) => n.midi) : [e.midi]));
+  /** The steps of an instrument's course, as against its own pieces. */
+  const isLesson = (s) => s.group === 'Adım adım';
   /** What the grace notes in front of every played note sound. */
   const graceMidis = (tl) => tl.events.filter((e) => e.kind === 'note')
     .map((e) => ((tl.tune.getElementFromChar(e.startChar) || {}).midiGraceNotePitches || []).map((p) => p.pitch));
@@ -218,32 +222,96 @@
 
   // Every built-in song, not only İzmir: a new march must fit the recorder once the app picks its octave,
   // draw the notes it plays, name every written note and survive transposing.
+  /** A song as its instrument gets it: fits, is drawn as it is played, with its names, and survives another key. */
+  function suits(song, paper) {
+    const tag = 'library: ' + song.id;
+    // An instrument's own songs are written as its player reads them.
+    const inst = I.get(song.instrument || 'alto');
+    const own = !!song.instrument && inst.id !== 'alto';
+    const p = BF.score.prepare(song.abc, { instrument: inst, written: own });
+    const midis = soundsOf(p.base);
+    const played = midis.map((x) => x.map((m) => m + p.shift));
+    check(tag + ' has notes', midis.length > 0, 'none');
+    check(tag + ' fits the ' + inst.id, played.flat().every((m) => inst.fingering(m)) && !p.warning, JSON.stringify(p.range) + (p.warning || ''));
+    const tl = BF.score.render(paper, p.text, { width: 900, poly: p.poly, hints: p.hints });
+    eq(tag + ' drawn as parsed', soundsOf(tl), played);
+    // One stack of names for what a hand strikes at a moment, each name once and four at most.
+    const written = new Map();
+    for (const e of tl.events) {
+      if (e.kind !== 'note') continue;
+      for (const part of [0, 1]) {
+        const mine = (e.notes || [Object.assign({ part: 0 }, e)]).filter((n) => n.part === part);
+        const at = Math.min(...mine.map((n) => n.startChar));
+        if (mine.length && !written.has(at)) written.set(at, Math.min(4, new Set(mine.map((n) => BF.notes.noteName(n.midi, n.letter))).size));
+      }
+    }
+    eq(tag + ' every written note named', paper.querySelectorAll('.abcjs-annotation').length, [...written.values()].reduce((a, b) => a + b, 0));
+    const edge = paper.querySelector('svg').viewBox.baseVal.width;
+    const cut = [...paper.querySelectorAll('.abcjs-annotation, .abcjs-lyric')].map((x) => x.getBBox()).filter((b) => b.width && b.x + b.width > edge);
+    eq(tag + ' no name or syllable cut off at the right edge', cut.map((b) => Math.round(b.x + b.width - edge)), []);
+    eq(tag + ' no slur through a name', struckNames(paper), []);
+    const up = BF.score.prepare(song.abc, own ? { instrument: inst, written: true, transpose: 2, names: false } : { transpose: 2, autoOctave: false, names: false });
+    const upTl = BF.score.timeline(ABCJS.renderAbc('*', up.text)[0], up.poly);
+    eq(tag + ' keeps its notes a tone up', soundsOf(upTl), midis.map((x) => x.map((m) => m + 2)));
+    eq(tag + ' keeps its grace notes a tone up', graceMidis(upTl), graceMidis(p.base).map((x) => x.map((m) => m + 2)));
+    return tl;
+  }
   await test('library', () => {
     const paper = document.createElement('div');
     document.body.appendChild(paper);
-    for (const song of BF.library.songs) {
-      const base = BF.score.parse(song.abc);
-      const midis = noteMidis(base);
-      // An instrument's own lessons are written as its player reads them.
-      const inst = I.get(song.instrument || 'alto');
-      const p = BF.score.prepare(song.abc, { instrument: inst, written: !!song.instrument && inst.id !== 'alto' });
-      const played = midis.map((m) => m + p.shift);
-      check('library: ' + song.id + ' has notes', midis.length > 0, 'none');
-      check('library: ' + song.id + ' fits the ' + inst.id, played.every((m) => inst.fingering(m)), JSON.stringify(p.range));
-      const tl = BF.score.render(paper, p.text, { width: 900 });
-      eq('library: ' + song.id + ' drawn as parsed', noteMidis(tl), played);
-      const written = new Set(tl.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
-      eq('library: ' + song.id + ' every written note named', paper.querySelectorAll('.abcjs-annotation').length, written);
-      const edge = paper.querySelector('svg').viewBox.baseVal.width;
-      const cut = [...paper.querySelectorAll('.abcjs-annotation, .abcjs-lyric')].map((x) => x.getBBox()).filter((b) => b.width && b.x + b.width > edge);
-      eq('library: ' + song.id + ' no name or syllable cut off at the right edge', cut.map((b) => Math.round(b.x + b.width - edge)), []);
-      eq('library: ' + song.id + ' no slur through a name', struckNames(paper), []);
-      const up = BF.score.prepare(song.abc, { transpose: 2, autoOctave: false, names: false });
-      const upTl = BF.score.parse(up.text);
-      eq('library: ' + song.id + ' keeps its notes a tone up', noteMidis(upTl), midis.map((m) => m + 2));
-      eq('library: ' + song.id + ' keeps its grace notes a tone up', graceMidis(upTl), graceMidis(base).map((x) => x.map((m) => m + 2)));
-    }
+    for (const song of BF.library.songs) if (!song.instrument || isLesson(song)) suits(song, paper);
     paper.remove();
+  });
+
+  // ------------------------------------------------------------------ the other instruments' own pieces, and every list
+  const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton' };
+  const LEVELS = ['Kolay parçalar', 'Orta parçalar', 'Zor parçalar'];
+  for (const id of Object.keys(PREFIX)) {
+    await test('own: ' + id, async () => {
+      const paper = document.createElement('div');
+      document.body.appendChild(paper);
+      const pieces = BF.library.songs.filter((s) => s.instrument === id && !isLesson(s));
+      const licences = await (await fetch('../songs/LICENSES.md')).text();
+      const bad = [];
+      for (const s of pieces) {
+        suits(s, paper);
+        const say = (what) => bad.push(s.id + ': ' + what);
+        const march = s.id.startsWith(PREFIX[id] + '-mars-');
+        if (!s.id.startsWith(PREFIX[id] + '-')) say('is named for another instrument');
+        if (s.group !== 'Marşlar' && !LEVELS.includes(s.group) || march !== (s.group === 'Marşlar')) say('stands in ' + s.group);
+        if (s.title !== (/^T:(.*)$/m.exec(s.abc) || [])[1]) say('has another title in its score');
+        if (!march && !s.title.includes(' · ') && !/^Menuet/.test(s.title)) say('does not name its composer: ' + s.title);
+        if (!s.tip || s.tip.length < 40 || s.tip.length > 330 || !/[.”"]$/.test(s.tip) || s.tip.includes('!')) say('has no proper advice: ' + s.tip);
+        if (!/^% Kaynak[^:]*: ./m.test(s.abc)) say('does not say where it comes from');
+        if (!licences.includes(s.title.replace(/\|/g, '/'))) say('is missing in LICENSES.md');
+      }
+      eq('own: every piece for the ' + id + ' with its title, advice, source and licence', bad, []);
+      paper.remove();
+    });
+  }
+  await test('lists', () => {
+    const { songs, songsFor, shared, ownGroups } = BF.library;
+    const ids = songs.map((s) => s.id);
+    const alone = 'Marşlar · yalnız ezgi';
+    eq('lists: every piece has an id of its own', ids.filter((x, i) => ids.indexOf(x) !== i), []);
+    eq('lists: the recorder keeps its own and everything shared', songsFor('alto').map((s) => s.id), songs.filter((s) => !s.instrument || s.instrument === 'alto').map((s) => s.id));
+    const marches = songs.filter((s) => !s.instrument && s.group === 'Marşlar').map((s) => s.id);
+    for (const x of I.list.filter((y) => y.id !== 'alto')) {
+      const list = songsFor(x.id);
+      const place = list.map((s) => ownGroups.indexOf(s.group));
+      const own = songs.filter((s) => s.instrument === x.id);
+      const has = new Set(list.map((s) => s.id));
+      eq('lists: known groups in their order on the ' + x.id, place.filter((g, i) => g < 0 || (i && g < place[i - 1])), []);
+      eq('lists: nothing twice, nothing of another instrument on the ' + x.id, [list.length - has.size, list.filter((s) => s.instrument && s.instrument !== x.id).map((s) => s.id)], [0, []]);
+      eq('lists: all of the ' + x.id + '\'s own, and every tune it takes over is there', [own.filter((s) => !has.has(s.id)).map((s) => s.id), shared[x.id].filter((id) => !has.has(id))], [[], []]);
+      check('lists: pieces of its own for the ' + x.id, own.filter((s) => !isLesson(s)).length >= 8, own.filter((s) => !isLesson(s)).length + ' pieces');
+      // Each march once: in the instrument's own version, or as the shared melody.
+      const mine = own.filter((s) => s.group === 'Marşlar').map((s) => s.id.split('-mars-')[1]);
+      eq('lists: every march once on the ' + x.id, marches.filter((m) => Number(has.has(m)) + mine.filter((o) => m === o || m.startsWith(o + '-')).length !== 1), []);
+      // A melody alone is not what the piano and the guitar are played for: of these only marches, under a name that says so.
+      const groups = [...new Set(list.filter((s) => !s.instrument).map((s) => s.group))];
+      eq('lists: what the ' + x.id + ' shares, and under which name', groups, x.id === 'piano' || x.id === 'guitar' ? [alone] : ['Marşlar', 'Ünlü ezgiler']);
+    }
   });
 
   // ------------------------------------------------------------------ the instruments: ranges, keys, fingers
@@ -317,7 +385,7 @@
   // ------------------------------------------------------------------ the lessons of the instruments
   await test('lessons', () => {
     for (const x of I.list.filter((y) => y.id !== 'alto')) {
-      const steps = BF.library.songs.filter((s) => s.instrument === x.id);
+      const steps = BF.library.songs.filter((s) => s.instrument === x.id && isLesson(s));
       const bad = [];
       steps.forEach((s, i) => {
         const p = BF.score.prepare(s.abc, { instrument: x, written: true });
@@ -445,9 +513,10 @@
       const at = (g) => g.getAttribute('transform').match(/[-\d.]+/g).map(Number);
       const out = [];
       for (const cls of ['fb-spot', 'fb-open']) {
-        const g = box.querySelector('.' + cls);
-        const how = g.classList.contains('is-on') ? 'on' : g.classList.contains('is-next') ? 'next' : '';
-        if (how) out.push([cls, how, g.textContent, at(g)]);
+        for (const g of box.querySelectorAll('.' + cls)) {
+          const how = g.classList.contains('is-on') ? 'on' : g.classList.contains('is-next') ? 'next' : '';
+          if (how) out.push([cls, how, g.textContent, at(g)]);
+        }
       }
       return out;
     };
@@ -485,6 +554,174 @@
     eq('neck: the small picture: fret, open string, a place past the fifth fret without the nut', [mini(guitar, 69), mini(guitar, 71), mini(mandolin, 76 + 7)], [[6, true, '2', 0], [6, true, '', 1], [4, false, '7', 0]]);
     eq('neck: the small picture of a note the instrument has not', mini(guitar, 40), [6, true, '', 0]);
     box.remove();
+  });
+
+  // ------------------------------------------------------------------ several notes at once: two hands, a melody and its bass
+  // Two hands: a chord, a grace note, tied notes in both hands, a rest in one of them, a full chord.
+  const HANDS = [
+    'X:1', 'T:İki el', 'M:4/4', 'L:1/4', 'Q:1/4=120', '%%score {RH | LH}', 'V:RH clef=treble', 'V:LH clef=bass', 'K:G',
+    '[V:RH] G2 [Bd]2 | {f}g4- | g2 z2 | [GBdgb]4 |]',
+    '[V:LH] G,,2 D,G, | [G,B,]4- | [G,B,]2 D,2 | [G,,D,]4 |]', ''].join('\n');
+  // A guitar's melody over its bass, on one staff; the second bar has a pitch that both voices share.
+  const VOICES = [
+    'X:1', 'T:Melodi ve bas', 'M:4/4', 'L:1/4', 'Q:1/4=120', '%%score (M B)', 'V:M clef=treble stem=up', 'V:B clef=treble stem=down', 'K:C',
+    '[V:M] c e g e | E2 G2 | [Gce]4 | !s2!e !s3!e e2 |]',
+    '[V:B] C4 | E4 | C4 | A,4 |]', ''].join('\n');
+  /** An event in short: what starts (with its hand and length) and what is held. */
+  const brief = (e) => [e.kind, e.startW, (e.notes || []).map((n) => [n.midi, n.part, n.durW].join('/')).join(' '), (e.held || []).map((n) => n.midi).join(' ')].join(' | ');
+  const readFor = (abc, id, o) => {
+    const inst = I.get(id);
+    const p = BF.score.prepare(abc, Object.assign({ instrument: inst, written: true, names: false }, o));
+    const box = document.createElement('div');
+    document.getElementById('paper').appendChild(box);
+    const tl = BF.score.render(box, p.text, { width: 900, poly: p.poly, hints: p.hints });
+    inst.prepare(tl.events);
+    return { p, tl, box };
+  };
+
+  await test('together', () => {
+    const { p, tl, box } = readFor(HANDS, 'piano', { names: true });
+    eq('together: every note with its hand and length, and what is held', tl.events.map(brief), [
+      'note | 0 | 67/0/0.5 43/1/0.5 | ',
+      'note | 0.5 | 74/0/0.5 71/0/0.5 50/1/0.25 | ',
+      'note | 0.75 | 55/1/0.25 | 74 71',
+      'note | 1 | 79/0/1.5 59/1/1.5 55/1/1.5 | ',
+      'tie | 2 |  | 79 59 55',
+      'note | 2.5 | 50/1/0.5 | ',
+      'note | 3 | 83/0/1 79/0/1 74/0/1 71/0/1 67/0/1 50/1/1 43/1/1 | ']);
+    eq('together: two hands, the range of both, the first note for one line', [tl.split, tl.range, tl.events.map((e) => e.midi)], ['hands', { min: 43, max: 83 }, [67, 74, 55, 79, 79, 50, 83]]);
+    {
+      // Over the right hand's staff and under the left one's, clear of the notes: abcjs keeps the room for it.
+      const box1 = (x) => { const r = x.getBoundingClientRect(); return [r.top, r.bottom]; };
+      const staves = [...box.querySelectorAll('.abcjs-staff')].map(box1);
+      const names = [...box.querySelectorAll('.abcjs-annotation')].map(box1);
+      const between = (y) => y > staves[0][1] && y < staves[1][0];
+      check('together: names over the right hand and under the left one', staves.length === 2 && names.length === 15 && names.filter((n) => n[1] < staves[0][0] + 1).length === 7 && names.filter((n) => n[0] > staves[1][1] - 1).length === 8 && !names.some((n) => between(n[0]) || between(n[1])),
+        JSON.stringify([staves, names]));
+    }
+    eq('together: the names as they are written into the text', BF.score.annotate(p.text.replace(/"[^"]*"/g, ''), BF.score.timeline(ABCJS.renderAbc('*', p.text.replace(/"[^"]*"/g, ''))[0], true)).match(/"[^"]*"/g),
+      ['"^Sol"', '"^Re;Si"', '"^Sol"', '"^Si;Sol;Re"', '"_Sol"', '"_Re"', '"_Sol"', '"_Si;Sol"', '"_Re"', '"_Re;Sol"']);
+    check('together: the left hand\'s notes are marked for their colour', box.querySelectorAll('.abcjs-note.bf-left').length === 7 && box.querySelectorAll('.abcjs-note:not(.bf-left)').length === 5, box.querySelectorAll('.abcjs-note.bf-left').length + ' of ' + box.querySelectorAll('.abcjs-note').length);
+    // One hand: the same moments, the other hand's notes only along with them.
+    const right = BF.score.forHand(tl, 0);
+    const left = BF.score.forHand(tl, 1);
+    eq('one hand: the right one', right.events.map((e) => brief(e) + ' | ' + e.others.map((n) => n.midi)), [
+      'note | 0 | 67/0/0.5 |  | 43', 'note | 0.5 | 74/0/0.5 71/0/0.5 |  | 50', 'tie | 0.75 |  | 74 71 | 55', 'note | 1 | 79/0/1.5 |  | 59,55', 'tie | 2 |  | 79 | ',
+      'rest | 2.5 |  |  | 50', 'note | 3 | 83/0/1 79/0/1 74/0/1 71/0/1 67/0/1 |  | 50,43']);
+    eq('one hand: the left one', [left.events.map((e) => e.midi), left.events.map((e) => e.kind), left.range, left.events.map((e) => e.index)], [[43, 50, 55, 59, 59, 50, 50], ['note', 'note', 'note', 'note', 'tie', 'note', 'note'], { min: 43, max: 59 }, [0, 1, 2, 3, 4, 5, 6]]);
+    eq('one hand: the whole song stays as it was', tl.events.map((e) => e.notes.length), [2, 3, 1, 3, 0, 1, 7]);
+    box.remove();
+
+    for (const by of [2, -3, 5, 6]) {
+      const moved = readFor(HANDS, 'piano', { transpose: by });
+      eq('together: every note of both hands moved by ' + by, [soundsOf(moved.tl), moved.p.warning, moved.p.shift], [soundsOf(tl).map((x) => x.map((m) => m + by)), null, by]);
+      moved.box.remove();
+    }
+
+    // The same piece on an instrument that plays one note at a time: the highest of each moment.
+    const alone = BF.score.parse(HANDS);
+    eq('together: an instrument for one line reads the top notes', [noteMidis(alone), alone.split, alone.events[0].notes], [[67, 74, 55, 79, 50, 83], null, undefined]);
+
+    // Five different names are too many for a stack: the outer ones stay.
+    const five = 'X:1\nM:4/4\nL:1/4\nK:C\n[CEGBd]4 |]\n';
+    eq('together: of a full chord four names', BF.score.prepare(five, { instrument: I.get('piano'), written: true }).text.match(/"[^"]*"/g), ['"^Re;Si;Sol;Do"']);
+
+    // Melody and bass on one staff.
+    const v = readFor(VOICES, 'guitar');
+    eq('voices: melody and bass told apart', [v.tl.split, v.tl.events.map((e) => (e.notes || []).map((n) => n.midi + (n.part ? 'b' : '')).join(' '))],
+      ['voices', ['72 60b', '76', '79', '76', '64 64b', '67', '76 72 67 60b', '76 57b', '76', '76']]);
+    check('voices: only the bass is marked', v.box.querySelectorAll('.abcjs-note.bf-left').length === 4, v.box.querySelectorAll('.abcjs-note.bf-left').length + ' notes');
+    v.box.remove();
+  });
+
+  await test('together: strings', () => {
+    const spot = (n) => (n.pos ? [n.pos.string + 1, n.pos.fret, n.pos.finger].join('/') : 'none');
+    const places = (lines, id) => {
+      const { tl, box } = readFor('X:1\nM:4/4\nL:1/4\n%%score (M B)\nV:M clef=treble stem=up\nV:B clef=treble stem=down\nK:C\n[V:M] ' + lines[0] + '\n[V:B] ' + lines[1] + '\n', id || 'guitar');
+      box.remove();
+      return tl;
+    };
+    // The chords every beginner learns, bass first: string/fret/finger, as in any guitar method.
+    const chord = (m, b) => places([m + '4 |]', b + '4 |]']).events[0].notes.map(spot).reverse().join(' ');
+    eq('strings together: the chord of C', chord('[EGce]', 'C'), '5/3/3 4/2/2 3/0/0 2/1/1 1/0/0');
+    eq('strings together: A minor', chord('[EAce]', 'A,'), '5/0/0 4/2/2 3/2/3 2/1/1 1/0/0');
+    eq('strings together: E major', chord('[B,E^GBe]', 'E,'), '6/0/0 5/2/2 4/2/3 3/1/1 2/0/0 1/0/0');
+    eq('strings together: G major', chord('[B,DGBg]', 'G,'), '6/3/3 5/2/2 4/0/0 3/0/0 2/0/0 1/3/4');
+    eq('strings together: D minor', chord('[Adf]', 'D'), '4/0/0 3/2/2 2/3/3 1/1/1');
+    // F major needs the first finger across the strings.
+    const F = places(['[CFAcf]4 |]', 'F,4 |]']).events[0].notes;
+    check('strings together: F major with a barré', F.map((n) => n.pos.fret).join(' ') === '1 1 2 3 3 1' && F.filter((n) => n.pos.fret === 1).every((n) => n.pos.finger === 1), F.map(spot).join(' '));
+    // Under a held bass the melody keeps to the other strings.
+    const tl = places(['c e g e | a4 |]', 'A,4 | [A,E]4 |]']);
+    const clash = [];
+    const checkOne = (t, name) => {
+      const busy = [];
+      for (const e of t.events) {
+        for (const n of e.notes.concat(e.held)) {
+          if (!n.pos) { clash.push(name + ' ' + n.midi + ' without a place'); continue; }
+          if (I.get(name).strings.open[n.pos.string] + n.pos.fret !== n.midi) clash.push(name + ' ' + n.midi + ' at ' + spot(n));
+        }
+        const strings = e.notes.concat(e.held).filter((n, i, all) => n.pos && all.findIndex((x) => x.midi === n.midi) === i).map((n) => n.pos.string);
+        if (new Set(strings).size < strings.length) busy.push(e.index);
+        const frets = e.notes.concat(e.held).filter((n) => n.pos && n.pos.fret).map((n) => n.pos.fret);
+        if (frets.length && Math.max(...frets) - Math.min(...frets) > 4 + (name === 'mandolin' ? 3 : 0)) clash.push(name + ' event ' + e.index + ' spans ' + frets.join(','));
+      }
+      if (busy.length) clash.push(name + ' two notes on one string at ' + busy.join(','));
+    };
+    checkOne(tl, 'guitar');
+    checkOne(readFor(VOICES, 'guitar').tl, 'guitar');
+    checkOne(readFor('X:1\nM:4/4\nL:1/4\nK:G\n[GB]2 [Bd]2 | [DB]2 [Gdg]2 | [G,DBg]4 |]\n', 'mandolin').tl, 'mandolin');
+    eq('strings together: every note on a string of its own, within one hand\'s reach', clash, []);
+    // The strings a piece asks for; the hints are gone from the text that is drawn.
+    const asked = readFor(VOICES, 'guitar');
+    const last = asked.tl.events.slice(-3).map((e) => spot(e.notes[0]).slice(0, 3));
+    eq('strings together: on the string that is asked for', [last.slice(0, 2), /!s\d!/.test(asked.p.text), asked.p.hints.length], [['2/5', '3/9'], false, 2]);
+    eq('strings together: the hints are dropped in another key', readFor(VOICES, 'guitar', { transpose: 2 }).p.hints, []);
+    // A string that is needed again cannot sound on.
+    const cut = readFor('X:1\nM:4/4\nL:1/4\n%%score (M B)\nV:M clef=treble stem=up\nV:B clef=treble stem=down\nK:C\n[V:M] z2 F,2 |]\n[V:B] E,4 |]\n', 'guitar').tl;
+    eq('strings together: a note ends where its string is taken for another', [cut.events[0].notes[0].durW, cut.events[1].held.length], [0.5, 0]);
+    eq('strings together: said from the bass up', [I.get('guitar').whereAll(places(['[ce]4 |]', 'C4 |]']).events[0].notes)], ['5. tel 3. perde · 2. tel 1. perde · 1. tel boş']);
+    const tips = I.get('guitar').tipsAll(places(['[ce]4 |]', 'C4 |]']).events[0]);
+    check('strings together: what both hands do', /başparmakla/.test(tips[0]) && tips[1] === 'Sol el: 5. telde yüzük (3), 2. telde işaret (1).', tips.join(' | '));
+    for (const x of document.getElementById('paper').querySelectorAll('div')) if (x.parentNode && x.parentNode.id === 'paper') x.remove();
+  });
+
+  await test('together: pictures', () => {
+    const { tl, box } = readFor(HANDS, 'piano');
+    const stage = document.createElement('div');
+    document.getElementById('paper').appendChild(stage);
+    const P = BF.views.keys.panel(stage, I.get('piano'), {});
+    P.setRange(43, 83);
+    const keys = () => [...stage.querySelectorAll('.kbd-key')].filter((k) => k.matches('.is-on, .is-next')).map((k) => k.dataset.midi + (k.matches('.is-left') ? 'l' : 'r') + (k.matches('.is-held') ? 'h' : '') + (k.matches('.is-next') ? 'n' : '')).sort((a, b) => parseInt(a, 10) - parseInt(b, 10)).join(' ');
+    P.show(tl.events[1]);
+    const first = keys();
+    P.show(tl.events[2]);
+    const second = keys();
+    P.show(tl.events[6], { ghost: true });
+    eq('pictures: the keys of both hands, the held ones softer, the next ones pale', [first, second, keys()], ['50l 71r 74r', '55l 71rh 74rh', '43ln 50ln 67rn 71rn 74rn 79rn 83rn']);
+    P.show(tl.events[5]);
+    eq('pictures: whole octaves of the song', [stage.querySelectorAll('.kbd-key').length, keys()], [48, '50l']);
+    const mini = (view, inst, e) => { stage.innerHTML = BF.views[view].mini(inst, e.midi, e); return stage; };
+    let m = mini('keys', I.get('piano'), tl.events[1]);
+    eq('pictures: an octave for each hand', [m.querySelectorAll('.m-white, .m-black, .m-key-on').length, m.querySelectorAll('.m-key-on:not(.left)').length, m.querySelectorAll('.m-key-on.left').length], [24, 2, 1]);
+    m = mini('keys', I.get('piano'), tl.events[2]);
+    eq('pictures: one when only one hand strikes', [m.querySelectorAll('.m-white, .m-black, .m-key-on').length, m.querySelectorAll('.m-key-on.left').length], [12, 1]);
+    box.remove();
+
+    const guitar = I.get('guitar');
+    const g = readFor(VOICES, 'guitar');
+    stage.textContent = '';
+    const N2 = BF.views.strings.panel(stage, guitar, {});
+    N2.setRange(57, 79, g.tl.events);
+    const marks = () => [...stage.querySelectorAll('.fb-spot, .fb-open')].filter((x) => x.matches('.is-on, .is-next')).map((x) => (x.matches('.fb-open') ? 'o' : x.textContent) + (x.matches('.is-left') ? 'l' : '') + (x.matches('.is-held') ? 'h' : '')).sort().join(' ');
+    N2.show(g.tl.events[6]);
+    eq('pictures: a chord on the neck, its bass in its own colour', [marks(), stage.querySelectorAll('.fb-lit.is-on').length], ['1 3l o o', 4]);
+    N2.show(g.tl.events[1]);
+    eq('pictures: a bass that sounds on under the melody', marks(), '3lh o');
+    m = mini('strings', guitar, g.tl.events[6]);
+    eq('pictures: the small neck with every place', [[...m.querySelectorAll('.m-num')].map((x) => x.textContent).sort(), m.querySelectorAll('.m-open').length], [['1', '3'], 2]);
+    g.box.remove();
+    stage.remove();
   });
 
   // ------------------------------------------------------------------ the valves beside the score, and their small pictures
@@ -525,7 +762,7 @@
     constructor() { this.t = 0; this.notes = []; this.clicks = []; }
     now() { return this.t; }
     latency() { return 0; }
-    playNote(midi, when, dur) { const v = { midi, start: when, dur }; this.notes.push(v); return v; }
+    playNote(midi, when, dur, o) { const v = { midi, start: when, dur, level: o && o.level || 1 }; this.notes.push(v); return v; }
     click(when, accent) { this.clicks.push({ start: when, accent }); }
     cancelFrom(t) {
       this.notes = this.notes.filter((n) => n.start < t - 0.001);
@@ -637,6 +874,42 @@
     eq('aksak: usual meters keep even beats', BF.score.parse(SIMPLE).uneven, null);
 
     eq('beats: pickup counted from the bar line', beats.map((b) => [b.w, b.accent]), [[0, false], [0.25, true], [0.5, false], [0.75, false], [1, true], [1.25, false], [1.5, false]]);
+  });
+
+  await test('together: player', () => {
+    const load = (tl) => {
+      const eng = new FakeEngine();
+      const player = new BF.Player({});
+      player.autoTick = false;
+      player.setEngine(eng);
+      player.load(tl, 2000);
+      player.countIn = false;
+      player.articulation = 1;
+      return { p: player, eng };
+    };
+    const { tl, box } = readFor(HANDS, 'piano');
+    let c = load(tl);
+    c.p.play();
+    runUntil({ p: c.p, eng: c.eng }, 9);
+    eq('together, played: every note of both hands once, at its time', c.eng.notes.map((n) => [n.midi, Math.round((n.start - 0.08) * 1000) / 1000, Math.round(n.dur * 1000) / 1000].join(' ')),
+      ['67 0 1', '43 0 1', '74 1 1', '71 1 1', '50 1 0.5', '55 1.5 0.5', '79 2 3', '59 2 3', '55 2 3', '50 5 1', '83 6 2', '79 6 2', '74 6 2', '71 6 2', '67 6 2', '50 6 2', '43 6 2']);
+    const of = (at) => c.eng.notes.filter((n) => Math.abs(n.start - 0.08 - at) < 1e-6);
+    const loud = (notes) => Math.sqrt(notes.reduce((sum, n) => sum + n.level * n.level, 0));
+    check('together, played: a chord is louder than a note, but not by as much as it has notes', loud(of(6)) > 1.05 && loud(of(6)) < 1.6 && loud(of(0)) > 0.9 && loud(of(0)) < 1.3, [loud(of(6)), loud(of(0))].join(' '));
+    check('together, played: the left hand under the right one', of(0)[1].level < of(0)[0].level && of(1.5)[0].level === 1, JSON.stringify(of(0).map((n) => n.level)));
+    c = load(BF.score.forHand(tl, 1));
+    eq('one hand, played: the moments it strikes', c.p.notes, [0, 1, 2, 3, 5, 6]);
+    c.p.play();
+    runUntil({ p: c.p, eng: c.eng }, 9);
+    eq('one hand, played: nothing of the other one', c.eng.notes.map((n) => n.midi), [43, 50, 55, 59, 55, 50, 50, 43]);
+    box.remove();
+    const v = readFor(VOICES, 'guitar');
+    c = load(v.tl);
+    c.p.play();
+    runUntil({ p: c.p, eng: c.eng }, 9);
+    const both = c.eng.notes.filter((n) => Math.abs(n.start - 2.08) < 1e-6);
+    eq('voices, played: a pitch both voices share sounds once, for the longer of the two', both.map((n) => [n.midi, Math.round(n.dur * 1000) / 1000]), [[64, 2]]);
+    v.box.remove();
   });
 
   // ------------------------------------------------------------------ flow view (what it draws, not how it looks)
@@ -2692,6 +2965,240 @@
     f.remove();
   });
 
+  /** The colour of a spot in a flow's picture: 'right' (blue), 'left' (orange) or ''. */
+  function handAt(flow, x, y) {
+    const p = flow.ctx.getImageData(Math.round(x * flow.dpr), Math.round(y * flow.dpr), 1, 1).data;
+    if (p[3] < 120) return '';
+    return p[2] > p[0] + 50 ? 'right' : p[0] > p[2] + 50 ? 'left' : '';
+  }
+  /** What the app says is practised, and the names it shows: one line for each part, those only held marked with *. */
+  const partOf = (d) => [d.getElementById('btnPart').hidden, d.querySelector('#btnPart span').textContent, d.getElementById('score').dataset.part];
+  const namesOf = (d) => [...d.querySelectorAll('#nowName .part')].map((x) => (x.querySelector('i') ? x.querySelector('i').textContent + ': ' : '') + [...x.querySelectorAll('b')].map((b) => b.textContent + (b.matches('.held') ? '*' : '')).join(' '));
+  /** The microphone's part played by the test: hear(midi) as long as it takes to be believed. */
+  function fakeMic(w) {
+    const Real = w.BF.pitch.Listener;
+    let mic = null;
+    w.BF.pitch.Listener = class { constructor(cb, o) { mic = { cb, o }; } async start() {} stop() { mic = null; } };
+    return {
+      get on() { return !!mic; },
+      hear(midi) { for (const rms of [0.3, 0.3, 0.29, 0.29]) mic.cb({ freq: 0, midi, cents: 0, rms }, rms); mic.cb(null, 0.001); mic.cb(null, 0.001); },
+      free() { w.BF.pitch.Listener = Real; }
+    };
+  }
+
+  await test('app: lists', async () => {
+    const f = await loadFrame('../index.html?test&inst=piano#/piyano-fur-elise', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const groups = () => [...d.querySelectorAll('#songSelect optgroup')].map((g) => g.label).slice(0, -2);
+    eq('lists: a link opens a piece of the piano', [w.__bfErrors, app.state.song.id, app.state.full.split, d.getElementById('btnPart').hidden], [[], 'piyano-fur-elise', 'hands', false]);
+    eq('lists: the piano\'s groups', groups(), ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar']);
+    const at = async (hash) => { w.location.hash = hash; await wait(150); return [app.instrument.id, app.state.song.id]; };
+    eq('lists: a link to another instrument\'s piece brings that instrument along', await at('#/gitar-tarrega-alhambra'), ['guitar', 'gitar-tarrega-alhambra']);
+    eq('lists: one to a melody that the guitar does not have, the recorder', await at('#/bach-air'), ['alto', 'bach-air']);
+    eq('lists: one to an unknown piece changes nothing', await at('#/yok-boyle-bir-parca'), ['alto', 'bach-air']);
+    // The last song may be one that an earlier version had in the instrument's list.
+    app.settings.byInstrument.piano.lastSong = 'bach-air';
+    app.useInstrument('piano');
+    eq('lists: a last song that has left the list gives way to the first step', [app.state.song.id, d.getElementById('songSelect').value, app.settings.byInstrument.piano.lastSong], ['piyano-01', 'piyano-01', 'piyano-01']);
+    app.useInstrument('baritone');
+    check('lists: the baritone\'s groups, all with songs', groups().includes('Ünlü ezgiler') && [...d.querySelectorAll('#songSelect optgroup')].every((g) => g.children.length), groups().join(', '));
+    eq('lists: no script errors', w.__bfErrors, []);
+    f.remove();
+  });
+
+  await test('app: piano together', async () => {
+    const f = await loadFrame('../index.html?test&theme=dark&inst=piano#/piyano-02', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (id) => d.getElementById(id);
+    const press = (key) => d.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    w.BF.library.add({ id: 'deneme-iki-el', group: 'Kolay parçalar', title: 'Deneme · İki el', tip: '', instrument: 'piano', abc: HANDS });
+    eq('two hands: a piece of one line has no choice of hands', $('btnPart').hidden, true);
+    press('e');
+    eq('two hands: nor does the key do anything there', [$('btnPart').hidden, w.__bfErrors], [true, []]);
+    app.openSong('deneme-iki-el');
+    app.stepNote(1);
+    app.stepNote(1);
+    eq('two hands: both to begin with, their names in two lines', [partOf(d), namesOf(d)], [[false, 'İki el', ''], ['Sağ el: Si Re', 'Sol el: Re']]);
+    app.stepNote(1);
+    eq('two hands: a hand that only holds is softer', namesOf(d), ['Sağ el: Si* Re*', 'Sol el: Sol']);
+    app.stepNote(-1);
+    const lit = () => [...d.querySelectorAll('#score .abcjs-note.bf-on')].map((x) => (x.classList.contains('bf-left') ? 'l' : 'r')).join('');
+    const both = lit();
+    press('E');
+    eq('two hands: E chooses the right one, at the same place', [partOf(d), app.state.cursor, namesOf(d), app.player.notes, both, lit()], [[false, 'Sağ el', 'right'], 1, ['Sağ el: Si Re'], [0, 1, 3, 6], 'rl', 'r']);
+    $('btnPart').click();
+    eq('two hands: the button the left one', [partOf(d), app.state.cursor, namesOf(d), app.player.notes, lit()], [[false, 'Sol el', 'left'], 1, ['Sol el: Re'], [0, 1, 2, 3, 5, 6], 'l']);
+    app.openSong('piyano-01');
+    eq('two hands: a piece of one line in between', [$('btnPart').hidden, d.querySelectorAll('#nowName .part').length, app.state.tl === app.state.full], [true, 0, true]);
+    app.openSong('deneme-iki-el');
+    eq('two hands: the choice stays with the piece', partOf(d), [false, 'Sol el', 'left']);
+    press('e');
+    eq('two hands: and round to both', partOf(d), [false, 'İki el', '']);
+    // Listening: one hand at a time, and of a chord any note will do.
+    const mic = fakeMic(w);
+    try {
+      app.rewind();
+      $('btnListen').click();
+      await wait(60);
+      const seen = [partOf(d)[1], app.state.cursor];
+      mic.hear(67);
+      seen.push(app.state.cursor);
+      mic.hear(79); // not in the chord
+      seen.push(app.state.cursor);
+      mic.hear(71);
+      seen.push(app.state.cursor);
+      press('e');
+      seen.push(partOf(d)[1]);
+      press('e');
+      seen.push(partOf(d)[1]);
+      eq('two hands, listening: the right one first, on from a chord with any of its notes, E changes hands', seen, ['Sağ el', 0, 1, 1, 3, 'Sol el', 'Sağ el']);
+      $('btnListen').click();
+      check('two hands, listening: turned off again', !mic.on, 'still on');
+    } finally {
+      mic.free();
+    }
+    while (partOf(d)[1] !== 'İki el') press('e');
+
+    app.setView('flow');
+    const flow = app.flow;
+    const hand = inHand(w);
+    const { P, eng, sounded, frames, vsync } = hand;
+    const spotOf = (k) => [k.mid - k.w * 0.3, k.black ? flow.L.keyTop + k.h * 0.5 : flow.height - flow.L.kh * 0.08];
+    const keyHand = (m) => handAt(flow, ...spotOf(flow.keys.get(m)));
+    try {
+      eq('two hands flow: a bar for every note', flow.bars.map((b) => b.midi + (b.hand ? 'l' : 'r')).join(' '), '67r 43l 74r 71r 50l 55l 79r 59l 55l 50l 83r 79r 74r 71r 67r 50l 43l');
+      for (const [fw, fh] of STAGES) {
+        f.width = fw;
+        f.height = fh;
+        await wait(120);
+        flow._resize();
+        const tag = 'two hands flow ' + fw + '×' + fh + ': ';
+        const L = flow.L;
+        const at = (index) => { P.seek(index); vsync(60); flow.draw(); };
+        at(6);
+        eq(tag + 'every key of a chord in its hand\'s colour', [83, 79, 74, 71, 67, 50, 43].map(keyHand).join(' '), 'right right right right right left left');
+        check(tag + 'all of the song\'s keys in view', flow.bars.every((b) => b.key && b.key.x >= -0.5 && b.key.x + b.key.w <= L.cw + 0.5) && d.documentElement.scrollWidth <= w.innerWidth, JSON.stringify([L.ww, L.cw, w.innerWidth]));
+        at(2);
+        eq(tag + 'the right hand\'s chord held while the left one goes on', [74, 71, 55, 50].map(keyHand).join(' '), 'right right left ');
+        const bad = [];
+        for (const h of flow.hits) {
+          if (Math.abs((h.x0 + h.x1) / 2 - h.key.mid) > 1.01) bad.push(h.index + ' beside its key');
+          if (flow.hits.some((o) => o !== h && o.key === h.key && o.head < h.foot - 0.5 && h.head < o.foot - 0.5)) bad.push(h.index + ' over another');
+        }
+        eq(tag + 'every bar over its key, none over another', bad, []);
+        const names = [...flow.tags.values()];
+        check(tag + 'the names can be read', names.length > 5 && names.every((t) => t.px >= 8), names.map((t) => t.name + ' ' + t.px).join(', '));
+      }
+      f.width = 1280;
+      f.height = 800;
+      await wait(120);
+      flow._resize();
+      press('e');
+      vsync(60);
+      flow.draw();
+      eq('two hands flow: with one hand only its bars, the others faint beside them', [flow.bars.every((b) => !b.hand), flow.bars.length, flow.pale.length], [true, 9, 8]);
+      P.seek(6);
+      vsync(60);
+      flow.draw();
+      eq('two hands flow: and only its keys', [83, 67, 50, 43].map(keyHand).join(' ').trim(), 'right right');
+      P.setEngine(eng);
+      P.rewind();
+      sounded.length = 0;
+      P.play({ countIn: false });
+      vsync(100);
+      check('two hands flow: nor does the other hand sound', sounded.length > 0 && sounded.every((m) => m >= 67), sounded.join(' '));
+      P.pause();
+      press('e');
+      press('e');
+      app.settings.sparks = flow.effects = true;
+      P.setEngine(eng);
+      P.rewind();
+      P.play({ countIn: false });
+      vsync(60);
+      const colours = new Set([...flow.air.hand.slice(0, flow.air.n)]);
+      check('two hands flow: light in both colours', flow.air.n > 5 && colours.size === 2, flow.air.n + ' ' + [...colours]);
+      P.pause();
+      vsync(280);
+      check('two hands flow: at rest again', flow.air.n === 0 && flow.raf === 0 && frames.length === 0, [flow.air.n, flow.raf, frames.length].join(' '));
+      eq('two hands: no script errors', w.__bfErrors, []);
+    } finally {
+      hand.free();
+    }
+    f.remove();
+  });
+
+  await test('app: guitar together', async () => {
+    const f = await loadFrame('../index.html?test&theme=dark&inst=guitar#/gitar-02', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const press = (key) => d.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    w.BF.library.add({ id: 'deneme-melodi-bas', group: 'Kolay parçalar', title: 'Deneme · Melodi ve bas', tip: '', instrument: 'guitar', abc: VOICES });
+    app.openSong('deneme-melodi-bas');
+    app.stepNote(1);
+    eq('melody and bass: both to begin with', [partOf(d), namesOf(d), d.getElementById('nowSub').textContent], [[false, 'Melodi + bas', ''], ['Melodi: Do', 'Bas: Do'], '5. tel 3. perde · 2. tel 1. perde']);
+    app.stepNote(1);
+    eq('melody and bass: the bass sounds on', [namesOf(d), [...d.querySelectorAll('#flute .fb-spot.is-left.is-held.is-on')].length], [['Melodi: Mi', 'Bas: Do*'], 1]);
+    press('e');
+    eq('melody and bass: the melody alone', [partOf(d), app.state.tl.hand, namesOf(d)], [[false, 'Melodi', 'right'], 0, ['Melodi: Mi']]);
+    press('e');
+    eq('melody and bass: the bass alone', [partOf(d), app.player.notes], [[false, 'Bas', 'left'], [0, 4, 6, 7]]);
+    press('e');
+
+    app.setView('flow');
+    const flow = app.flow;
+    const hand = inHand(w);
+    const { P, eng, sounded, vsync } = hand;
+    try {
+      for (const [fw, fh] of STAGES) {
+        f.width = fw;
+        f.height = fh;
+        await wait(120);
+        flow._resize();
+        const tag = 'melody and bass flow ' + fw + '×' + fh + ': ';
+        const L = flow.L;
+        const G = flow.neck;
+        // The colour a little off the middle, where the number does not hide it.
+        const placeHand = (string, fret) => (fret ? handAt(flow, G.spots[fret] - L.dot * 0.32, L.rowY[string - 1]) : handAt(flow, L.head - flow.pill.w * 0.4, L.rowY[string - 1]));
+        const at = (index) => { P.seek(index); vsync(60); flow.draw(); };
+        at(6);
+        eq(tag + 'a chord\'s places, the bass in its own colour', [placeHand(1, 0), placeHand(2, 1), placeHand(3, 0), placeHand(5, 3)], ['right', 'right', 'right', 'left']);
+        at(2);
+        eq(tag + 'the held bass under the next melody note', flow.on.map((x) => [x.p.string + 1, x.p.fret, x.hand].join('/')).sort(), ['1/3/0', '5/3/1']);
+        const clash = [];
+        for (const a of flow.bars) for (const b of flow.bars) if (a !== b && b.w0 > a.w0 && (b.w0 - a.w0) * L.px < 0.8 * L.dot && a.parts.some((x) => b.parts.some((y) => y.p.string === x.p.string))) clash.push(a.index + '-' + b.index);
+        eq(tag + 'discs on one string keep apart', clash, []);
+        check(tag + 'the page no wider than the screen', d.documentElement.scrollWidth <= w.innerWidth, d.documentElement.scrollWidth + ' ' + w.innerWidth);
+      }
+      f.width = 1280;
+      f.height = 800;
+      await wait(120);
+      flow._resize();
+      press('e');
+      vsync(40);
+      flow.draw();
+      eq('melody and bass flow: the bass faint beside the melody', [flow.bars.every((b) => b.parts.every((x) => !x.hand)), flow.pale.length], [true, 4]);
+      P.setEngine(eng);
+      P.rewind();
+      sounded.length = 0;
+      P.play({ countIn: false });
+      vsync(130);
+      check('melody and bass flow: and silent', sounded.length > 1 && sounded.every((m) => m >= 64 - 12 && m !== 60 - 12), sounded.join(' '));
+      P.pause();
+      eq('melody and bass: no script errors', w.__bfErrors, []);
+    } finally {
+      hand.free();
+    }
+    f.remove();
+  });
+
   for (const id of ['guitar', 'mandolin']) {
     await test('app: ' + id, async () => {
       const inst = I.get(id);
@@ -2715,6 +3222,8 @@
       eq(id + ': a chart of every note, each with its picture', [d.querySelectorAll('.chart-cell').length, d.querySelectorAll('.chart-cell svg.mini-frets').length], [inst.chartRange[1] - inst.chartRange[0] + 1, inst.chartRange[1] - inst.chartRange[0] + 1]);
       $('dlgChart').close();
 
+      // A melody of one line is what these checks want; the guitar's own version of the march has two.
+      w.BF.library.share(id, ['izmir-marsi']);
       app.openSong('izmir-marsi');
       app.setView('flow');
       const flow = flowOf();
@@ -2771,7 +3280,7 @@
             vsync(60);
             flow.draw();
             const goal = open ? L.head : G.spots[p.fret];
-            near(tag + (open ? 'an open string\'s ring ends at the string\'s name' : 'the disc ends where the string is pressed'), flow._over(L.lineX, b), goal, 0.01);
+            near(tag + (open ? 'an open string\'s ring ends at the string\'s name' : 'the disc ends where the string is pressed'), flow._over(L.lineX, p.fret), goal, 0.01);
             const spot = blueShare(goal, L.rowY[p.string], open ? flow.pill.h * 0.42 : L.dot * 0.34);
             check(tag + (open ? 'the name is blue' : 'the place is blue'), spot > 0.45, spot.toFixed(2));
             const lit = blueShare((G.wires[p.fret] + G.wires[p.fret + 1]) / 2, L.rowY[p.string] + (flow.lines[p.string].off || 0), 0.5);
@@ -2781,7 +3290,7 @@
             check(tag + 'the next place is ringed', ring[0] > 0.8 && ring[1] < 0.1, ring.map((x) => x.toFixed(2)).join(' '));
           }
           // The way over the neck: without a jump where it begins, and never back.
-          const far = flow.bars.find((b) => b.fingering.fret === 1 || !b.fingering.fret);
+          const far = flow.bars.find((b) => b.fingering.fret === 1 || !b.fingering.fret).fingering.fret;
           let ok = Math.abs(flow._over(G.end, far) - G.end) < 1e-6;
           for (let k = 0, x = Infinity; k <= 40; k++) { const y = flow._over(G.end - L.zone * k / 40, far); ok = ok && y <= x; x = y; }
           check(tag + 'a disc goes over the neck steadily', ok, 'it jumps or goes back');
@@ -2873,6 +3382,31 @@
       const at = app.state.tl.events.find((e, i, all) => e.kind === 'note' && e.midi === 59 && all.slice(i + 1).find((x) => x.kind === 'note').midi === 57);
       app.player.seek(at.index);
       eq(id + ': a low note is told by its word in the small pictures too', [d.querySelector('#nextNotes .nn b').textContent, [...d.querySelectorAll('#songNotes .sn')].some((b) => /kalın La/.test(b.textContent))], ['kalın La', true]);
+      // Listening, with the microphone's part played by the test: what it hears lies a tone below what is written, and
+      // for the baritone an octave more.
+      {
+        const Real = w.BF.pitch.Listener;
+        let mic = null;
+        w.BF.pitch.Listener = class { constructor(cb, o) { mic = { cb, o }; } async start() {} stop() { mic = null; } };
+        try {
+          app.openSong(id === 'trumpet' ? 'trompet-02' : 'bariton-02'); // Sol, Fa, Sol, Fa …
+          $('btnListen').click();
+          await wait(60);
+          const hear = (midi) => { for (let k = 0; k < 4; k++) mic.cb({ freq: 0, midi, cents: 0, rms: 0.3 }, 0.3); };
+          const at = () => app.player.notes.indexOf(app.state.cursor);
+          const seen = [at()];
+          for (const midi of [67, 67 + inst.concert, 65 + inst.concert]) {
+            hear(midi);
+            seen.push(at(), $('heardNote').textContent);
+          }
+          eq(id + ', listening: a note counts at the pitch it sounds at, and is named as it is written', seen, [0, 0, 'La 0 sent', 1, 'Sol 0 sent', 2, 'Fa 0 sent']);
+          check(id + ', listening: the search is kept to what the song sounds like', mic.o.minFreq < N.midiToFreq(64 + inst.concert) && mic.o.minFreq > N.midiToFreq(50 + inst.concert) && mic.o.maxFreq > N.midiToFreq(67 + inst.concert) && mic.o.maxFreq < N.midiToFreq(80 + inst.concert), JSON.stringify(mic.o));
+          $('btnListen').click();
+        } finally {
+          w.BF.pitch.Listener = Real;
+        }
+        app.openSong('izmir-marsi');
+      }
 
       app.setView('flow');
       const flow = app.flow;

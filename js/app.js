@@ -78,20 +78,22 @@
 
   function userSongs() { return readJson(SONGS_KEY, []).filter((s) => s && s.id && s.abc); }
   function setUserSongs(list) { writeJson(SONGS_KEY, list); }
-  /** The songs for the instrument: its own lessons, the pieces that suit them all, and the user's. */
+  /** The songs for the instrument: its own lessons and pieces, those of the others that suit it, and the user's. */
   function allSongs() {
-    const mine = userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true }));
-    const all = BF.library.songs.filter((s) => !s.instrument || s.instrument === inst.id);
-    // The recorder's list keeps the order it always had; on an instrument that is new here, its first steps come first.
-    if (inst.id !== 'alto') all.sort((a, b) => !a.instrument - !b.instrument);
-    return all.concat(mine);
+    return BF.library.songsFor(inst.id).concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
   }
   function findSong(id) { return allSongs().find((s) => s.id === id) || null; }
+  /** Whose song a link means where the instrument in use does not have it: its own one's, or the recorder's. */
+  function homeOf(id) {
+    const song = BF.library.songs.find((s) => s.id === id);
+    return song ? song.instrument || 'alto' : null;
+  }
 
   // ------------------------------------------------------------------ state
 
   const state = {
-    song: null, prep: null, tl: null, cursor: -1, lit: [], lastLine: null, nowEv: null, panelStale: false,
+    // tl is what is played and shown, full the whole song: they differ while one hand is practised (see takeTimeline).
+    song: null, prep: null, tl: null, full: null, cursor: -1, lit: [], lastLine: null, nowEv: null, panelStale: false,
     needsRender: false, renderedWidth: 0, listen: null, installEvt: null, updateReady: null,
     preview: null, resizeTimer: 0, hashTimer: 0
   };
@@ -114,11 +116,14 @@
   // ------------------------------------------------------------------ helpers
 
   const solOct = (m, letter) => N.noteName(m, letter) + N.spell(m, letter).octave;
+  /** The notes that start with an event: one, or as many as the instrument can play at once. */
+  const notesOf = (e) => (e.kind !== 'note' ? [] : e.notes || [e]);
   /** Lowest–highest note as the score spells them, so a B♭ in a flat key is not shown as A♯. */
   function rangeText(tl) {
     const name = (m) => {
-      const e = tl.events.find((x) => x.kind === 'note' && x.midi === m);
-      return solOct(m, e ? e.letter : undefined);
+      let n = null;
+      for (const e of tl.events) if (!n) n = notesOf(e).find((x) => x.midi === m) || null;
+      return solOct(m, n ? n.letter : undefined);
     };
     return name(tl.range.min) + '–' + name(tl.range.max);
   }
@@ -272,7 +277,7 @@
       });
     } catch (err) {
       state.prep = null;
-      state.tl = null;
+      state.tl = state.full = null;
       $('score').innerHTML = '';
       $('score').appendChild(el('div', 'score-error', 'Bu nota okunamadı: ' + err.message));
       return;
@@ -290,17 +295,27 @@
     state.renderedWidth = width;
     state.needsRender = false;
     state.lit = [];
-    const tl = BF.score.render($('score'), state.prep.text, { width });
-    state.tl = tl;
-    inst.prepare(tl.events);
-    if (tl.range) panel.setRange(tl.range.min, tl.range.max, tl.events);
+    state.full = BF.score.render($('score'), state.prep.text, { width, poly: state.prep.poly, hints: state.prep.hints });
+    inst.prepare(state.full.events);
+    $('score').classList.toggle('is-split', !!state.full.split);
+    takeTimeline(keepCursor);
+    updateHeader();
+    updateSpeedUi();
+    updateToneUi();
+  }
+
+  /** Puts the drawn song, or the one part of it that is practised, into the player and the views. */
+  function takeTimeline(keepCursor) {
+    const part = partChoice();
+    const tl = state.tl = part ? BF.score.forHand(state.full, part - 1) : state.full;
+    $('score').dataset.part = PART_NAMES[part];
+    updatePartUi();
+    // The whole song's range, so that the keyboard stays where it is when the hand changes.
+    if (state.full.range) panel.setRange(state.full.range.min, state.full.range.max, state.full.events);
     player.load(tl, state.prep.info.msPerWhole);
     flow.load(tl, state.prep.info.msPerWhole, settings.names);
     applyLoop();
-    updateHeader();
     buildSongNotes();
-    updateSpeedUi();
-    updateToneUi();
     if (keepCursor >= 0 && keepCursor < tl.events.length) {
       player.cursor = keepCursor;
       player.pos = tl.events[keepCursor].startW;
@@ -308,6 +323,61 @@
     } else {
       showEvent(-1);
     }
+  }
+
+  // ------------------------------------------------------------------ one hand at a time
+
+  const PART_NAMES = ['', 'right', 'left'];
+  /*
+   * What can be practised of a piece for two hands, or of one with a melody and a bass: both, the right hand or the
+   * melody, the left hand or the bass. For each its short name and what the toast says.
+   */
+  const PARTS = {
+    hands: [['İki el', 'İki el birlikte.'], ['Sağ el', 'Yalnız sağ el: sol el soluk görünür, çalınmaz.'], ['Sol el', 'Yalnız sol el: sağ el soluk görünür, çalınmaz.']],
+    voices: [['Melodi + bas', 'Melodi ve bas birlikte.'], ['Melodi', 'Yalnız melodi: bas soluk görünür, çalınmaz.'], ['Bas', 'Yalnız bas: melodi soluk görünür, çalınmaz.']]
+  };
+
+  /** 0 for both parts, 1 for the right hand or the melody, 2 for the left hand or the bass. */
+  function partChoice() {
+    return state.full && state.full.split ? prefs(state.song.id).part || 0 : 0;
+  }
+
+  function choosePart(k, message) {
+    const p = prefs(state.song.id);
+    p.part = k;
+    saveSettings();
+    const was = player.playing;
+    const at = player.cursor;
+    if (was) player.pause();
+    for (const x of state.lit) x.classList.remove('bf-on');
+    state.lit = [];
+    takeTimeline(at);
+    if (was) player.play({ countIn: false });
+    toast(message || PARTS[state.full.split][k][1]);
+  }
+
+  function nextPart() {
+    if (!state.full || !state.full.split) return;
+    if (state.listen && state.full.split === 'hands') {
+      // The microphone tells one line of notes from another, not two hands at once.
+      choosePart(partChoice() === 1 ? 2 : 1);
+      return;
+    }
+    choosePart((partChoice() + 1) % 3);
+  }
+
+  function updatePartUi() {
+    const b = $('btnPart');
+    const split = state.full && state.full.split;
+    b.hidden = !split;
+    if (!split) return;
+    const k = partChoice();
+    const name = PARTS[split][k][0];
+    b.dataset.part = PART_NAMES[k];
+    b.querySelector('use').setAttribute('href', split === 'hands' ? '#i-hands' : '#i-parts');
+    b.querySelector('span').textContent = name;
+    b.setAttribute('aria-label', 'Çalışılan: ' + name);
+    b.title = 'Çalışılan: ' + name + ' (değiştirmek için bas, E)';
   }
 
   function updateHeader() {
@@ -335,7 +405,7 @@
     const box = $('songNotes');
     box.textContent = '';
     const seen = new Map();
-    for (const e of state.tl.events) if (e.kind === 'note' && !seen.has(e.midi)) seen.set(e.midi, e);
+    for (const e of state.tl.events) for (const n of notesOf(e)) if (!seen.has(n.midi)) seen.set(n.midi, n);
     for (const e of Array.from(seen.values()).sort((a, b) => a.midi - b.midi)) {
       const f = inst.fingering(e.midi, e);
       const b = el('button', 'sn' + (f ? '' : ' out'));
@@ -366,7 +436,13 @@
     }
     if (e) {
       if (shown) {
-        for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
+        const part = partChoice();
+        for (const x of e.els) {
+          // Of a hand that is not practised nothing lights up.
+          if (part && x.classList.contains('bf-left') !== (part === 2)) continue;
+          x.classList.add('bf-on');
+          state.lit.push(x);
+        }
         followLine(e);
       }
       if (player.playing) hideCount();
@@ -384,7 +460,7 @@
       ghost = true;
     } else {
       nowEv = e;
-      label = state.listen ? 'Şimdi bunu çal' : e.kind === 'tie' ? 'Uzat' : player.playing ? 'Şimdi' : 'Bu nota';
+      label = state.listen ? 'Şimdi bunu çal' : e.kind === 'tie' ? 'Uzat' : player.playing || (e.notes && e.notes.length + e.held.length > 1) ? 'Şimdi' : 'Bu nota';
     }
     state.nowEv = nowEv;
     if (shown) {
@@ -406,18 +482,51 @@
       $('nowName').textContent = '—';
       $('nowName').classList.remove('out');
       $('nowSub').textContent = '';
-      markSongNote(null);
+      $('nowName').classList.remove('many');
+      markSongNote([]);
+      return;
+    }
+    panel.show(ev, { ghost: o.ghost });
+    const split = ev.notes && state.full.split;
+    const many = !!ev.notes && (!!split || ev.notes.length + ev.held.length > 1);
+    $('nowName').classList.toggle('many', many);
+    if (many) {
+      showNames($('nowName'), ev, split);
+      $('nowName').classList.toggle('out', ev.notes.some((n) => !inst.fingering(n.midi, n)));
+      $('nowSub').textContent = inst.whereAll(ev.notes.length ? ev.notes : ev.held);
+      for (const t of inst.tipsAll(ev)) tips.appendChild(el('li', '', t));
+      markSongNote(ev.notes.concat(ev.held).map((n) => n.midi));
       return;
     }
     const f = inst.fingering(ev.midi, ev);
-    panel.show(ev, { ghost: o.ghost });
     $('nowName').textContent = N.noteName(ev.midi, ev.letter);
     $('nowName').classList.toggle('out', !f);
     const sub = [solOct(ev.midi, ev.letter), f ? inst.where(ev.midi, ev) : inst.outText];
     if (o.dur) sub.push(beats(o.dur) + ' vuruş');
     $('nowSub').textContent = sub.join(' · ');
     for (const t of inst.tips(ev.midi, ev)) tips.appendChild(el('li', '', t));
-    markSongNote(ev.midi);
+    markSongNote([ev.midi]);
+  }
+
+  /**
+   * The names of what sounds at once, from the lowest up: a line for each hand (or the melody and the bass) that is
+   * practised, and those that are only held on softer.
+   */
+  function showNames(box, ev, split) {
+    box.textContent = '';
+    const part = partChoice();
+    const words = { hands: ['Sağ el', 'Sol el'], voices: ['Melodi', 'Bas'] }[split] || [];
+    for (const k of split ? [0, 1] : [0]) {
+      if (part && k !== part - 1) continue;
+      const line = el('span', 'part' + (split ? ' ' + PART_NAMES[k + 1] : ''));
+      if (split) line.appendChild(el('i', '', words[k]));
+      const all = ev.notes.concat(ev.held).filter((n) => !split || n.part === k).sort((a, b) => a.midi - b.midi);
+      const names = el('span', 'names');
+      for (const n of all) names.appendChild(el('b', ev.notes.includes(n) ? '' : 'held', N.noteName(n.midi, n.letter)));
+      if (!all.length) names.appendChild(el('b', 'held', '–'));
+      line.appendChild(names);
+      box.appendChild(line);
+    }
   }
 
   function renderNext(fromIndex) {
@@ -429,20 +538,29 @@
       const e = evs[j];
       if (e.kind !== 'note') continue;
       const d = el('div', 'nn');
-      d.title = solOct(e.midi, e.letter);
+      const notes = notesOf(e);
+      d.title = notes.map((x) => solOct(x.midi, x.letter)).reverse().join(' · ');
       d.innerHTML = view.mini(inst, e.midi, e);
-      const name = el('b', '', N.noteName(e.midi, e.letter));
-      const word = inst.alike && inst.inRange(e.midi) ? inst.word(e.midi) : '';
-      if (word) name.prepend(el('i', '', word + ' '));
-      d.appendChild(name);
+      if (e.notes && (state.full.split || notes.length > 1)) {
+        d.classList.add('many');
+        for (const k of [0, 1]) {
+          const mine = notes.filter((x) => x.part === k).reverse();
+          if (mine.length) d.appendChild(el('b', state.full.split ? PART_NAMES[k + 1] : '', mine.map((x) => N.noteName(x.midi, x.letter)).join(' ')));
+        }
+      } else {
+        const name = el('b', '', N.noteName(e.midi, e.letter));
+        const word = inst.alike && inst.inRange(e.midi) ? inst.word(e.midi) : '';
+        if (word) name.prepend(el('i', '', word + ' '));
+        d.appendChild(name);
+      }
       box.appendChild(d);
       n++;
     }
     if (!n) box.appendChild(el('span', 'muted small', 'Son nota'));
   }
 
-  function markSongNote(midi) {
-    for (const b of $('songNotes').children) b.classList.toggle('active', midi != null && Number(b.dataset.midi) === midi);
+  function markSongNote(midis) {
+    for (const b of $('songNotes').children) b.classList.toggle('active', midis.includes(Number(b.dataset.midi)));
   }
 
   function updatePos(e) {
@@ -462,11 +580,12 @@
   function followLine(e) {
     if (!e.els.length) return;
     const box = $('scoreScroll');
-    const staff = e.line != null ? $('score').querySelector('.abcjs-staff.abcjs-l' + e.line) : null;
-    const r = (staff || e.els[0]).getBoundingClientRect();
+    // Both staves of a line for two hands.
+    const staves = e.line != null ? [...$('score').querySelectorAll('.abcjs-staff.abcjs-l' + e.line)] : [];
+    const rects = (staves.length ? staves : [e.els[0]]).map((x) => x.getBoundingClientRect());
     const b = box.getBoundingClientRect();
-    const top = r.top - b.top;
-    const bottom = r.bottom - b.top;
+    const top = Math.min(...rects.map((r) => r.top)) - b.top;
+    const bottom = Math.max(...rects.map((r) => r.bottom)) - b.top;
     if (e.line === state.lastLine && top >= 0 && bottom <= b.height) return;
     state.lastLine = e.line;
     if (top < b.height * 0.12 || bottom > b.height * 0.82) {
@@ -701,6 +820,8 @@
       return;
     }
     if (player.playing) player.pause();
+    const both = state.full.split === 'hands' && !partChoice();
+    if (both) choosePart(1);
     state.listen = { listener, hits: 0, needOnset: false, peak: 0 };
     $('btnListen').setAttribute('aria-pressed', 'true');
     $('heard').hidden = false;
@@ -708,12 +829,13 @@
     const cur = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
     if (!cur || cur.kind !== 'note') player.step(1, { silent: true });
     else showEvent(state.cursor);
-    toast('Dinliyorum: gösterilen notayı çal; doğru çalınca sıradakine geçerim.');
+    toast(both ? 'Dinliyorum: mikrofon iki eli birden ayıramaz, önce sağ eli çal. Sol el için el düğmesine bas.' :
+      'Dinliyorum: gösterilen notayı çal; doğru çalınca sıradakine geçerim.');
   }
 
   /** Where to look for the note played: the song's range and a fifth around it. The recorder keeps the usual search. */
   function pitchRange() {
-    const r = state.tl && state.tl.range;
+    const r = state.full && state.full.range;
     if (inst.id === 'alto' || !r) return undefined;
     return { minFreq: N.midiToFreq(r.min + inst.concert - 7), maxFreq: N.midiToFreq(r.max + inst.concert + 7) };
   }
@@ -740,7 +862,9 @@
     const left = p ? clamp(50 + p.cents * 0.9, 3, 97) : 50;
     note.textContent = text;
     needle.style.left = left + '%';
-    const right = !!(p && target && midi === target.midi && Math.abs(p.cents) <= 45);
+    // Of a chord the microphone hears one note: any of them will do.
+    const meant = !!target && (target.kind === 'note' ? notesOf(target) : [target]).some((n) => n.midi === midi);
+    const right = !!p && meant && Math.abs(p.cents) <= 45;
     note.classList.toggle('ok', right);
     // The flow view hides the side panel and shows the same in a small chip of its own.
     flow.hear(text, right, left);
@@ -752,7 +876,7 @@
     const rise = rings && (rms || 0) > (st.low || Infinity) * 1.5;
     st.low = Math.min(rms || 0, (st.low || Infinity) * 1.04) || 1e-4;
     if (st.needOnset) {
-      if (!p || midi !== target.midi || rise || (!rings && (rms || 0) < st.peak * 0.55)) st.needOnset = false;
+      if (!p || !meant || rise || (!rings && (rms || 0) < st.peak * 0.55)) st.needOnset = false;
       st.hits = 0;
       return;
     }
@@ -776,7 +900,8 @@
     }
     const idx = player.step(1, { silent: true });
     const next = state.tl.events[idx];
-    st.needOnset = !!(next && next.midi === target.midi);
+    const played = notesOf(target).map((n) => n.midi);
+    st.needOnset = !!next && notesOf(next).some((n) => played.includes(n.midi));
   }
 
   // ------------------------------------------------------------------ settings popover
@@ -1147,7 +1272,7 @@
     const grid = $('chartGrid');
     grid.textContent = '';
     const inSong = new Map();
-    if (state.tl) for (const e of state.tl.events) if (e.kind === 'note' && !inSong.has(e.midi)) inSong.set(e.midi, e.letter);
+    if (state.tl) for (const e of state.tl.events) for (const n of notesOf(e)) if (!inSong.has(n.midi)) inSong.set(n.midi, n.letter);
     const only = $('chartOnlySong').checked;
     // The whole range, or the part of a wide one that is worth learning first, with the song's notes in any case.
     const played = Array.from(inSong.keys()).filter((m) => inst.inRange(m));
@@ -1319,6 +1444,7 @@
     $('loopFrom').addEventListener('change', onLoopInput);
     $('loopTo').addEventListener('change', onLoopInput);
     $('btnListen').addEventListener('click', toggleListen);
+    $('btnPart').addEventListener('click', nextPart);
     $('btnSettings').addEventListener('click', () => openSettings());
     $('settingsClose').addEventListener('click', () => openSettings(false));
     // Clicking transport buttons must not move keyboard focus onto them, or Space would press the
@@ -1422,11 +1548,11 @@
     }).observe($('scoreScroll'));
   }
 
-  /** Opens a linked song; a lesson of another instrument brings that instrument along. */
+  /** Opens a linked song; one that the instrument in use does not have brings its own instrument along. */
   function openLinked(h) {
     if (findSong(h.id)) { openSong(h.id, { noteNo: h.noteNo }); return; }
-    const lesson = BF.library.songs.find((s) => s.id === h.id && s.instrument);
-    if (lesson) useInstrument(lesson.instrument, { song: h.id, noteNo: h.noteNo });
+    const home = homeOf(h.id);
+    if (home) useInstrument(home, { song: h.id, noteNo: h.noteNo });
   }
 
   function onScoreClick(ev) {
@@ -1509,6 +1635,10 @@
       case 'L':
         toggleLoop();
         break;
+      case 'e':
+      case 'E':
+        nextPart();
+        break;
       case 'a':
       case 'A':
         // The view on show, not the saved one: ?view=flow opens the flow without saving it.
@@ -1549,8 +1679,9 @@
   function init() {
     applyTheme();
     const h = parseHash();
-    const linked = h && BF.library.songs.find((s) => s.id === h.id && s.instrument);
-    setInstrument(linked ? linked.instrument : params.get('inst') || settings.instrument || 'alto');
+    const linked = h && BF.library.songs.find((s) => s.id === h.id);
+    setInstrument(linked && linked.instrument || params.get('inst') || settings.instrument || 'alto');
+    if (linked && !findSong(h.id)) setInstrument('alto');
     practice = new BF.video.Practice({
       load: videos,
       save: (list) => writeJson(VIDEOS_KEY, list),
@@ -1570,14 +1701,14 @@
     openSong(h && findSong(h.id) ? h.id : ownSettings().lastSong || inst.firstSong, { noteNo: h && h.noteNo });
     applyView(params.get('view') || settings.view);
     // The first time, the app asks what it will be used with.
-    if (!settings.instrument && !TEST && !params.has('inst') && !linked) openInstruments();
+    if (!settings.instrument && !TEST && !params.has('inst') && !(linked && linked.instrument)) openInstruments();
   }
 
   init();
 
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
-    toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
+    toggleLoop, toggleMetro, nextPart, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
     backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments,
     get flow() { return flow; }, get practice() { return practice; }, get instrument() { return inst; }
   };

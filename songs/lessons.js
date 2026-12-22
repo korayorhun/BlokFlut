@@ -28,8 +28,8 @@
 
   // Tunes that more than one instrument learns, in the keys that suit them.
   const BUNS = 'İngiliz halk ezgisi (Hot Cross Buns) · üç nota ve sekizlikler';
-  const HANS = 'Alman halk ezgisi (Hänschen klein) · beş nota';
-  const STAR = 'Fransız halk ezgisi (Ah! vous dirai-je, maman)';
+  const HANS = 'Alman çocuk şarkısı (Hänschen klein) · beş nota';
+  const STAR = 'Fransız halk ezgisi (Ah! vous dirai-je, maman; Parla Parla Küçük Yıldız)';
   const JOY = 'Beethoven · 9. Senfoni';
   const IZMIR = 'Alıştırma · Mehmet Ali Bey\'in İzmir Marşı\'ndan';
   const IZMIR_AM = `A4- A(Bc^d | e8) | (fe^dc) (=dcBA) | A6 (3ABA | ^G6 A2 | (B6 d2) | (d3c) (c3B) | B4- B(e^GB) |
@@ -61,7 +61,7 @@ E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |]`],
       `C D E F | G4 | G F E D | C4 |
 C2 E2 | G2 E2 | F2 D2 | C4 |
 E F G2 | F E D2 | C D E F | G E C2 |]`],
-    ['Daha Dün Annemizin', 'Elin hiç yer değiştirmez: beş parmak, beş tuş. Sol\'den Do\'ya atlarken serçe parmağından başparmağına geçersin.',
+    ['Küçük Hans', 'Elin hiç yer değiştirmez: beş parmak, beş tuş. Sol\'den Do\'ya atlarken serçe parmağından başparmağına geçersin.',
       HANS, ['4/4', '1/4', 100, 'C'],
       `G E E2 | F D D2 | C D E F | G G G2 |
 G E E2 | F D D2 | C E G G | C4 |
@@ -76,7 +76,7 @@ E E F G | G F E D | C C D E | D3/2 C/2 C2 |]`],
       `D2 F2 | D2 F2 | F G A2 | D4 |
 F E D E | F F F2 | E E E2 | F A A2 |
 F E D E | F F F F | E E F E | D4 |]`],
-    ['El açma: Parla Parla Küçük Yıldız', 'Başparmağın Do\'dayken elini aç: Sol\'ü 4., La\'yı 5. parmağınla çal. Fa\'da elini topla: Fa 4, Mi 3, Re 2, Do 1.',
+    ['El açma: Daha Dün Annemizin', 'Başparmağın Do\'dayken elini aç: Sol\'ü 4., La\'yı 5. parmağınla çal. Fa\'da elini topla: Fa 4, Mi 3, Re 2, Do 1.',
       STAR, ['4/4', '1/4', 92, 'C'],
       `C C G G | A A G2 | F F E E | D D C2 |
 G G F F | E E D2 | G G F F | E E D2 |
@@ -189,7 +189,7 @@ D E F G | G F E D | D F E G | D4 |]`],
       `D E F G | A B c d | d c B A | G F E D |
 D F A d | d A F D | D E F G | A4 |
 A B c d | c B A G | F G A F | D4 |]`],
-    ['Parla Parla Küçük Yıldız', 'Boş Re\'den boş La\'ya geçerken sol elin boşta kalır: Si için 1. parmağını önceden hazırla.',
+    ['Daha Dün Annemizin', 'Boş Re\'den boş La\'ya geçerken sol elin boşta kalır: Si için 1. parmağını önceden hazırla.',
       STAR + ' · Re majör', ['4/4', '1/4', 92, 'D'],
       `D D A A | B B A2 | G G F F | E E D2 |
 A A G G | F F E2 | A A G G | F F E2 |
@@ -241,7 +241,7 @@ C D E z | E D C z | C D E D | C4 |]`],
         BUNS, ['4/4', '1/8', 80, 'C'],
         `E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |
 E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |]`],
-      ['Daha Dün Annemizin', 'Beş nota: Do pistonsuz, Re 1-3, Mi 1-2, Fa 1, Sol pistonsuz. Nefesi satır sonlarında al.',
+      ['Küçük Hans', 'Beş nota: Do pistonsuz, Re 1-3, Mi 1-2, Fa 1, Sol pistonsuz. Nefesi satır sonlarında al.',
         HANS, ['4/4', '1/4', 96, 'C'],
         `G E E2 | F D D2 | C D E F | G G G2 |
 G E E2 | F D D2 | C E G G | C4 |
@@ -261,7 +261,7 @@ G A B A | G F E2 | C2 E2 | G4 |]`],
         `C D E F | G A B c | c B A G | F E D C |
 C E G c | c G E C | C D E F | G4 |
 G A B c | B A G F | E F G E | C4 |]`],
-      ['Parla Parla Küçük Yıldız', 'Do\'dan Sol\'e piston basmadan sıçrarsın: dudağını sık, havanı hızlandır. Sol\'ü çalmadan önce içinden duy.',
+      ['Daha Dün Annemizin', 'Do\'dan Sol\'e piston basmadan sıçrarsın: dudağını sık, havanı hızlandır. Sol\'ü çalmadan önce içinden duy.',
         STAR, ['4/4', '1/4', 92, 'C'],
         `C C G G | A A G2 | F F E E | D D C2 |
 G G F F | E E D2 | G G F F | E E D2 |

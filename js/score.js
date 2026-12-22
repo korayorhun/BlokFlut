@@ -10,6 +10,9 @@
  *  - getElementFromChar(startChar).pitches[].pitch is diatonic (0 = C4), so the written letter is
  *    pitch mod 7; renderAbc('*', abc) parses without drawing.
  *  - The SVG uses fill/stroke="currentColor", so CSS `color` themes the whole score.
+ *  - A note's sound gives half of its length to its grace notes, which are only shown here; see graceShare.
+ *  - An event holds the notes that start at one moment in all voices; each entry of midiPitches carries the startChar
+ *    of its note or chord, which tells its voice; a chord's tied notes are missing from it.
  *  - After a key change every further source line repeats the signature, even inside a drawn line; see joinLines.
  */
 (function (root) {
@@ -97,11 +100,132 @@
     return abc.slice(0, at) + body;
   }
 
-  /** Builds the timeline of a parsed or rendered tune. */
-  function timeline(tune) {
+  /** What abcjs takes from a note for the grace notes before it (whole notes). They are not played here, so it gets it back. */
+  function graceShare(el) {
+    let sum = 0;
+    for (const g of el && el.midiGraceNotePitches || []) sum += g.durationInMeasures || 0;
+    return sum;
+  }
+
+  const letterOf = (step) => ((step % 7) + 7) % 7;
+
+  /**
+   * Which hand or part every written note belongs to, by its startChar: { part, el }. On two staves the upper one is the
+   * right hand (0) and the lower one the left (1); on one staff with several voices the last one is the bass (1), which
+   * a guitarist's thumb plays.
+   */
+  function partsOf(tune) {
+    const at = new Map();
+    const staves = Math.max(1, ...tune.lines.map((l) => (l.staff || []).length));
+    const voices = Math.max(1, ...tune.lines.map((l) => (l.staff ? l.staff[0].voices.length : 1)));
+    for (const line of tune.lines) {
+      (line.staff || []).forEach((staff, s) => staff.voices.forEach((voice, v) => {
+        const part = staves > 1 ? Math.min(1, s) : voices > 1 && v === voices - 1 ? 1 : 0;
+        for (const el of voice) if (el.el_type === 'note' && el.pitches) at.set(el.startChar, { part, staff: s, el });
+      }));
+    }
+    return { at, staves, voices };
+  }
+
+  /**
+   * The notes that start at a moment, the right hand's first and in each hand from the top down: { midi, letter, durW,
+   * part, startChar }.
+   */
+  function notesAt(ev, parts) {
+    const groups = new Map();
+    for (const p of ev.midiPitches || []) {
+      if (!groups.has(p.startChar)) groups.set(p.startChar, []);
+      groups.get(p.startChar).push(p);
+    }
+    const notes = [];
+    for (const [startChar, sounds] of groups) {
+      const place = parts.at.get(startChar);
+      const el = place ? place.el : null;
+      const share = graceShare(el);
+      // The written steps of the same notes: those that a tie leads to have sounded since before.
+      const steps = el ? el.pitches.filter((p) => !p.endTie).map((p) => p.pitch).sort((a, b) => a - b) : [];
+      sounds.sort((a, b) => a.pitch - b.pitch).forEach((p, i) => {
+        const step = steps.length === sounds.length ? steps[i] : null;
+        notes.push({
+          midi: p.pitch,
+          letter: step == null ? null : letterOf(step),
+          durW: snap(p.duration + share),
+          part: place ? place.part : 0,
+          startChar
+        });
+      });
+    }
+    return notes.sort((a, b) => a.part - b.part || b.midi - a.midi);
+  }
+
+  /**
+   * What is shown and played of an event when several notes can sound at once: `notes` start now, `held` have sounded
+   * since before. The first of them stands for all where there is room for one only.
+   */
+  function settle(e, notes, held) {
+    e.notes = notes;
+    e.held = held;
+    e.kind = notes.length ? 'note' : held.length ? 'tie' : 'rest';
+    const lead = notes[0] || held[0] || null;
+    e.midi = lead ? lead.midi : null;
+    e.letter = lead ? lead.letter : null;
+    e.durW = notes.length ? notes[0].durW : e.spanW;
+    if (e.kind === 'tie') e.tieOf = lead.from; else delete e.tieOf;
+    // Its place on the neck, on an instrument that has one (BF.instruments).
+    if (lead && lead.pos) e.pos = lead.pos;
+    return e;
+  }
+
+  /** Fills in what is held at every event, and ends a note where its own pitch is struck again. */
+  function holdNotes(events) {
+    let sounding = [];
+    for (const e of events) {
+      for (const n of e.notes) {
+        n.from = e.index;
+        const again = sounding.find((x) => x.midi === n.midi && x.endW > e.startW + EPS);
+        if (again) { again.durW = snap(e.startW - events[again.from].startW); again.endW = e.startW; }
+      }
+      sounding = sounding.filter((x) => x.endW > e.startW + EPS);
+      settle(e, e.notes, sounding.slice().sort((a, b) => a.part - b.part || b.midi - a.midi));
+      for (const n of e.notes) { n.endW = e.startW + n.durW; sounding.push(n); }
+    }
+  }
+
+  /**
+   * The same music with one hand to play (0 the right, 1 the left): the other hand's notes go along as `others`, which
+   * are shown but neither played nor waited for. Events keep their places, so that a bar or an index means the same.
+   */
+  function forHand(tl, part) {
+    const mine = (n) => n.part === part;
+    const events = tl.events.map((e) => {
+      const copy = settle(Object.assign({}, e), e.notes.filter(mine), e.held.filter(mine));
+      copy.others = e.notes.filter((n) => !mine(n));
+      return copy;
+    });
+    return Object.assign({}, tl, { events, hand: part, range: rangeOf(events) });
+  }
+
+  /** The lowest and the highest note that is played, or null. */
+  function rangeOf(events) {
+    let min = Infinity;
+    let max = -Infinity;
+    for (const e of events) {
+      if (e.kind !== 'note') continue;
+      for (const n of e.notes || [e]) { min = Math.min(min, n.midi); max = Math.max(max, n.midi); }
+    }
+    return max >= min ? { min, max } : null;
+  }
+
+  /**
+   * Builds the timeline of a parsed or rendered tune. An event is a moment at which something starts. Usually it has one
+   * note, the highest where more are written; with `poly` (an instrument that plays several at once) it has them all in
+   * `notes`, with the hand or part of each, and those that sound on in `held`.
+   */
+  function timeline(tune, poly) {
     tune.setUpAudio({});
     const tc = new ABCJS.TimingCallbacks(tune, { qpm: 1 });
     const abcMsPerWhole = 60000 / tune.getBeatLength();
+    const parts = poly ? partsOf(tune) : null;
     const events = [];
     let endW = 0;
     let measure = 0;
@@ -113,14 +237,11 @@
       for (const p of ev.midiPitches || []) if (!top || p.pitch > top.pitch) top = p;
       const abcEl = ev.startChar != null ? tune.getElementFromChar(ev.startChar) : null;
       let letter = null;
-      if (top && abcEl && abcEl.pitches && abcEl.pitches.length) {
-        const hi = abcEl.pitches.reduce((m, p) => Math.max(m, p.pitch), -Infinity);
-        letter = ((hi % 7) + 7) % 7;
-      }
+      if (top && abcEl && abcEl.pitches && abcEl.pitches.length) letter = letterOf(abcEl.pitches.reduce((m, p) => Math.max(m, p.pitch), -Infinity));
       events.push({
         index: events.length,
         startW: snap(ev.milliseconds / abcMsPerWhole),
-        durW: top ? snap(top.duration) : 0,
+        durW: top ? snap(top.duration + graceShare(abcEl)) : 0,
         midi: top ? top.pitch : null,
         letter,
         kind: top ? 'note' : (abcEl && abcEl.rest ? 'rest' : 'tie'),
@@ -129,6 +250,7 @@
         line: ev.line,
         els: flatten(ev.elements)
       });
+      if (parts) events[events.length - 1].notes = notesAt(ev, parts);
     }
     if (!endW && events.length) {
       const last = events[events.length - 1];
@@ -139,9 +261,10 @@
       events[i].spanW = Math.max(0, next - events[i].startW);
       if (events[i].kind !== 'note') events[i].durW = events[i].spanW;
     }
+    if (parts) holdNotes(events);
     // A tied continuation shows the fingering of the note it continues.
     let lastNote = null;
-    for (const e of events) {
+    for (const e of parts ? [] : events) {
       if (e.kind === 'note') lastNote = e;
       else if (e.kind === 'tie' && lastNote) { e.midi = lastNote.midi; e.letter = lastNote.letter; e.tieOf = lastNote.index; }
       else if (e.kind === 'rest') lastNote = null;
@@ -153,7 +276,6 @@
       }
     }
     for (let i = 0; i + 1 < measures.length; i++) measures[i].endW = measures[i + 1].startW;
-    const midis = events.filter((e) => e.kind === 'note').map((e) => e.midi);
     const uneven = unevenBeats(tune);
     return {
       tune,
@@ -164,7 +286,9 @@
       beatsPerMeasure: uneven ? uneven.at.length : Math.max(1, Math.round(tune.getBeatsPerMeasure())),
       uneven,
       pickupW: snap(tune.getPickupLength()),
-      range: midis.length ? { min: Math.min(...midis), max: Math.max(...midis) } : null
+      range: rangeOf(events),
+      // The two parts that can be practised by themselves: 'hands' on two staves, 'voices' (melody and bass) on one.
+      split: !parts ? null : parts.staves > 1 ? 'hands' : parts.voices > 1 ? 'voices' : null
     };
   }
 
@@ -203,19 +327,44 @@
     return best;
   }
 
-  /** Inserts "^Name" annotations (Turkish solfège) in front of every sounding note. */
-  function annotate(text, tl) {
+  // How many names stand over each other at most: a fuller chord names its outer notes.
+  const MOST_NAMES = 4;
+
+  /**
+   * The names to write at each written note, by its startChar. Where several notes start together, those of one hand
+   * stand in one stack in the order of the notes, over the right hand's staff and under the left one's: names of each
+   * note by itself would lie on each other.
+   */
+  function namesFor(tl) {
+    const N = BF.notes;
     const names = new Map();
     for (const e of tl.events) {
-      if (e.kind === 'note' && e.startChar >= 0 && !names.has(e.startChar)) {
-        names.set(e.startChar, BF.notes.noteName(e.midi, e.letter));
+      if (e.kind !== 'note') continue;
+      if (!e.notes) {
+        if (e.startChar >= 0 && !names.has(e.startChar)) names.set(e.startChar, '^' + N.noteName(e.midi, e.letter));
+        continue;
+      }
+      for (const part of [0, 1]) {
+        const notes = e.notes.filter((n) => n.part === part && n.startChar >= 0);
+        if (!notes.length) continue;
+        const at = Math.min(...notes.map((n) => n.startChar));
+        if (names.has(at)) continue;
+        const stack = notes.map((n) => N.noteName(n.midi, n.letter)).filter((x, i, all) => all.indexOf(x) === i);
+        if (stack.length > MOST_NAMES) stack.splice(MOST_NAMES - 1, stack.length - MOST_NAMES);
+        names.set(at, (part ? '_' : '^') + stack.join(';'));
       }
     }
+    return names;
+  }
+
+  /** Writes the notes' names (Turkish solfège) into the text, as annotations in front of the notes. */
+  function annotate(text, tl) {
+    const names = namesFor(tl);
     const at = Array.from(names.keys()).sort((a, b) => a - b);
     const parts = [];
     let prev = 0;
     for (const p of at) {
-      parts.push(text.slice(prev, p), '"^' + names.get(p) + '"');
+      parts.push(text.slice(prev, p), '"' + names.get(p) + '"');
       prev = p;
     }
     parts.push(text.slice(prev));
@@ -329,10 +478,90 @@
   }
 
   /**
+   * The same for music in several voices, which strTranspose does not get right: every pitch is written anew, as many
+   * letters further as the key it stands in moves, with an accidental exactly where the old text has one. What stands in
+   * the text without one then follows the signature, or the accidental before it in the bar, as it did.
+   */
+  function transposeVoices(abc, shift) {
+    const { fifthsOf, movedFifths, movedKey } = BF.instruments;
+    /** The letters from one key's tonic to the other's: the nearest such distance to the move itself. */
+    const lettersFor = (key) => {
+      const from = fifthsOf(key);
+      const by = 4 * (movedFifths(from, shift) - from); // a fifth is four letters
+      const near = shift * 7 / 12;
+      return by + 7 * Math.round((near - by) / 7);
+    };
+    const KEY = /^\s*[A-G][#b]?\s*(?:maj|min|mix|dor|phr|lyd|loc|ion|aeo|m(?![a-z]))?[a-z]*(?=\s|$)/i;
+    const moveKey = (value) => value.replace(KEY, (k) => movedKey(k.trim(), shift));
+    const steps = new Map(); // by voice, as each one's line carries its key on
+    let voice = '';
+    let first = 0;
+    let inMusic = false;
+    return abc.split('\n').map((line) => {
+      if (/^\s*%/.test(line)) return line;
+      const field = /^([A-Za-z]):(.*)$/.exec(line);
+      if (field) {
+        if (field[1] === 'V' && inMusic) voice = field[2].trim().split(/\s/)[0];
+        if (field[1] !== 'K' || !KEY.test(field[2])) return line;
+        if (inMusic) steps.set(voice, lettersFor(field[2].trim())); else first = lettersFor(field[2].trim());
+        inMusic = true;
+        return 'K:' + moveKey(field[2]);
+      }
+      if (!inMusic) return line;
+      // Signs, words and other fields may hold letters too: they pass as they are.
+      return line.replace(/![^!]*!|"[^"]*"|%.*$|\[([A-Za-z]):([^\]]*)\]|([\^=_]*)([A-Ga-g])([,']*)/g, (all, name, value, accidental, letter, marks) => {
+        if (name === 'V') voice = value.trim().split(/\s/)[0];
+        if (name === 'K' && KEY.test(value)) {
+          steps.set(voice, lettersFor(value.trim()));
+          return '[K:' + moveKey(value) + ']';
+        }
+        if (!letter) return all;
+        const was = stepOf(letter, marks);
+        const step = was + (steps.has(voice) ? steps.get(voice) : first);
+        if (!accidental) return writeStep(step);
+        const midi = naturalMidi(was) + count(accidental, '^') - count(accidental, '_') + shift;
+        return (ACCIDENTAL_FOR[midi - naturalMidi(step)] || '') + writeStep(step);
+      });
+    }).join('\n');
+  }
+
+  /** Where each note of a chord is written, `at` being that of its bracket: { step, at, m }. */
+  function chordPlaces(text, at) {
+    const end = text.indexOf(']', at);
+    // Signs and names inside the brackets may hold letters too: they are blanked out, which keeps every place.
+    const inside = text.slice(at, end < 0 ? text.length : end).replace(/![^!\n]*!|"[^"\n]*"/g, (x) => ' '.repeat(x.length));
+    return Array.from(inside.matchAll(new RegExp(PITCH, 'g'))).map((m) => ({ step: stepOf(m[2], m[3]), at: at + m.index, m }));
+  }
+
+  /** Every note that several voices and chords have written, once and in the order of the text: as writtenSounds gives them. */
+  function writtenChords(text, tl) {
+    const groups = new Map();
+    for (const e of tl.events) {
+      const seen = new Set(groups.keys());
+      for (const n of e.notes) {
+        if (n.startChar < 0 || seen.has(n.startChar)) continue;
+        if (!groups.has(n.startChar)) groups.set(n.startChar, { measure: e.measure + ':' + n.part, notes: [] });
+        groups.get(n.startChar).notes.push(n);
+      }
+    }
+    const out = [];
+    for (const [startChar, g] of Array.from(groups).sort((a, b) => a[0] - b[0])) {
+      const at = startChar + LEAD.exec(text.slice(startChar))[0].length;
+      const places = text[at] === '[' ? chordPlaces(text, at) : chordPlaces(text.slice(0, at + 12), at).slice(0, 1);
+      for (const n of g.notes.slice().sort((a, b) => a.midi - b.midi)) {
+        const p = places.find((x) => letterOf(x.step) === n.letter && Math.abs(naturalMidi(x.step) - n.midi) < 3);
+        out.push({ midi: n.midi, measure: g.measure, at: p ? p.at : -1, accidental: p ? p.m[1] : '', step: p ? p.step : 0, startChar });
+      }
+    }
+    return out;
+  }
+
+  /**
    * What every written note sounds, in the order of the text and with grace notes before the note they lean on.
    * `at`, `accidental` and `step` tell where its pitch is written and how; a chord has no such place (`at` is -1).
    */
   function writtenSounds(text, tl) {
+    if (tl.events.some((e) => e.notes)) return writtenChords(text, tl);
     const out = [];
     const add = (midi, measure, at, m) => out.push({ midi, measure, at, accidental: m ? m[1] : '', step: m ? stepOf(m[2], m[3]) : 0 });
     for (const e of writtenNotes(tl)) {
@@ -376,10 +605,67 @@
         changed = true;
       }
       if (!changed) return text;
-      tl = timeline(parseTunes(text)[0]);
+      tl = timeline(parseTunes(text)[0], !!tl.events.some((e) => e.notes));
     }
     return text;
   }
+
+  // ------------------------------------------------------------------ strings that a guitar piece asks for
+
+  /** Takes the string hints (!s1! the thinnest string … !s6!) out of a text; abcjs does not know them. */
+  function takeHints(abc) {
+    const hints = [];
+    let text = '';
+    let last = 0;
+    for (const m of abc.matchAll(/!s([1-9])!/g)) {
+      text += abc.slice(last, m.index);
+      hints.push({ at: text.length, string: Number(m[1]) - 1 });
+      last = m.index + m[0].length;
+    }
+    return { text: text + abc.slice(last), hints };
+  }
+
+  /** The notes the hints stand before, as [number of the written note or chord, MIDI, string]: this outlives new labels. */
+  function placeHints(text, tl, hints) {
+    if (!hints.length) return [];
+    const order = writtenElements(tl.tune);
+    const sounds = writtenChords(text, tl);
+    const out = [];
+    for (const h of hints) {
+      const at = h.at + LEAD.exec(text.slice(h.at))[0].length;
+      const s = sounds.find((x) => x.at === at) || sounds.find((x) => x.at > at && x.at - at < 2);
+      const nr = s ? order.findIndex((el) => el.startChar === s.startChar) : -1;
+      if (nr >= 0) out.push([nr, s.midi, h.string]);
+    }
+    return out;
+  }
+
+  /** Marks what the left hand (or the bass) plays in a drawing, for the styles: abcjs numbers the voices of all staves. */
+  function markLeft(el, tune) {
+    const staff = tune.lines.find((l) => l.staff && l.staff.length).staff;
+    const total = staff.reduce((sum, s) => sum + s.voices.length, 0);
+    for (let v = staff.length > 1 ? staff[0].voices.length : total - 1; v < total; v++) {
+      for (const x of el.querySelectorAll('.abcjs-v' + v)) x.classList.add('bf-left');
+    }
+  }
+
+  /** Gives the notes of a drawn piece the strings they ask for (note.string) and the fingers that are printed (note.finger). */
+  function applyHints(tl, hints) {
+    const order = writtenElements(tl.tune);
+    const number = new Map(order.map((el, i) => [el.startChar, i]));
+    for (const e of tl.events) {
+      for (const n of e.notes || []) {
+        const nr = number.get(n.startChar);
+        const h = hints && hints.find((x) => x[0] === nr && x[1] === n.midi);
+        if (h) n.string = h[2];
+        const el = order[nr];
+        const fingers = el && el.pitches.length === 1 ? (el.decoration || []).filter((d) => /^[1-5]$/.test(d)) : [];
+        if (fingers.length === 1) n.finger = Number(fingers[0]);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ a song made ready for the screen
 
   /**
    * Prepares a song for display: transposes (user shift + automatic octave), labels notes and drops
@@ -391,37 +677,54 @@
    */
   function prepare(abc, options) {
     const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false }, options);
-    abc = oneTempo(abc);
+    const poly = !!(o.instrument && o.instrument.poly);
+    const hinted = takeHints(oneTempo(abc));
+    abc = hinted.text;
     const tunes = parseTunes(abc);
-    const base = timeline(tunes[0]);
+    const base = timeline(tunes[0], poly);
     const songInfo = info(tunes[0], abc);
     const user = o.transpose | 0;
     const inst = o.instrument && o.instrument.fit ? o.instrument : null;
-    const midis = base.events.filter((e) => e.kind === 'note').map((e) => e.midi + (inst ? -inst.concert : user));
+    const midis = base.events.filter((e) => e.kind === 'note').flatMap((e) => (e.notes || [e]).map((n) => n.midi + (inst ? -inst.concert : user)));
     const auto = o.autoOctave && !inst ? bestOctave(midis) : 0;
     let move = inst && o.autoOctave && !o.written ? inst.move(midis, songInfo.key) : 0;
     // The user's own shift comes on top of the move: taken into it, the best key would only undo it.
     let shift = user + 12 * auto + (inst && !o.written ? move - inst.concert : 0);
     let text = abc;
     let warning = null;
+    const several = tunes[0].lines.some((l) => l.staff && (l.staff.length > 1 || l.staff[0].voices.length > 1));
+    const asWritten = () => {
+      text = abc;
+      shift = 0;
+      move = 0;
+      warning = 'Ton değiştirilemedi; nota yazıldığı gibi gösteriliyor.';
+    };
     if (shift) {
       try {
-        text = transposeText(abc, tunes[0], shift);
+        text = several ? transposeVoices(abc, shift) : transposeText(abc, tunes[0], shift);
       } catch (err) {
-        text = abc;
-        shift = 0;
-        move = 0;
-        warning = 'Ton değiştirilemedi; nota yazıldığı gibi gösteriliyor.';
+        asWritten();
       }
     }
-    let shifted = timeline(parseTunes(text)[0]);
+    let shifted = timeline(parseTunes(text)[0], poly);
     if (shift) {
-      const fixed = repairAccidentals(text, writtenSounds(abc, base).map((s) => s.midi + shift), shifted);
+      const want = writtenSounds(abc, base).map((s) => s.midi + shift);
+      const fixed = repairAccidentals(text, want, shifted);
       if (fixed !== text) {
         text = fixed;
-        shifted = timeline(parseTunes(text)[0]);
+        shifted = timeline(parseTunes(text)[0], poly);
+      }
+      // A wrong note is worse than the old key.
+      if (several) {
+        const have = writtenSounds(text, shifted);
+        if (have.length !== want.length || have.some((x, i) => x.midi !== want[i])) {
+          asWritten();
+          shifted = timeline(parseTunes(text)[0], poly);
+        }
       }
     }
+    // Another pitch lies elsewhere on the neck.
+    const hints = shift ? [] : placeHints(text, shifted, hinted.hints);
     songInfo.key = info(shifted.tune, text).key;
     if (o.names) text = annotate(text, shifted);
     return {
@@ -431,9 +734,27 @@
       move,
       info: songInfo,
       range: shifted.range,
+      poly,
+      hints,
       base,
       warning
     };
+  }
+
+  /**
+   * The same for music in several voices, whose lines begin with [V:…]: each voice's music on one line. Its places do
+   * not fit the original text any more, which nobody asks about once it is drawn.
+   */
+  function joinVoices(music) {
+    if (!/\[K:/.test(music)) return music;
+    const voices = new Map();
+    for (const line of music.split('\n')) {
+      const m = /^\[V:\s*([^\]\s]+)[^\]]*\](.*)$/.exec(line);
+      if (!m) { if (/^\s*(%.*)?$/.test(line)) continue; return music; }
+      if (!voices.has(m[1])) voices.set(m[1], []);
+      voices.get(m[1]).push(m[2].replace(/%.*$/, '').trim());
+    }
+    return Array.from(voices, ([id, parts]) => '[V:' + id + '] ' + parts.join(' ')).join('\n') + '\n';
   }
 
   /**
@@ -447,6 +768,7 @@
     if (!header) return abc;
     const at = header.index + header[0].length;
     const music = abc.slice(at).replace(/\s+$/, '');
+    if (/^\[V:/m.test(music)) return abc.slice(0, at) + joinVoices(music);
     const lines = music.split('\n');
     const isField = (line) => /^[KLMPQ]:/.test(line);
     const fits = (line, i) => line.trim() && !line.startsWith('%%') && !/^[A-Za-z]:/.test(line.replace(/^[KLMPQ]:/, ''))
@@ -471,6 +793,23 @@
         if (signature && previous) previous.style.display = 'none';
         previous = signature;
       }
+    }
+  }
+
+  /**
+   * abcjs draws a finger number as it draws a name. Here it gets a class of its own (bf-finger), so that it can look like
+   * one; where two voices of a staff have theirs in the same place, the upper voice's stands beside the other's.
+   */
+  function markFingers(el) {
+    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
+      const fingers = [...staff.querySelectorAll('.abcjs-annotation')].filter((t) => /^[1-5]$/.test(t.textContent.trim()));
+      for (const t of fingers) t.classList.replace('abcjs-annotation', 'bf-finger');
+      const boxes = fingers.map((t) => ({ t, b: t.getBBox() }));
+      boxes.forEach((x, i) => {
+        const under = boxes.slice(0, i).find(({ b }) => Math.abs(b.x - x.b.x) < b.width * 0.8 && Math.abs(b.y - x.b.y) < b.height * 0.6);
+        if (!under) return;
+        for (const [y, by] of [[under, 0.55], [x, -0.55]]) y.t.setAttribute('transform', 'translate(' + (y.b.width * by).toFixed(2) + ' 0)');
+      });
     }
   }
 
@@ -501,17 +840,44 @@
     }
   }
 
+  /**
+   * Runs a drawing in which every staff gets room for all the lines of names over and under it. abcjs 6.7.3 counts these
+   * lines per voice and keeps the last voice's count (specialY.chordLines): where the second voice of a staff has no
+   * names, those of the first one land on the notes. The objects are made inside the library, so for the time of the
+   * call the assignment is caught on Object.prototype, and the higher count kept. Under the names below a staff goes a
+   * part of a line more: there the next line's names follow, which belong to other notes.
+   */
+  function withNameLines(run) {
+    const kept = new WeakMap();
+    Object.defineProperty(Object.prototype, 'chordLines', {
+      configurable: true,
+      get() {
+        const n = kept.get(this);
+        return n && n.below ? { above: n.above, below: n.below + 0.7 } : n;
+      },
+      set(v) {
+        const old = kept.get(this);
+        kept.set(this, old && v ? { above: Math.max(old.above, v.above), below: Math.max(old.below, v.below) } : v);
+      }
+    });
+    try { return run(); } finally { delete Object.prototype.chordLines; }
+  }
+
   /** abcjs drawing with key changes shown once and readable names; `params` are those of ABCJS.renderAbc. */
   function draw(el, text, params) {
-    const tunes = ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params));
+    const tunes = withNameLines(() => ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params)));
     hideOldSignatures(el);
+    markFingers(el);
     clearNames(el);
     return tunes;
   }
 
-  /** Draws prepared ABC into `el` and returns its timeline (events carry their SVG elements). */
+  /**
+   * Draws prepared ABC into `el` and returns its timeline (events carry their SVG elements). options: width; poly and
+   * hints as prepare() gave them.
+   */
   function render(el, text, options) {
-    const o = Object.assign({ width: 0 }, options);
+    const o = Object.assign({ width: 0, poly: false, hints: null }, options);
     const width = Math.max(300, o.width || el.clientWidth || 720);
     // Bars of two beats or fewer (2/4, 6/8) leave lines half empty at the usual count, so they get half
     // as many again; a long march in 2/4 would otherwise need twice the scrolling.
@@ -522,8 +888,9 @@
     const base = width < 560 ? 2 : width < 880 ? 3 : 4;
     const perLine = short ? Math.floor(base * 1.5) : base;
     // A note's name is wider than its note head: over a line's last note it passes the closing bar line by up to
-    // 12 units, and whatever leaves the drawing is cut off. The staves give way, so the page keeps its scale.
-    const paddingright = 14;
+    // 12 units (one of several voices, set closer to it, by up to 17), and whatever leaves the drawing is cut off. The
+    // staves give way, so the page keeps its scale.
+    const paddingright = /^V:/m.test(text) ? 18 : 14;
     const tunes = draw(el, text, {
       staffwidth: Math.min(width - 14 - paddingright, 1100),
       wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: perLine },
@@ -532,11 +899,13 @@
       paddingleft: 2,
       paddingright
     });
-    const tl = timeline(tunes[0]);
+    const tl = timeline(tunes[0], o.poly);
+    if (o.poly) applyHints(tl, o.hints);
+    if (tl.split) markLeft(el, tunes[0]);
     tl.byElement = new Map();
     for (const e of tl.events) for (const x of e.els) if (!tl.byElement.has(x)) tl.byElement.set(x, e.index);
     return tl;
   }
 
-  BF.score = { parse, prepare, render, draw, joinLines, timeline, annotate, bestOctave, stripHeader };
+  BF.score = { parse, prepare, render, draw, joinLines, timeline, forHand, settle, annotate, bestOctave, stripHeader };
 })(typeof window !== 'undefined' ? window : globalThis);

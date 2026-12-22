@@ -151,6 +151,131 @@
     return out;
   }
 
+  // How many ways of taking a chord, and how many ways to have come to it, are followed up.
+  const GRIPS = 48;
+  const BEAM = 32;
+
+  /**
+   * The fingers that hold down some places on the neck (each { string, fret }, fret > 0) with the hand at `place`: one a
+   * fret from there on, two notes at one fret by neighbouring fingers or, with the first finger, lying across the strings
+   * (barré). Returns { fingers, cost }, or null where a hand cannot do it.
+   */
+  function holdDown(S, spots, place) {
+    const last = S.fingers.length - 1;
+    const order = spots.map((_, i) => i).sort((a, b) => spots[a].fret - spots[b].fret || spots[b].string - spots[a].string);
+    const at = (i) => clamp(spots[i].fret - place, 0, last);
+    const first = order.filter((i) => S.fingers[at(i)] === 1);
+    const same = first.length > 1 && first.every((i) => spots[i].fret === spots[first[0]].fret);
+    for (const barre of same ? [false, true] : [false]) {
+      const fingers = [];
+      let cost = barre ? 0.5 + 0.25 * first.length : 0;
+      let before = 0;
+      for (const i of order) {
+        if (barre && first.includes(i)) { fingers[i] = 1; before = 1; continue; }
+        const own = S.fingers[at(i)];
+        const f = Math.max(own, before + 1);
+        // A finger a little off its fret, and a stretch over the hand's four frets, can be done but are felt.
+        cost += 0.35 * (f - own) + (spots[i].fret - place > last ? 1.6 * (spots[i].fret - place - last) : 0) + (f === 4 ? 0.3 : 0.02 * f);
+        fingers[i] = f;
+        before = f;
+      }
+      if (before <= 4) return { fingers, cost };
+    }
+    return null;
+  }
+
+  /**
+   * Where the notes of a piece are played in which several sound at once: every note a string of its own, all of them
+   * within one hand's reach together with those that are still held, open strings and low places first, and the hand as
+   * still as it can be. A string a note asks for (note.string) is kept, a printed finger (note.finger) nearly always.
+   * Like arrangeStrings it decides for the whole piece, but follows only the best BEAM ways from chord to chord.
+   * Gives each note its place (note.pos). A note whose string is needed again ends there, as it does on the instrument.
+   */
+  function arrangeTogether(inst, events) {
+    const S = inst.strings;
+    const maxPlace = Math.max(1, S.frets - S.fingers.length + 1);
+    const reach = S.fingers.length;
+    let ways = [{ cost: 0, place: 1, held: [], from: null, spots: null }];
+    const steps = events.filter((e) => e.kind === 'note');
+    const trail = [];
+    for (const e of steps) {
+      // A pitch that two voices share is one string.
+      const notes = [];
+      for (const n of e.notes) {
+        const twin = notes.find((x) => x.midi === n.midi);
+        if (!twin) notes.push({ midi: n.midi, endW: e.startW + n.durW, string: n.string, finger: n.finger });
+        else { twin.endW = Math.max(twin.endW, e.startW + n.durW); if (n.string != null) twin.string = n.string; twin.finger = twin.finger || n.finger; }
+      }
+      const playable = notes.filter((n) => inst.inRange(n.midi));
+      // Every way to spread the notes over the strings, the easiest first.
+      let grips = [[]];
+      for (const n of playable) {
+        const next = [];
+        for (const g of grips) {
+          for (let s = 0; s < S.open.length; s++) {
+            const fret = n.midi - S.open[s];
+            if (fret < 0 || fret > S.frets || g.some((p) => p.string === s)) continue;
+            next.push(g.concat({ string: s, fret, n }));
+          }
+        }
+        if (next.length) grips = next;
+      }
+      const rated = grips.map((g) => {
+        const frets = g.filter((p) => p.fret).map((p) => p.fret);
+        const span = frets.length ? Math.max(...frets) - Math.min(...frets) : 0;
+        const wrong = g.filter((p) => p.n.string != null && p.n.string !== p.string).length;
+        return { g, cost: 60 * wrong + 4 * Math.max(0, span - reach + 1) + 0.12 * frets.reduce((a, b) => a + b, 0) };
+      }).sort((a, b) => a.cost - b.cost).slice(0, GRIPS);
+      const found = new Map();
+      for (const w of ways) {
+        const ringing = w.held.filter((p) => p.endW > e.startW + 1e-6);
+        for (const { g, cost: extra } of rated) {
+          const cut = ringing.filter((p) => g.some((x) => x.string === p.string));
+          const kept = ringing.filter((p) => !cut.includes(p));
+          const down = g.concat(kept).filter((p) => p.fret);
+          let base = w.cost + extra * (extra >= 60 ? 1 : 0.5);
+          // A note cut short before its time, the worse the more of it is lost.
+          for (const p of cut) base += 1.5 + 6 * Math.min(1, p.endW - e.startW);
+          const places = [];
+          if (!down.length) places.push(w.place);
+          else {
+            const low = Math.min(...down.map((p) => p.fret));
+            const high = Math.max(...down.map((p) => p.fret));
+            for (let p = clamp(high - reach + 1, 1, Math.min(low, maxPlace)); p <= Math.min(low, maxPlace); p++) places.push(p);
+            if (!places.length) places.push(Math.min(low, maxPlace));
+          }
+          for (const place of places) {
+            const h = holdDown(S, down, place);
+            // What one hand cannot hold: the notes from before are let go where that helps, at a price.
+            const loose = h ? null : holdDown(S, g.filter((p) => p.fret), Math.min(place, ...g.filter((p) => p.fret).map((p) => p.fret)));
+            const hand = h || loose || { fingers: [], cost: 12 };
+            const move = Math.abs(place - w.place);
+            let cost = base + hand.cost + (h ? 0 : 5) + (move ? 0.8 + 0.5 * move : 0) + 0.35 * (place - 1);
+            const fingered = down.map((p, i) => ({ string: p.string, fret: p.fret, finger: hand.fingers[i] || 0, place, endW: p.endW || p.n.endW, n: p.n || null }));
+            for (const p of fingered) if (p.n && p.n.finger && p.finger && p.n.finger !== p.finger) cost += 0.7;
+            const open = g.filter((p) => !p.fret).map((p) => ({ string: p.string, fret: 0, finger: 0, place, endW: p.n.endW, n: p.n }));
+            const still = kept.filter((p) => !p.fret);
+            const held = fingered.concat(open, still);
+            const key = place + ':' + held.map((p) => p.string * 32 + p.fret).sort((a, b) => a - b).join(',');
+            const known = found.get(key);
+            if (known && known.cost <= cost) continue;
+            found.set(key, { cost, place, held: held.map((p) => ({ string: p.string, fret: p.fret, endW: p.endW })), from: w, spots: held.filter((p) => p.n) });
+          }
+        }
+      }
+      if (found.size) ways = Array.from(found.values()).sort((a, b) => a.cost - b.cost).slice(0, BEAM);
+      trail.push(e);
+    }
+    let at = ways.reduce((a, b) => (b.cost < a.cost ? b : a));
+    for (let i = trail.length - 1; i >= 0 && at; i--) {
+      for (const n of trail[i].notes) {
+        const p = at.spots && at.spots.find((x) => x.n && x.n.midi === n.midi);
+        n.pos = p ? { string: p.string, fret: p.fret, finger: p.finger, place: p.place } : null;
+      }
+      at = at.from;
+    }
+  }
+
   // ------------------------------------------------------------------ valves
 
   /*
@@ -244,6 +369,8 @@
     comfortMin: 60, comfortMax: 84,
     // The share of a note's length it sounds for: a wind player's tongue needs a moment, a string rings on.
     articulation: 0.9,
+    // Whether it can play several notes at once; the events of its songs carry them all then (BF.score.timeline).
+    poly: false,
     inRange(m) { return m >= this.min && m <= this.max; },
     /** The word that goes before the note's name ("ince Do"), or ''. */
     word() { return ''; },
@@ -254,6 +381,9 @@
     /** Where the note is found on the instrument, in a few words. */
     where() { return ''; },
     tips() { return []; },
+    /** The same for the several notes of a moment (`notes` and `held` of an event), on an instrument that can play them. */
+    whereAll() { return ''; },
+    tipsAll() { return []; },
     /** Gives the notes of a song what depends on their neighbours (a string's place on the neck). */
     prepare() {},
     move(midis, key) { return bestMove(this, midis, key); }
@@ -284,6 +414,7 @@
     chart: 'Piyano tuşları', chartShort: 'Tuş tablosu', outText: 'piyanonun dışında',
     min: 21, max: 108, comfortMin: 57, comfortMax: 81,
     articulation: 0.98,
+    poly: true,
     // Every key is as easy to press as the next: a song keeps its key and moves by octaves only.
     fit: { octaves: true, low: 1, high: 1 },
     firstSong: 'piyano-01', lessons: 'Adım adım',
@@ -295,6 +426,13 @@
       const out = [KEY_PLACES[pc(m)]];
       if (m === 60) out.push('Orta Do: klavyenin ortasına en yakın Do.');
       return out;
+    },
+    /** The fingers that are printed in the piece: which keys to press the drawing shows. */
+    tipsAll(ev) {
+      return [[0, 'Sağ elde '], [1, 'Sol elde ']].map(([part, words]) => {
+        const f = ev.notes.filter((n) => n.part === part && n.finger).map((n) => n.finger).reverse();
+        return f.length ? words + f.join(' ve ') + '. parmak.' : '';
+      }).filter(Boolean);
     }
   });
 
@@ -305,6 +443,7 @@
     concert: -12,
     min: 52, max: 91, comfortMin: 57, comfortMax: 80,
     articulation: 1,
+    poly: true,
     // Open strings make the sharp keys easy; every flat takes one of them away.
     fit: { low: 0.8, high: 3.2, keys: { 0: 0, 1: 0, 2: 0.2, 3: 0.5, 4: 1.2, 5: 4, 6: 7, '-1': 0.8, '-2': 3, '-3': 5, '-4': 7, '-5': 8 } },
     firstSong: 'gitar-01', lessons: 'Adım adım',
@@ -321,7 +460,16 @@
     prepare: prepareStrings,
     fingering(m, ev) { return ev && ev.pos || (this.inRange(m) ? this.arrange([m])[0] : null); },
     where(m, ev) { return stringText(this.fingering(m, ev)); },
+    whereAll: stringsText,
+    tipsAll: stringsTips,
     pluck(p) { return p.string <= 2 ? 'Sağ el: işaret ve orta parmağı sırayla kullan.' : 'Sağ el: bu teli başparmakla çek.'; },
+    pluckAll(notes) {
+      const strings = notes.filter((n) => n.pos).map((n) => n.pos.string);
+      const low = strings.filter((x) => x > 2).length;
+      // For a single upper note it depends on the piece: in a broken chord each finger has its string, in a tremolo three take turns.
+      if (!low) return strings.length > 1 ? ['Sağ el: bu telleri işaret, orta ve yüzük parmağınla birlikte çek.'] : [];
+      return [low === strings.length ? 'Sağ el: başparmakla çek.' : 'Sağ el: bası başparmakla, üst telleri öbür parmaklarla aynı anda çek.'];
+    },
     tips(m, ev) { return this.inRange(m) ? stringTips.call(this, m, ev) : tooFar(this, m); }
   });
 
@@ -331,6 +479,7 @@
     chart: 'Mandolin: notaların yerleri', chartShort: 'Perde tablosu', outText: 'mandolinin aralığı dışında',
     min: 55, max: 91, comfortMin: 57, comfortMax: 81,
     articulation: 1,
+    poly: true,
     fit: { low: 0.8, high: 2.4, keys: { 0: 0.2, 1: 0, 2: 0, 3: 0.4, 4: 2, 5: 4, 6: 7, '-1': 0.8, '-2': 1.8, '-3': 4, '-4': 6, '-5': 8 } },
     firstSong: 'mandolin-01', lessons: 'Adım adım',
     chartRange: [55, 84],
@@ -344,7 +493,10 @@
     prepare: prepareStrings,
     fingering(m, ev) { return ev && ev.pos || (this.inRange(m) ? this.arrange([m])[0] : null); },
     where(m, ev) { return stringText(this.fingering(m, ev)); },
+    whereAll: stringsText,
+    tipsAll: stringsTips,
     pluck() { return 'Penayı iki tele birden, aşağı vur; uzun notada hızlı aşağı-yukarı (tremolo) yap.'; },
+    pluckAll(notes) { return notes.length > 1 ? ['Penayı bu tellerin üstünden tek vuruşta geçir.'] : [this.pluck()]; },
     tips(m, ev) { return this.inRange(m) ? stringTips.call(this, m, ev) : tooFar(this, m); }
   });
 
@@ -387,17 +539,60 @@
     return p ? (p.string + 1) + '. tel, ' + (p.fret ? p.fret + '. perde' : 'boş') : '';
   }
 
-  /** Every note of a song gets its place on the neck (ev.pos); a tied continuation shares its note's. */
+  /** The places of several notes from the bass up: "5. tel boş · 2. tel 1. perde". */
+  function stringsText(notes) {
+    return notes.map((n) => n.pos).filter(Boolean).sort((x, y) => y.string - x.string)
+      .map((p) => (p.string + 1) + '. tel ' + (p.fret ? p.fret + '. perde' : 'boş')).join(' · ');
+  }
+
+  /** What to say about several notes at once: how the right hand strikes them, and which fingers hold them down. */
+  function stringsTips(ev) {
+    const out = [];
+    if (this.pluckAll && ev.notes.length) out.push(...this.pluckAll(ev.notes));
+    const pressed = ev.notes.concat(ev.held).filter((n) => n.pos && n.pos.fret && n.pos.finger).sort((a, b) => b.pos.string - a.pos.string);
+    if (pressed.length) out.push('Sol el: ' + pressed.map((n) => (n.pos.string + 1) + '. telde ' + STRING_FINGERS[n.pos.finger] + ' (' + n.pos.finger + ')').join(', ') + '.');
+    return out;
+  }
+
+  /**
+   * Every note of a song gets its place on the neck (pos), on the event for a song of single notes and on each note where
+   * several sound together; a tied continuation shares its note's.
+   */
   function prepareStrings(events) {
     const notes = events.filter((e) => e.kind === 'note');
+    if (notes.some((e) => e.notes && (e.notes.length > 1 || e.held.length || e.notes[0].string != null))) {
+      arrangeTogether(this, events);
+      endOnString(events);
+      for (const e of events) { const lead = e.notes[0] || e.held[0]; e.pos = lead ? lead.pos : null; }
+      return;
+    }
     const places = this.arrange(notes.map((e) => e.midi));
-    notes.forEach((e, i) => { e.pos = places[i]; });
+    notes.forEach((e, i) => { e.pos = places[i]; if (e.notes) e.notes[0].pos = places[i]; });
     for (const e of events) if (e.kind === 'tie' && e.tieOf != null) e.pos = events[e.tieOf].pos;
+  }
+
+  /** Ends a note where its string is taken for another one: it cannot sound on, whatever is written. */
+  function endOnString(events) {
+    const EPS = 1e-6;
+    const last = [];
+    for (const e of events) {
+      e.held = e.held.filter((n) => events[n.from].startW + n.durW > e.startW + EPS);
+      for (const n of e.notes) {
+        if (!n.pos) continue;
+        const o = last[n.pos.string];
+        if (o && o !== n && o.from !== n.from && events[o.from].startW + o.durW > e.startW + EPS) {
+          o.durW = e.startW - events[o.from].startW;
+          e.held = e.held.filter((x) => x !== o);
+        }
+        if (!o || o.from !== n.from || n.durW > o.durW) last[n.pos.string] = n;
+      }
+      if (!e.notes.length && e.kind !== 'rest') BF.score.settle(e, e.notes, e.held);
+    }
   }
 
   const get = (id) => list.find((x) => x.id === id) || list[0];
 
   // How each family is drawn; the files that draw them add themselves (see flow.js for what a view has to offer).
   BF.views = BF.views || {};
-  BF.instruments = { list, get, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, isBlack, clamp, VALVES };
+  BF.instruments = { list, get, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, arrangeTogether, isBlack, clamp, VALVES };
 })(typeof window !== 'undefined' ? window : globalThis);

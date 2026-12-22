@@ -8,6 +8,9 @@
  * full strength and its key carries a dot, the later ones are softer. The note's name rides on the bar and goes to the
  * key when that is pressed.
  *
+ * A piece for two hands has the right hand's notes in blue and the left hand's in orange, everywhere: on the keyboard
+ * beside the score, in the small pictures and in the flow. Of a hand that is not practised the bars are only faint.
+ *
  * The stage is dark in both themes, as light only shows against the dark.
  *
  * Cost: the background and the keyboard are one canvas, painted once per layout. The notes, the pressed key and the
@@ -17,7 +20,7 @@
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
-  const { Flow, K, clamp, rgbOf, firstFrom } = BF.flow;
+  const { Flow, K, clamp, rgbOf, firstFrom, barOf } = BF.flow;
   const { NEXT, LATER, TAU, EPS, FONT, NEAR_PX, OK_SEC, REF_SPEED, AHEAD_SEC, APPEAR_SEC, WHOLE } = K;
   const NS = 'http://www.w3.org/2000/svg';
   const pc = (m) => ((m % 12) + 12) % 12;
@@ -75,13 +78,14 @@
   const LONG_KEYS = 128;
   const SHORT_KEYS = 0.25;
 
-  /** The song's keys in whole octaves, three at most; a note outside brings its own octaves into view. */
+  /** The song's keys in whole octaves, two at least; a note outside brings its own octaves into view. */
   function panel(container, instrument, options) {
     const id = 'kbd' + (++count);
     let short = !!options && options.orientation === 'horizontal';
     let first = 35;
     let whites = 14;
-    let now = null;
+    // The keys that are down: MIDI number to { left, held }.
+    let now = new Map();
     let ghost = false;
     let keyEls = new Map();
 
@@ -111,15 +115,18 @@
 
     function apply() {
       for (const [m, g] of keyEls) {
-        g.classList.toggle('is-on', m === now && !ghost);
-        g.classList.toggle('is-next', m === now && ghost);
+        const k = now.get(m);
+        g.classList.toggle('is-on', !!k && !ghost);
+        g.classList.toggle('is-next', !!k && ghost);
+        g.classList.toggle('is-left', !!k && k.left);
+        g.classList.toggle('is-held', !!k && k.held);
       }
     }
 
-    /** Whole octaves from the C at or below the lowest note, two at least and three at most. */
+    /** Whole octaves from the C at or below the lowest note on, two at least. */
     function reach(min, max) {
       const from = 7 * Math.floor(whiteIndex(min) / 7);
-      const n = clamp(7 * Math.ceil((whiteIndex(max) + 1 - from) / 7), 14, 21);
+      const n = clamp(7 * Math.ceil((whiteIndex(max) + 1 - from) / 7), 14, LAST_WHITE + 1 - FIRST_WHITE);
       const at = clamp(from, FIRST_WHITE, LAST_WHITE + 1 - n);
       if (at === first && n === whites && container.firstChild) return;
       first = at;
@@ -129,10 +136,18 @@
 
     build();
     return {
+      /** Presses the keys of a note, or of all that an event strikes and holds. */
       show(note, o) {
-        now = note ? note.midi : null;
+        now = new Map();
         ghost = !!(o && o.ghost);
-        if (now != null && !keyEls.has(now) && now >= LOWEST && now <= HIGHEST) reach(now, now);
+        if (note && note.notes) {
+          for (const n of note.held) now.set(n.midi, { left: n.part === 1, held: true });
+          for (const n of note.notes) now.set(n.midi, { left: n.part === 1, held: false });
+        } else if (note) {
+          now.set(note.midi, { left: false, held: false });
+        }
+        const keys = [...now.keys()].filter((m) => m >= LOWEST && m <= HIGHEST);
+        if (keys.some((m) => !keyEls.has(m))) reach(Math.min(...keys), Math.max(...keys));
         apply();
       },
       setRange(min, max) { reach(clamp(min, LOWEST, HIGHEST), clamp(max, LOWEST, HIGHEST)); },
@@ -145,19 +160,29 @@
     };
   }
 
-  /** One octave with the note's key in blue, as an SVG string. */
-  function mini(instrument, midi) {
-    const on = instrument.inRange(midi) ? pc(midi) : -1;
+  /**
+   * One octave with the note's key in blue, as an SVG string. For an event with several notes the keys of all of them;
+   * two hands have an octave each, the right one's on top.
+   */
+  function mini(instrument, midi, ev) {
+    const several = ev && ev.notes && (ev.notes.length > 1 || ev.notes.some((n) => n.part));
+    const rows = several ? [0, 1].map((part) => ev.notes.filter((n) => n.part === part)).filter((r) => r.length) : [[{ midi, part: 0 }]];
     const out = [];
     const keys = keysFrom(35, 7);
-    for (const black of [false, true]) {
-      for (const k of keys) {
-        if (k.black !== black) continue;
-        const cls = pc(k.midi) === on ? 'm-key-on' : black ? 'm-black' : 'm-white';
-        out.push(`<rect x="${(k.x * 8 + (black ? 0 : 0.3)).toFixed(1)}" y="1" width="${(k.w * 8 - (black ? 0 : 0.6)).toFixed(1)}" height="${black ? 20 : 33}" rx="1.2" class="${cls}"/>`);
+    const tall = rows.length > 1 ? 16 : 33;
+    let known = false;
+    rows.forEach((row, i) => {
+      const on = new Set(row.filter((n) => instrument.inRange(n.midi)).map((n) => pc(n.midi)));
+      if (on.size) known = true;
+      for (const black of [false, true]) {
+        for (const k of keys) {
+          if (k.black !== black) continue;
+          const cls = on.has(pc(k.midi)) ? 'm-key-on' + (row[0].part ? ' left' : '') : black ? 'm-black' : 'm-white';
+          out.push(`<rect x="${(k.x * 8 + (black ? 0 : 0.3)).toFixed(1)}" y="${1 + i * 17}" width="${(k.w * 8 - (black ? 0 : 0.6)).toFixed(1)}" height="${black ? Math.round(tall * 0.61) : tall}" rx="1.2" class="${cls}"/>`);
+        }
       }
-    }
-    return `<svg class="mini-keys${on < 0 ? ' mini-none' : ''}" viewBox="0 0 56 35" aria-hidden="true">${out.join('')}</svg>`;
+    });
+    return `<svg class="mini-keys${known ? '' : ' mini-none'}" viewBox="0 0 56 35" aria-hidden="true">${out.join('')}</svg>`;
   }
 
   // ------------------------------------------------------------------ the flow
@@ -208,17 +233,21 @@
       this.box.appendChild(this.back);
       this.keys = new Map();
       const f = () => new Float32Array(MANY);
-      this.air = { n: 0, x: f(), y: f(), vx: f(), vy: f(), age: f(), life: f(), size: f(), turn: f(), kind: new Uint8Array(MANY), look: new Uint8Array(MANY) };
+      this.air = { n: 0, x: f(), y: f(), vx: f(), vy: f(), age: f(), life: f(), size: f(), turn: f(), kind: new Uint8Array(MANY), look: new Uint8Array(MANY), hand: new Uint8Array(MANY) };
       this.airLists = Object.values(this.air).filter((x) => typeof x === 'object');
       this.owed = [0, 0];
       this.clock = 0;
-      // The key that sounds in the picture, for the light over it, and how long ago a note landed on it.
-      this.hot = null;
+      // The bars that sound in the picture, for the light over their keys, and those that sound at the target, for the
+      // keys that are down (they differ while the picture glides to a note).
+      this.on = [];
+      this.down = [];
+      // The bars that landed last, and how long ago; those the microphone heard.
+      this.struck = [];
       this.landed = LAND_SEC;
-      this.landKey = null;
-      // How much of the sounding bar still stands over its key (pixels), and the song's longest note.
-      this.rest = 0;
+      this.okBars = [];
+      // The song's longest note, and the bars of a hand that is not practised.
       this.longest = 0;
+      this.pale = [];
     }
 
     destroy() {
@@ -233,7 +262,17 @@
     load(tl, msPerWhole, names) {
       this.air.n = 0;
       this.landed = LAND_SEC;
+      this.on.length = this.down.length = 0;
+      this.struck = [];
       super.load(tl, msPerWhole, names);
+    }
+
+    /** A bar for every note, also of those that start together; `hand` is 1 for the left one's. */
+    _bars(tl) {
+      const two = tl.split === 'hands';
+      const bar = (e, n) => Object.assign(barOf(this.inst, e, n), { hand: two && n.part ? 1 : 0, key: null, rest: 0 });
+      this.pale = tl.events.flatMap((e) => (e.others || []).map((n) => bar(e, n)));
+      return tl.events.filter((e) => e.kind === 'note').flatMap((e) => (e.notes || [e]).map((n) => bar(e, n)));
     }
 
     // ---------------------------------------------------------------- layout
@@ -245,13 +284,13 @@
       const L = this.L = {};
       L.m = clamp(Math.round(Math.min(W, H) * 0.025), 6, 16);
       // The keys: the song's, with one more on each side, in the middle of as many as fit at a natural size.
-      const played = this.bars.filter((b) => !b.out);
+      const all = this.bars.concat(this.pale);
+      const played = all.filter((b) => !b.out);
       const lo = played.length ? Math.min(...played.map((b) => b.midi)) : 60;
       const hi = played.length ? Math.max(...played.map((b) => b.midi)) : 72;
       const a = Math.max(FIRST_WHITE, whiteIndex(lo) - (isBlack(lo) ? 0 : 1));
       const b = Math.min(LAST_WHITE, whiteIndex(hi) + 1);
-      const all = LAST_WHITE - FIRST_WHITE + 1;
-      const n = clamp(Math.max(b - a + 1, Math.round(W / 50)), 10, all);
+      const n = clamp(Math.max(b - a + 1, Math.round(W / 50)), 10, LAST_WHITE - FIRST_WHITE + 1);
       const first = clamp(Math.round((a + b + 1 - n) / 2), FIRST_WHITE, LAST_WHITE + 1 - n);
       const ww = L.ww = W / n;
       const kh = L.kh = Math.round(clamp(ww * 4.5, H * 0.17, H * 0.29));
@@ -266,11 +305,12 @@
         const bw = snap(k.black ? w * 0.94 : Math.min(w * 0.8, 54));
         this.keys.set(k.midi, { midi: k.midi, black: k.black, x, w, h: k.black ? kh * BLACK_H : kh, mid: x + w / 2, bw, bx: snap(x + (w - bw) / 2) });
       }
+      for (const x of all) x.key = this.keys.get(x.midi) || null;
       // About AHEAD_SEC of music at the starting speed between the top and the keys; a song of short notes shows less,
       // so that its bars keep a height at which their names can be read.
       const perSec = this.msPerWhole / 1000;
       let px = L.lineY / (AHEAD_SEC * REF_SPEED / perSec);
-      const lengths = this.bars.map((x) => x.w1 - x.w0).filter((d) => d > EPS).sort((x, y) => x - y);
+      const lengths = all.map((x) => x.w1 - x.w0).filter((d) => d > EPS).sort((x, y) => x - y);
       this.longest = lengths.length ? lengths[lengths.length - 1] : 0;
       if (lengths.length) {
         const short = lengths[Math.floor(lengths.length * 0.08)];
@@ -317,10 +357,15 @@
       if (!this.L || !this.color || !this.width) return;
       const bg = rgbOf(this.ctx, this.color.bg);
       const blue = rgbOf(this.ctx, this.color.hole);
-      this.tone = {
-        bg, blue,
-        light: mix(blue, WHITE, 0.45), pale: mix(blue, WHITE, 0.78), deep: mix(blue, [8, 24, 78], 0.42)
-      };
+      const left = rgbOf(this.ctx, getComputedStyle(this.box).getPropertyValue('--hand-left').trim() || '#f08a2c');
+      // One set of shades for each hand. `rim` is what the darker side of a bar goes to; `soft` and `under` are the
+      // softer names and the copy that lifts them off the bar.
+      this.tones = [
+        { bg, blue, light: mix(blue, WHITE, 0.45), pale: mix(blue, WHITE, 0.78), deep: mix(blue, [8, 24, 78], 0.42), rim: [4, 14, 60], soft: '#d9e4f8', under: 'rgba(4,16,52,0.6)' },
+        { bg, blue: left, light: mix(left, WHITE, 0.45), pale: mix(left, WHITE, 0.78), deep: mix(left, [84, 30, 0], 0.42), rim: [70, 22, 0], soft: '#fbe5d0', under: 'rgba(58,22,0,0.7)' }
+      ];
+      this.tone = this.tones[0];
+      this.hands = this.bars.concat(this.pale).some((b) => b.hand) ? 2 : 1;
       this._paintBack();
       this._paintBars();
       this._paintNames();
@@ -436,8 +481,12 @@
      * bottom. Those at full strength have a halo.
      */
     _paintBars() {
-      const { dpr, tone: T, L } = this;
-      this.skin = {};
+      this.skins = this.tones.slice(0, this.hands).map((T) => this._skinOf(T));
+    }
+
+    _skinOf(T) {
+      const { dpr, L } = this;
+      const skin = {};
       for (const black of [false, true]) {
         const key = [...this.keys.values()].find((k) => k.black === black);
         if (!key) continue;
@@ -453,7 +502,7 @@
           fill.addColorStop(0, css(soft(mix(base, WHITE, 0.34))));
           fill.addColorStop(0.16, css(soft(mix(base, WHITE, 0.16))));
           fill.addColorStop(0.62, css(soft(base)));
-          fill.addColorStop(1, css(soft(mix(base, [4, 14, 60], 0.24))));
+          fill.addColorStop(1, css(soft(mix(base, T.rim, 0.24))));
           if (halo) { g.shadowColor = css(T.blue, 0.6); g.shadowBlur = halo * dpr * 0.95; }
           g.fillStyle = fill;
           rounded(g, halo, halo, w, 2 * cap + 8 - 2 * halo, r);
@@ -463,9 +512,10 @@
           g.lineWidth = 1;
           rounded(g, halo + 0.5, halo + 0.5, w - 1, 2 * cap + 7 - 2 * halo, r - 0.5);
           g.stroke();
-          this.skin[(black ? 'b' : 'w') + kind] = { c, halo, cap, w: w + 2 * halo };
+          skin[(black ? 'b' : 'w') + kind] = { c, halo, cap, w: w + 2 * halo };
         }
       }
+      return skin;
     }
 
     /**
@@ -482,8 +532,8 @@
       let y = 0;
       let wide = 1;
       for (const b of this.bars) {
-        const k = this.keys.get(b.midi);
-        const id = b.lid + (k && k.black ? 'b' : 'w');
+        const k = b.key;
+        const id = this._tagId(b);
         if (!k || this.tags.has(id)) continue;
         g0.font = '700 ' + size + 'px ' + FONT;
         const natural = g0.measureText(b.name).width;
@@ -491,7 +541,7 @@
         const px = Math.max(8, Math.floor(Math.min(size, size * (k.bw - 3) / natural)));
         const sw = Math.ceil((Math.max(k.bw, natural * px / size) + 6) * dpr);
         const sh = Math.ceil(px * 1.5 * dpr);
-        this.tags.set(id, { name: b.name, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr });
+        this.tags.set(id, { name: b.name, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr, tone: this.tones[b.hand] });
         y += sh + 2;
         wide = Math.max(wide, sw);
       }
@@ -506,13 +556,16 @@
         g.font = '700 ' + t.px + 'px ' + FONT;
         for (const strong of [1, 0]) {
           g.setTransform(dpr, 0, 0, dpr, t.sx[strong ? 0 : 1], t.sy);
-          g.fillStyle = 'rgba(4,16,52,0.6)';
+          g.fillStyle = t.tone.under;
           g.fillText(t.name, t.w / 2 + 0.5, t.h / 2 + t.px * 0.04 + 1);
-          g.fillStyle = strong ? '#fff' : '#d9e4f8';
+          g.fillStyle = strong ? '#fff' : t.tone.soft;
           g.fillText(t.name, t.w / 2, t.h / 2 + t.px * 0.04);
         }
       }
     }
+
+    /** What a bar's name is kept under: the name, its kind of key and its hand decide how it looks. */
+    _tagId(b) { return b.lid + (b.key && b.key.black ? 'b' : 'w') + b.hand; }
 
     /** Copies a name, its middle at (x, y), on whole device pixels: letters sliding between them would shimmer. */
     _name(t, strong, x, y) {
@@ -522,7 +575,21 @@
 
     /** The light: a round glow, a flat hot one, a column, three puffs of steam and the shade the bars come out of. */
     _paintLight() {
-      const { dpr, tone: T, L } = this;
+      this.lights = this.tones.slice(0, this.hands).map((T) => this._lightOf(T));
+      const c = this.fade;
+      c.width = 1;
+      c.height = Math.max(1, Math.round(TOP_FADE * this.dpr));
+      const fg = c.getContext('2d');
+      const grad = fg.createLinearGradient(0, 0, 0, c.height);
+      grad.addColorStop(0, '#000');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      fg.fillStyle = grad;
+      fg.fillRect(0, 0, 1, c.height);
+      this.L.beamH = Math.min(this.L.lineY * 0.55, 330);
+    }
+
+    _lightOf(T) {
+      const { dpr } = this;
       const ball = (size, stops) => {
         const [c, g] = canvasOf(size, size, dpr);
         const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
@@ -531,7 +598,7 @@
         g.fillRect(0, 0, size, size);
         return c;
       };
-      this.spots = {
+      const spots = {
         ember: ball(16, [[0, WHITE, 1], [0.22, T.pale, 0.95], [0.5, T.blue, 0.35], [1, T.blue, 0]]),
         glow: ball(128, [[0, T.light, 0.75], [0.3, T.blue, 0.38], [0.65, T.blue, 0.1], [1, T.blue, 0]]),
         hot: ball(96, [[0, WHITE, 1], [0.16, T.pale, 0.9], [0.4, T.light, 0.4], [1, T.blue, 0]])
@@ -549,7 +616,7 @@
       bg.globalCompositeOperation = 'destination-in';
       bg.fillStyle = side;
       bg.fillRect(0, 0, 64, 200);
-      this.spots.beam = beam;
+      spots.beam = beam;
       // The bar's end as it burns: from nothing to white hot.
       const [burn, wg] = canvasOf(2, 40, dpr);
       const heat = wg.createLinearGradient(0, 0, 0, 40);
@@ -559,12 +626,12 @@
       heat.addColorStop(1, css(WHITE, 0.98));
       wg.fillStyle = heat;
       wg.fillRect(0, 0, 2, 40);
-      this.spots.burn = burn;
+      spots.burn = burn;
       // Steam is a heap of soft balls rather than one: an even one looks like a lamp. Their places come from a fixed
       // series of random numbers, so that it always looks the same.
       let seed = 7;
       const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      this.spots.steam = [0, 1, 2, 3].map(() => {
+      spots.steam = [0, 1, 2, 3].map(() => {
         const [c, g] = canvasOf(96, 96, 1);
         const wisp = mix(T.pale, WHITE, 0.25);
         for (let i = 0; i < 40; i++) {
@@ -583,16 +650,7 @@
         }
         return c;
       });
-      const c = this.fade;
-      c.width = 1;
-      c.height = Math.max(1, Math.round(TOP_FADE * dpr));
-      const fg = c.getContext('2d');
-      const grad = fg.createLinearGradient(0, 0, 0, c.height);
-      grad.addColorStop(0, '#000');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      fg.fillStyle = grad;
-      fg.fillRect(0, 0, 1, c.height);
-      L.beamH = Math.min(L.lineY * 0.55, 330);
+      return spots;
     }
 
     // ---------------------------------------------------------------- a frame
@@ -600,29 +658,33 @@
     /** A note starts: its key lights up, and with effects on sparks fly from it. */
     strike(index, kind) {
       if (!this.visible || !this.L) return;
-      const b = this.bars.find((x) => x.index === index);
-      if (kind === 'ok') { this.okBar = b || null; this.okAge = 0; }
-      const k = b && this.keys.get(b.midi);
-      if (k && this.effects) {
+      const bars = this.bars.filter((x) => x.index === index && x.key);
+      if (kind === 'ok') { this.okBars = bars; this.okAge = 0; }
+      if (bars.length && this.effects) {
         this.landed = 0;
-        this.landKey = k;
-        // In a fast run every landing gets fewer sparks: the air would only fill with them.
-        const sec = (b.w1 - b.w0) * this.msPerWhole / 1000 / (this.player.speed || 1);
-        const many = Math.round(clamp(sec * 34, 5, 18));
-        for (let i = 0; i < many; i++) {
-          const a = (Math.random() - 0.5) * 1.9;
-          const v = 130 + Math.random() * 330;
-          this._throw(SPARK, k.mid + (Math.random() - 0.5) * k.bw * 0.8, this.L.lineY - 2, Math.sin(a) * v * 0.75, -Math.cos(a) * v, 0.32 + Math.random() * 0.5, 1 + Math.random() * 0.9);
+        this.struck = bars;
+        for (const b of bars) {
+          const k = b.key;
+          // In a fast run every landing gets fewer sparks, and so does each note of a chord: the air would only fill
+          // with them.
+          const sec = (b.w1 - b.w0) * this.msPerWhole / 1000 / (this.player.speed || 1);
+          const many = Math.round(clamp(sec * 34, 5, 18) / Math.sqrt(bars.length));
+          for (let i = 0; i < many; i++) {
+            const a = (Math.random() - 0.5) * 1.9;
+            const v = 130 + Math.random() * 330;
+            this._throw(SPARK, b.hand, k.mid + (Math.random() - 0.5) * k.bw * 0.8, this.L.lineY - 2, Math.sin(a) * v * 0.75, -Math.cos(a) * v, 0.32 + Math.random() * 0.5, 1 + Math.random() * 0.9);
+          }
         }
       }
       this.kick();
     }
 
-    _throw(kind, x, y, vx, vy, life, size) {
+    _throw(kind, hand, x, y, vx, vy, life, size) {
       const p = this.air;
       if (p.n >= MANY) return;
       const i = p.n++;
       p.kind[i] = kind;
+      p.hand[i] = hand;
       p.x[i] = x;
       p.y[i] = y;
       p.vx[i] = vx;
@@ -660,24 +722,64 @@
         p.x[i] += p.vx[i] * dt;
         p.y[i] += p.vy[i] * dt;
       }
-      const k = this.hot;
-      if (!k || !this.effects || !this.player.playing) { this.owed[0] = this.owed[1] = 0; return; }
+      const on = this.on;
+      if (!on.length || !this.effects || !this.player.playing) { this.owed[0] = this.owed[1] = 0; return; }
       const y = this.L.lineY - 2;
-      this.owed[0] += dt * 52;
-      this.owed[1] += dt * 17;
+      // Several keys share what comes off: more than for one, but not as many times as there are keys.
+      const share = Math.sqrt(on.length);
+      this.owed[0] += dt * 52 * share;
+      this.owed[1] += dt * 17 * share;
       while (this.owed[0] >= 1) {
         this.owed[0]--;
-        this._throw(EMBER, k.mid + (Math.random() - 0.5) * k.bw, y, (Math.random() - 0.5) * 46, -(46 + Math.random() * 150), 0.45 + Math.random() * 0.95, 3 + Math.random() * 5);
+        const b = on[(Math.random() * on.length) | 0];
+        this._throw(EMBER, b.hand, b.key.mid + (Math.random() - 0.5) * b.key.bw, y, (Math.random() - 0.5) * 46, -(46 + Math.random() * 150), 0.45 + Math.random() * 0.95, 3 + Math.random() * 5);
       }
       while (this.owed[1] >= 1) {
         this.owed[1]--;
-        this._throw(STEAM, k.mid + (Math.random() - 0.5) * k.bw * 0.7, y - 4, (Math.random() - 0.5) * 14, -(52 + Math.random() * 62), 1.2 + Math.random() * 0.9, k.bw * (0.45 + Math.random() * 0.35));
+        const b = on[(Math.random() * on.length) | 0];
+        this._throw(STEAM, b.hand, b.key.mid + (Math.random() - 0.5) * b.key.bw * 0.7, y - 4, (Math.random() - 0.5) * 14, -(52 + Math.random() * 62), 1.2 + Math.random() * 0.9, b.key.bw * (0.45 + Math.random() * 0.35));
       }
+    }
+
+    /** The bars that sound at a place in the music, with what is left of each (whole notes); none before the start. */
+    _sounding(w, strips, F, out) {
+      out.length = 0;
+      if (!F.cur) return out;
+      const bars = this.bars;
+      const tol = this._tol();
+      for (let s = 0; s < strips.length; s++) {
+        const shift = strips[s][0];
+        const from = strips[s][1];
+        const to = strips[s][2];
+        for (let i = firstFrom(bars, w - shift + tol) - 1; i >= 0; i--) {
+          const b = bars[i];
+          if (b.w0 >= to - EPS) continue;
+          if (b.w0 < from - EPS || b.w0 + shift < w - this.longest - tol) break;
+          const end = Math.min(b.w1, to) + shift;
+          if (end <= w + EPS || !b.key || out.includes(b)) continue;
+          b.rest = end - w;
+          out.push(b);
+        }
+      }
+      return out;
+    }
+
+    /** Says what is struck: for two hands each one's notes. */
+    _speak(F) {
+      if (F.active === this.spoken) return;
+      this.spoken = F.active;
+      if (!F.active) return;
+      const now = this.bars.filter((b) => b.index === F.active.index);
+      this.live.textContent = this.hands < 2 ? now.map((b) => b.name).reverse().join(' ') :
+        ['sağ el ', 'sol el '].map((words, hand) => {
+          const names = now.filter((b) => b.hand === hand).map((b) => b.name).reverse();
+          return names.length ? words + names.join(' ') : '';
+        }).filter(Boolean).join(', ');
     }
 
     draw() {
       const { ctx, L, dpr } = this;
-      if (!L || !this.color || !this.width || !this.skin) return;
+      if (!L || !this.color || !this.width || !this.skins) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const pos = this.target + this.off;
       const right = pos + L.lineY / L.px;
@@ -687,15 +789,16 @@
       this._drawCount();
       ctx.clearRect(0, 0, this.width, this.height);
       this.fadeIn = this.appear < APPEAR_SEC ? this.appear / APPEAR_SEC : 1;
-      // The key follows the target rather than the gliding picture, so that a step shows at once.
+      // The keys follow the target rather than the gliding picture, so that a step shows at once.
       const T = Math.abs(this.off) * L.px > NEAR_PX ? this._find(this.target, strips, this.G) : F;
-      const key = T.active ? this.keys.get(T.active.midi) || null : null;
-      this.hot = F.active ? this.keys.get(F.active.midi) || null : null;
+      this._sounding(this.target, strips, T, this.down);
+      this._sounding(pos, strips, F, this.on);
       this._drawGlow();
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, L.cw, L.lineY);
       ctx.clip();
+      if (this.pale.length) this._drawPale(pos, strips, right);
       this._drawBars(pos, strips, right, F);
       this._drawBurn();
       this._drawTags();
@@ -703,10 +806,27 @@
       ctx.globalCompositeOperation = 'destination-out';
       ctx.drawImage(this.fade, 0, 0, L.cw, TOP_FADE);
       ctx.globalCompositeOperation = 'source-over';
-      if (F.next && F.next !== T.active) this._drawHint(this.keys.get(F.next.midi));
-      if (key) this._drawKey(key, T.active);
+      this._drawHints(F);
+      for (const b of this.down) this._drawKey(b.key, b);
       this._drawAir();
       this._speak(F);
+    }
+
+    /** The bars of the hand that is not practised: they show what goes with it, and light no key. */
+    _drawPale(pos, strips, right) {
+      const { ctx, L, pale } = this;
+      ctx.globalAlpha = 0.3 * this.fadeIn;
+      for (let s = strips.length - 1; s >= 0; s--) {
+        const shift = strips[s][0];
+        for (let i = firstFrom(pale, Math.min(strips[s][2], right - shift) + EPS) - 1; i >= 0; i--) {
+          const b = pale[i];
+          if (b.w0 >= strips[s][2] - EPS) continue;
+          if (b.w0 < strips[s][1] - EPS || b.w0 + shift < pos - this.longest) break;
+          const w1 = Math.min(b.w1, strips[s][2]) + shift;
+          if (w1 > pos && b.key) this._bar(b, LATER, L.lineY - (w1 - pos) * L.px + 2, L.lineY - (b.w0 + shift - pos) * L.px);
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
     /** The bars in view; fills the hit list for taps, which the names are drawn from as well. */
@@ -732,19 +852,18 @@
           const w1 = Math.min(b.w1, to) + shift;
           if (w1 <= pos + tol) { if (w0 < pos - this.longest) break; continue; }
           if (F.counting && w0 < F.startW - EPS) continue;
-          const k = this.keys.get(b.midi);
+          const k = b.key;
           if (!k) continue;
-          const sounding = b === F.active && w0 <= pos + tol;
-          // Before the song its first bar stands on the key; any other one at the keys has gone into them.
-          const next = b === F.next && Math.abs(w0 - F.nextAt) < EPS;
+          const sounding = !!F.cur && w0 <= pos + tol;
+          // Before the song its first bars stand on the keys; any other one at the keys has gone into them.
+          const next = !!F.next && Math.abs(w0 - F.nextAt) < EPS;
           if (w0 <= pos + tol && !sounding && !next) continue;
-          if (sounding) this.rest = Math.max(0, (w1 - pos) * px);
           const kind = sounding || next ? NEXT : LATER;
           let y1 = L.lineY - (w0 - pos) * px;
           // A sliver of air before the next note on the same key, so that two notes never look like one.
           let y0 = L.lineY - (w1 - pos) * px + Math.min(3, (w1 - w0) * px * 0.2);
           if (still) { y0 = Math.round(y0); y1 = Math.round(y1); }
-          this._bar(k, kind, y0, y1);
+          this._bar(b, kind, y0, y1);
           const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0, key: null, tag: null, kind: 0, foot: 0, head: 0 });
           hit.index = b.index;
           hit.x0 = k.bx;
@@ -752,7 +871,7 @@
           hit.y0 = Math.max(0, y0);
           hit.y1 = Math.min(L.lineY, y1);
           hit.key = k;
-          hit.tag = this.tags.get(b.lid + (k.black ? 'b' : 'w')) || null;
+          hit.tag = this.tags.get(this._tagId(b)) || null;
           hit.kind = kind;
           hit.head = y0;
           hit.foot = y1;
@@ -763,8 +882,9 @@
     }
 
     /** One bar from its sprite's three parts; a very short one is squeezed. */
-    _bar(k, kind, y0, y1) {
-      const s = this.skin[(k.black ? 'b' : 'w') + kind];
+    _bar(b, kind, y0, y1) {
+      const k = b.key;
+      const s = this.skins[b.hand][(k.black ? 'b' : 'w') + kind];
       const { ctx, dpr } = this;
       const x = k.bx - s.halo;
       const top = y0 - s.halo;
@@ -790,10 +910,17 @@
       this.ctx.globalAlpha = 1;
     }
 
-    /** A dot on the key that comes next. */
-    _drawHint(k) {
-      if (!k) return;
-      const { ctx, L, tone: T } = this;
+    /** A dot on every key that comes next, unless it is down already. */
+    _drawHints(F) {
+      if (!F.next) return;
+      for (let i = firstFrom(this.bars, F.next.w0 - EPS); i < this.bars.length && this.bars[i].w0 < F.next.w0 + EPS; i++) {
+        const b = this.bars[i];
+        if (b.key && !this.down.some((d) => d.key === b.key)) this._drawHint(b.key, this.tones[b.hand]);
+      }
+    }
+
+    _drawHint(k, T) {
+      const { ctx, L } = this;
       const y = k.black ? L.keyTop + k.h * 0.74 : this.height - L.kh * 0.27;
       ctx.globalAlpha = 0.9 * this.fadeIn;
       ctx.fillStyle = css(k.black ? T.light : T.blue);
@@ -805,11 +932,12 @@
 
     /** The pressed key: blue, sunk by its front edge, with the note's name on it. */
     _drawKey(k, bar) {
-      const { ctx, L, tone: T } = this;
-      const id = k.black ? 'b' : 'w';
+      const { ctx, L } = this;
+      const T = this.tones[bar.hand];
+      const id = (k.black ? 'b' : 'w') + bar.hand;
       const top = L.keyTop;
       const h = k.black ? k.h - 5 : this.height - top;
-      // Two gradients a layout, one per kind of key: made at the first press.
+      // One gradient a layout for each kind of key and hand: made at the first press.
       if (!L.press) L.press = {};
       if (!L.press[id]) {
         const g = ctx.createLinearGradient(0, top, 0, top + h);
@@ -822,7 +950,7 @@
       if (k.black) rounded(ctx, k.x, top - 2, k.w, h + 3, Math.max(2, L.ww * 0.07));
       else this._whitePath(ctx, k, 1);
       ctx.fill();
-      const t = this.tags.get(bar.lid + id);
+      const t = this.tags.get(this._tagId(bar));
       if (t) this._name(t, true, k.mid, k.black ? top + h * 0.78 : this.height - L.kh * 0.2);
     }
 
@@ -839,36 +967,39 @@
       const y = L.lineY;
       const burst = this._burst();
       ctx.globalCompositeOperation = 'lighter';
-      if (burst && this.landKey) {
-        const k = this.landKey;
-        const wide = k.bw * 1.9;
-        ctx.globalAlpha = 0.72 * burst * burst;
-        ctx.drawImage(this.spots.beam, k.mid - wide / 2, y - L.beamH, wide, L.beamH);
+      // The lights of close keys add up: each gives a little less for it.
+      const dim = 1 / Math.sqrt(Math.sqrt(Math.max(1, this.on.length)));
+      if (burst) {
+        for (const b of this.struck) {
+          const wide = b.key.bw * 1.9;
+          ctx.globalAlpha = 0.72 * burst * burst * dim;
+          ctx.drawImage(this.lights[b.hand].beam, b.key.mid - wide / 2, y - L.beamH, wide, L.beamH);
+        }
       }
-      const k = this.hot;
-      if (k) {
-        const wide = Math.max(k.bw, L.ww * 0.7) * (3.5 + 1.6 * burst);
-        ctx.globalAlpha = Math.min(1, (this.effects ? 0.72 : 0.34) * this._waver() + 0.4 * burst);
-        ctx.drawImage(this.spots.glow, k.mid - wide / 2, y - wide * 0.52, wide, wide);
+      for (const b of this.on) {
+        const wide = Math.max(b.key.bw, L.ww * 0.7) * (3.5 + 1.6 * burst);
+        ctx.globalAlpha = Math.min(1, (this.effects ? 0.72 : 0.34) * this._waver() + 0.4 * burst) * dim;
+        ctx.drawImage(this.lights[b.hand].glow, b.key.mid - wide / 2, y - wide * 0.52, wide, wide);
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    /** The sounding bar's end, burning away at the key. */
+    /** The sounding bars' ends, burning away at their keys. */
     _drawBurn() {
-      const k = this.hot;
-      if (!k || !this.effects) return;
+      if (!this.on.length || !this.effects) return;
       const { ctx, L } = this;
-      const tall = Math.min(40, this.rest);
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = (this.player.playing ? 0.95 : 0.5) * this._waver();
-      ctx.drawImage(this.spots.burn, k.bx, L.lineY - tall, k.bw, tall);
+      for (const b of this.on) {
+        const tall = Math.min(40, b.rest * L.px);
+        ctx.drawImage(this.lights[b.hand].burn, b.key.bx, L.lineY - tall, b.key.bw, tall);
+      }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    /** The white-hot line on the key, the steam and the sparks. All of it adds to what lies under it. */
+    /** The white-hot lines on the keys, the steam and the sparks. All of it adds to what lies under it. */
     _drawAir() {
       const { ctx, L, air: p } = this;
       const y = L.lineY;
@@ -879,37 +1010,38 @@
           const t = p.age[i] / p.life[i];
           const size = p.size[i] * (1 + 3.4 * t);
           ctx.globalAlpha = 0.34 * Math.sin(Math.PI * Math.min(1, t * 1.1 + 0.05)) * (1 - 0.4 * t);
-          ctx.drawImage(this.spots.steam[p.look[i]], p.x[i] - size / 2, p.y[i] - size / 2, size, size);
+          ctx.drawImage(this.lights[p.hand[i]].steam[p.look[i]], p.x[i] - size / 2, p.y[i] - size / 2, size, size);
         }
-        const k = this.hot;
-        if (k) {
-          const burst = this._burst();
-          const flat = k.bw * (1.7 + 0.9 * burst);
+        const burst = this._burst();
+        for (const b of this.on) {
+          const flat = b.key.bw * (1.7 + 0.9 * burst);
           ctx.globalAlpha = Math.min(1, 0.8 * this._waver() + 0.3 * burst);
-          ctx.drawImage(this.spots.hot, k.mid - flat / 2, y - flat * 0.12, flat, flat * 0.24);
+          ctx.drawImage(this.lights[b.hand].hot, b.key.mid - flat / 2, y - flat * 0.12, flat, flat * 0.24);
         }
       }
-      if (this.okBar && this.okAge < OK_SEC) this._drawOk();
+      if (this.okBars.length && this.okAge < OK_SEC) this.okBars.forEach((b) => this._drawOk(b.key));
       if (this.effects && p.n) {
         for (let i = 0; i < p.n; i++) {
           if (p.kind[i] !== EMBER) continue;
           const t = p.age[i] / p.life[i];
           const size = p.size[i] * (1 - 0.45 * t);
           ctx.globalAlpha = (1 - t) * (0.65 + 0.35 * Math.sin(this.clock * 31 + p.turn[i]));
-          ctx.drawImage(this.spots.ember, p.x[i] - size / 2, p.y[i] - size / 2, size, size);
+          ctx.drawImage(this.lights[p.hand[i]].ember, p.x[i] - size / 2, p.y[i] - size / 2, size, size);
         }
         // Sparks are streaks along their way.
-        ctx.strokeStyle = css(this.tone.pale);
         ctx.lineCap = 'round';
-        for (let i = 0; i < p.n; i++) {
-          if (p.kind[i] !== SPARK) continue;
-          const t = p.age[i] / p.life[i];
-          ctx.globalAlpha = (1 - t) * 0.95;
-          ctx.lineWidth = p.size[i];
-          ctx.beginPath();
-          ctx.moveTo(p.x[i], p.y[i]);
-          ctx.lineTo(p.x[i] - p.vx[i] * 0.022, p.y[i] - p.vy[i] * 0.022);
-          ctx.stroke();
+        for (let hand = 0; hand < this.hands; hand++) {
+          ctx.strokeStyle = css(this.tones[hand].pale);
+          for (let i = 0; i < p.n; i++) {
+            if (p.kind[i] !== SPARK || p.hand[i] !== hand) continue;
+            const t = p.age[i] / p.life[i];
+            ctx.globalAlpha = (1 - t) * 0.95;
+            ctx.lineWidth = p.size[i];
+            ctx.beginPath();
+            ctx.moveTo(p.x[i], p.y[i]);
+            ctx.lineTo(p.x[i] - p.vx[i] * 0.022, p.y[i] - p.vy[i] * 0.022);
+            ctx.stroke();
+          }
         }
       }
       ctx.globalAlpha = 1;
@@ -917,9 +1049,7 @@
     }
 
     /** The key glows green where the microphone heard the note. */
-    _drawOk() {
-      const k = this.keys.get(this.okBar.midi);
-      if (!k) return;
+    _drawOk(k) {
       const { ctx, L, color: C } = this;
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 0.8 * (1 - this.okAge / OK_SEC);

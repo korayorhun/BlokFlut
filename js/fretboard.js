@@ -10,13 +10,17 @@
  * which lights up instead. A thin ring on the neck shows where the next note will be. The notes' names stand under the
  * strings (flow.js).
  *
+ * Notes that are struck together come together, each on its string; what is held from before stays lit, only softer. In
+ * a piece with a melody and a bass the melody is blue and the bass, which the thumb plays, orange; the name under the
+ * strings is the melody's.
+ *
  * Cost: the neck and the strings are one SVG that stands still. A frame draws the discs from sprites, one string and
  * the names.
  */
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
-  const { SideFlow, K, clamp, css, nameGapPx } = BF.flow;
+  const { SideFlow, K, clamp, css, nameGapPx, firstFrom, barOf } = BF.flow;
   const { NEXT, TAU, EPS, PAD, HALO } = K;
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -58,10 +62,20 @@
   function fretsFor(inst, notes) {
     let most = inst.strings.shown;
     for (const e of notes) {
-      const p = inst.fingering(e.midi, e);
-      if (p && p.fret > most) most = p.fret;
+      for (const n of e.notes || [e]) {
+        const p = inst.fingering(n.midi, n);
+        if (p && p.fret > most) most = p.fret;
+      }
     }
     return Math.min(most, inst.strings.frets);
+  }
+
+  /** The places an event's notes take on the neck, those held from before first: { p, held, bass }. */
+  function placesOf(inst, ev) {
+    if (!ev) return [];
+    if (!ev.notes) { const p = inst.fingering(ev.midi, ev); return p ? [{ p, held: false, bass: false }] : []; }
+    const place = (held) => (n) => ({ p: inst.fingering(n.midi, n), held, bass: n.part === 1 });
+    return ev.held.map(place(true)).concat(ev.notes.map(place(false))).filter((x) => x.p);
   }
 
   /** How thick each string is drawn, and how far the two of a course lie from its middle (0 for a single string). */
@@ -200,39 +214,43 @@
       const h = G.bottom + 6;
       const svg = el('svg', { viewBox: `0 0 ${WIDE} ${h.toFixed(1)}`, class: 'fb', role: 'img', 'aria-label': inst.name + ' sapı' }, container);
       const g = drawNeck(svg, inst, G, { left: 2, far: G.end, nameX: 18, name, num: 10 });
-      live = {
-        lines: g.map((x, i) => (x.off ? [-x.off, x.off] : [0]).map((off) => el('rect', { y: G.y[i] + off - x.t / 2 - 0.4, height: x.t + 0.8, class: 'fb-lit' }, svg))),
-        open: el('g', { class: 'fb-open' }, svg),
-        spot: el('g', { class: 'fb-spot' }, svg)
-      };
       const [w, tall] = plateOf(name, gap);
-      el('rect', { x: -w / 2 - 1, y: -tall / 2 - 1, width: w + 2, height: tall + 2, rx: tall / 2 + 1 }, live.open);
-      live.openText = el('text', { y: name * 0.35, 'text-anchor': 'middle', 'font-size': name }, live.open);
       const r = Math.min(10.5, gap * 0.56);
-      el('circle', { r }, live.spot);
-      live.number = el('text', { y: r * 0.42, 'text-anchor': 'middle', 'font-size': (r * 1.2).toFixed(1) }, live.spot);
+      // For each string what lights up: the string itself, its name when it is open, the finger's place.
+      live = g.map((x, i) => (x.off ? [-x.off, x.off] : [0]).map((off) => el('rect', { y: G.y[i] + off - x.t / 2 - 0.4, height: x.t + 0.8, class: 'fb-lit' }, svg)))
+        .map((lines, i) => {
+          const open = el('g', { class: 'fb-open', transform: `translate(18 ${G.y[i].toFixed(1)})` }, svg);
+          el('rect', { x: -w / 2 - 1, y: -tall / 2 - 1, width: w + 2, height: tall + 2, rx: tall / 2 + 1 }, open);
+          el('text', { y: name * 0.35, 'text-anchor': 'middle', 'font-size': name }, open).textContent = inst.strings.names[i];
+          const spot = el('g', { class: 'fb-spot' }, svg);
+          el('circle', { r }, spot);
+          return { lines, open, spot, number: el('text', { y: r * 0.42, 'text-anchor': 'middle', 'font-size': (r * 1.2).toFixed(1) }, spot) };
+        });
       apply();
     }
 
     function apply() {
-      const p = note ? inst.fingering(note.midi, note) : null;
-      live.lines.forEach((rects, i) => rects.forEach((x) => {
-        const on = !!p && p.string === i;
-        x.classList.toggle('is-on', on && !ghost);
-        if (on) { x.setAttribute('x', G.wires[p.fret]); x.setAttribute('width', G.end - G.wires[p.fret]); }
-      }));
-      for (const [g, on] of [[live.open, !!p && !p.fret], [live.spot, !!p && p.fret > 0]]) {
-        g.classList.toggle('is-on', on && !ghost);
-        g.classList.toggle('is-next', on && ghost);
-      }
-      if (!p) return;
-      if (p.fret) {
-        live.spot.setAttribute('transform', `translate(${G.spots[p.fret].toFixed(1)} ${G.y[p.string].toFixed(1)})`);
-        live.number.textContent = p.fret;
-      } else {
-        live.open.setAttribute('transform', `translate(18 ${G.y[p.string].toFixed(1)})`);
-        live.openText.textContent = inst.strings.names[p.string];
-      }
+      const places = placesOf(inst, note);
+      live.forEach((s, i) => {
+        const x = places.find((q) => q.p.string === i);
+        const p = x && x.p;
+        for (const line of s.lines) {
+          line.classList.toggle('is-on', !!p && !ghost);
+          if (p) { line.setAttribute('x', G.wires[p.fret]); line.setAttribute('width', G.end - G.wires[p.fret]); }
+        }
+        for (const [g, on] of [[s.open, !!p && !p.fret], [s.spot, !!p && p.fret > 0]]) {
+          g.classList.toggle('is-on', on && !ghost);
+          g.classList.toggle('is-next', on && ghost);
+        }
+        for (const g of [...s.lines, s.open, s.spot]) {
+          g.classList.toggle('is-left', !!x && x.bass);
+          g.classList.toggle('is-held', !!x && x.held);
+        }
+        if (p && p.fret) {
+          s.spot.setAttribute('transform', `translate(${G.spots[p.fret].toFixed(1)} ${G.y[i].toFixed(1)})`);
+          s.number.textContent = p.fret;
+        }
+      });
     }
 
     build();
@@ -240,8 +258,8 @@
       show(n, o) {
         note = n;
         ghost = !!(o && o.ghost);
-        const p = n ? inst.fingering(n.midi, n) : null;
-        if (p && p.fret > frets) { frets = p.fret; build(); } else apply();
+        const most = Math.max(0, ...placesOf(inst, n).map((x) => x.p.fret));
+        if (most > frets) { frets = most; build(); } else apply();
       },
       /** The song's lowest and highest note, and its events, which know their places on the neck. */
       setRange(min, max, events) {
@@ -261,23 +279,33 @@
     };
   }
 
-  /** Five frets with the note's place in blue and its fret's number in it, as an SVG string; a ring at the nut: open. */
+  /**
+   * Five frets with the note's place in blue and its fret's number in it, as an SVG string; a ring at the nut: open. An
+   * event with several notes shows the places of all that are struck, a bass's in orange.
+   */
   function mini(inst, midi, ev) {
-    const p = inst.fingering(midi, ev);
+    const places = (ev && ev.notes ? placesOf(inst, ev).filter((x) => !x.held) : [{ p: inst.fingering(midi, ev), bass: !!ev && ev.part === 1 }]).filter((x) => x.p);
     const n = inst.strings.open.length;
-    const from = p && p.fret > 5 ? p.fret - 5 : 0;
+    const most = Math.max(0, ...places.map((x) => x.p.fret));
+    const from = most > 5 ? most - 5 : 0;
     const y = (i) => 5 + i * 26 / (n - 1);
     const out = [];
     for (let i = 0; i < n; i++) out.push(`<path d="M9.5 ${y(i).toFixed(1)}H57" class="m-string"/>`);
     for (let i = 1; i <= 5; i++) out.push(`<path d="M${9.5 + i * 9.4} 5V31" class="m-fret"/>`);
     out.push(from ? '<path d="M9.5 5V31" class="m-fret"/>' : '<path d="M9.5 4V32" class="m-nut"/>');
-    if (p && p.fret) {
-      const x = 9.5 + (p.fret - from - 0.5) * 9.4;
-      out.push(`<circle cx="${x.toFixed(1)}" cy="${y(p.string).toFixed(1)}" r="6" class="m-spot"/><text x="${x.toFixed(1)}" y="${(y(p.string) + 3.4).toFixed(1)}" class="m-num">${p.fret}</text>`);
-    } else if (p) {
-      out.push(`<path d="M9.5 ${y(p.string).toFixed(1)}H57" class="m-ring"/><circle cx="4.4" cy="${y(p.string).toFixed(1)}" r="3" class="m-open"/>`);
+    // Dots on neighbouring strings must not hide each other's numbers.
+    const pressed = places.filter((x) => x.p.fret).map((x) => x.p.string);
+    const r = n > 4 && pressed.some((s) => pressed.includes(s + 1)) ? 4.6 : 6;
+    for (const { p, bass } of places) {
+      const left = bass ? ' left' : '';
+      if (p.fret) {
+        const x = 9.5 + (Math.max(p.fret - from, 0.5) - 0.5) * 9.4;
+        out.push(`<circle cx="${x.toFixed(1)}" cy="${y(p.string).toFixed(1)}" r="${r}" class="m-spot${left}"/><text x="${x.toFixed(1)}" y="${(y(p.string) + r * 0.57).toFixed(1)}" class="m-num"${r < 6 ? ' style="font-size:7.6px"' : ''}>${p.fret}</text>`);
+      } else {
+        out.push(`<path d="M9.5 ${y(p.string).toFixed(1)}H57" class="m-ring${left}"/><circle cx="4.4" cy="${y(p.string).toFixed(1)}" r="${r < 6 || places.length > 1 ? 2.4 : 3}" class="m-open${left}"/>`);
+      }
     }
-    return `<svg class="mini-frets${p ? '' : ' mini-none'}" viewBox="0 0 58 36" aria-hidden="true">${out.join('')}</svg>`;
+    return `<svg class="mini-frets${places.length ? '' : ' mini-none'}" viewBox="0 0 58 36" aria-hidden="true">${out.join('')}</svg>`;
   }
 
   // ------------------------------------------------------------------ the flow
@@ -289,10 +317,43 @@
       super._makeStand();
       this.frets = this.inst.strings.shown;
       this.neck = null;
+      // The places that sound at the moment, the bars of a part that is not practised, and the song's longest note.
+      this.on = [];
+      this.pale = [];
+      this.longest = 0;
+    }
+
+    /**
+     * One bar for each moment, as everywhere; `parts` are its places on the neck: { p, w0, w1, hand } (hand 1: the bass).
+     * The bar lasts as long as the longest of them.
+     */
+    _bars(tl) {
+      const voices = tl.split === 'voices';
+      const barFor = (e, notes) => {
+        const b = barOf(this.inst, e, notes[0]);
+        b.bass = voices && notes[0].part === 1;
+        b.parts = [];
+        for (const n of notes) {
+          const p = this.inst.fingering(n.midi, n);
+          if (p && !b.parts.some((x) => x.p.string === p.string)) b.parts.push({ p, w0: b.w0, w1: b.w0 + n.durW, hand: voices && n.part === 1 ? 1 : 0, bar: b });
+          b.w1 = Math.max(b.w1, b.w0 + n.durW);
+        }
+        return b;
+      };
+      this.pale = tl.events.filter((e) => e.others && e.others.length).map((e) => barFor(e, e.others));
+      const bars = tl.events.filter((e) => e.kind === 'note').map((e) => barFor(e, e.notes || [e]));
+      for (let i = 1; i < bars.length; i++) {
+        bars[i].prev = bars[i - 1].w0;
+        bars[i].from = bars[i - 1].prev;
+      }
+      this.longest = Math.max(0, ...bars.concat(this.pale).map((b) => b.w1 - b.w0));
+      this.hands = voices ? 2 : 1;
+      return bars;
     }
 
     load(tl, msPerWhole, names) {
-      this.frets = fretsFor(this.inst, tl.events.filter((e) => e.kind === 'note'));
+      this.on.length = 0;
+      this.frets = Math.max(fretsFor(this.inst, tl.events.filter((e) => e.kind === 'note')), fretsFor(this.inst, tl.events.filter((e) => e.others).map((e) => ({ notes: e.others }))));
       super.load(tl, msPerWhole, names);
     }
 
@@ -308,10 +369,11 @@
       for (const b of this.bars) {
         if (b.w0 - before > EPS) any = Math.min(any, b.w0 - before);
         before = b.w0;
-        const s = b.fingering ? b.fingering.string : -1;
-        if (s < 0) continue;
-        if (last[s] !== undefined && b.w0 - last[s] > EPS) same = Math.min(same, b.w0 - last[s]);
-        last[s] = b.w0;
+        for (const x of b.parts) {
+          const s = x.p.string;
+          if (last[s] !== undefined && b.w0 - last[s] > EPS) same = Math.min(same, b.w0 - last[s]);
+          last[s] = b.w0;
+        }
       }
       return Math.min(same, any / 0.62);
     }
@@ -393,19 +455,21 @@
       if (!this.tone || !L) return;
       // The lit string: full over the neck, fading out over the first part of the notes' way.
       const reach = L.edge + (this.width - L.edge) * 0.3;
-      const g = this.ctx.createLinearGradient(L.edge, 0, reach, 0);
-      g.addColorStop(0, css(this.tone.lit));
-      g.addColorStop(1, css(this.tone.blue, 0));
-      L.lit = g;
+      L.lit = this.tones.map((T) => {
+        const g = this.ctx.createLinearGradient(L.edge, 0, reach, 0);
+        g.addColorStop(0, css(T.lit));
+        g.addColorStop(1, css(T.blue, 0));
+        return g;
+      });
       L.litEnd = reach;
     }
 
     /**
      * The discs, one per fret of the song and strength, an open string's hollow. Then the open strings' names as they
-     * light up, and as they are next.
+     * light up, and as they are next. A bass's have the same beside them in its colour.
      */
     _paintDiscs() {
-      const { dpr, L, tone: T } = this;
+      const { dpr, L } = this;
       const side = L.dot + 2 * HALO;
       const cell = Math.ceil(side * dpr);
       const S = this.inst.strings;
@@ -413,31 +477,34 @@
       const c = this.discs;
       const rows = this.frets + 1;
       const pill = this.pill = { w: pillW, h: pillH, cw: Math.ceil((pillW + 8) * dpr), ch: Math.ceil((pillH + 8) * dpr), y0: rows * cell };
-      c.width = 2 * Math.max(cell, pill.cw);
+      const half = pill.half = 2 * Math.max(cell, pill.cw);
+      c.width = half * this.hands;
       c.height = pill.y0 + S.names.length * pill.ch;
       const g = c.getContext('2d');
-      for (let f = 0; f < rows; f++) {
-        for (const next of [true, false]) {
-          g.setTransform(dpr, 0, 0, dpr, next ? 0 : cell, f * cell);
-          this._disc(g, side / 2, side / 2, String(f), next, !f);
-        }
-      }
       this.disc = { side, cell };
-      S.names.forEach((name, i) => {
-        for (const on of [1, 0]) {
-          g.setTransform(dpr, 0, 0, dpr, on ? 0 : pill.cw, pill.y0 + i * pill.ch);
-          g.beginPath();
-          g.roundRect(4, 4, pillW, pillH, pillH / 2);
-          if (on) {
-            g.fillStyle = css(T.blue);
-            g.fill();
-            this._digits(g, name, 4 + pillW / 2, 4 + pillH / 2, L.nameSize, '#fff');
-          } else {
-            g.lineWidth = 1.6;
-            g.strokeStyle = css(T.light);
-            g.stroke();
+      this.tones.slice(0, this.hands).forEach((T, hand) => {
+        for (let f = 0; f < rows; f++) {
+          for (const next of [true, false]) {
+            g.setTransform(dpr, 0, 0, dpr, hand * half + (next ? 0 : cell), f * cell);
+            this._disc(g, side / 2, side / 2, String(f), next, !f, 0, T);
           }
         }
+        S.names.forEach((name, i) => {
+          for (const on of [1, 0]) {
+            g.setTransform(dpr, 0, 0, dpr, hand * half + (on ? 0 : pill.cw), pill.y0 + i * pill.ch);
+            g.beginPath();
+            g.roundRect(4, 4, pillW, pillH, pillH / 2);
+            if (on) {
+              g.fillStyle = css(T.blue);
+              g.fill();
+              this._digits(g, name, 4 + pillW / 2, 4 + pillH / 2, L.nameSize, '#fff');
+            } else {
+              g.lineWidth = 1.6;
+              g.strokeStyle = css(T.light);
+              g.stroke();
+            }
+          }
+        });
       });
     }
 
@@ -445,67 +512,124 @@
 
     _alive() { return !!this.struck && this.struckAge < 4 * SWING_SEC; }
 
-    _topRow(b) { return b.fingering ? b.fingering.string : 0; }
+    _topRow(b) { return b.parts.length ? Math.min(...b.parts.map((x) => x.p.string)) : 0; }
 
     /**
      * Where a disc stands whose time is at x: on its way there; past the neck's end it goes on to its fret, or an open
      * string's to the string's name, at first at the pace it came with, and is there when its time has come.
      */
-    _over(x, b) {
+    _over(x, fret) {
       const L = this.L;
       const past = L.edge - x;
       if (past <= 0) return x;
-      const fret = b.fingering.fret;
       const way = L.edge - (fret ? this.neck.spots[fret] : L.head);
       const u = Math.min(1, past / L.zone);
       const a = Math.min(2, L.zone / way);
       return L.edge - way * (a * u + (1 - a) * u * u);
     }
 
-    /** Under the notes: where the next one is pressed, the sounding one's place and its string. */
+    /** Under the notes: where the next ones are pressed, and the places and strings that sound. */
     _drawUnder(strips, F) {
-      const b = this._held(strips, F);
-      const next = F.next && F.next.fingering && F.next !== b ? F.next.fingering : null;
-      const p = b && b.fingering;
-      if (next && !(p && p.string === next.string && p.fret === next.fret)) this._drawHint(next);
-      if (p) this._drawPressed(b, p);
+      // As with the other views what is pressed follows the target, so that a step shows at once (Flow._press).
+      const gliding = Math.abs(this.off) * this.L.px > K.NEAR_PX;
+      const b = (gliding ? this._find(this.target, strips, this.G) : F).cur;
+      const w = gliding ? this.target : this.target + this.off;
+      this._sounding(w, strips, b);
+      if (F.next) {
+        for (const x of F.next.parts) {
+          if (!this.on.some((y) => y.p.string === x.p.string && y.p.fret === x.p.fret)) this._drawHint(x.p, this.tones[x.hand], x.hand);
+        }
+      }
+      // What was held first, so that what is struck lies on top.
+      for (const x of this.on) if (x.bar !== b) this._drawPressed(x, b);
+      for (const x of this.on) if (x.bar === b) this._drawPressed(x, b);
+      if (this.pale.length) this._drawPale(strips);
     }
 
-    _drawHint(p) {
+    /** Fills `on` with the places that sound at w: those of the moment that was struck last (b), and what rings on. */
+    _sounding(w, strips, b) {
+      const out = this.on;
+      out.length = 0;
+      if (!b) return;
+      const bars = this.bars;
+      for (let s = 0; s < strips.length; s++) {
+        const shift = strips[s][0];
+        const from = strips[s][1];
+        const to = strips[s][2];
+        for (let i = firstFrom(bars, w - shift + this._tol()) - 1; i >= 0; i--) {
+          const c = bars[i];
+          if (c.w0 >= to - EPS) continue;
+          if (c.w0 < from - EPS || c.w0 + shift < w - this.longest) break;
+          for (const x of c.parts) {
+            if (Math.min(x.w1, to) + shift > w + EPS && !out.some((y) => y.p.string === x.p.string)) out.push(x);
+          }
+        }
+      }
+    }
+
+    /** The discs of the part that is not practised: they show what goes with it, and press nothing. */
+    _drawPale(strips) {
+      const { ctx, L, pale, dpr } = this;
+      const d = this.disc;
+      const pos = this.target + this.off;
+      ctx.globalAlpha = 0.3 * this.fadeIn;
+      for (let s = strips.length - 1; s >= 0; s--) {
+        const shift = strips[s][0];
+        for (let i = firstFrom(pale, Math.max(strips[s][1], pos - shift + this._tol())); i < pale.length && pale[i].w0 < strips[s][2] - EPS; i++) {
+          const x = L.lineX + (pale[i].w0 + shift - pos) * L.px;
+          if (x > L.cutX + L.dot / 2) break;
+          for (const { p, hand } of pale[i].parts) {
+            ctx.drawImage(this.discs, hand * this.pill.half + d.cell, p.fret * d.cell, d.cell, d.cell, Math.round((this._over(x, p.fret) - d.side / 2) * dpr) / dpr, Math.round((L.rowY[p.string] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    _drawHint(p, T, hand) {
       const { ctx, L } = this;
       ctx.globalAlpha = 0.85 * this.fadeIn;
       if (p.fret) {
         ctx.beginPath();
         ctx.arc(this.neck.spots[p.fret], L.rowY[p.string], L.dot / 2 - 1.5, 0, TAU);
         ctx.lineWidth = 2;
-        ctx.strokeStyle = css(this.tone.light);
+        ctx.strokeStyle = css(T.light);
         ctx.stroke();
       } else {
-        this._pillAt(p.string, 0);
+        this._pillAt(p.string, 0, hand);
       }
       ctx.globalAlpha = 1;
     }
 
-    _pillAt(string, on) {
+    _pillAt(string, on, hand) {
       const { dpr, L, pill: q } = this;
       const x = Math.round((L.head - q.w / 2 - 4) * dpr) / dpr;
       const y = Math.round((L.rowY[string] - q.h / 2 - 4) * dpr) / dpr;
-      this.ctx.drawImage(this.discs, on ? 0 : q.cw, q.y0 + string * q.ch, q.cw, q.ch, x, y, q.cw / dpr, q.ch / dpr);
+      this.ctx.drawImage(this.discs, hand * q.half + (on ? 0 : q.cw), q.y0 + string * q.ch, q.cw, q.ch, x, y, q.cw / dpr, q.ch / dpr);
     }
 
-    /** The sounding string from the finger on, swinging, and the finger's place. */
-    _drawPressed(b, p) {
+    /**
+     * A sounding string from the finger on, swinging, and the finger's place. What was struck before the last moment (b)
+     * and is only held on is softer.
+     */
+    _drawPressed(place, b) {
       const { ctx, L } = this;
+      const { p, hand } = place;
+      const fresh = place.bar === b;
+      const T = this.tones[hand];
+      const strength = fresh ? 1 : 0.55;
       const G = this.neck;
       const y = L.rowY[p.string];
       const x0 = G.wires[p.fret];
       const g = this.lines[p.string];
-      const age = b === this.struck ? this.struckAge : Infinity;
-      ctx.fillStyle = L.lit;
+      const age = fresh && b === this.struck ? this.struckAge : Infinity;
+      ctx.fillStyle = L.lit[hand];
       const swing = this.effects ? Math.min(6.5, 0.12 * G.gap) * Math.exp(-age / SWING_SEC) : 0;
       for (const off of g.off ? [-g.off, g.off] : [0]) {
         const t = g.t + 0.9;
+        ctx.globalAlpha = strength;
         ctx.fillRect(x0, y + off - t / 2, L.litEnd - x0, t);
+        ctx.globalAlpha = 1;
         if (swing < 0.25) continue;
         // A swinging string is a blur between two bows; its far end is the bridge, well past the stage.
         const a = swing * (0.86 + 0.14 * Math.cos(this.clock * 70 + off));
@@ -518,17 +642,19 @@
         ctx.fill();
         ctx.globalAlpha = 1;
       }
-      const land = this._landing(b);
+      const land = fresh ? this._landing(b) : 1;
+      ctx.globalAlpha = strength;
       if (p.fret) {
         const x = G.spots[p.fret];
         const d = this.disc;
         const grow = 1 + 0.2 * (1 - land) * (1 - land);
-        if (land < 1) this._ripple(x, y, L.dot / 2, land);
-        ctx.drawImage(this.discs, 0, p.fret * d.cell, d.cell, d.cell, x - d.side * grow / 2, y - d.side * grow / 2, d.side * grow, d.side * grow);
+        if (land < 1) this._ripple(x, y, L.dot / 2, land, 0, T);
+        ctx.drawImage(this.discs, hand * this.pill.half, p.fret * d.cell, d.cell, d.cell, x - d.side * grow / 2, y - d.side * grow / 2, d.side * grow, d.side * grow);
       } else {
-        if (land < 1) this._ripple(L.head, y, this.pill.h / 2, land);
-        this._pillAt(p.string, 1);
+        if (land < 1) this._ripple(L.head, y, this.pill.h / 2, land, 0, T);
+        this._pillAt(p.string, 1, hand);
       }
+      ctx.globalAlpha = 1;
     }
 
     /** The discs, the furthest first: where two meet the earlier one lies on top. */
@@ -538,23 +664,36 @@
       const cut = L.cutX + L.dot / 2;
       for (let k = this.nCols - 1; k >= 0; k--) {
         const b = this.pBar[k];
-        const p = b.fingering;
-        if (!p || this.pX[k] > cut) continue;
-        const x = this._over(this.pX[k], b);
-        const later = this.pKind[k] !== NEXT;
-        ctx.drawImage(this.discs, later ? d.cell : 0, p.fret * d.cell, d.cell, d.cell, Math.round((x - d.side / 2) * dpr) / dpr, Math.round((L.rowY[p.string] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
+        if (this.pX[k] > cut) continue;
+        const later = this.pKind[k] !== NEXT ? d.cell : 0;
+        for (const { p, hand } of b.parts) {
+          const x = this._over(this.pX[k], p.fret);
+          ctx.drawImage(this.discs, hand * this.pill.half + later, p.fret * d.cell, d.cell, d.cell, Math.round((x - d.side / 2) * dpr) / dpr, Math.round((L.rowY[p.string] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
+        }
       }
     }
 
-    /** Round the place that is pressed, or the open string's name. */
-    _markPath(p, grow) {
-      if (!p) return false;
+    /** Round the places that are pressed, or the open strings' names. */
+    _markPath(fingering, grow) {
+      const b = this.okBar;
+      if (!b || !b.parts.length) return false;
       const { ctx, L } = this;
-      const y = L.rowY[p.string];
       ctx.beginPath();
-      if (p.fret) ctx.arc(this.neck.spots[p.fret], y, L.dot / 2 + grow, 0, TAU);
-      else ctx.roundRect(L.head - this.pill.w / 2 - grow, y - this.pill.h / 2 - grow, this.pill.w + 2 * grow, this.pill.h + 2 * grow, this.pill.h / 2 + grow);
+      for (const { p } of b.parts) {
+        const y = L.rowY[p.string];
+        if (p.fret) { ctx.moveTo(this.neck.spots[p.fret] + L.dot / 2 + grow, y); ctx.arc(this.neck.spots[p.fret], y, L.dot / 2 + grow, 0, TAU); }
+        else ctx.roundRect(L.head - this.pill.w / 2 - grow, y - this.pill.h / 2 - grow, this.pill.w + 2 * grow, this.pill.h + 2 * grow, this.pill.h / 2 + grow);
+      }
       return true;
+    }
+
+    /** Says the notes that are struck, from the bass up. */
+    _speak(F) {
+      if (F.active === this.spoken) return;
+      this.spoken = F.active;
+      if (!F.active) return;
+      const p = F.active.parts.slice().sort((a, b) => b.p.string - a.p.string).map((x) => (x.p.string + 1) + '. tel ' + (x.p.fret || 'boş'));
+      this.live.textContent = p.length > 1 ? p.join(', ') : F.active.name;
     }
   }
 
