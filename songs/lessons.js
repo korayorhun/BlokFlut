@@ -91,8 +91,8 @@ G A B c | B A G F | E F G E | C4 |]`],
       `(C D) (E F) | G4 | (G F) (E D) | C4 |
 (C E) (G E) | (F D) C2 | (E F G) z | (F E D) z |
 (C D E F) | (G F E D) | (E D C D) | C4 |]`],
-    ['Noktalı ritim: marş adımı', 'Noktalı sekizlik uzun, ardındaki on altılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say. Elin: Sol 1, La 2, Si 3, Do 4, Re 5; Mi için elini biraz aç.',
-      'Alıştırma · noktalı sekizlik ve on altılık', ['2/4', '1/16', 88, 'G'], MARCH_G],
+    ['Noktalı ritim: marş adımı', 'Noktalı sekizlik uzun, ardındaki onaltılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say. Elin: Sol 1, La 2, Si 3, Do 4, Re 5; Mi için elini biraz aç.',
+      'Alıştırma · noktalı sekizlik ve onaltılık', ['2/4', '1/16', 88, 'G'], MARCH_G],
     ['Sol minör: Si♭, Mi♭ ve Fa♯', 'İzmir Marşı\'nın tuşları. Si♭, Mi♭, Fa♯ ve Do♯ siyah tuşlardır; onlara uzun parmaklarınla (2, 3, 4) bas, başparmağını beyazlara bırak.',
       'Alıştırma · İzmir Marşı\'nın notaları', ['4/4', '1/4', 66, 'Gm'],
       `G A B c | d e ^f g | g ^f e d | c B A G |
@@ -156,8 +156,8 @@ c B A c | B A G2 | D E F A | G4 |]`],
       'Alıştırma · La minör, Re minör ve Mi minör akorları', ['4/4', '1/8', 66, 'Am'],
       `A,Ace cAEA | A,Ace cAEA | DAdf dAdA | DAdf dAdA |
 E,GBe BGEG | E,GBe BGEG | A,Ace cAEA | A,8 |]`],
-    ['Noktalı ritim: marş adımı', 'Noktalı sekizlik uzun, ardındaki on altılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say. Sağ elinde işaret ve orta parmak sırası bozulmasın.',
-      'Alıştırma · noktalı sekizlik ve on altılık', ['2/4', '1/16', 76, 'G'], MARCH_G],
+    ['Noktalı ritim: marş adımı', 'Noktalı sekizlik uzun, ardındaki onaltılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say. Sağ elinde işaret ve orta parmak sırası bozulmasın.',
+      'Alıştırma · noktalı sekizlik ve onaltılık', ['2/4', '1/16', 76, 'G'], MARCH_G],
     ['İzmir Marşı: 1. bölüm, yavaş', 'Marşın 1. bölümü, gitara kolay gelen La minörde ve yavaş. Sol♯ 3. telin 1. perdesindedir. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.',
       IZMIR, ['2/4', '1/16', 66, 'Am'], IZMIR_AM]
   ]);
@@ -194,7 +194,7 @@ A B c d | c B A G | F G A F | D4 |]`],
       `D D A A | B B A2 | G G F F | E E D2 |
 A A G G | F F E2 | A A G G | F F E2 |
 D D A A | B B A2 | G G F F | E E D2 |]`],
-    ['Neşeye Övgü', 'Üçüncü satırın sonundaki kalın La, 4. telin 2. perdesindedir (1. parmak). Kısa sekizlikte penayı yukarı vur.',
+    ['Neşeye Övgü', '12. ölçünün sonundaki kalın La, 4. telin 2. perdesindedir (1. parmak). Kısa sekizlikte penayı yukarı vur.',
       JOY + ' · Re majör', ['4/4', '1/4', 88, 'D'],
       `F F G A | A G F E | D D E F | F3/2 E/2 E2 |
 F F G A | A G F E | D D E F | E3/2 D/2 D2 |
@@ -210,7 +210,7 @@ e f g a | a g f e | d f a f | d4 |]`],
       `D2 E2 F2 D2 | D2 E2 F2 D2 | F2 G2 A4 | F2 G2 A4 |
 ABAG F2 D2 | ABAG F2 D2 | D2 A,2 D4 | D2 A,2 D4 |]`],
     ['Tremoloya hazırlık', 'Mandolin uzun sesi tremolo ile tutar: aynı notaya hızlı hızlı aşağı-yukarı vurur. Önce her vuruşa dört eşit nota sığdır, sonra hızı yavaş yavaş artır.',
-      'Alıştırma · on altılıklar', ['4/4', '1/16', 60, 'D'],
+      'Alıştırma · onaltılıklar', ['4/4', '1/16', 60, 'D'],
       `AAAA AAAA AAAA AAAA | A4 A4 A8 | BBBB BBBB AAAA AAAA | B8 A8 |
 dddd cccc BBBB AAAA | d4 c4 B4 A4 | FFFF GGGG AAAA AAAA | D16 |]`],
     ['İzmir Marşı: 1. bölüm, yavaş', 'Marşın 1. bölümü La minörde ve yavaş. Kalın Sol♯ 3. telin 6. perdesindedir (3. parmak). Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.',
@@ -241,7 +241,7 @@ C D E z | E D C z | C D E D | C4 |]`],
         BUNS, ['4/4', '1/8', 80, 'C'],
         `E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |
 E2 D2 C4 | E2 D2 C4 | CCCC DDDD | E2 D2 C4 |]`],
-      ['Küçük Hans', 'Beş nota: Do pistonsuz, Re 1-3, Mi 1-2, Fa 1, Sol pistonsuz. Nefesi satır sonlarında al.',
+      ['Küçük Hans', 'Beş nota: Do pistonsuz, Re 1-3, Mi 1-2, Fa 1, Sol pistonsuz. Nefesi dört ölçüde bir al.',
         HANS, ['4/4', '1/4', 96, 'C'],
         `G E E2 | F D D2 | C D E F | G G G2 |
 G E E2 | F D D2 | C E G G | C4 |
@@ -271,7 +271,7 @@ C C G G | A A G2 | F F E E | D D C2 |]`],
         `(C2 G2) | (G2 C2) | (C G) (C G) | C4 |
 (G2 c2) | (c2 G2) | (G c) (G c) | G4 |
 (C G) (c G) | (C G) (c G) | c2 G2 | C4 |]`],
-      ['Boru sesi: marş ritmi', 'Hepsi pistonsuz, eski süvari boruları gibi. Noktalı sekizlik uzun, ardındaki on altılık kısa: "taaa-ta". Tiz Mi\'de dudak köşelerini sık.',
+      ['Boru sesi: marş ritmi', 'Hepsi pistonsuz, eski süvari boruları gibi. Noktalı sekizlik uzun, ardındaki onaltılık kısa: "taaa-ta". Tiz Mi\'de dudak köşelerini sık.',
         'Alıştırma · noktalı ritim, boş sesler', ['2/4', '1/16', 84, 'C'],
         `G3G G4 | c3c c4 | G3c e3c | G8 |
 e3e e4 | c3c c4 | G3G c3G | C8 |

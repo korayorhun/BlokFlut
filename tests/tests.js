@@ -288,6 +288,75 @@
     paper.remove();
   });
 
+  /** What is wrong with the places on the neck: another string or finger than the one asked for, one finger at two frets. */
+  function neckFaults(tl) {
+    const bad = [];
+    for (const e of tl.events) {
+      const say = (what) => bad.push('bar ' + (e.measure + 1) + ': ' + what);
+      for (const n of e.notes || []) {
+        if (!n.pos) say(n.midi + ' has no place');
+        else if (n.string != null && n.pos.string !== n.string) say(n.midi + ' on string ' + (n.pos.string + 1) + ' instead of ' + (n.string + 1));
+        else if (n.finger && n.pos.finger !== n.finger) say(n.midi + ' with finger ' + n.pos.finger + ' instead of ' + n.finger);
+      }
+      const down = (e.notes || []).concat(e.held || []).filter((n) => n.pos && n.pos.finger);
+      down.forEach((a, i) => { if (down.some((b, j) => j > i && b.pos.finger === a.pos.finger && b.pos.fret !== a.pos.fret)) say('finger ' + a.pos.finger + ' at two frets'); });
+    }
+    return bad;
+  }
+  /** The finger numbers of a drawn score that lie on another one or on a note head. */
+  function buriedNumbers(paper) {
+    const size = 0.72 * parseFloat(getComputedStyle(paper.querySelector('.bf-finger') || paper).fontSize);
+    const bad = [];
+    for (const line of paper.querySelectorAll('.abcjs-staff-wrapper')) {
+      const digits = [...line.querySelectorAll('.bf-finger')].map((t) => { const b = t.getBBox(); return { x: b.x, y: Number(t.getAttribute('y')) - size, width: b.width, height: size, t }; });
+      if (!digits.length) continue;
+      const heads = [...line.querySelectorAll('.abcjs-notehead')].map((x) => x.getBBox());
+      const on = (a, b) => {
+        const w = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+        const h = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+        return w > 0 && h > 0 && w * h > 0.25 * a.width * a.height;
+      };
+      digits.forEach((d, i) => { if (digits.some((x, j) => j !== i && on(d, x)) || heads.some((x) => on(d, x))) bad.push(d.t.textContent + ' in ' + d.t.closest('.abcjs-note').getAttribute('class').match(/abcjs-mm\d+/)); });
+    }
+    return bad;
+  }
+
+  /**
+   * What a reader of a drawn score would stumble over: signs that lie on each other or stand where they belong to something
+   * else. All places as they are seen on the screen, so that it does not depend on how the drawing puts them there.
+   */
+  function muddles(paper) {
+    const svg = paper.querySelector('svg');
+    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width || 1;
+    const box = (x) => { const b = x.getBoundingClientRect(); return { l: b.left / scale, r: b.right / scale, t: b.top / scale, b: b.bottom / scale, x }; };
+    const across = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l);
+    const along = (a, b) => Math.min(a.b, b.b) - Math.max(a.t, b.t);
+    const bad = [];
+    for (const line of paper.querySelectorAll('.abcjs-staff-wrapper')) {
+      const all = (q) => [...line.querySelectorAll(q)];
+      const say = (what, x) => bad.push(what + ' in bar ' + (Number((/abcjs-mm(\d+)/.exec((x.closest('[class*="abcjs-mm"]') || x).getAttribute('class')) || [0, -1])[1]) + 1));
+      const voice = (x) => (/abcjs-v\d+/.exec(x.closest('[class*="abcjs-v"]').getAttribute('class')) || [])[0];
+      const called = (q, name) => name.test(q.x.getAttribute('data-name') || '');
+      const signs = all('.abcjs-note path:not(.abcjs-ledger)').map(box).filter((q) => !called(q, /fermata/));
+      const rests = all('.abcjs-rest path[data-name^="rests"]').map(box).filter((q) => q.x.parentNode.getAttribute('visibility') !== 'hidden');
+      for (const r of rests) if (signs.some((q) => across(r, q) > 0.8 && along(r, q) > 0.8)) say('a rest on a note', r.x);
+      for (const a of signs.filter((q) => called(q, /sforzato|marcato/))) if (signs.some((q) => voice(q.x) !== voice(a.x) && across(a, q) > 1 && along(a, q) > 1)) say('an accent on another voice', a.x);
+      const names = all('.abcjs-annotation').map(box);
+      names.forEach((a, i) => { if (names.some((b, j) => j > i && across(a, b) > 1 && along(a, b) > 0.6 * (a.b - a.t))) say('a name on a name', a.x); });
+      const staves = all('.abcjs-staff').map(box);
+      const [right, bottom] = [Math.max(...staves.map((q) => q.r)), Math.max(...staves.map((q) => q.b))];
+      for (const d of all('.abcjs-dynamics').map(box)) if (d.t > bottom && names.some((q) => q.t > bottom && q.b < d.b)) say('a sign of loudness under the names', d.x);
+      for (const e of all('.abcjs-ending').map(box)) if (e.l > right - 12) say('an ending that begins at the end of a line', e.x);
+      const repeats = all('.abcjs-bar').filter((x) => x.querySelector('[data-name="dots.dot"]')).map(box);
+      for (const q of repeats) {
+        if ([...q.x.querySelectorAll('[data-name="dots.dot"]')].map(box).some((d) => d.l > right - 6)) say('a repeat that begins at the end of a line', q.x);
+        const next = repeats.find((z) => z.l > q.l + 3);
+        if (next && ![...signs, ...rests].some((z) => z.l > q.l && z.r < next.r)) say('two repeat signs side by side', q.x);
+      }
+    }
+    return bad;
+  }
+
   // ------------------------------------------------------------------ the other instruments' own pieces, and every list
   const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton' };
   const LEVELS = ['Kolay parçalar', 'Orta parçalar', 'Zor parçalar'];
@@ -300,8 +369,26 @@
       const licences = await (await fetch('../songs/LICENSES.md')).text();
       const bad = [];
       for (const s of pieces) {
-        suits(s, paper);
+        const tl = suits(s, paper);
         const say = (what) => bad.push(s.id + ': ' + what);
+        for (const x of buriedNumbers(paper)) say('has a finger number on something else, ' + x);
+        for (const x of muddles(paper)) say('has ' + x);
+        // The clef that a line starts with holds from the line before, and one inside a line changes it.
+        const clefs = [];
+        tl.tune.lines.forEach((line, l) => (line.staff || []).forEach((staff, k) => {
+          const inside = staff.voices.map((v) => v.filter((x) => x.el_type === 'clef').map((x) => x.type)).find((x) => x.length) || [];
+          const first = staff.clef.type;
+          if ([first, ...inside].some((x, i, all) => i && x === all[i - 1])) say('has a clef twice in line ' + (l + 1));
+          if (clefs[k] && clefs[k] !== first && !/\[K:[^\]]*clef=/.test(s.abc)) say('changes its clef at line ' + (l + 1));
+          clefs[k] = inside[inside.length - 1] || first;
+        }));
+        if (I.get(id).strings) {
+          I.get(id).prepare(tl.events);
+          for (const x of neckFaults(tl)) say(x);
+          const asked = (s.abc.match(/!s\d!/g) || []).length;
+          const found = new Set(tl.events.flatMap((e) => (e.notes || []).filter((n) => n.string != null).map((n) => n.startChar + ':' + n.midi))).size;
+          if (found !== asked) say('asks for ' + asked + ' strings, ' + found + ' of its notes know theirs');
+        }
         const march = s.id.startsWith(PREFIX[id] + '-mars-');
         if (!s.id.startsWith(PREFIX[id] + '-')) say('is named for another instrument');
         if (![...MARCHES, ...LEVELS].includes(s.group) || march !== MARCHES.includes(s.group)) say('stands in ' + s.group);
@@ -592,6 +679,11 @@
     'X:1', 'T:Melodi ve bas', 'M:4/4', 'L:1/4', 'Q:1/4=120', '%%score (M B)', 'V:M clef=treble stem=up', 'V:B clef=treble stem=down', 'K:C',
     '[V:M] c e g e | E2 G2 | [Gce]4 | !s2!e !s3!e e2 |]',
     '[V:B] C4 | E4 | C4 | A,4 |]', ''].join('\n');
+  // Printed fingers in both voices: before a chord, inside one, on single notes.
+  const FINGERS = [
+    'X:1', 'M:4/4', 'L:1/4', '%%score (M B)', 'V:M clef=treble stem=up', 'V:B clef=treble stem=down', 'K:C',
+    '[V:M] !2!!4!!3![Ad^f] [!1!A!3!d!2!^f] !4!e !1!g | z !1!f z2 |]',
+    '[V:B] D4 | !3!F4 |]', ''].join('\n');
   /** An event in short: what starts (with its hand and length) and what is held. */
   const brief = (e) => [e.kind, e.startW, (e.notes || []).map((n) => [n.midi, n.part, n.durW].join('/')).join(' '), (e.held || []).map((n) => n.midi).join(' ')].join(' | ');
   const readFor = (abc, id, o) => {
@@ -627,6 +719,10 @@
     eq('together: the names as they are written into the text', BF.score.annotate(p.text.replace(/"[^"]*"/g, ''), BF.score.timeline(ABCJS.renderAbc('*', p.text.replace(/"[^"]*"/g, ''))[0], true)).match(/"[^"]*"/g),
       ['"^Sol"', '"^Re;Si"', '"^Sol"', '"^Si;Sol;Re"', '"_Sol"', '"_Re"', '"_Sol"', '"_Si;Sol"', '"_Re"', '"_Re;Sol"']);
     check('together: the left hand\'s notes are marked for their colour', box.querySelectorAll('.abcjs-note.bf-left').length === 7 && box.querySelectorAll('.abcjs-note:not(.bf-left)').length === 5, box.querySelectorAll('.abcjs-note.bf-left').length + ' of ' + box.querySelectorAll('.abcjs-note').length);
+    // A chord whose lower note is tied on: what sounds is the upper one, and its name is its own.
+    const tied = readFor('X:1\nM:4/4\nL:1/2\nK:Ab\n[C-E] [CA] | [C-_G-A] [C_GB] |]\n', 'piano');
+    eq('together: the names of notes over tied ones', tied.tl.events.map((e) => e.notes.map((n) => N.noteName(n.midi, n.letter)).join(' ')), ['Mi♭ Do', 'La♭', 'La♭ Sol♭ Do', 'Si♭']);
+    tied.box.remove();
     // One hand: the same moments, the other hand's notes only along with them.
     const right = BF.score.forHand(tl, 0);
     const left = BF.score.forHand(tl, 1);
@@ -708,7 +804,257 @@
     eq('strings together: said from the bass up', [I.get('guitar').whereAll(places(['[ce]4 |]', 'C4 |]']).events[0].notes)], ['5. tel 3. perde · 2. tel 1. perde · 1. tel boş']);
     const tips = I.get('guitar').tipsAll(places(['[ce]4 |]', 'C4 |]']).events[0]);
     check('strings together: what both hands do', /başparmakla/.test(tips[0]) && tips[1] === 'Sol el: 5. telde yüzük (3), 2. telde işaret (1).', tips.join(' | '));
+    // One thumb cannot pluck two strings that lie apart, so the lowest strings need more than "with the thumb".
+    const right = (...strings) => I.get('guitar').pluckAll(strings.map((string) => ({ pos: { string } }))).join(' ').match(/başparmakla|işaret|orta|öbür parmaklarla/g);
+    eq('strings together: which fingers of the right hand', [right(5), right(5, 3), right(5, 4, 3), right(4, 1), right(2, 1, 0)],
+      [['başparmakla'], ['başparmakla', 'işaret'], ['başparmakla', 'işaret', 'orta'], ['başparmakla', 'öbür parmaklarla'], ['işaret', 'orta']]);
+    // A printed finger is the one that is shown: on a single note, in a row before a chord (from its lowest note up), inside it.
+    const printed = readFor(FINGERS, 'guitar');
+    eq('strings together: the printed fingers', [printed.tl.events.map((e) => e.notes.map((n) => n.midi + ':' + n.pos.finger).join(' ')), neckFaults(printed.tl)],
+      [['78:3 74:4 69:2 62:0', '78:2 74:3 69:1', '76:4', '79:1', '65:3', '77:1', ''], []]);
+    eq('strings together: printed fingers belong to their key, on the piano to the hand', [/![1-5]!/.test(readFor(FINGERS, 'guitar', { transpose: 2 }).p.text), /![1-5]!/.test(readFor(FINGERS, 'piano', { transpose: 2 }).p.text)], [false, true]);
+    // A key change inside a piece has each voice drawn from one line of text: the strings still have to find their notes.
+    const turn = readFor(['X:1', 'M:4/4', 'L:1/4', '%%score (M B)', 'V:M clef=treble stem=up', 'V:B clef=treble stem=down', 'K:C',
+      '[V:M] c e !s3!e2 | [K:G]', '[V:B] !s6!C4 | [K:G]', '[V:M] !s2!e !s4!e2 g |]', '[V:B] !s6!A,4 |]', ''].join('\n'), 'guitar').tl;
+    eq('strings together: the strings asked for on both sides of a key change', turn.events.map((e) => e.notes.map((n) => n.midi + (n.string == null ? '' : '/' + (n.string + 1))).join(' ')), ['72 60/6', '76', '76/3', '76/2 57/6', '76/4', '79']);
+    // Both voices on one string: the thumb plucks it, and one finger holds it down.
+    const same = places(['D E F G | E4 |]', 'D4 | C4 |]']).events[0];
+    eq('strings together: one string for two notes', [I.get('guitar').whereAll(same.notes), I.get('guitar').tipsAll(same)], ['5. tel 5. perde', ['Sağ el: başparmakla çek.', 'Sol el: 5. telde serçe (4).']]);
+    // A fifth finger is a pianist's: its numbers are not for a neck.
+    const five = readFor('X:1\nM:4/4\nL:1/4\nK:C\n!3!e !3!e !4!f !5!g | !5!g4 |]\n', 'guitar').tl;
+    check('strings together: fingers of a piano are left out', five.events.every((e) => e.pos && e.pos.finger <= 4) && !/undefined/.test(five.events.map((e) => I.get('guitar').tips(e.midi, e).join(' ')).join(' ')), JSON.stringify(five.events.map((e) => e.pos)));
+    // On the mandolin the first finger has two frets, so a hand "at the 4th fret" does not contradict a first finger at the 5th.
+    const high = readFor('X:1\nM:4/4\nL:1/4\nK:C\n!s2!d !s1!d\' z2 |]\n', 'mandolin').tl;
+    const said = I.get('mandolin').tips(high.events[0].midi, high.events[0]).join(' ');
+    check('strings together: the hand\'s place on the mandolin', !/Elin/.test(said) || /işaret parmağı \d+ ve \d+\. perdeye basar/.test(said), said);
+    for (const id of ['alto', 'trumpet', 'piano']) eq('strings asked for do not trouble the ' + id, soundsOf(readFor('X:1\nM:4/4\nL:1/4\nK:C\nc !s2!e g c\' |]\n', id).tl), [[72], [76], [79], [84]]);
+    // Two notes that sound together never need one finger at two frets, not even when the second comes later.
+    const later = places(['z ^c z e | z c z g |]', 'E4 | F4 |]']);
+    eq('strings together: one finger, one fret', neckFaults(later), []);
     for (const x of document.getElementById('paper').querySelectorAll('div')) if (x.parentNode && x.parentNode.id === 'paper') x.remove();
+  });
+
+  await test('together: finger numbers', () => {
+    const { box } = readFor(FINGERS, 'guitar', { names: true });
+    const at = (voice) => [...box.querySelectorAll('.abcjs-note.abcjs-v' + voice)].flatMap((note) => {
+      const heads = [...note.querySelectorAll('.abcjs-notehead')].map((x) => x.getBBox());
+      return [...note.querySelectorAll('.bf-finger')].map((t) => ({ digit: t.textContent, y: Number(t.getAttribute('y')), top: Math.min(...heads.map((h) => h.y)), foot: Math.max(...heads.map((h) => h.y + h.height)) }));
+    });
+    const [upper, lower] = [at(0), at(1)];
+    eq('finger numbers: all of them, and none taken for a name', [upper.map((x) => x.digit).sort().join(''), lower.map((x) => x.digit).join(''), [...box.querySelectorAll('.abcjs-annotation')].filter((x) => /\d/.test(x.textContent)).length], ['111223344', '3', 0]);
+    check('finger numbers: the melody\'s over its notes, the bass\'s under them', upper.every((x) => x.y <= x.top) && lower.every((x) => x.y > x.foot), JSON.stringify([upper, lower]));
+    eq('finger numbers: none on another or on a note', buriedNumbers(box), []);
+    box.remove();
+    eq('finger numbers: three fingers in words', I.get('piano').tipsAll({ notes: [5, 3, 1].map((finger) => ({ part: 0, finger })) }), ['Sağ elde 1, 3 ve 5. parmak.']);
+  });
+
+  await test('together: clefs', () => {
+    // The left hand goes up into the treble clef and comes back; as in our pieces the clef is said again at the bars after
+    // the change. Four bars to a line, a new key in the last one.
+    const abc = ['X:1', 'M:4/4', 'L:1/4', '%%score {RH | LH}', 'V:RH clef=treble', 'V:LH clef=bass', 'K:D',
+      '[V:RH] d4 | d4 | d4 | d4 |', '[V:LH] D,4 | D,4 | [K:clef=treble] d4 | [K:clef=treble] f4 |',
+      '[V:RH] d4 | d4 | d4 | d4 |', '[V:LH] [K:clef=treble] d4 | f4 | d4 | f4 |',
+      '[V:RH] d4 | [K:A] d4 | d4 | d4 |]', '[V:LH] [K:clef=bass] D,4 | [K:A] G,4 | D,4 | G,4 |]', ''].join('\n');
+    const { p, tl, box } = readFor(abc, 'piano');
+    const signs = (key) => (key.accidentals || []).map((a) => a.note + a.verticalPos).join(' ');
+    eq('clefs: every line starts with the one that holds, the signature in its place for it', tl.tune.lines.map((l) => l.staff.map((x) => x.clef.type + ' ' + signs(x.key)).join(', ')),
+      ['treble f10 c7, bass f8 c5', 'treble f10 c7, treble f10 c7', 'treble f10 c7, bass f8 c5']);
+    eq('clefs: a signature inside a line has its signs in the right places', tl.tune.lines[2].staff.map((x) => x.voices[0].filter((el) => /^key/.test(el.el_type)).map(signs)), [['f10 c7 g11'], ['f8 c5 g9']]);
+    eq('clefs: drawn at the start of a line and where they change', box.querySelectorAll('.abcjs-clef').length, 7);
+    eq('clefs: the notes stay what they are', soundsOf(tl), soundsOf(p.base));
+    box.remove();
+    /** The clefs of every line and staff with the pitch at place 0, which has to fit the notes that follow. */
+    const clefsOf = (abc1) => {
+      const seen = readFor(abc1, 'piano');
+      seen.box.remove();
+      return seen.tl.tune.lines.filter((l) => l.staff).map((l) => l.staff.map((x) => {
+        let at = x.clef.verticalPos;
+        const wrong = x.voices[0].filter((el) => { if (el.el_type === 'clef') at = el.verticalPos; return el.pitches && el.pitches[0].pitch - el.pitches[0].verticalPos !== at; });
+        return [x.clef, ...x.voices[0].filter((el) => el.el_type === 'clef')].map((c) => c.type).join('>') + (wrong.length ? ' but ' + wrong.length + ' notes stand wrong' : '');
+      }).join(' + '));
+    };
+    // What a player may paste: the return to the first clef begins a line of the text, or a staff goes on alone.
+    eq('clefs: back to the first one at the start of a line', clefsOf(['X:1', 'M:3/4', 'L:1/4', '%%staves {1 2}', 'V:1 clef=treble', 'V:2 clef=bass', 'K:F', 'V:1', "f a c' | c' a f | f a c' | c'3 |", 'V:2', 'F, A, C | F, A, C | [K:clef=treble] F A c | F3 |', 'V:1', "b g e | c' a f | g e c | f3 |]", 'V:2', '[K:clef=bass] C, E, G, | F, A, C | C, G, C | F,3 |]', ''].join('\n')),
+      ['treble + bass>treble', 'treble + bass']);
+    eq('clefs: a lower staff that stands alone', clefsOf(['X:1', 'M:4/4', 'L:1/4', 'V:1 clef=treble', 'V:2 clef=bass', 'K:D', 'V:1', 'd4 | d4 | d4 | d4 |', 'V:2', 'D,4 | D,4 | D,4 | D,4 |', '%%text Trio', 'V:2', 'D,4 | D,4 | D,4 | D,4 |]', ''].join('\n')), ['treble + bass', 'bass']);
+    eq('clefs: from alto to tenor', clefsOf('X:1\nM:4/4\nL:1/4\nK:C clef=alto\nC D E F | [K:clef=tenor] G A B c |]\n'), ['alto>alto']);
+    const tenor = readFor('X:1\nM:4/4\nL:1/4\nK:A clef=tenor\nA, B, C D | E4 |]\n', 'piano');
+    eq('clefs: F and G sharp lie low in the tenor clef', signs(tenor.tl.tune.lines[0].staff[0].key), 'f4 c8 g5');
+    tenor.box.remove();
+  });
+
+  await test('together: a clean page', () => {
+    // Three voices on one staff, as in a guitar study: rests over running notes, accents, loudness, triplets, two repeats
+    // that meet inside a line, one that begins with a line and an ending that does.
+    const study = ['X:1', 'M:4/4', 'L:1/8', '%%score (M A B)', 'V:M clef=treble stem=up', 'V:A clef=treble stem=down', 'V:B clef=treble stem=down', 'K:A',
+      '[V:M] x2 f2 e2 x2 | x2 !1!f2 e2 x2 :|', '[V:A] (3zAc (3zAc (3zAc (3zAc | (3z!4!B!2!d (3zBd (3zBd (3zBd :|', '[V:B] A,6 A,2 | !sfz!!3!G,6 G,2 :|',
+      '[V:M] |: !>!e4 !>!B2 z2 | z2 e2 z4 |', '[V:A] |: [Ac]4 !>![ce]4 | z2 [GB]2 [GB]2 z2 |', '[V:B] |: A,4 z4 | !p!D6 x2 |',
+      '[V:M] a2 g2 f2 e2 | a4 g4 | e8 |1', '[V:A] [ce]4 [ce]4 | [ce]4 [Bd]4 | G8 |1', '[V:B] A,8 | E,8 | E,8 |1',
+      '[V:M] a8 :|2 a8 |]', '[V:A] [ce]8 :|2 [ce]8 |]', '[V:B] A,8 :|2 A,8 |]', ''].join('\n');
+    const { p, tl, box } = readFor(study, 'guitar', { names: true });
+    const plain = document.createElement('div');
+    document.getElementById('paper').appendChild(plain);
+    ABCJS.renderAbc(plain, p.text, { staffwidth: 868, add_classes: true, wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: 4 } });
+    const kinds = (list) => [...new Set(list.map((x) => x.replace(/ in bar.*/, '')))].sort();
+    eq('a clean page: what abcjs makes of it by itself', kinds(muddles(plain)), ['a repeat that begins at the end of a line', 'an ending that begins at the end of a line']);
+    plain.remove();
+    eq('a clean page: nothing lies on anything', [muddles(box), buriedNumbers(box)], [[], []]);
+    eq('a clean page: where the lines begin and end', tl.tune.lines.map((l) => { const v = l.staff[0].voices[0].filter((x) => x.el_type === 'bar' || x.el_type === 'note'); return v.map((x) => (x.el_type === 'note' ? '.' : x.type.replace('bar_', '') + (x.startEnding ? '/' + x.startEnding : ''))).join(' ').replace(/(\. )+/g, ''); }),
+      ['thin dbl_repeat thin', 'thin thin thin thin', 'invisible/1 right_repeat/2 thin_thick']);
+    eq('a clean page: the same sounds in the same bars', [soundsOf(tl), tl.measures.map((m) => m.startW)], [soundsOf(p.base), p.base.measures.map((m) => m.startW)]);
+    // A half rest that is pushed out of the staff takes a line along to sit on.
+    const low = readFor(['X:1', 'M:4/4', 'L:1/4', '%%score (M B)', 'V:M clef=treble stem=up', 'V:B clef=treble stem=down', 'K:C', '[V:M] D D D D |]', '[V:B] B,2 z2 |]', ''].join('\n'), 'guitar');
+    eq('a clean page: a rest under the staff', [muddles(low.box), low.box.querySelectorAll('.abcjs-rest .abcjs-ledger').length], [[], 1]);
+    low.box.remove();
+    // The check is not blind: signs that are put on something by hand are found.
+    const scale = box.querySelector('svg').viewBox.baseVal.width / box.querySelector('svg').getBoundingClientRect().width;
+    const putOn = (q, goal, down) => {
+      const x = box.querySelector(q);
+      const [a, b] = [x, box.querySelector(goal)].map((el) => el.getBoundingClientRect());
+      const old = /translate\((\S+) (\S+)\)/.exec(x.getAttribute('transform') || '') || [0, 0, 0];
+      x.setAttribute('transform', 'translate(' + (Number(old[1]) + (b.left + b.width / 2 - a.left - a.width / 2) * scale) + ' ' + (Number(old[2]) + (b.top + b.height / 2 - a.top - a.height / 2) * scale + down) + ')');
+    };
+    putOn('.abcjs-rest.abcjs-v1', '.abcjs-note.abcjs-v0 .abcjs-notehead', 0);
+    putOn('[data-name="scripts.sforzato"]', '.abcjs-note.abcjs-v1 .abcjs-notehead', 0);
+    putOn('.abcjs-note.abcjs-v1 .abcjs-annotation', '.abcjs-note.abcjs-v0 .abcjs-annotation', 0);
+    putOn('.abcjs-dynamics', '.abcjs-note.abcjs-v2 .abcjs-annotation', 30);
+    eq('a clean page: the check finds what lies wrong', kinds(muddles(box)), ['a name on a name', 'a rest on a note', 'a sign of loudness under the names', 'an accent on another voice']);
+    box.remove();
+  });
+
+  await test('together: rows of names', () => {
+    const rowsOf = (box) => {
+      const stacks = new Map();
+      for (const t of box.querySelectorAll('.abcjs-annotation')) { const note = t.closest('.abcjs-note'); if (!stacks.has(note)) stacks.set(note, []); stacks.get(note).push(Number(t.getAttribute('y'))); }
+      const all = [...new Set([...stacks.values()].flat())].sort((a, b) => b - a);
+      return { count: all.length, stacks: [...stacks.values()].map((ys) => ys.map((y) => all.indexOf(y)).sort((a, b) => a - b).join('')) };
+    };
+    const names = (music, width) => {
+      const p = BF.score.prepare('X:1\nM:4/4\nL:1/16\nK:C\n' + music, { instrument: I.get('piano'), written: true, names: true });
+      const box = document.createElement('div');
+      document.getElementById('paper').appendChild(box);
+      BF.score.render(box, p.text, { width, poly: true });
+      const found = [rowsOf(box), muddles(box)];
+      box.remove();
+      return found;
+    };
+    // Names that fit into one row stay in it, moved a little; with less room some go up. A chord's names follow each other.
+    const run = 'cdefgabc\' c\'bagfedc |]\n';
+    const [wide, narrow] = [names(run, 700), names(run, 330)];
+    eq('rows of names: one row where there is room', [wide[0].count, wide[1]], [1, []]);
+    eq('rows of names: two where there is not', [narrow[0].count, narrow[1]], [2, []]);
+    const [chords] = names('[ceg][ceg][ceg][ceg] [ceg][ceg][ceg][ceg] [ceg][ceg][ceg][ceg] [ceg][ceg][ceg][ceg] |]\n', 420);
+    check('rows of names: the names of a chord in rows that follow each other', chords.stacks.length === 16 && chords.stacks.every((x) => x === '012' || x === '345'), JSON.stringify(chords));
+  });
+
+  await test('together: a long bar', () => {
+    const drawn = (abc, width) => {
+      const p = BF.score.prepare(abc, { instrument: I.get('piano'), written: true, names: true });
+      const box = document.createElement('div');
+      document.getElementById('paper').appendChild(box);
+      const tl = BF.score.render(box, p.text, { width, poly: true });
+      const svg = box.querySelector('svg');
+      const found = {
+        lines: svg.querySelectorAll('.abcjs-staff-wrapper').length,
+        page: svg.viewBox.baseVal.width / width,
+        bars: [p.base, tl].map((t) => t.measures.map((m) => m.startW).join()),
+        sounds: tl.events.map((e) => e.startW + ':' + e.notes.map((n) => n.midi + n.letter)).join(' '),
+        wrong: muddles(box)
+      };
+      box.remove();
+      return found;
+    };
+    // [|] tells where a bar may go on in the next line. It is no bar line: it is not counted, and with room enough the bar stays whole.
+    const piece = (at) => 'X:1\nM:4/4\nL:1/32\n%%score {R | L}\nV:R clef=treble\nV:L clef=bass\nK:G\n[V:R] g16 g16 | ' + 'cdefgabc\' '.repeat(2) + at + ' cdefgabc\' '.repeat(2) + '| g16- ' + at + 'g16 |]\n[V:L] G,32 | G,16 ' + at + ' G,16 | D,16 ' + at + ' G,16 |]\n';
+    const [whole, parted, wide] = [drawn(piece('   '), 366), drawn(piece('[|]'), 366), drawn(piece('[|]'), 1000)];
+    check('long bar: goes on in the next line on a phone', whole.page > 1.2 && parted.page < 1.05, JSON.stringify([whole.page, parted.page]));
+    eq('long bar: whole where there is room', [wide.lines, wide.page < 1.01], [1, true]);
+    eq('long bar: the same bars and sounds', [parted.bars, wide.bars, parted.sounds, parted.wrong], [whole.bars, whole.bars, whole.sounds, []]);
+    eq('long bar: three of them', whole.bars[0], '0,1,2');
+    const nocturne = drawn(BF.library.songs.find((x) => x.id === 'piyano-chopin-nokturn-9-2').abc, 366);
+    check('long bar: the cadenza of the Nocturne fits a phone', nocturne.page < 1.2 && nocturne.bars[0].split(',').length === 38, JSON.stringify([nocturne.page, nocturne.bars[0].split(',').length]));
+  });
+
+  /** Draws a prepared piece as wide as asked, hands the timeline and the drawing to `look` and clears it away. */
+  const drawnAt = (p, width, look) => {
+    const box = document.createElement('div');
+    box.style.width = width + 'px';
+    document.getElementById('paper').appendChild(box);
+    try { return look(BF.score.render(box, p.text, { width, poly: p.poly, hints: p.hints }), box); } finally { box.remove(); }
+  };
+
+  await test('together: a key or an octave that changes inside a repeat', () => {
+    // By itself abcjs begins a section again in the key and the octave of its end. Everything has to sound as it stands on
+    // the page, and alike on a narrow and a wide one.
+    const pieces = {
+      'a key': ['K:F\n|: F G A B | [K:G] F G A B :| c4 |]', '65 67 69 70 66 67 69 71 65 67 69 70 66 67 69 71 72'],
+      'no signature at the start': ['K:C\n|: F G A B | [K:F] F G A B :| c4 |]', '65 67 69 71 65 67 69 70 65 67 69 71 65 67 69 70 72'],
+      'the second section': ['K:F\nF G A B :: F G A B | [K:G] F G A B :| [K:C] F4 |]', '65 67 69 70 65 67 69 70 65 67 69 70 66 67 69 71 65 67 69 70 66 67 69 71 65'],
+      'endings': ['K:F\n|: F G A B |1 [K:G] F G A B :|2 F G A B |]', '65 67 69 70 66 67 69 71 65 67 69 70 66 67 69 71'],
+      'an ending that begins a line of the text': ["K:F\n|: c d e f | g a b c' | c' b a g |1 f e d c :|2\n[K:C] c d e f | g a b c' | b4 | b4 |]", '72 74 76 77 79 81 82 84 84 82 81 79 77 76 74 72 72 74 76 77 79 81 82 84 84 82 81 79 72 74 76 77 79 81 83 84 83 83'],
+      'a clef with an 8': ['K:C clef=treble\n|: F G A B | [K:clef=treble-8] F G A B :| c4 |]', '65 67 69 71 53 55 57 59 65 67 69 71 53 55 57 59 60'],
+      'a clef that loses its 8': ['K:C clef=treble-8\n|: F G A B | [K:clef=treble] F G A B :| c4 |]', '53 55 57 59 65 67 69 71 53 55 57 59 65 67 69 71 72'],
+      'two voices': ['%%score (1 2)\nV:1\nV:2\nK:F\n[V:1] |: f g a b | [K:G] f g a b :| c4 |]\n[V:2] |: F4 | [K:G] F4 :| C4 |]', '65+77 79 81 82 66+78 79 81 83 65+77 79 81 82 66+78 79 81 83 60+72']
+    };
+    const sounds = (tl) => tl.events.map((e) => e.notes.map((n) => n.midi).sort().join('+')).join(' ');
+    for (const [name, [music, want]] of Object.entries(pieces)) {
+      const p = BF.score.prepare('X:1\nM:4/4\nL:1/4\n' + music + '\n', { instrument: I.get('piano'), written: true });
+      eq('as it stands on the page: ' + name, [sounds(p.base), drawnAt(p, 340, sounds), drawnAt(p, 1000, sounds)], [want, want, want]);
+    }
+  });
+
+  await test('together: lines of a text that are joined', () => {
+    const head = 'X:1\nM:4/4\nL:1/4\n';
+    // Where one line of the text ends with | and the next begins with |: the two are drawn as one sign, in every voice.
+    // The names and the rests have to stay with their notes.
+    const duet = BF.score.prepare(head + 'V:1\nV:2\nK:F\n[V:1] c4 | c4 |\n[V:2] F4 | F4 |\n[V:1] |: B4 | z4 | B4 | c4 :|\n[V:2] |: G4 | z4 | G4 | F4 :|\n', { instrument: null, written: true, names: true });
+    const said = (tl) => tl.events.map((e) => (e.kind === 'note' ? N.noteName(e.midi, e.letter) : e.kind)).join(' ');
+    const want = 'Do Do Si♭ rest Si♭ Do Si♭ rest Si♭ Do';
+    eq('joined lines: two voices keep their names and rests', [said(duet.base), ...[340, 560, 700, 1000].map((w) => drawnAt(duet, w, said))], Array(5).fill(want));
+    // Words and signs of both bar lines stay, too.
+    const texts = (tl, box) => [...box.querySelectorAll('text')].map((t) => t.textContent.trim()).filter((t) => /[A-Z]/.test(t)).sort().concat([...box.querySelectorAll('[data-name^="scripts"]')].map((x) => x.getAttribute('data-name')));
+    const both = (music) => drawnAt(BF.score.prepare(head + 'K:C\n' + music, { instrument: null, written: true, names: false }), 900, texts);
+    eq('joined lines: words at both bar lines', both('c4 | d4 "^Fine"|]\n"^Trio"|: e4 | f4 :|\n'), ['Fine', 'Trio']);
+    eq('joined lines: a word and a sign', both('c4 | d4 !D.C.!:|\n!segno!|: e4 | f4 :|\n'), ['D.C.', 'scripts.segno']);
+    // A staff without lines has nothing to measure by.
+    const bare = BF.score.prepare(head + '%%score (1 2)\nV:1\nV:2\nK:C stafflines=0\n[V:1] "Am"c2 z2 | "G"d4 |]\n[V:2] z2 C2 | D4 |]\n', { instrument: I.get('piano'), written: true, names: true });
+    eq('joined lines: a staff without lines is drawn', drawnAt(bare, 340, (tl) => tl.events.length), 3);
+  });
+
+  await test('together: room between the lines', () => {
+    /** The names, the lowest signs and the uprights of the endings of every line, in the units of the page. */
+    const measure = (id, width) => {
+      const song = BF.library.songs.find((x) => x.id === id);
+      return drawnAt(BF.score.prepare(song.abc, { instrument: I.get(song.instrument || 'alto'), written: !!song.instrument, names: true }), width, roomOf);
+    };
+    const roomOf = (tl, box) => {
+      const svg = box.querySelector('svg');
+      const page = svg.getBoundingClientRect();
+      const k = page.width / svg.viewBox.baseVal.width;
+      const place = (x) => { const b = x.getBoundingClientRect(); return { l: (b.left - page.left) / k, r: (b.right - page.left) / k, t: (b.top - page.top) / k, b: (b.bottom - page.top) / k, name: x.textContent }; };
+      const lines = [...box.querySelectorAll('.abcjs-staff-wrapper')].map((g) => ({
+        names: [...g.querySelectorAll('.abcjs-annotation')].map(place),
+        signs: [...g.querySelectorAll('.abcjs-notehead, .abcjs-note path:not(.abcjs-ledger), .abcjs-dynamics')].map(place),
+        uprights: [...g.querySelectorAll('.abcjs-ending path')].flatMap((x) => {
+          const [b, own] = [place(x), x.getBBox()];
+          return [...x.getAttribute('d').matchAll(/M (\S+) (\S+) L (\S+) (\S+)/g)].map((m) => m.slice(1).map(Number)).filter(([x1, y1, x2, y2]) => Math.abs(x1 - x2) < 0.5 && Math.abs(y1 - y2) > 4)
+            .map(([x1, y1, , y2]) => ({ x: x1 + b.l - own.x, t: Math.min(y1, y2) + b.t - own.y, b: Math.max(y1, y2) + b.t - own.y }));
+        }),
+        foot: place(g).b
+      }));
+      let least = Infinity;
+      lines.slice(1).forEach((line, i) => { for (const n of line.names) for (const q of lines[i].signs) if (q.r > n.l + 1 && q.l < n.r - 1) least = Math.min(least, n.t - q.b); });
+      const crossed = lines.flatMap((line) => line.uprights.flatMap((u) => line.names.filter((n) => u.x > n.l + 1 && u.x < n.r - 1 && Math.min(u.b, n.b) - Math.max(u.t, n.t) > 5).map((n) => n.name)));
+      return { lines: lines.length, least: Math.round(least * 10) / 10, crossed, ends: lines.reduce((sum, l) => sum + l.uprights.length, 0), cut: Math.max(...lines.map((l) => l.foot)) > svg.viewBox.baseVal.height + 1 };
+    };
+    for (const [id, width] of [['gitar-07', 1000], ['izmir-marsi', 995]]) {
+      const m = measure(id, width);
+      check('room between the lines: ' + id + ', names under what hangs over them', m.lines > 1 && m.least >= 3 && !m.cut, JSON.stringify(m));
+    }
+    for (const width of [375, 995]) {
+      const m = measure('joplin-entertainer', width);
+      check('room between the lines: an ending does not run through a name at ' + width, m.ends > 3 && !m.crossed.length && !m.cut, JSON.stringify(m));
+    }
   });
 
   await test('together: pictures', () => {

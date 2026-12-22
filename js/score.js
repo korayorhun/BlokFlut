@@ -128,6 +128,28 @@
   }
 
   /**
+   * The written steps of the sounds of a chord, both from the lowest up, or [] if they cannot be told. abcjs marks which
+   * of its notes a tie leads to, but after a tied chord it marks them all: then the steps are found that lie closest to
+   * the sounds.
+   */
+  function stepsOf(sounds, pitches) {
+    const all = pitches.map((p) => p.pitch).sort((a, b) => a - b);
+    const free = pitches.filter((p) => !p.endTie).map((p) => p.pitch).sort((a, b) => a - b);
+    if (free.length === sounds.length) return free;
+    let best = { cost: Infinity, steps: [] };
+    const seek = (i, from, cost, steps) => {
+      if (cost >= best.cost) return;
+      if (i === sounds.length) { best = { cost, steps }; return; }
+      for (let k = from; k <= all.length - (sounds.length - i); k++) {
+        const off = Math.abs(naturalMidi(all[k]) - sounds[i].pitch);
+        if (off < 3) seek(i + 1, k + 1, cost + off, steps.concat(all[k]));
+      }
+    };
+    seek(0, 0, 0, []);
+    return best.steps;
+  }
+
+  /**
    * The notes that start at a moment, the right hand's first and in each hand from the top down: { midi, letter, durW,
    * part, startChar }.
    */
@@ -142,10 +164,11 @@
       const place = parts.at.get(startChar);
       const el = place ? place.el : null;
       const share = graceShare(el);
+      sounds.sort((a, b) => a.pitch - b.pitch);
       // The written steps of the same notes: those that a tie leads to have sounded since before.
-      const steps = el ? el.pitches.filter((p) => !p.endTie).map((p) => p.pitch).sort((a, b) => a - b) : [];
-      sounds.sort((a, b) => a.pitch - b.pitch).forEach((p, i) => {
-        const step = steps.length === sounds.length ? steps[i] : null;
+      const steps = el ? stepsOf(sounds, el.pitches) : [];
+      sounds.forEach((p, i) => {
+        const step = steps.length ? steps[i] : null;
         notes.push({
           midi: p.pitch,
           letter: step == null ? null : letterOf(step),
@@ -216,12 +239,79 @@
     return max >= min ? { min, max } : null;
   }
 
+  // An invisible bar line parts a bar that is too long for the width of a phone, where it may go on in the next line.
+  const PARTING = /\[\|\]/g;
+
+  /** The places (startChar) of the notes that follow a parting: with them a bar goes on, abcjs takes them for the start of one. */
+  function goingOn(tune) {
+    const found = new Set();
+    // Per voice the bar line behind its last note: true for a parting.
+    const behind = new Map();
+    for (const line of tune.lines) {
+      (line.staff || []).forEach((staff, s) => staff.voices.forEach((voice, v) => {
+        const id = s + ':' + v;
+        for (const x of voice) {
+          if (x.el_type === 'bar') behind.set(id, x.type === 'bar_invisible' && behind.get(id) !== false);
+          if (x.el_type !== 'note' || (x.rest && x.rest.type === 'spacer')) continue;
+          if (behind.get(id)) found.add(x.startChar);
+          behind.delete(id);
+        }
+      }));
+    }
+    return found;
+  }
+
+  /**
+   * What abcjs makes of a changing key or octave when it plays, put right by elements that only sound. After a clef with
+   * an 8 it plays on in that octave until a line begins with a plain clef, so the sound would depend on where the lines
+   * break. And it plays a section again in the key and the octave of its end: in a voice in which they change, both are
+   * said once more behind every repeat sign and at every ending, as they stand on the page there.
+   */
+  function settleSound(tune) {
+    const eight = (type) => (/-8/.test(type) ? -12 : /\+8/.test(type) ? 12 : 0);
+    const signs = (key) => (key.root === 'HP' ? [{ acc: 'sharp', note: 'f' }, { acc: 'sharp', note: 'c' }] : (key.accidentals || []).filter((a) => a.acc !== 'natural'));
+    const silent = (x) => Object.assign({ startChar: -1, endChar: -1 }, x);
+    const tracks = []; // abcjs numbers the voices of a line from its top
+    let said = 0;
+    for (const line of tune.lines) {
+      let number = 0;
+      for (const staff of line.staff || []) {
+        for (const voice of staff.voices) {
+          const track = tracks[number] || (tracks[number] = { key: [], octave: 0, keys: new Set(), octaves: new Set(), places: [] });
+          number++;
+          const setKey = (key) => { track.key = signs(key); track.keys.add(track.key.map((a) => a.note.toLowerCase() + a.acc).sort().join()); };
+          const setClef = (clef) => { track.octave = eight(clef.type) || clef.transpose || (Math.abs(track.octave) === 12 ? 0 : track.octave); track.octaves.add(track.octave); };
+          if (staff.key && staff.clef.type !== 'perc') setKey(staff.key);
+          setClef(staff.clef);
+          voice.forEach((x, at) => {
+            if (/^key/.test(x.el_type)) setKey(x);
+            else if (x.el_type === 'clef') {
+              const before = track.octave;
+              setClef(x);
+              if (before && !track.octave) track.places.push({ voice, at, octave: 0 });
+            } else if (x.el_type === 'bar' && (/repeat/.test(x.type) || x.startEnding)) track.places.push({ voice, at, key: track.key, octave: track.octave });
+          });
+        }
+      }
+    }
+    for (const { keys, octaves, places } of tracks) {
+      for (const { voice, at, key, octave } of places.reverse()) {
+        const again = [];
+        // abcjs leaves out a key that is the same as the last one: the sign that means nothing makes each a new one.
+        if (key && keys.size > 1) again.push(silent({ el_type: 'key', accidentals: key.concat({ acc: 'again ' + said++, note: 'c' }) }));
+        if (octaves.size > 1) again.push(silent({ el_type: 'midi', cmd: 'transpose', params: [octave] }));
+        voice.splice(at + 1, 0, ...again);
+      }
+    }
+  }
+
   /**
    * Builds the timeline of a parsed or rendered tune. An event is a moment at which something starts. Usually it has one
    * note, the highest where more are written; with `poly` (an instrument that plays several at once) it has them all in
    * `notes`, with the hand or part of each, and those that sound on in `held`.
    */
   function timeline(tune, poly) {
+    settleSound(tune);
     tune.setUpAudio({});
     const tc = new ABCJS.TimingCallbacks(tune, { qpm: 1 });
     const abcMsPerWhole = 60000 / tune.getBeatLength();
@@ -229,10 +319,11 @@
     const events = [];
     let endW = 0;
     let measure = 0;
+    const same = goingOn(tune);
     for (const ev of tc.noteTimings) {
       if (ev.type === 'end') { endW = snap(ev.milliseconds / abcMsPerWhole); continue; }
       if (ev.type !== 'event') continue;
-      if (ev.measureStart || measure === 0) measure++;
+      if (measure === 0 || (ev.measureStart && !(ev.startCharArray || []).some((c) => same.has(c)))) measure++;
       let top = null;
       for (const p of ev.midiPitches || []) if (!top || p.pitch > top.pitch) top = p;
       const abcEl = ev.startChar != null ? tune.getElementFromChar(ev.startChar) : null;
@@ -625,17 +716,38 @@
     return { text: text + abc.slice(last), hints };
   }
 
-  /** The notes the hints stand before, as [number of the written note or chord, MIDI, string]: this outlives new labels. */
+  /**
+   * A name for every written note or chord, by its startChar, that new labels and new lines leave as it is: its staff, its
+   * voice and its number in that voice. The order in the whole text would not do: joinVoices puts the voices one after
+   * the other.
+   */
+  function noteNames(tune) {
+    const names = new Map();
+    const count = new Map();
+    for (const line of tune.lines) {
+      (line.staff || []).forEach((staff, s) => (staff.voices || []).forEach((voice, v) => {
+        for (const el of voice) {
+          if (el.el_type !== 'note' || !el.pitches) continue;
+          const n = count.get(s + '.' + v) || 0;
+          count.set(s + '.' + v, n + 1);
+          names.set(el.startChar, s + '.' + v + '.' + n);
+        }
+      }));
+    }
+    return names;
+  }
+
+  /** The notes the hints stand before, as [name of the written note or chord, MIDI, string]. */
   function placeHints(text, tl, hints) {
     if (!hints.length) return [];
-    const order = writtenElements(tl.tune);
+    const names = noteNames(tl.tune);
     const sounds = writtenChords(text, tl);
     const out = [];
     for (const h of hints) {
       const at = h.at + LEAD.exec(text.slice(h.at))[0].length;
       const s = sounds.find((x) => x.at === at) || sounds.find((x) => x.at > at && x.at - at < 2);
-      const nr = s ? order.findIndex((el) => el.startChar === s.startChar) : -1;
-      if (nr >= 0) out.push([nr, s.midi, h.string]);
+      const name = s && names.get(s.startChar);
+      if (name) out.push([name, s.midi, h.string]);
     }
     return out;
   }
@@ -649,18 +761,54 @@
     }
   }
 
+  /**
+   * The fingers printed in a text, by the startChar and the MIDI number of their notes. abcjs tells only which numbers a
+   * chord has: there a number belongs to the note it stands before, or, where as many of them as the chord has notes stand
+   * in front of it, to the notes from the lowest up. Any other number in front of a chord says too little.
+   */
+  function printedFingers(text, tl) {
+    const out = new Map();
+    if (!/![1-5]!/.test(text)) return out;
+    const sounds = new Map();
+    for (const s of writtenChords(text, tl)) {
+      if (!sounds.has(s.startChar)) sounds.set(s.startChar, []);
+      sounds.get(s.startChar).push(s);
+    }
+    for (const el of writtenElements(tl.tune)) {
+      const numbers = (el.decoration || []).filter((d) => /^[1-5]$/.test(d)).map(Number);
+      const own = sounds.get(el.startChar);
+      if (!numbers.length || !own) continue;
+      const give = (s, finger) => out.set(el.startChar + ':' + s.midi, finger);
+      if (el.pitches.length === 1) {
+        if (numbers.length === 1) give(own[0], numbers[0]);
+        continue;
+      }
+      const at = el.startChar + LEAD.exec(text.slice(el.startChar))[0].length;
+      let next = 0;
+      let inside = 0;
+      for (const m of text.slice(at, text.indexOf(']', at)).matchAll(/!([1-5])!|![^!]*!|[\^=_]*[A-Ga-g][,']*/g)) {
+        if (m[1]) { next = Number(m[1]); inside++; } else if (m[0][0] !== '!') {
+          const s = next && own.find((x) => x.at === at + m.index);
+          if (s) give(s, next);
+          next = 0;
+        }
+      }
+      if (!inside && numbers.length === own.length) own.forEach((s, i) => give(s, numbers[i]));
+    }
+    return out;
+  }
+
   /** Gives the notes of a drawn piece the strings they ask for (note.string) and the fingers that are printed (note.finger). */
-  function applyHints(tl, hints) {
-    const order = writtenElements(tl.tune);
-    const number = new Map(order.map((el, i) => [el.startChar, i]));
+  function applyHints(tl, hints, text) {
+    const names = noteNames(tl.tune);
+    const strings = new Map((hints || []).map(([name, midi, string]) => [name + ':' + midi, string]));
+    const fingers = printedFingers(text, tl);
     for (const e of tl.events) {
       for (const n of e.notes || []) {
-        const nr = number.get(n.startChar);
-        const h = hints && hints.find((x) => x[0] === nr && x[1] === n.midi);
-        if (h) n.string = h[2];
-        const el = order[nr];
-        const fingers = el && el.pitches.length === 1 ? (el.decoration || []).filter((d) => /^[1-5]$/.test(d)) : [];
-        if (fingers.length === 1) n.finger = Number(fingers[0]);
+        const string = strings.get(names.get(n.startChar) + ':' + n.midi);
+        if (string !== undefined) n.string = string;
+        const finger = fingers.get(n.startChar + ':' + n.midi);
+        if (finger) n.finger = finger;
       }
     }
   }
@@ -724,9 +872,11 @@
       }
     }
     // Another pitch lies elsewhere on the neck.
-    const hints = shift ? [] : placeHints(text, shifted, hinted.hints);
+    const hints = shift || !poly ? [] : placeHints(text, shifted, hinted.hints);
     songInfo.key = info(shifted.tune, text).key;
     if (o.names) text = annotate(text, shifted);
+    // The printed fingers are for the places on the neck that these notes had; a fifth one shows that a pianist's are meant.
+    if (inst && inst.strings && (shift || /!5!/.test(text))) text = text.replace(/![1-5]!/g, '');
     return {
       text: stripHeader(text),
       shift,
@@ -784,221 +934,8 @@
     return abc.slice(0, at) + joined + abc.slice(at + music.length);
   }
 
-  /** When a drawn line starts with a key change, the old signature stands right before the new one: hides the old one. */
-  function hideOldSignatures(el) {
-    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
-      let previous = null;
-      for (const x of staff.querySelectorAll('.abcjs-key-signature, .abcjs-note, .abcjs-rest, .abcjs-bar')) {
-        const signature = x.classList.contains('abcjs-key-signature') ? x : null;
-        if (signature && previous) previous.style.display = 'none';
-        previous = signature;
-      }
-    }
-  }
-
-  /**
-   * abcjs draws a finger number as it draws a name. Here it gets a class of its own (bf-finger), so that it can look like
-   * one; where two voices of a staff have theirs in the same place, the upper voice's stands beside the other's.
-   */
-  function markFingers(el) {
-    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
-      const fingers = [...staff.querySelectorAll('.abcjs-annotation')].filter((t) => /^[1-5]$/.test(t.textContent.trim()));
-      for (const t of fingers) t.classList.replace('abcjs-annotation', 'bf-finger');
-      const boxes = fingers.map((t) => ({ t, b: t.getBBox() }));
-      boxes.forEach((x, i) => {
-        const under = boxes.slice(0, i).find(({ b }) => Math.abs(b.x - x.b.x) < b.width * 0.8 && Math.abs(b.y - x.b.y) < b.height * 0.6);
-        if (!under) return;
-        for (const [y, by] of [[under, 0.55], [x, -0.55]]) y.t.setAttribute('transform', 'translate(' + (y.b.width * by).toFixed(2) + ' 0)');
-      });
-    }
-  }
-
-  /**
-   * Where two voices share a staff, abcjs moves a rest clear of the note that the other voice has at that moment, but
-   * takes the note's name for a part of it, so the rest ends up beyond the names; of a dotted rest it moves the dot
-   * alone. Here such a rest gets the place that the note itself leaves it: the same reckoning as in abcjs 6.7.3, without
-   * the names, and with the dot beside the rest.
-   */
-  function settleRests(tune) {
-    const STEP = 3.875; // from one step of the staff to the next
-    const CLEAR = 2;
-    // The height of a line's first name is 0; a finger number, which does belong to the note, has none at all.
-    const isName = (part) => part.type === 'chord' || (part.type === 'text' && (part.chordHeightAbove !== undefined || part.chordHeightBelow !== undefined));
-    const down = (x, steps) => { if (x && Math.abs(steps) > 0.1) x.setAttribute('transform', 'translate(0 ' + (steps * STEP).toFixed(2) + ')'); };
-    for (const line of tune.lines) {
-      const group = line.staffGroup;
-      for (const staff of (group && group.staffs) || []) {
-        if (staff.voices.length < 2) continue;
-        const moments = new Map();
-        for (const voice of staff.voices) {
-          let at = 0;
-          for (const x of group.voices[voice].children) {
-            if (x.abcelem.el_type !== 'note') continue;
-            const key = Math.round(at * 1000);
-            if (!moments.has(key)) moments.set(key, []);
-            moments.get(key).push(x);
-            at += x.duration;
-          }
-        }
-        for (const together of moments.values()) {
-          const first = together[0], last = together[together.length - 1];
-          const over = !!first.abcelem.rest;
-          const [rest, note] = over ? [first, last] : [last, first];
-          if (!rest.abcelem.rest || rest.abcelem.rest.type !== 'rest' || note.abcelem.rest || !rest.elemset[0]) continue;
-          const sign = rest.children.find((x) => /^rests/.test(x.name));
-          const parts = note.children.filter((x) => !isName(x));
-          if (!sign || !parts.length) continue;
-          const home = rest.abcelem.averagepitch;
-          const moved = sign.pitch - home;
-          const right = over ? Math.max(0, Math.max(...parts.map((x) => x.top)) + CLEAR - (sign.bottom - moved))
-            : Math.min(0, Math.min(...parts.map((x) => x.bottom)) - CLEAR - (sign.top - moved));
-          down(rest.elemset[0], moved - right);
-          const dot = rest.children.find((x) => x.name === 'dots.dot');
-          // A dot stands in a space, never on a line.
-          if (dot) down(rest.elemset[0].querySelector('[data-name="dots.dot"]'), dot.pitch - (home % 2 ? home : home + 1) - moved);
-        }
-      }
-    }
-  }
-
-  /**
-   * abcjs keeps the names of one voice just clear of each other, and does not look at those of a second voice on the same
-   * staff. Where names lie on each other or stand too close, they move aside, both as little as possible; the names of a
-   * chord stay in line. Where that would take a name too far from its note, one of the two goes a row away from the staff
-   * instead, if there is room in a row that is in use.
-   */
-  function spreadNames(el) {
-    const GAP = 4; // between two names, where there is room for it
-    const REACH = 9; // how far a name may stand from its place
-    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
-      const lines = staff.querySelector('.abcjs-staff');
-      if (!lines) continue;
-      const frame = lines.getBBox();
-      const groups = new Map();
-      const rows = new Map();
-      for (const t of staff.querySelectorAll('.abcjs-annotation')) {
-        const note = t.closest('.abcjs-note') || t;
-        if (!groups.has(note)) groups.set(note, { by: 0, names: [], lifted: false });
-        const name = { t, y: Number(t.getAttribute('y')), x: Number(t.getAttribute('x')), w: t.getComputedTextLength(), group: groups.get(note) };
-        name.group.names.push(name);
-        if (!rows.has(name.y)) rows.set(name.y, []);
-        rows.get(name.y).push(name);
-      }
-      const left = (n) => n.x + n.group.by;
-      const inOrder = (row) => row.sort((p, q) => left(p) - left(q));
-      /** How much two names are too close for a gap. */
-      const close = (a, b, gap) => (left(a) <= left(b) ? left(a) + a.w - left(b) : left(b) + b.w - left(a)) + gap;
-      const moveAside = (gap, reach) => {
-        for (let turn = 0, moved = true; moved && turn < 12; turn++) {
-          moved = false;
-          for (const row of rows.values()) {
-            for (let i = 1; i < row.length; i++) {
-              const a = row[i - 1], b = row[i];
-              const by = close(a, b, gap);
-              if (by < 0.2 || a.group === b.group) continue;
-              // The page ends right behind the staff: a name there may not go further.
-              const room = Math.max(0, frame.x + frame.width + 6 - left(b) - b.w);
-              const toRight = Math.max(0, Math.min(by / 2, reach - b.group.by, room));
-              const toLeft = Math.max(0, Math.min(by - toRight, reach + a.group.by));
-              if (toRight + toLeft < 0.1) continue;
-              b.group.by += toRight;
-              a.group.by -= toLeft;
-              moved = true;
-            }
-          }
-        }
-      };
-      /** The rows on the names' side of the staff, the nearest first. */
-      const side = (y) => [...rows.keys()].filter((k) => (k < frame.y) === (y < frame.y)).sort((p, q) => Math.abs(p - frame.y) - Math.abs(q - frame.y));
-      const lift = (group) => {
-        if (group.lifted) return false;
-        const to = group.names.map((n) => { const all = side(n.y); return all[all.indexOf(n.y) + 1]; });
-        if (!group.names.every((n, i) => to[i] !== undefined && rows.get(to[i]).every((x) => x.group === group || close(x, n, GAP) < 0.2))) return false;
-        group.lifted = true;
-        for (const n of group.names) rows.set(n.y, rows.get(n.y).filter((x) => x !== n));
-        group.names.forEach((n, i) => { n.y = to[i]; rows.get(n.y).push(n); inOrder(rows.get(n.y)); });
-        return true;
-      };
-      rows.forEach(inOrder);
-      moveAside(GAP, REACH / 2);
-      for (const y of [...rows.keys()]) {
-        for (let i = 1; i < rows.get(y).length; i++) {
-          const a = rows.get(y)[i - 1], b = rows.get(y)[i];
-          if (close(a, b, GAP) > 1 && a.group !== b.group && (lift(b.group) || lift(a.group))) i = 0;
-        }
-      }
-      moveAside(GAP, REACH / 2);
-      moveAside(1, REACH);
-      for (const { by, names, lifted } of groups.values()) {
-        if (!by && !lifted) continue;
-        for (const n of names) {
-          n.t.setAttribute('y', n.y);
-          for (const x of [n.t, ...n.t.children]) x.setAttribute('x', (n.x + by).toFixed(2));
-        }
-      }
-    }
-  }
-
-  /**
-   * abcjs places slurs and ties without looking at the names above the staff, so a high one runs through them.
-   * The arcs go behind the rest of their line, and a patch in the page's colour (see app.css) covers them under a name.
-   */
-  function clearNames(el) {
-    for (const staff of el.querySelectorAll('.abcjs-staff-wrapper')) {
-      const arcs = [...staff.querySelectorAll('.abcjs-slur, .abcjs-tie')];
-      const front = [...staff.children].find((x) => !arcs.includes(x));
-      const reach = arcs.map((arc) => {
-        staff.insertBefore(arc, front);
-        return arc.getBBox();
-      });
-      for (const name of staff.querySelectorAll('.abcjs-annotation')) {
-        const b = name.getBBox();
-        if (!reach.some((r) => r.x < b.x + b.width && b.x < r.x + r.width && r.y < b.y + b.height && b.y < r.y + r.height)) continue;
-        const patch = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        // The letters fill about two thirds of the box's height; more than that would cut arcs that only pass by.
-        const size = { x: b.x - 1, y: b.y + b.height * 0.2, width: b.width + 2, height: b.height * 0.66 };
-        for (const k of Object.keys(size)) patch.setAttribute(k, size[k].toFixed(2));
-        patch.setAttribute('fill', 'none');
-        patch.setAttribute('stroke', 'none');
-        patch.setAttribute('class', 'bf-under-name');
-        staff.insertBefore(patch, front);
-      }
-    }
-  }
-
-  /**
-   * Runs a drawing in which every staff gets room for all the lines of names over and under it. abcjs 6.7.3 counts these
-   * lines per voice and keeps the last voice's count (specialY.chordLines): where the second voice of a staff has no
-   * names, those of the first one land on the notes. The objects are made inside the library, so for the time of the
-   * call the assignment is caught on Object.prototype, and the higher count kept. Under the names below a staff goes a
-   * part of a line more: there the next line's names follow, which belong to other notes.
-   */
-  function withNameLines(run) {
-    const kept = new WeakMap();
-    Object.defineProperty(Object.prototype, 'chordLines', {
-      configurable: true,
-      get() {
-        const n = kept.get(this);
-        return n && n.below ? { above: n.above, below: n.below + 0.7 } : n;
-      },
-      set(v) {
-        const old = kept.get(this);
-        kept.set(this, old && v ? { above: Math.max(old.above, v.above), below: Math.max(old.below, v.below) } : v);
-      }
-    });
-    try { return run(); } finally { delete Object.prototype.chordLines; }
-  }
-
-  /** abcjs drawing with key changes shown once and readable names; `params` are those of ABCJS.renderAbc. */
-  function draw(el, text, params) {
-    const tunes = withNameLines(() => ABCJS.renderAbc(el, joinLines(text), Object.assign({ add_classes: true, responsive: 'resize' }, params)));
-    hideOldSignatures(el);
-    tunes.forEach(settleRests);
-    markFingers(el);
-    spreadNames(el);
-    clearNames(el);
-    return tunes;
-  }
+  /** Draws ABC with key changes shown once and what lies on each other put right (js/engrave.js). */
+  function draw(el, text, params) { return BF.engrave.draw(el, joinLines(text), params); }
 
   /**
    * Draws prepared ABC into `el` and returns its timeline (events carry their SVG elements). options: width; poly and
@@ -1015,11 +952,13 @@
     const short = (num * 4) / den <= 2 || (num === 6 && den === 8);
     const base = width < 560 ? 2 : width < 880 ? 3 : 4;
     const perLine = short ? Math.floor(base * 1.5) : base;
+    // Where a long bar has room enough it stays whole; the places of the notes in the text do not change.
+    const whole = width < 560 ? text : text.replace(PARTING, '   ');
     // A note's name is wider than its note head: over a line's last note it passes the closing bar line by up to
     // 12 units (one of several voices, set closer to it, by up to 17), and whatever leaves the drawing is cut off. The
     // staves give way, so the page keeps its scale.
     const paddingright = /^V:/m.test(text) ? 18 : 14;
-    const tunes = draw(el, text, {
+    const tunes = draw(el, whole, {
       staffwidth: Math.min(width - 14 - paddingright, 1100),
       wrap: { minSpacing: 1.5, maxSpacing: 2.7, preferredMeasuresPerLine: perLine },
       paddingtop: 4,
@@ -1028,7 +967,8 @@
       paddingright
     });
     const tl = timeline(tunes[0], o.poly);
-    if (o.poly) applyHints(tl, o.hints);
+    // joinLines made the text that was drawn, so the places of its notes fit that one.
+    if (o.poly) applyHints(tl, o.hints, joinLines(whole));
     if (tl.split) markLeft(el, tunes[0]);
     tl.byElement = new Map();
     for (const e of tl.events) for (const x of e.els) if (!tl.byElement.has(x)) tl.byElement.set(x, e.index);

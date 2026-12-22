@@ -28,6 +28,7 @@ const ASSETS = [
   'js/instruments.js',
   'js/voices.js',
   'js/audio.js',
+  'js/engrave.js',
   'js/score.js',
   'js/player.js',
   'js/flow.js',

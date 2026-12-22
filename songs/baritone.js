@@ -71,6 +71,7 @@ K:C
 % Kaynak: Le régiment de Sambre et Meuse (French National Defile March); bando notası, 1. kornet partisi (düzenleme J. S. Seredy, 1946'da öldü, ve L. P. Laurendeau, 1916'da öldü).
 % Nota dizgisi: Maurice van Ploeg (MuseScore 2357331), PDMX veri kümesi, CC0 1.0 (kamu malına bırakılmış): zenodo.org/records/15571083.
 % BlokFlüt için: son bölümde ezgi trombon ve baritonda olduğundan, oradaki partiden yazıldı.
+% 78. ölçünün ikinci vuruşundaki Sol, kaynağın kornet partisinde diyezsizdir; klarnet, pikolo ve flüt partilerindeki ve şarkının kendisindeki gibi diyezli yazıldı.
 !ff!!>!c3 (d/e/) | c(d/e/) c(d/e/) | cc/c/ cd | !>!(e2 c) z |
 !>!A3 (B/c/) | A(B/c/) A(B/c/) | AA/A/ AB | !>!(c2 A) z |
 !>!f3 (g/a/) | fe df | !>!e3 (f/g/) | ed ce |
@@ -90,7 +91,7 @@ e4- | ee ee | !>!e2 !>!e2 | !>!e2 !>!a2 |
 !>!e4- | e2 z2 || !f!A2 B>^c | A>A B>^c |
 A4- | AA B^c | d3 d | ^cA A>B |
 B4- | B2 z2 | B z ^c>d | B>B ^c>d |
-B4- | B^f g>f | ea e^c | {B^c}B7/2 A/ |
+B4- | B^f ^g>f | ea e^c | {B^c}B7/2 A/ |
 A2 z2 | z2 !ff!!>!E2 || !>!A4- | A z B>^c |
 A4- | A z !>!G2 | !>!F4- | F z G>A |
 F4- | F z !>!E2 | !>!D4- | D z E>F |
@@ -118,18 +119,18 @@ _e2ee !>!e4 | d2dd !>!d4 | .A,.B,.^C.D .E2.^F2 | D2 z2 !>!d2 z2 |
 G2GG !>!G4 | G2GG !>!G4 | c2cc c2c2 | B2GG !>!G4 |
 e2ee !>!e4 | d2e2 ^f2g2 | A2 z2 !>!d2 z2 | G2 z2 !mf!c2 z c |:
 !p!(B3^A B3A | B3^A B2)=A2 | (G3^F) G4- | G2 z2 (3.G2.A2.E2 |
-(3.F2.G2.B2 (g4 | (3g2)G2f2 (3e2G2d2 | (3c2E2A2 G4- | G2) z2 !mf!c2 z c |
+(3.F2.G2.B2 g4- | (3(g2G2f2) (3(e2G2d2) | (3(c2E2A2) G4- | G2 z2 !mf!c2 z c |
 !p!(B3^A B3A | B3^A B2)=A2 | (G3^F) G4- | G2 z2 (3.G2.A2.E2 |
 (3!f!D2G2B2 !>!d4 | (3D2^F2A2 !>!d4 | g2GG G2G2 |1 G2 z2 !mf!c2 z c :|2 G2!ff!!>!G,2 !>!A,2!>!B,2 |:
 !ff!!>!C4 G,4 | !>!E4 B,2C2 | !>!A4 !>!G4 | !>!E6 E2 |
 !>!G4 !>!F4 | D4 !>!G4 | !>!E8 | !>!C6 (G,2 |
 C2) z (C G,2) z (G, | E2) z (E B,2)C2 | !>!A4 !>!G4 | !>!E6 (E2 |
 G2) z (G F2) z (F | D2) z (D G2)G2 | !>!C2 z2 !>!C2 z2 |1 !>!C2!>!G,2 !>!A,2!>!B,2 :|2 !>!C2CC C2 z2 ||
-[K:F] z8 | z4 !p!(c4 |: (d4) A2d2 | .c4) (.A2.F2) | (C8 | C2) z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 d4 |
-E8- | E2) z2 !p!(c4 | (d4) B2d2 | .c4) (.B2.E2) | (C8 | C2) z2 !pp!(E2G2) | !>!D4 !>!C4 | (E4 c4 |
-A8- | A2) z2 !p!(c4 | (d4) A2d2 | .c4) (.A2.F2) | (C8 | C2) z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 f4) |
-(f8 | f2)(.f2 .f2.f2) | !ff!!>!f4 !>!f4 | !>!e4 !>!d4 | !>!(d8 | d2)(c2 A2F2) | !>!C4 !>!B4 | !>!A4 !>!G4 |1
-(F8 | F2) z2 !p!c4 :|2 F2 z2 !>!c4 | f2ff f2 z2 |]
+[K:F] z8 | z4 !p!(c4 |: (d4) A2d2 | .c4) (.A2.F2) | C8- | C2 z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 d4 |
+E8- | E2) z2 !p!(c4 | (d4) B2d2 | .c4) (.B2.E2) | C8- | C2 z2 !pp!(E2G2) | !>!D4 !>!C4 | (E4 c4 |
+A8- | A2) z2 !p!(c4 | (d4) A2d2 | .c4) (.A2.F2) | C8- | C2 z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 f4) |
+f8- | f2 (.f2 .f2.f2) | !ff!!>!f4 !>!f4 | !>!e4 !>!d4 | !>!d8- | d2 (c2 A2F2) | !>!C4 !>!B4 | !>!A4 !>!G4 |1
+F8- | F2 z2 !p!c4 :|2 F2 z2 !>!c4 | f2ff f2 z2 |]
 `
   });
 
@@ -137,7 +138,7 @@ A8- | A2) z2 !p!(c4 | (d4) A2d2 | .c4) (.A2.F2) | (C8 | C2) z2 !pp!(F2A2) | !>!D
     id: 'bariton-mars-washington-post',
     group: 'Dünya marşları',
     title: 'Sousa · The Washington Post',
-    tip: 'Ölçüyü ikiye say, sekizlikleri üçer üçer hisset. Trio baritonun rahat aralığındadır; ezgi arasındaki Sol-Fa♯-Sol cevapları basların sesidir, onları biraz öne çıkar.',
+    tip: 'Ölçüyü ikiye say, sekizlikleri üçer üçer hisset. Trio baritonun rahat aralığındadır; ezginin arasına giren Sol-Fa♯-Sol cevapları basların sesidir, onları biraz öne çıkar.',
     abc: String.raw`X:1
 T:Sousa · The Washington Post
 C:John Philip Sousa (1854–1932) · 1889
@@ -160,11 +161,11 @@ g3 (G2 A) | B3 G3 | A6 |1 G2 G GFE :|2 G2 !p!(G ^F2 G) |:
 [K:C]E z (G ^F2 G | =F3 B,3 | C3 D3 | E2) (G ^F2 G) |
 .E.G.c .e.c.G | (F3 B,3 | G6- | G2) (G ^F2 G) |
 A z (A ^G2 A) | A z (A ^G2 A) | (A3 f3 | e2 ^c d2 A |
-G) z (G ^F2 G) | A z (A B) z (G | c2) (G ^F2 G |1 G,2) (G ^F2 G) :|2 G,2) !ff!(g ^f2 g |:
+G) z (G ^F2 G) | A z (A B) z (G | c2) (G ^F2 G |1 G,2) (G ^F2 G) :|2 G,2 !ff!(g ^f2 g |:
 G2) (G ^F2 G | G,2) (g ^f2 g | G2) (G ^F2 G | G,2) (g ^f2 g |
 G2) G ^G2 G | A2 A ^A2 A | B2 z !>!g2 z | z2 !ff!(G ^F2 G |
 E) z (G ^F2 G | =F3) B,3 | C3 D3 | E2 (G ^F2 G) |
-.E.G.c .e.c.G | F3 B,3 | (G6 | G2) (G ^F2 G) |
+.E.G.c .e.c.G | F3 B,3 | G6- | G2 (G ^F2 G) |
 A z (A ^G2 A) | A z (A ^G2 A) | A3 f3 | e z ^c d z A |
 G z (G ^F2 G) | A z A B z G |1 c2 (G ^F2 G | G,2) (g ^f2 g :|2 c2) (G ^F2) !>!B | !>!c2 z !>!c2 z |]
 `
@@ -220,7 +221,7 @@ B3/2 (B/ d3/2 g/) |1 !>!c !>!d !>!e !>!d | !>!c !>!B !>!A !>!_A :|2 !>!c !>!B !>
     id: 'bariton-mars-semper-fidelis',
     group: 'Dünya marşları',
     title: 'Sousa · Semper Fidelis (bariton partisi)',
-    tip: 'Sousa\'nın bando baskısındaki bariton partisi. İkinci bölümdeki uzun notalarla kornetlerin altından ayrı bir ezgi söylersin; trionun başında ise yürüyen sekizlikleri eşit ve hafif çal.',
+    tip: 'Sousa\'nın bando baskısındaki bariton partisi. Girişten sonraki bölümde uzun notalarla kornetlerin altından ayrı bir ezgi söylersin; trionun başında ise yürüyen sekizlikleri eşit ve hafif çal.',
     abc: String.raw`X:1
 T:Sousa · Semper Fidelis (bariton partisi)
 C:John Philip Sousa (1854–1932) · 1888
@@ -336,7 +337,7 @@ B3 d3 | (c2 d) (A2 c) | !f!(B2 c) (A2 B) | (G2 A) (F2 G) |
 (e3 f3 | ^f3 g3) | e z e e z ^d | e3- e2 G |
 (e3 f3 | ^f3 g3) | f z f f z e | f3- f2 e |
 !>!(d3 ^c3 | d2) (G ^F2 G) | (e3 ^d3 | e2) (G ^F2 G) |
-!f!(A3 f3) | (e2 c d2 B) | (c6 | c2) !ff!.C .C.B,.A, |:
+!f!(A3 f3) | (e2 c d2 B) | c6- | c2 !ff!.C .C.B,.A, |:
 !>!^G,2 .f .f.e.d | c2 .C .C.B,.A, | !>!^G,2 .f .f.e.d | c2 .C .C.B,.A, |
 !>!^G,2 .f .f.e.d | c2 c dcd | e2 z e2 z | e2 .E .E.D.C |
 !>!B,2 .a .a.g.f | e2 .E .E.D.C | !>!B,2 .a .a.g.f | e2 .E .E.D.C |
@@ -350,7 +351,7 @@ _A,2 _E C2 !>!^F | !>!G2 !>!d !>!g3 | _A,2 _E C2 !>!^F | !>!G2 !>!d !>!g3 |
 !>!e3 !>!f3 | !>!^f3 !>!g3 | !fff!!>!e z e e z ^d | e3- e2 G |
 !>!e3 !>!f3 | !>!^f3 !>!g3 | !f!!>!f z f f z e | f3- f2 e |
 !>!d3 !>!^c3 | d2 (G ^F2 G) | !>!e3 !>!^d3 | e2 (G ^F2 G) |
-!>!A3 !>!f3 | !>!(e2 c) !>!(d2 B) |1 (c6 | c2) .C .C.B,.A, :|2 (c6 | c2) z !>!c2 z |]
+!>!A3 !>!f3 | !>!(e2 c) !>!(d2 B) |1 c6- | c2 .C .C.B,.A, :|2 c6- | c2 z !>!c2 z |]
 `
   });
 
@@ -369,7 +370,7 @@ K:C
 % Kaynak: Entry of the Gladiators, March of Triumph; piyano baskısı, Hawkes & Son, London 1903 (H. & S. 3742; kamu malı); archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch.
 % Baskıdan BlokFlüt için yazıldı: marşın ilk bölümü bir oktav aşağıda; girişteki inişler, ikinci bölüm ve trionun ara bölümü sol eldeki ezgidir. Baskıdaki Fa majör triodan sonra başa dönülmez.
 !f!!>!e6 ee | !>!e6 ee | (e_ed_d c=B_BA | _AG_GF E_ED^C) |
-!>!^f6 ff | !>!f6 ff | (^f=fe_e d_dc=B | _BA_AG ^F=F=E^D) |
+!>!^f6 ff | !>!^f6 ff | (^f=fe_e d_dc=B | _BA_AG ^F=F=E^D) |
 !ff!!>!g6 gg | !>!g6 gg | !mf!(G,^G,A,^A, B,C^CD | ^DEF^F G^GAB) |:
 !ff!.c2 .B2 ._B._c._B.=A | ._A2 .G2 !>!(^F2 G2) | .=A2 ._A2 .G._A.G.^F | .=F2 .E2 (^D2 E2) |
 G z .F.F !>!(^C2 D2) | G z .F.F !>!(^C2 D2) | (B,C^CD ^DEF^F | G^GAB) (A2 =G2) |
@@ -381,18 +382,18 @@ A6 G2 | FGFE DEFD | !>!C6 E2 | !>!G,6 z2 |
 C6 G,2 | C2 B,C DEFG | ^F6 !>!A2 | !>!c4 (B2 c2) |
 !>!e4 !>!c4 | !>!d4 !>!G4 | c z .B.A .G.F.E.D |1 C2 z2 !>!G,4 :|2 C z .c.c .c2 z2 ||
 [K:F] !f!(F6 E2) | (D2 C2) (DCDE) | !mf!(F6 E2) | (D2 C2) (DCDE) |
-!p!(A,8 | B,4 =B,4) | (C8 | D4 E4) | (F8 | _E4 _D4) | (C8 | C4) !>!C4 |
+!p!(A,8 | B,4 =B,4) | (C8 | D4 E4) | (F8 | _E4 _D4) | C8- | C4 !>!C4 |
 (D8 | B4) B4 | (A8 | G4 F4) | (A8 | G4 ^F4) | (A4 G4 | E4 D2 _D2) |
 !mf!(A8 | B4 =B4) | (c8 | d4 e4) | (f8 | g4 ^g4) | (a8 | f4) f4 |
-(_a8 | g4 f4) | !>!d4 !>!c4 | !>!A4 !>!F4 | G4 D4 | E4 G4 | (F8 | F2) AA A2 A2 ||
+(_a8 | g4 f4) | !>!d4 !>!c4 | !>!A4 !>!F4 | G4 D4 | E4 G4 | F8- | F2 AA A2 A2 ||
 !mf!(A,2 A,=B, C^CD^D | E) z .E2 .^C2 .A,2 | F2 (ED) (^CD).E.C | .A,2 {C}.B,2 A,4 |
 (C2 C^C DEF^F | G) z .G2 .E2 .C2 | _B2 (^FA) .G2 .C2 | B2 (^FA) .G2 .C2 |
 C^CD^D EF^FG | !>!^G2 !>!A2 !>!_B2 !>!=B2 || !fff!A8 | B4 =B4 |
-c8 | d4 e4 | (f8 | ._e4 ._d4) | (c8 | c4) c4 |
+c8 | d4 e4 | (f8 | ._e4 ._d4) | c8- | c4 c4 |
 d8 | b4 b4 | a8 | g4 f4 | a8 | g4 ^f4 |
 !>!a4 !>!g4 | !>!e4 !>!d2 !>!_d2 | {Cc}A8 | B4 =B4 | c8 | d4 e4 |
 f8 | g4 ^g4 | (a8 | f4) f4 | !>!f8 | !>!e4 !>!d4 |
-!>!d4 !>!c4 | !>!f4 !>!A4 | (c8 | c4) c4 | f2 !>!(eg) f2 !>!(eg) | f2 z2 !>!f2 z2 |]
+!>!d4 !>!c4 | !>!f4 !>!A4 | c8- | c4 c4 | f2 !>!(eg) f2 !>!(eg) | f2 z2 !>!f2 z2 |]
 `
   });
 
@@ -447,6 +448,62 @@ c8 | !>(!(B4 G4)!>)! | !wedge!F4 !wedge!G4 | A4- A2 c2 |
   });
 
   add({
+    id: 'bariton-giordani-caro-mio-ben',
+    group: 'Kolay parçalar',
+    title: 'Giordani · Caro mio ben',
+    tip: 'Ağır ve bağlı bir aryadır: noktalı sekizlikleri tam say, ardından gelen onaltılık kısa ama yumuşak olsun. 4. ölçüde Do\'dan kalın Si\'ye (2. piston) inerken dudağını gevşet, havanı kesme. Uzatma işaretli uzun Sol\'ler için nefes sakla.',
+    abc: String.raw`X:1
+T:Giordani · Caro mio ben
+C:Giuseppe Giordani (1751–1798) adıyla bilinir · Arya, 1780'ler
+M:4/4
+L:1/8
+Q:1/4=56
+K:C
+% Kaynak: Mutopia, "Caro Mio Ben", dizgi: Peter Chubb, lisans: CC0 1.0; kaynağı Boosey & Hawkes baskısı, 1903
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=22). Ses partisinin tamamı; piyanonun girişi, kapanışı ve ortadaki bir ölçülük
+% arası yok. Kaynakta re majör; burada do majör okunur, si bemol majör duyulur. Sona yakın uzatmalı notadaki süsleme kadansı
+% alınmadı. Mutopia'nın MIDI dosyasıyla ve ayrı bir dizgiyle ("24 Arie antiche" sürümü, MuseScore 5906200) nota nota karşılaştırıldı.
+!p!c2 B3/2A/ | G4 A2 G3/2F/ | E4 F2 ED | G4 (C2{DC} B,)C |
+(E2 D2) z4 | z4 A2 G3/2F/ | E4 F2 ED | (Gc)(CF) (E2 D3/2)C/ |
+C4 z4 | z4 G2 AB | !<(!A4 A2 Bc!<)! | B4 !f!!>!d2 cB |
+(A^F)(Gc) B2 (A3/2G/) | G4 A2 G3/2F/ | E2 z2 G2 FE | (E2 D2) c2 ^FF |
+(!fermata!G4 c2) B3/2A/ | G4 A2 G3/2F/ | E4 F2 ED | (Gc)(CF) (E2 D3/2)C/ |
+C4 !p!{FG}A2 G3/2F/ | E2 z2 {FG}A2 G3/2F/ | E2 z2 c2 BA | (!fermata!G4 c2) z2 |
+E4 D3 C | C4 |]
+`
+  });
+
+  add({
+    id: 'bariton-tosti-malia',
+    group: 'Kolay parçalar',
+    title: 'Tosti · Malìa',
+    tip: 'Şarkı 3/4\'lüktür ve her cümle birinci vuruşta bir susla başlar: nefesi orada al, dört ölçüyü tek solukta bağla. 9-11. ölçülerde Sol\'den Sol♯\'e geçerken yalnız pistonlar (2-3) değişir, havan aynı kalır.',
+    abc: String.raw`X:1
+T:Tosti · Malìa
+C:Francesco Paolo Tosti (1846–1916) · İtalyan salon şarkısı, 1887
+M:3/4
+L:1/4
+Q:1/4=138
+K:C
+% Kaynak: F. Paolo Tosti, "Malìa, melodia", G. Ricordi & C., Milano 1887, No. 1, baskı no. 52291 (Toronto Üniversitesi taraması,
+% https://archive.org/details/otufm-01-8-124); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Ses partisinin tamamı;
+% iki kıtanın ezgisi aynı olduğu için tekrar işareti kondu. Piyanonun girişi, dört dizelik arası ve kapanışı yok.
+% Baskıda fa majör; burada do majör okunur, si bemol majör duyulur. Kaynaktaki çift diyezli nota (11. ölçü) sol natürel yazıldı.
+% Ayrı bir dizgiyle (MuseScore 4992991, kamu malı işareti, PDMX arşivi) nota nota karşılaştırıldı: birinci kıta aynı.
+|: !p!z C C | D D D | D C D | E2 E |
+z E E | F F F | F E F | G3 |
+!<(!z G G | ^G G G!<)! | !>(!^G =G ^G!>)! | !p!B2 A |
+!>(!z =G F | E G E!>)! | E D E | C2 z |
+!p!z E E | E ^F G | A G ^F | G2 G |
+!<(!z G G | G A B | c B A | B3!<)! |
+!f!z B B | .c .B .A | .c .B .A | !>!c2 A |
+!p!z A A | B A G | B A G | G3 |
+z G G | A G F | A G F | E2 E |
+z C C | E D C | E !tenuto!D- D/C/ | C2 z :|
+`
+  });
+
+  add({
     id: 'bariton-holst-thaxted',
     group: 'Kolay parçalar',
     title: 'Holst · Jüpiter: Thaxted ilahisi (Gezegenler)',
@@ -468,6 +525,37 @@ D3D CE | D2 G2 (GE) | D3D EG | A4 (AB) |
 c>c B2 A2 | G2 c2 E2 | DC D2 E2 | G4 (EG) |
 A3c B>G | (cd) c2 B2 | AB A2 G2 | E4 (EG) |
 A3c B>G | (cd) e2 e2 | ed c2 d2 | c4 |]
+`
+  });
+
+  add({
+    id: 'bariton-tosti-sogno',
+    group: 'Kolay parçalar',
+    title: 'Tosti · Sogno',
+    tip: '6/8\'i ölçüde iki büyük vuruş gibi say, sekizlikleri konuşur gibi eşit ve bağlı çal. Baştaki Do♯ (1-2-3) biraz tiz çıkar: dudağını gevşetip sesi yerine indir. Nefesi uzun notalardan sonraki suslarda al.',
+    abc: String.raw`X:1
+T:Tosti · Sogno
+C:Francesco Paolo Tosti (1846–1916) · Salon şarkısı, 1886
+M:6/8
+L:1/8
+Q:3/8=53
+K:F
+% Kaynak: OpenScore Lieder Corpus, "Sogno" (lc29748842), CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Tosti%2C_Francesco_Paolo/_/Sogno).
+% Ses partisinin tamamı, iki kıtası da açık yazıldı; piyanonun girişi ve kapanışı yok, kıtaların arasından üç sus ölçüsü çıkarıldı.
+% Asıl ton sol bemol majör; burada fa majör okunur, mi bemol majör duyulur.
+% Ayrı bir dizgiyle (MuseScore 4990978, kamu malı işareti, PDMX arşivi) nota nota karşılaştırıldı: aynı.
+F2 ^C | EDD GFG | A2 A z F^C | EDE FAG |
+G3- G!<(!AA | A^GA!<)! c=Bc | d2 c z !>(!cc | cB!>)!A AG3/2F/ |
+F2 z z !p!AA | AGF EFG | A2 A- AAA | AGF {FG}FEF |
+G3- G z z | !p!c3 A2 F | !<(!E3 E2 c!<)! | d3 c2 A |
+c3 B3- | B2 z z !pp!FG | A3 C z F | A3 {GA}G2 F |
+F3- F z z | z2 z F2 ^C | EDD GFG | A2 A z F^C |
+!<(!EDE FAG!<)! | G3- G!<(!AA | A^GA!<)! c=Bc | d2 c z cc |
+cBA AG3/2F/ | F2 z z !p!AA | AGF EFG | A2 A- AAA |
+AGF FEF | G3- G z z | !pp!c3 A2 F | !<(!E3 E2 c!<)! |
+d3 c2 A | c3 B3- | B z z !pp!F2 G | A3 C z F/F/ |
+A3 {GA}G2 F | F3- F z z |]
 `
   });
 
@@ -504,7 +592,7 @@ G3 A B3 c | d=e f2 !fermata!g2) (dc | B4 A4 | G6) |]
     id: 'bariton-bach-bist-du-bei-mir',
     group: 'Kolay parçalar',
     title: 'Bach (Stölzel) · Bist du bei mir (BWV 508)',
-    tip: '8. ve 17. ölçüdeki noktalı ritmi koşturma: uzun nota dolu, on altılık hafif. Do\'dan Fa\'ya inerken (3. ölçü) dudağını gevşet ama havanı kesme.',
+    tip: '8. ve 17. ölçüdeki noktalı ritmi koşturma: uzun nota dolu, onaltılık hafif. Do\'dan Fa\'ya inerken (3. ölçü) dudağını gevşet ama havanı kesme.',
     abc: String.raw`X:1
 T:Bach (Stölzel) · Bist du bei mir (BWV 508)
 C:Gottfried Heinrich Stölzel (1690–1749) · Anna Magdalena Bach'ın nota defterinden, 1725
@@ -560,10 +648,73 @@ C4 z4 |]
   });
 
   add({
+    id: 'bariton-holst-swansea-town',
+    group: 'Orta parçalar',
+    title: 'Holst · 2. Süit, Marş: bariton solosu (Swansea Town)',
+    tip: '2/2\'lik: ölçüde iki vuruş duy. Cümleler dört ölçüdür; nefesi uzun Sol\'den sonra, kısa notalardan önce al. Mi\'den tiz La\'ya çıkan dörtlü aralıkta havanı hızlandır, dudağını sıkma.',
+    abc: String.raw`X:1
+T:Holst · 2. Süit, Marş: bariton solosu (Swansea Town)
+C:Gustav Holst (1874–1934) · Askerî Bando için 2. Süit, Op. 28 No. 2, 1. bölüm; ezgi: İngiliz halk ezgisi "Swansea Town"
+M:2/2
+L:1/4
+Q:1/2=112
+K:G
+% Kaynak: "Second Suite for Military Band in F major", ilk baskı partileri, Boosey & Co., Londra 1922, H. 10472, B♭ Euphonium
+% (Baritone), sol anahtarı, E-G harfleri (https://archive.org/details/imslp-suite-for-military-band-op28-no2-holst-gustav;
+% telif süresi dolmuş). Notadaki ton baritonun partisindeki gibidir: sol majör okunur, fa majör duyulur.
+% Bölümün tamamı değil, "Solo" yazan 32 ölçüsü. Bağlar ve işaretler baskıdaki gibi.
+% Aynı takımın ayrı basılmış fa anahtarlı eufonyum partisiyle nota nota karşılaştırıldı, aynı.
+!mf!(G3/2B/ | d2 d2 | c2 A2 | G4- | G2) (d2 |
+e2 a2 | g f e d | g4- | g2) (d2 |
+g3 f | e3 d | e2 d2 | B2) (G3/2B/ |
+e2 d2 | c2 B2 | A4- | A2) (G3/2A/ |
+B2 d2 | A2 B A | !tenuto!G2 !tenuto!G2 | !tenuto!G2) (d3/2.d/ |
+e2 a2 | g f e d | g4- | g2) d2 |
+(g3 f | e3 d | e2 g2 | B2) (G B |
+d3 e | d c A F) | G4- | G2 |]
+`
+  });
+
+  add({
+    id: 'bariton-schubert-ihlamur-agaci',
+    group: 'Orta parçalar',
+    title: 'Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)',
+    tip: 'Ezgi hep aynı cümleyle döner; ikinci kıta minörde başlar: La\'lar La♭ (2-3) olur, sonra yeniden La\'ya (1-2) döner. Üçlemeyi acele etmeden, eşit üç nota çal. Ortadaki fırtınalı bölümde Re♭\'den bir oktav aşağı inerken havanı kesme.',
+    abc: String.raw`X:1
+T:Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)
+C:Franz Schubert (1797–1828) · Kış Yolculuğu, 1827
+M:3/4
+L:1/8
+Q:1/4=56
+K:F
+% Kaynak: OpenScore Lieder Corpus, Winterreise No. 5 "Der Lindenbaum", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Schubert%2C_Franz/Winterreise%2C_D.911/05_Der_Lindenbaum).
+% Ses partisinin tamamı; piyanonun girişi, kapanışı ve kıta aralarındaki sus ölçüleri yok. Asıl ton mi majör; burada fa majör
+% okunur, mi bemol majör duyulur. Ayrı bir dizgiyle (MuseScore 1019686, kamu malı işareti, PDMX arşivi) nota nota karşılaştırıldı.
+!p!c | c3 A AA | A2 F2 z F | G3 A (3BAG |
+F4 z c | c3 A AA | A2 F2 z F | G3 A (3BAG |
+F4 z F | G3 G GG | A3/2B/ c3 c | d3 c AF |
+G4 z G | G3 G GG | A3/2B/ c2 z c | (f2 c)A B3/2G/ |
+F4 z2 | [K:Fm]z4 z c | c3 A A3/2A/ | A2 F2 z F |
+G3 A (3BAG | F4 z c | c3 A AA | A2 F2 z F |
+G3 A (3BAG | F4 z F | [K:F]G3 G GG | A3/2B/ c2 z c |
+d3 c AF | G4 z G | G3 G GG | A3/2B/ c2 z c |
+(f2 c)A B3/2G/ | F4 z2 | z4 z G | G3 G GB |
+_A2 F2 z F | G3 G c3/2B/ | _A4 z c | _d3 c dc |
+_d2 _D2 z D | _D3 D DD | C4 z2 | z4 !fermata!z c |
+c3 A AA | A2 F2 z F | G3 A (3BAG | F4 z c |
+c3 A AA | A2 F2 z F | G3 A (3BAG | F4 z F |
+G3 G GG | A3/2B/ c z z c | d3 c AF | G4 z G |
+G3 G GG | A3/2B/ c2 z c | (f2 c)A BG | c4 z c |
+(f2 c)A (3cBG | F4 z |]
+`
+  });
+
+  add({
     id: 'bariton-dvorak-annemin-ogrettigi',
     group: 'Orta parçalar',
     title: 'Dvořák · Annemin Öğrettiği Şarkılar (Op. 55 No. 4)',
-    tip: '3. ölçüde Do\'dan tiz Fa\'ya çıkıp bir oktav aşağı inersin: havanı kesme, yalnız dudağın değişsin. İkinci kıtada aynı yer üç küçük notayla başlar; onları hafif ve çabuk geç.',
+    tip: '3. ölçüde Do\'dan tiz Fa\'ya çıkıp bir oktav aşağı inersin: havanı kesme, yalnız dudağın değişsin. İkinci kıtada aynı yer üç hızlı notayla (üçleme) başlar; onları hafif ve çabuk geç.',
     abc: String.raw`X:1
 T:Dvořák · Annemin Öğrettiği Şarkılar (Op. 55 No. 4)
 C:Antonín Dvořák (1841–1904) · Çingene Ezgileri, 1880
@@ -589,30 +740,29 @@ B2 (AG) | B2 (AG) | ((3B/c/d/ e2E) | E2 z2 |
   });
 
   add({
-    id: 'bariton-holst-swansea-town',
+    id: 'bariton-mozart-heilgen-hallen',
     group: 'Orta parçalar',
-    title: 'Holst · 2. Süit, Marş: bariton solosu (Swansea Town)',
-    tip: '2/2\'lik: ölçüde iki vuruş duy. Cümleler dört ölçüdür; nefesi uzun Sol\'den sonra, kısa notalardan önce al. Mi\'den tiz La\'ya çıkan dörtlü aralıkta havanı hızlandır, dudağını sıkma.',
+    title: 'Mozart · In diesen heil\'gen Hallen (Sihirli Flüt)',
+    tip: 'Çok ağır bir bas aryasıdır: ölçüyü dört sekizlik olarak say, onaltılıkları eşit ve bağlı tut. 8. ölçüdeki otuzikilikleri önce yavaş ve ayrı çalış. Sona doğru ezgi kalın Sol\'e (1-3) iner: orada dudağını gevşet, havayı bol ver.',
     abc: String.raw`X:1
-T:Holst · 2. Süit, Marş: bariton solosu (Swansea Town)
-C:Gustav Holst (1874–1934) · Askerî Bando için 2. Süit, Op. 28 No. 2, 1. bölüm; ezgi: İngiliz halk ezgisi "Swansea Town"
-M:2/2
-L:1/4
-Q:1/2=112
-K:G
-% Kaynak: "Second Suite for Military Band in F major", ilk baskı partileri, Boosey & Co., Londra 1922, H. 10472, B♭ Euphonium
-% (Baritone), sol anahtarı, E-G harfleri (https://archive.org/details/imslp-suite-for-military-band-op28-no2-holst-gustav;
-% telif süresi dolmuş). Notadaki ton baritonun partisindeki gibidir: sol majör okunur, fa majör duyulur.
-% Bölümün tamamı değil, "Solo" yazan 32 ölçüsü. Bağlar ve işaretler baskıdaki gibi.
-% Aynı takımın ayrı basılmış fa anahtarlı eufonyum partisiyle nota nota karşılaştırıldı, aynı.
-!mf!(G3/2B/ | d2 d2 | c2 A2 | G4- | G2) (d2 |
-e2 a2 | g f e d | g4- | g2) (d2 |
-g3 f | e3 d | e2 d2 | B2) (G3/2B/ |
-e2 d2 | c2 B2 | A4- | A2) (G3/2A/ |
-B2 d2 | A2 B A | !tenuto!G2 !tenuto!G2 | !tenuto!G2) (d3/2.d/ |
-e2 a2 | g f e d | g4- | g2) d2 |
-(g3 f | e3 d | e2 g2 | B2) (G B |
-d3 e | d c A F) | G4- | G2 |]
+T:Mozart · In diesen heil'gen Hallen (Sihirli Flüt)
+C:Wolfgang Amadeus Mozart (1756–1791) · Sihirli Flüt, K. 620, 1791
+M:2/4
+L:1/8
+Q:1/4=42
+K:F
+% Kaynak: MuseScore, "In diesen heil'gen Hallen" (MuseScore 3477351), kamu malı işareti; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083. Sarastro'nun aryasının bas sesi, iki kıtası tekrar işaretiyle; orkestranın girişi, kıta
+% arasındaki iki ölçüsü ve kapanışı yok. Asıl ton mi majör; burada fa majör okunur, mi bemol majör duyulur.
+% İki ayrı dizgiyle (MuseScore 5713954, CC0, ve 5011537) nota nota, 1893 tarihli Peters baskısıyla (baskı no. 7794, s. 100-101,
+% https://archive.org/details/diezauberflteilf00moza) ölçü ölçü karşılaştırıldı; dizgilerin ayrıldığı yerlerde çoğunun yazdığı,
+% 15. ölçünün ritminde baskınınki alındı. Kaynaktaki gibi: iç çekiş notaları (La-Sol, Do-Si♭) normal nota olarak yazılıdır.
+!p!c |: c3/2c/ (c/d/)(B/G/) | (F3/2G/) EC | F3/2(G/4F/4) (E/F/)(G/A/) |
+(AG) z c | c3/2c/ (^c/d/)(B/G/) | (F3/2G/) EG | (A/c)(A/4F/4) (E/G)(F/4D/4) |
+C2 z2 | z2 z/ C/D/E/ | (F/G/)(A/B/) (c/d/4c/4B/4A/4)(G/4F/4) | (AG) z/ C/D/E/ |
+(F/G/)(A/B/) (c/d/4c/4B/4A/4)(G/4F/4) | (AG) z/ G/A/B/ | c3/2A/ F3/2(G/4A/4) | (cB) z/ G/G/G/ |
+A(G/4A/4B/4G/4) FG | (GA) z/ F/C/B,/ | A,3/2A,/ D3/2D/ | G,2 z/ C/C/C/ |
+FB, CC | F2 A,2 | (G,2 B,)D | (DC2)(D/E/) |1 F2 z c :|2 F2 z2 |]
 `
   });
 
@@ -646,7 +796,7 @@ E2 FC (^G2 A)F | d4 c2 z2 | z4 f2 _e2 | [M:3/2] _d2 c2 =B2 c_A (G2 A)F |
     id: 'bariton-massenet-elegie',
     group: 'Orta parçalar',
     title: 'Massenet · Élégie (Op. 10 No. 5)',
-    tip: 'İlk iki nota bir oktav aralıktır: kalın Mi\'yi yumuşak başlat, havanı hızlandırıp tiz Mi\'ye kaydır. Noktalı ritimdeki on altılıkları uzun notaya yapıştırma, kısa ama dolu çal.',
+    tip: 'İlk iki nota arasında bir oktav vardır: kalın Mi\'yi yumuşak başlat, havanı hızlandırıp tiz Mi\'ye kaydır. Noktalı ritimdeki onaltılıkları uzun notaya yapıştırma, kısa ama dolu çal.',
     abc: String.raw`X:1
 T:Massenet · Élégie (Op. 10 No. 5)
 C:Jules Massenet (1842–1912) · Les Érinnyes'in viyolonsel ezgisi, şarkı biçimi, 1875
@@ -666,6 +816,33 @@ B) z !f!(B4 A>B | G2 G>B F2 !p!!>(!!fermata!F>B!>)! | E) z !mf!(e2 d2 ^c2 | !>(!
 !mf!(B2 A>E F4) | !p!(B2 A>B, F2 G>B, | E) z !ff!(e4 =f>B | e2) (=f>B e2 c>B |
 A3/2) z/ !mf!A4 !p!!>(!!fermata!G>F!>)! | !pp!E4- E2 z2 | !p!!<(!(G4 B3)!<)! e | !fermata!e8- |
 e2 z6 |]
+`
+  });
+
+  add({
+    id: 'bariton-saint-saens-kugu',
+    group: 'Orta parçalar',
+    title: 'Saint-Saëns · Kuğu (Hayvanlar Karnavalı)',
+    tip: 'Ölçüde altı dörtlük vardır ve ezgi su gibi akar: nefesi suslarda al, bağlı notalarda havayı hiç kesme. 7. ölçüde kalın Si\'den tiz Re♯\'e çıkan gamı önce yavaş, diyezlerin pistonlarını ezberleyerek çalış. Sondaki uzun Do için nefes sakla.',
+    abc: String.raw`X:1
+T:Saint-Saëns · Kuğu (Hayvanlar Karnavalı)
+C:Camille Saint-Saëns (1835–1921) · Hayvanlar Karnavalı, 1886
+M:6/4
+L:1/8
+Q:1/4=60
+K:C
+% Kaynak: MuseScore, "The Swan" (MuseScore 1752116), lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Viyolonsel ezgisinin bütünü; piyanonun bir ölçülük girişi ve son ölçüsü yok. Asıl ton sol majör; burada do majör okunur, si bemol
+% majör duyulur. Bağlar ve nüanslar için eski Durand baskısının ezgi satırına bakıldı: Durand & Cie, Paris, D. & F. 3891
+% (https://archive.org/details/lecygneextraitdu1980sain; telif süresi dolmuş). Notalar bu baskıyla ölçü ölçü, kaynak dizgiyle
+% nota nota karşılaştırıldı: aynı.
+!p!(c2 B2 E2) (A2 G2 C2) | (D4- DE) F4 z2 | A,4 B,C DEFG AB | (e6- e) z z4 |
+(c2 B2 E2) (A2 G2 C2) | (^D4- DE) ^F6 | (B,3 ^C)^DE ^FGAB ^c^d | (g6- g) z z4 |
+(g2 e2 c2) (A2 B2 c2) | (G4- GA) B4 z2 | (f2 d2 _B2) (G2 A2 B2) | (F4- FG) A4 z2 |
+!<(!(A2 D2 E2) F4 GA!<)! | !>(!(B6 A4) z2!>)! | !<(!(A2 D2 E2) ^F4 GA!<)! | !>(!(_B6 =B6)!>)! |
+!p!(c2 B2 E2) (A2 G2 C2) | (D4- DE) F4 z2 | A,4 B,C DEFG AB | !<(!e12!<)! |
+!mf!(e2 d2 A2) (c2 B2 F2) | !<(!(A2 G2 C2) (D2 E2 C2)!<)! | !^!E6 (F2 G2 E2) | A6 (A2 B2 G2) |
+!pp!c12- | c6- c z z4 |]
 `
   });
 
@@ -703,7 +880,7 @@ C4 z4 |]
     id: 'bariton-leoncavallo-mattinata',
     group: 'Orta parçalar',
     title: 'Leoncavallo · Mattinata',
-    tip: '6/8\'i ölçüde iki büyük vuruş gibi say. On altılık üçlemeler (2. ölçü) dilsiz, tek hareketle döner. Nakarat ikinci kez bir oktav yukarıda biter: son Fa\'lara nefes sakla.',
+    tip: '6/8\'i ölçüde iki büyük vuruş gibi say. Onaltılık üçlemeler (2. ölçü) dilsiz, tek hareketle döner. Nakarat ikinci kez bir oktav yukarıda biter: son Fa\'lara nefes sakla.',
     abc: String.raw`X:1
 T:Leoncavallo · Mattinata
 C:Ruggero Leoncavallo (1857–1919) · 1904
@@ -756,6 +933,41 @@ _e4 !<(!c>c!<)! | f4 _e2 | _e2- (3edc (3BAG | A2- !>(!((3ABA (3GAB)!>)! |
 A4 A2 | d4 d2 | d4 d>e | !f!f6 |
 !>(!e4 e2!>)! | !p!e4 d2 | c3 A FG | !pp!A2- ((3AGF (3GAB |
 A6) | D6 |]
+`
+  });
+
+  add({
+    id: 'bariton-musorgski-bydlo',
+    group: 'Zor parçalar',
+    title: 'Musorgski · Bydło (Bir Sergiden Tablolar)',
+    tip: 'Orkestra uyarlamasında çoğu kez eufonyumla çalınan ünlü solo. Bütün notalar ağır ve doludur: sesi yalnız suslarda kes. Re\'den tiz La\'ya (1-2) sıçrarken havanı önceden hızlandır, dudağını sıkma. Tema orta bölümden sonra yeniden gelir; gücünü oraya sakla.',
+    abc: String.raw`X:1
+T:Musorgski · Bydło (Bir Sergiden Tablolar)
+C:Modest Musorgski (1839–1881) · Bir Sergiden Tablolar, 1874
+M:2/4
+L:1/8
+Q:1/4=46
+K:Am
+% Kaynak: Mutopia, "Pictures at an Exhibition: Bydlo", dizgi: Knute Snortum, lisans: CC BY-SA 4.0; kaynağı Pavel Lamm'ın baskısı
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=475). Piyano için yazılmış parçanın ezgisi; eşlik alınmadı. Ravel'in
+% orkestrası kullanılmadı. Orta bölümün akorlarında en üstteki ses alındı; 21-47. ölçülerin ezgisi ilk temanın yerine, iki oktav
+% aşağıya yazıldı. Ezginin bittiği yerden sonraki dokuz ölçü (yalnız eşlik ve bir yankı) yok.
+% Asıl ton sol diyez minör; burada la minör okunur, sol minör duyulur (aslından yarım ses pes). Notalar 1886 tarihli Bessel
+% baskısıyla ölçü ölçü karşılaştırıldı: aynı; temanın son dönüşündeki "p" (47. ölçü) o baskıdan.
+z2 !ff!(E2- | EG/F/) !tenuto!E!tenuto!F | !tenuto!E!tenuto!A!tenuto!B!tenuto!c | !tenuto!B2 !tenuto!A z |
+(!tenuto!d2 a) z | (!tenuto!d2 a).a | !tenuto!e2 !tenuto!d2 | (ceB) z |
+!tenuto!A2 (GF | E) z (E2- | EG/F/) !tenuto!E!tenuto!F | !tenuto!E!tenuto!A!tenuto!B!tenuto!c |
+!tenuto!B2 !tenuto!A z | (!tenuto!d2 f) z | !tenuto!f2 !tenuto!f2 | (_e4- |
+_e2 ^c) z | (!tenuto!d2 a).a | !tenuto!e!tenuto!c (!tenuto!B2 | A3) z |
+fdec | d_B G2 | fdec | dz G2 |
+fdec | d_B G2 | d2 G2 | d2 (AG) |
+d2 G2 | d2 e2 | (fa) _e2 | (^c2 dA) |
+(_B2 A2 | G2 d) z | !<(!B4 | c z a z |
+f z e c!<)! | !ff!A z (E2- | EG/F/) !tenuto!E!tenuto!F | !tenuto!E!tenuto!A!tenuto!B!tenuto!c |
+(!tenuto!B2 A) z | (!tenuto!d2 a) z | (d2 .a).a | !tenuto!e2 !tenuto!d2 |
+(ce.B) z | !tenuto!A2 (GF | E) z !p!(E2- | EG/F/) !tenuto!E!tenuto!F |
+!tenuto!E!tenuto!A!tenuto!B!tenuto!c | (!tenuto!B2 A) z | (!tenuto!d2 f) z | !tenuto!f2 !tenuto!f2 |
+z2 (!tenuto!a2 | ec B2 | !pp!A) z z2 |]
 `
   });
 

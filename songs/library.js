@@ -121,10 +121,10 @@ c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f2f2 f2z2 |]
   add({
     id: 'amalimiz-efkarimiz',
     group: 'Marşlar',
-    title: 'Amalimiz Efkarımız',
+    title: 'Âmâlimiz Efkârımız',
     tip: 'Hicaz makamında bir marş: Mi♭ ile Fa♯ arasındaki geniş aralığı temiz çal. Hızlı son bölümü önce yavaş çalış.',
     abc: String.raw`X:1
-T:Amalimiz Efkarımız
+T:Âmâlimiz Efkârımız
 C:Rıfat Bey (1820–1888)
 M:4/4
 L:1/16
@@ -260,7 +260,7 @@ w: Or-du-la-rın pek * çok za-man * ver-miş-ti-ler * dün-_ya-ya şan
     tip: 'Üçlemeleri eşit ve hafif dille çal, acele etme. Girişteki Fa–Do atlayışında 1 ve 3 birlikte kapanır; tiz La ve Si♭\'de başparmak deliği yarım açıktır.',
     abc: String.raw`X:1
 T:Cihad-ı Ekber Marşı (Mehter Marşı)
-C:Muallim İsmail Hakkı Bey (1866–1927) · Acemaşiran, "Artar cihatla şanımız"
+C:Muallim İsmail Hakkı Bey (1865–1927) · Acemaşiran, "Artar cihatla şanımız"
 M:4/4
 L:1/8
 Q:1/4=96
@@ -416,7 +416,7 @@ K:G
 % Telif: İsmail Hakkı Bey 1927'de öldü (aynı tez, s. 92); ezgi serbest. Söz yazılmadı: sözlerin yazarı kesinleşmedi.
 % Ton: aktarım yok, kaynaktaki gibi sol majör.
 % Kaynakta her perde için komalı işaret var; burada en yakın yarım ses yazıldı: 3. dizede mi bemol, si bemol ve do diyez.
-% Tamamlanan: 2., 26. ve 31. ölçüde basılmamış nokta, 35. ölçüde basılmamış on altılık çizgisi; ölçü toplamı bunu gerektiriyor.
+% Tamamlanan: 2., 26. ve 31. ölçüde basılmamış nokta, 35. ölçüde basılmamış onaltılık çizgisi; ölçü toplamı bunu gerektiriyor.
 % Karşılaştırma: SymbTr derlemesindeki bağımsız yazım. Girişin ilk 7 ölçüsü nota nota aynı, 8. ölçü orada başka. Sözlü bölümde
 % ezginin çatısı aynı; orada uzun seslerin yerinde saz doldurmaları ve küçük süslemeler var. 3. dizedeki mi bemol (burada
 % basılı işarete göre yarım ses) orada yalnız bir koma pes.
@@ -700,7 +700,7 @@ f6ed c3=Bc3d | (c8 A2)zd c3=B | c3f A4- A3c B3G | F3a f3a f4 |]
     id: 'mecidiye-marsi',
     group: 'Marşlar',
     title: 'Mecidiye Marşı',
-    tip: 'Önce iki zor yeri yavaş çalış: 2. bölümde yarım yarım tırmanan sekiz nota ve 3. bölümün on altılık inişi. Pes La♭\'de 6. ikiz deliğin yalnız büyüğü kapalıdır.',
+    tip: 'Önce iki zor yeri yavaş çalış: 2. bölümde yarım yarım tırmanan sekiz nota ve 3. bölümün onaltılık inişi. Pes La♭\'de 6. ikiz deliğin yalnız büyüğü kapalıdır.',
     abc: String.raw`X:1
 T:Mecidiye Marşı
 C:Giuseppe Donizetti Paşa (1788–1856) · Sultan Abdülmecid'in marşı, 1839
@@ -819,11 +819,11 @@ K:Gm
 % B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 163, açık erişim: https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: besteci 1935'te, şair 1936'da öldü; ezgi de söz de serbest. Millî Mücadele'nin başında bütün askerî birliklere gönderilen
-% bestenin Ali Rifat Bey'e ait olduğunu Y. C. Eyüboğlu da yazıyor (International Anatolia Academic Online Journal, Sosyal
+% bestenin Ali Rıfat Bey'e ait olduğunu Y. C. Eyüboğlu da yazıyor (International Anatolia Academic Online Journal, Sosyal
 % Bilimler Dergisi 9/1, 2023, s. 78): https://dergipark.org.tr/tr/download/article-file/2436323
 % Ton: kaynaktaki gibi, sol minör; aktarım yok.
 % Kaynakta ölçü sayısı yazmıyor, her ölçü dört dörtlüktür. İki yazım kusuru ölçüye göre düzeltildi: 8. ölçüde Sol'ün yanındaki
-% nokta atlandı; 15. ölçüdeki Re–Do, 16., 18. ve 19. ölçülerdeki gibi on altılık alındı (kaynakta tek kirişli).
+% nokta atlandı; 15. ölçüdeki Re–Do, 16., 18. ve 19. ölçülerdeki gibi onaltılık alındı (kaynakta tek kirişli).
 % Kontrol: her ölçü büyütülerek iki kez okundu. İkinci bir yazılı nota bulunamadı.
 % Belirsiz: kaynakta hız yazmıyor, dörtlük = 96 varsayımdır.
 G3d d2e2 d2d2 e2^f2 | (d4 e2)(^f2 g4) (f2e2) |
@@ -925,7 +925,7 @@ d2 g2 | =f>e d2 | d2 d>c | B>A GA | B>A AG |1 G/A/B/c/ d2 :|2 G2- !fermata!G2 |]
     tip: 'Girişi önce yavaş çalış: Mi (başparmak ve 1) ile Fa (başparmak ve 2) arasında iki parmak yer değiştirir, ikisini aynı anda oynat. Tekrarlanan Do\'ları dille ayır; sondaki Si çatal parmaklıdır (4 açık, 5 ve 6 kapalı).',
     abc: String.raw`X:1
 T:Sivastopol Marşı
-C:Rifat Bey (1820–1888) · sözler anonim · Kırım Savaşı, 1854-55
+C:Rıfat Bey (1820–1888) · sözler anonim · Kırım Savaşı, 1854-55
 M:2/4
 L:1/16
 Q:1/4=84
@@ -934,7 +934,7 @@ K:C
 % harfli baskı. Fotoğrafı: "Beşikten Mektebe, Mektepten Sefere… Geç Dönem Osmanlı Çocuk Şarkıları", İstanbul Üniversitesi
 % OMAR (2021), s. 90, eser 42, 4. kaynak, açık erişim: https://cdn.istanbul.edu.tr/statics/osmanlimuzigi.istanbul.edu.tr/
 % wp-content/uploads/2022/04/Besikten_Mektebe-kapak_ve_ic_sayfalar.pdf
-% Telif: Rifat Bey 1888'de öldü (aynı kitap, s. 27). Sözler 1856'da basılmıştı (aynı kitap, s. 24 ve 90). Girişi (ara nağme)
+% Telif: Rıfat Bey 1888'de öldü (aynı kitap, s. 27). Sözler 1856'da basılmıştı (aynı kitap, s. 24 ve 90). Girişi (ara nağme)
 % kimin eklediği yazmıyor; 1928'den önce, adsız basılmış. Hepsi serbest. Kitabın kendi dizgisi ve yazıları alınmadı.
 % Ton: kaynakta sol majör; burada tam dörtlü tiz, do majör. Başka değişiklik yok.
 % Karşılaştırma 1: Şamlı Selim, "Sivastopol Şarkısı", piyano notası (aynı sayfa, 2. kaynak), sağ el: 24 ölçünün 24'ü aynı.
@@ -1088,7 +1088,7 @@ e f g2 | f e d2 | c d e f | g e c2 |]
     id: 'adim-06',
     group: 'Adım adım',
     title: 'Adım 6 · Küçük Hans',
-    tip: 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi satır sonlarında al.',
+    tip: 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi dört ölçüde bir al.',
     abc: String.raw`X:1
 T:Adım 6 · Küçük Hans
 C:Alman çocuk şarkısı (Hänschen klein) · beş nota
@@ -1217,10 +1217,10 @@ K:C
     id: 'adim-13',
     group: 'Adım adım',
     title: 'Adım 13 · Noktalı ritim: marş adımı',
-    tip: 'Noktalı sekizlik uzun, ardındaki on altılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say.',
+    tip: 'Noktalı sekizlik uzun, ardındaki onaltılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say.',
     abc: String.raw`X:1
 T:Adım 13 · Noktalı ritim: marş adımı
-C:Alıştırma · noktalı sekizlik ve on altılık
+C:Alıştırma · noktalı sekizlik ve onaltılık
 M:2/4
 L:1/16
 Q:1/4=88
@@ -1293,7 +1293,7 @@ G6 (3BcB | A6 d2 | (d3^c) (=cBAG) | A4 A4 | (A3c B3A) | (G^F)GA (BA)BG | A2 d2 !
     id: 'bach-air',
     group: 'Klasik · kolay',
     title: 'Bach · Air (BWV 1068)',
-    tip: 'Uzun notalarda nefesi sonuna kadar eşit ver ki ses düşmesin. Otuz ikilik notaları önce yarı hızda çalış.',
+    tip: 'Uzun notalarda nefesi sonuna kadar eşit ver ki ses düşmesin. Otuzikilik notaları önce yarı hızda çalış.',
     abc: String.raw`X:1
 T:Bach · Air (BWV 1068)
 C:Johann Sebastian Bach (1685–1750) · 3. Orkestra Süiti BWV 1068
@@ -1427,11 +1427,11 @@ f2 z2 FF | f4 dB | c4 AF | B2 c2 d2 | {A}c4 FF | f4 dB | c4 AF | (B2 {cB}A2) G2 
   add({
     id: 'chopin-nokturn',
     group: 'Klasik · kolay',
-    title: 'Chopin · Nokturn (Op. 9 No. 2)',
+    title: 'Chopin · Noktürn (Op. 9 No. 2)',
     tip: 'Her cümleyi tek nefeste bağlı çal, uzun notayı şarkı söyler gibi büyütüp sakince bırak. Küçük süs notalarını önce atla; pes Sol♯\'te 1\'den 5\'e kadar kapalı, 6\'da yalnız büyük delik kapanır.',
     abc: String.raw`X:1
-T:Chopin · Nokturn (Op. 9 No. 2)
-C:Frédéric Chopin (1810–1849) · Nokturn, mi bemol majör, Op. 9 No. 2
+T:Chopin · Noktürn (Op. 9 No. 2)
+C:Frédéric Chopin (1810–1849) · Noktürn, mi bemol majör, Op. 9 No. 2
 M:12/8
 L:1/8
 Q:3/8=44
@@ -1828,7 +1828,7 @@ e2f2g2 f3ed2 d4g2 g2^f2c'2 | c'2b2d2 d2^c2a2 d'4f2 Tg6 | a24 |]
     id: 'mozart-nachtmusik',
     group: 'Klasik · kolay',
     title: 'Mozart · Eine kleine Nachtmusik',
-    tip: 'Açılıştaki Do–Sol sıçramalarını kısa ve net bir "tu" ile çal. Otuz ikilik dönüşleri önce tek başına ve yavaş çalış.',
+    tip: 'Açılıştaki Do–Sol sıçramalarını kısa ve net bir "tu" ile çal. Otuzikilik dönüşleri önce tek başına ve yavaş çalış.',
     abc: String.raw`X:1
 T:Mozart · Eine kleine Nachtmusik
 C:Wolfgang Amadeus Mozart (1756–1791) · Serenat K. 525, 1. bölüm
@@ -1839,7 +1839,7 @@ K:C
 % Kaynak: Mutopia Project, "Eine kleine Nachtmusik (1st movement)" KV 525, yaylı dörtlü; IMSLP'deki baskıdan,
 % lisans: Public Domain (https://www.mutopiaproject.org/ftp/MozartWA/KV525/eine-kleine-nachtmusik-mvt1/).
 % 1. kemanın açılış teması (1-10. ölçüler); akorların yalnız üst sesi. Asıl ton sol majör; alto flütte rahat
-% çalınsın diye beşli pes, do majöre aktarıldı. 6. ve 8. ölçüdeki dönüş otuz ikilik notalarla yazıldı;
+% çalınsın diye beşli pes, do majöre aktarıldı. 6. ve 8. ölçüdeki dönüş otuzikilik notalarla yazıldı;
 % 9-10. ölçüdeki apojyatürler süs notası. Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
 !f!c4 z2 G2 c4 z2 G2 | c2G2 c2e2 g4 z4 | f4 z2 d2 f4 z2 d2 | f2d2 B2d2 G4 z4 |
 c2 z2 c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 | (d2 c2) c6 (e2 d2) .c2 | (d/c/d/c/ B2) B6 (d2 f2) .B2 |
@@ -1918,7 +1918,7 @@ g2z!pp!(dg2) | (da2-a3 | gb2)(dg2) | (da2-a3) |
     id: 'marseillaise',
     group: 'Klasik · kolay',
     title: 'Rouget de Lisle · La Marseillaise',
-    tip: 'Noktalı ritimleri keskin çal: uzun nota dolgun, on altılık kısa ve sonraki vuruşa koşar gibi. Mi♭\'de 2 açık; başparmak, 1, 3 ve 4 kapalıdır.',
+    tip: 'Noktalı ritimleri keskin çal: uzun nota dolgun, onaltılık kısa ve sonraki vuruşa koşar gibi. Mi♭\'de 2 açık; başparmak, 1, 3 ve 4 kapalıdır.',
     abc: String.raw`X:1
 T:Rouget de Lisle · La Marseillaise
 C:Claude Joseph Rouget de Lisle (1760–1836) · La Marseillaise (1792), Fransız ulusal marşı
@@ -1971,7 +1971,7 @@ g_ab | c'_ef | gfd | f3- | f2) f |1
     id: 'schubert-alabalik',
     group: 'Klasik · kolay',
     title: 'Schubert · Alabalık (Die Forelle, D 550)',
-    tip: 'Hafif ve kıpır kıpır çal; sekizlikler derede zıplayan balık gibi kısa olsun. Mi–Si♭–Sol–Mi on altılıklarını önce yavaş çalış: tiz Si♭\'de başparmak deliği yarım açık, 1, 2, 3, 4 ve 6 kapalıdır.',
+    tip: 'Hafif ve kıpır kıpır çal; sekizlikler derede zıplayan balık gibi kısa olsun. Mi–Si♭–Sol–Mi onaltılıklarını önce yavaş çalış: tiz Si♭\'de başparmak deliği yarım açık, 1, 2, 3, 4 ve 6 kapalıdır.',
     abc: String.raw`X:1
 T:Schubert · Alabalık (Die Forelle, D 550)
 C:Franz Schubert (1797–1828) · Die Forelle, Op. 32, D 550 (1817)
@@ -2115,7 +2115,7 @@ g6- | g6- | g6- | (g4^g2) | !f!(b>a) (g>f) (e>d) | c4 z2 :|
     id: 'bach-arioso',
     group: 'Klasik · orta',
     title: 'Bach · Arioso (BWV 156)',
-    tip: 'Uzun bağlı notayı düz ve sıcak bir sesle tut, peşindeki on altılıkları acele etmeden ona bağla. Ortadaki doruk tiz Mi♭\'dir: başparmak deliği yarım açık, 1–2 ve 4–6 kapalı, 3 açık.',
+    tip: 'Uzun bağlı notayı düz ve sıcak bir sesle tut, peşindeki onaltılıkları acele etmeden ona bağla. Ortadaki doruk tiz Mi♭\'dir: başparmak deliği yarım açık, 1–2 ve 4–6 kapalı, 3 açık.',
     abc: String.raw`X:1
 T:Bach · Arioso (BWV 156)
 C:Johann Sebastian Bach (1685–1750) · Kantat BWV 156'nın Sinfonia'sı; klavsen konçertosu BWV 1056'nın yavaş bölümü de bu ezgidir
@@ -2499,7 +2499,7 @@ K:C
 % Alınan yerler: tema (1-8. ölçüler), ilk ara ezgi (20-23) ve temanın son, süslü gelişi (79-86). Aradaki orkestra bölümleri,
 % minör bölüm ve bitiş yok; iki yer kaynakta art arda değildir.
 % Özgün ton fa majör; alto flütte rahat çalınsın diye tam dörtlü pese, do majöre aktarıldı.
-% 5. ve 6. ölçülerde trilin bitişi, kaynakta temanın son gelişindeki gibi (bir on altılık, iki otuz ikilik) yazıldı.
+% 5. ve 6. ölçülerde trilin bitişi, kaynakta temanın son gelişindeki gibi (bir onaltılık, iki otuzikilik) yazıldı.
 % 7. ve 19. ölçülerde ikinci la'nın üstündeki grupetto işareti yazılmadı.
 % Notalar J. Joachim'in keman baskısıyla nota nota karşılaştırıldı (N. Simrock, Berlin 1905-1910; archive.org,
 % 3894129.0001.001.umich.edu; telif süresi dolmuş), aynı. Hız oradaki öneriden: dörtlük 50-63.
@@ -2590,7 +2590,7 @@ dddd {d}g2(3(fgf) | c2z!f!e a2b2 | c'2z!p!e c2B2 | A2!<(!Bz c2d2!<)! |
     id: 'bizet-toreador',
     group: 'Klasik · orta',
     title: 'Bizet · Toreador Marşı (Carmen)',
-    tip: 'Marşta dilini hafif ve kısa vur; önce yavaş çalış, on altılıklar eşitlenince hızlan. Toreador ezgisi tam tersi: geniş, bağlı ve gururlu; pes Fa\'da bütün delikler kapalıdır.',
+    tip: 'Marşta dilini hafif ve kısa vur; önce yavaş çalış, onaltılıklar eşitlenince hızlan. Toreador ezgisi tam tersi: geniş, bağlı ve gururlu; pes Fa\'da bütün delikler kapalıdır.',
     abc: String.raw`X:1
 T:Bizet · Toreador Marşı (Carmen)
 C:Georges Bizet (1838–1875) · Carmen operasının açılışı, 1875
@@ -2685,7 +2685,7 @@ gabg | a)(b/a/ gf) | e7/2d/ | d4 |]
     id: 'caykovski-italyan-sarkisi',
     group: 'Klasik · orta',
     title: 'Çaykovski · İtalyan Şarkısı (Op. 39 No. 15)',
-    tip: 'Laterna gibi düzgün ve hafif çal, ölçünün ortasındaki vurgulu notaya yaslan. On altılıklarda başparmak deliği hep yarım açık kalır: Do–Si–Re–Do–Si–La dizisinde yalnız 3, 4 ve 5. parmaklar çalışır.',
+    tip: 'Laterna gibi düzgün ve hafif çal, ölçünün ortasındaki vurgulu notaya yaslan. Onaltılıklarda başparmak deliği hep yarım açık kalır: Do–Si–Re–Do–Si–La dizisinde yalnız 3, 4 ve 5. parmaklar çalışır.',
     abc: String.raw`X:1
 T:Çaykovski · İtalyan Şarkısı (Op. 39 No. 15)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Çocuk Albümü, Op. 39, no. 15, "Chanson italienne"
@@ -2753,7 +2753,7 @@ d'2) a4 g4 f4 e2 | d2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 | d'2) a4 g4 f4 e2 | d2 !f
     id: 'caykovski-napoli-dansi',
     group: 'Klasik · orta',
     title: 'Çaykovski · Napoli Dansı (Kuğu Gölü)',
-    tip: 'İlk yarıda dilini kısa ve hafif vur, vurgulu uzun notaları sonuna kadar taşı; ikinci yarıda on altılıklar eşit aksın. Sık gelen Sol–Fa♯–Mi inişinde önce 1 kapanır, sonra başparmak kapanırken 2 kalkar; bunu yavaş çalış.',
+    tip: 'İlk yarıda dilini kısa ve hafif vur, vurgulu uzun notaları sonuna kadar taşı; ikinci yarıda onaltılıklar eşit aksın. Sık gelen Sol–Fa♯–Mi inişinde önce 1 kapanır, sonra başparmak kapanırken 2 kalkar; bunu yavaş çalış.',
     abc: String.raw`X:1
 T:Çaykovski · Napoli Dansı (Kuğu Gölü)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Kuğu Gölü balesi, Op. 20, 3. perde, "Danse napolitaine"; piyano için Çocuk Albümü, Op. 39, no. 18
@@ -2850,7 +2850,7 @@ K:C
     id: 'handel-hwv360-larghetto',
     group: 'Klasik · orta',
     title: 'Händel · Larghetto (HWV 360)',
-    tip: 'Otuz ikilikleri hızlı değil yumuşak çal; önce yarı hızda dörtlük vuruşa oturt, sonra hızlan.',
+    tip: 'Otuzikilikleri hızlı değil yumuşak çal; önce yarı hızda dörtlük vuruşa oturt, sonra hızlan.',
     abc: String.raw`X:1
 T:Händel · Larghetto (HWV 360)
 C:G. F. Händel (1685–1759)
@@ -2877,7 +2877,7 @@ g2^f2 c'4- c'2d'2 b2a2 | b3c'/a/ a3g g2b3/2g/ e4- | e2d3/2c/ d4- d2g2 c3d | d16 
     id: 'handel-hwv365-larghetto',
     group: 'Klasik · orta',
     title: 'Händel · Larghetto (HWV 365)',
-    tip: 'Süslü otuz ikilik geçitleri önce tek tek, yavaş çalış; Si\'nin çatal parmağına önceden hazırlan.',
+    tip: 'Süslü otuzikilik geçitleri önce tek tek, yavaş çalış; Si\'nin çatal parmağına önceden hazırlan.',
     abc: String.raw`X:1
 T:Händel · Larghetto (HWV 365)
 C:G. F. Händel (1685–1759)
@@ -3059,7 +3059,7 @@ g2 cB c2 | a2 cB c2 | g2 f2 e2 | dcBc d2 | GABcde | f2 !pralltriller!e2 d2 | eg 
     id: 'rossini-william-tell',
     group: 'Klasik · orta',
     title: 'Rossini · Guillaume Tell: Uvertür finali',
-    tip: 'Dörtnal ritmindeki on altılıkları tu-ku diye çift dille çal, yoksa dil çabuk yorulur. Tiz La ile tiz Re arasında gidip gelirken başparmak deliği hep yarım açık kalır; yalnız 3, 4 ve 5 birlikte kalkıp iner.',
+    tip: 'Dörtnal ritmindeki onaltılıkları tu-ku diye çift dille çal, yoksa dil çabuk yorulur. Tiz La ile tiz Re arasında gidip gelirken başparmak deliği hep yarım açık kalır; yalnız 3, 4 ve 5 birlikte kalkıp iner.',
     abc: String.raw`X:1
 T:Rossini · Guillaume Tell: Uvertür finali
 C:Gioachino Rossini (1792–1868) · Guillaume Tell, Uvertür, 1829
@@ -3449,7 +3449,7 @@ K:Bb
     id: 'caykovski-kamis-flutler',
     group: 'Klasik · zor',
     title: 'Çaykovski · Kamış Flütlerin Dansı (Fındıkkıran)',
-    tip: 'Kısa notaları hafif ve eşit dille çal; otuz ikilik çıkışları önce yavaş çalış. Tiz Mi♭ ile tiz Re arasında gidip gelirken başparmak deliği yarım açık, 1 ve 2 kapalı kalır; yalnız 4, 5 ve 6 birlikte kalkıp iner.',
+    tip: 'Kısa notaları hafif ve eşit dille çal; otuzikilik çıkışları önce yavaş çalış. Tiz Mi♭ ile tiz Re arasında gidip gelirken başparmak deliği yarım açık, 1 ve 2 kapalı kalır; yalnız 4, 5 ve 6 birlikte kalkıp iner.',
     abc: String.raw`X:1
 T:Çaykovski · Kamış Flütlerin Dansı (Fındıkkıran)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran balesi, Op. 71, no. 12e, "Danse des mirlitons"
@@ -3589,7 +3589,7 @@ f2d2 e2f2 G2B2 d2f2 | e2c2 d2A2 B6 c2 | Hc8 :|
     id: 'joplin-entertainer',
     group: 'Klasik · zor',
     title: 'Joplin · The Entertainer',
-    tip: 'Önce yavaş çalış ve on altılıkları say: aksak ritim, vuruşun üstünden bağlanan notalardan gelir. Cümle başındaki Sol♯\'te 6. ikiz deliğin yalnız büyüğünü kapat.',
+    tip: 'Önce yavaş çalış ve onaltılıkları say: aksak ritim, vuruşun üstünden bağlanan notalardan gelir. Cümle başındaki Sol♯\'te 6. ikiz deliğin yalnız büyüğünü kapat.',
     abc: String.raw`X:1
 T:Joplin · The Entertainer
 C:Scott Joplin (1868–1917) · "The Entertainer, A Ragtime Two Step", 1902
@@ -3715,7 +3715,7 @@ b2c'b a2g2 | ^f2) z2 !f!(^c'4 | d'2) z2 (^c'4 | d'2) z2 (^c'4 | d'2).^c'2.d'2.^c
     id: 'mozart-alla-turca',
     group: 'Klasik · zor',
     title: 'Mozart · Alla Turca (Türk Marşı, K. 331)',
-    tip: 'Önce yarı hızda çal: on altılıkları tek nefeste bağla, noktalı kısa notaları dilinle ayır. Tiz La ile Sol♯ arasında başparmak yarım açıktan tam açığa geçer; bu iki sesi ayrıca çalış.',
+    tip: 'Önce yarı hızda çal: onaltılıkları tek nefeste bağla, noktalı kısa notaları dilinle ayır. Tiz La ile Sol♯ arasında başparmak yarım açıktan tam açığa geçer; bu iki sesi ayrıca çalış.',
     abc: String.raw`X:1
 T:Mozart · Alla Turca (Türk Marşı, K. 331)
 C:Wolfgang Amadeus Mozart (1756–1791) · La majör Sonat K. 331, 3. bölüm
@@ -3790,7 +3790,7 @@ Q:1/4=54
 K:F
 % Kaynak: Mutopia Project, "Canon per 3 Violini e Basso", IMSLP'deki baskıdan, dizen Michael Fischer v. Mollard,
 % lisans: CC BY 4.0 (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047).
-% 1. kemanın 3-22. ölçüleri: temanın dörtlüklerden otuz ikiliklere hızlanan en ünlü bölümü; bas ve öbür kemanlar yok.
+% 1. kemanın 3-22. ölçüleri: temanın dörtlüklerden otuzikiliklere hızlanan en ünlü bölümü; bas ve öbür kemanlar yok.
 % Kapanış için 23. ölçünün ilk notası (Fa) bir ölçü uzatıldı.
 % Asıl ton re majör; alto flüte oturması için bir küçük üçlü tiz, fa majöre aktarıldı. Flütün altında kalan üç nota
 % (6. ve 12. ölçüdeki Re, 9. ölçüdeki Mi) bir oktav tiz yazıldı.

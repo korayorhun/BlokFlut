@@ -14,7 +14,7 @@
     id: 'trompet-mars-colonel-bogey',
     group: 'Dünya marşları',
     title: 'Alford · Colonel Bogey',
-    tip: 'Baştaki iki nota (Sol-Mi) marşın çağrısıdır: ilkini vurgulu, ikincisini kısa çal, aradaki esleri tam say. İkinci bölüm bas çalgıların ezgisidir; orada daha geniş ve dolu üfle.',
+    tip: '5. ölçüde başlayan iki nota (Sol-Mi) marşın çağrısıdır: ilkini vurgulu, ikincisini kısa çal, aradaki esleri tam say. İkinci bölüm bas çalgıların ezgisidir; orada daha geniş ve dolu üfle.',
     abc: String.raw`X:1
 T:Alford · Colonel Bogey
 C:Kenneth J. Alford (1881–1945) · 1914
@@ -71,6 +71,7 @@ K:C
 % Kaynak: Le régiment de Sambre et Meuse (French National Defile March); bando notası, 1. kornet partisi (düzenleme J. S. Seredy, 1946'da öldü, ve L. P. Laurendeau, 1916'da öldü).
 % Nota dizgisi: Maurice van Ploeg (MuseScore 2357331), PDMX veri kümesi, CC0 1.0 (kamu malına bırakılmış): zenodo.org/records/15571083.
 % BlokFlüt için: son bölümde ezgi trombon ve baritonda olduğundan, oradaki partiden yazıldı.
+% 78. ölçünün ikinci vuruşundaki Sol, kaynağın kornet partisinde diyezsizdir; klarnet, pikolo ve flüt partilerindeki ve şarkının kendisindeki gibi diyezli yazıldı.
 !ff!!>!c3 (d/e/) | c(d/e/) c(d/e/) | cc/c/ cd | !>!(e2 c) z |
 !>!A3 (B/c/) | A(B/c/) A(B/c/) | AA/A/ AB | !>!(c2 A) z |
 !>!f3 (g/a/) | fe df | !>!e3 (f/g/) | ed ce |
@@ -90,7 +91,7 @@ e4- | ee ee | !>!e2 !>!e2 | !>!e2 !>!a2 |
 !>!e4- | e2 z2 || !f!A2 B>^c | A>A B>^c |
 A4- | AA B^c | d3 d | ^cA A>B |
 B4- | B2 z2 | B z ^c>d | B>B ^c>d |
-B4- | B^f g>f | ea e^c | {B^c}B7/2 A/ |
+B4- | B^f ^g>f | ea e^c | {B^c}B7/2 A/ |
 A2 z2 | z2 !ff!!>!E2 || !>!A4- | A z B>^c |
 A4- | A z !>!G2 | !>!F4- | F z G>A |
 F4- | F z !>!E2 | !>!D4- | D z E>F |
@@ -118,18 +119,18 @@ _e2ee !>!e4 | d2dd !>!d4 | .A,.B,.^C.D .E2.^F2 | D2 z2 !>!d2 z2 |
 G2GG !>!G4 | G2GG !>!G4 | c2cc c2c2 | B2GG !>!G4 |
 e2ee !>!e4 | d2e2 ^f2g2 | A2 z2 !>!d2 z2 | G2 z2 !mf!c2 z c |:
 !p!(B3^A B3A | B3^A B2)=A2 | (G3^F) G4- | G2 z2 (3.G2.A2.E2 |
-(3.F2.G2.B2 (g4 | (3g2)G2f2 (3e2G2d2 | (3c2E2A2 G4- | G2) z2 !mf!c2 z c |
+(3.F2.G2.B2 g4- | (3(g2G2f2) (3(e2G2d2) | (3(c2E2A2) G4- | G2 z2 !mf!c2 z c |
 !p!(B3^A B3A | B3^A B2)=A2 | (G3^F) G4- | G2 z2 (3.G2.A2.E2 |
 (3!f!D2G2B2 !>!d4 | (3D2^F2A2 !>!d4 | g2GG G2G2 |1 G2 z2 !mf!c2 z c :|2 G2!ff!!>!G,2 !>!A,2!>!B,2 |:
 !ff!!>!C4 G,4 | !>!E4 B,2C2 | !>!A4 !>!G4 | !>!E6 E2 |
 !>!G4 !>!F4 | D4 !>!G4 | !>!E8 | !>!C6 (G,2 |
 C2) z (C G,2) z (G, | E2) z (E B,2)C2 | !>!A4 !>!G4 | !>!E6 (E2 |
 G2) z (G F2) z (F | D2) z (D G2)G2 | !>!C2 z2 !>!C2 z2 |1 !>!C2!>!G,2 !>!A,2!>!B,2 :|2 !>!C2CC C2 z2 ||
-[K:F] z8 | z4 !p!(c4 |: (d4) A2d2 | .c4) (.A2.F2) | (C8 | C2) z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 d4 |
-E8- | E2) z2 !p!(c4 | (d4) B2d2 | .c4) (.B2.E2) | (C8 | C2) z2 !pp!(E2G2) | !>!D4 !>!C4 | (E4 c4 |
-A8- | A2) z2 !p!(c4 | (d4) A2d2 | .c4) (.A2.F2) | (C8 | C2) z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 f4) |
-(f8 | f2)(.f2 .f2.f2) | !ff!!>!f4 !>!f4 | !>!e4 !>!d4 | !>!(d8 | d2)(c2 A2F2) | !>!C4 !>!B4 | !>!A4 !>!G4 |1
-(F8 | F2) z2 !p!c4 :|2 F2 z2 !>!c4 | f2ff f2 z2 |]
+[K:F] z8 | z4 !p!(c4 |: (d4) A2d2 | .c4) (.A2.F2) | C8- | C2 z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 d4 |
+E8- | E2) z2 !p!(c4 | (d4) B2d2 | .c4) (.B2.E2) | C8- | C2 z2 !pp!(E2G2) | !>!D4 !>!C4 | (E4 c4 |
+A8- | A2) z2 !p!(c4 | (d4) A2d2 | .c4) (.A2.F2) | C8- | C2 z2 !pp!(F2A2) | !>!D4 !>!C4 | (F4 f4) |
+f8- | f2 (.f2 .f2.f2) | !ff!!>!f4 !>!f4 | !>!e4 !>!d4 | !>!d8- | d2 (c2 A2F2) | !>!C4 !>!B4 | !>!A4 !>!G4 |1
+F8- | F2 z2 !p!c4 :|2 F2 z2 !>!c4 | f2ff f2 z2 |]
 `
   });
 
@@ -164,7 +165,7 @@ G) z (G ^F2 G) | A z (A B) z (G | c2) z z2 z |1 z2 (G ^F2 G) :|2 z2 !ff!(g ^f2 g
 G2) z z2 z | z2 (g ^f2 g | G2) z z2 z | z2 (g ^f2 g |
 G2) G ^G2 G | A2 A ^A2 A | B2 z !>!g2 z | z2 !ff!(G ^F2 G |
 E) z (G ^F2 G | =F3) B,3 | C3 D3 | E2 (G ^F2 G) |
-.E.G.c .e.c.G | F3 B,3 | (G6 | G2) (G ^F2 G) |
+.E.G.c .e.c.G | F3 B,3 | G6- | G2 (G ^F2 G) |
 A z (A ^G2 A) | A z (A ^G2 A) | A3 f3 | e z ^c d z A |
 G z (G ^F2 G) | A z A B z G |1 c z z z2 z | z2 (g ^f2 g :|2 c2) z z2 !>!B | !>!c2 z !>!c2 z |]
 `
@@ -212,7 +213,7 @@ B3/2 (B/ d3/2 g/) |1 c2 z2 | C B, A, _A, :|2 c4- | c z !>!c z |]
     id: 'trompet-mars-semper-fidelis',
     group: 'Dünya marşları',
     title: 'Sousa · Semper Fidelis (solo kornet partisi)',
-    tip: 'Sousa\'nın bando baskısındaki solo kornet partisi. İkinci bölümde notaları kısa ve ayrı çal; triodaki uzun notalarda ise havayı kesme, ezgi boru çağrısı gibi düz ve sakin aksın.',
+    tip: 'Sousa\'nın bando baskısındaki solo kornet partisi. Girişten sonraki bölümde notaları kısa ve ayrı çal; triodaki uzun notalarda ise havayı kesme, ezgi boru çağrısı gibi düz ve sakin aksın.',
     abc: String.raw`X:1
 T:Sousa · Semper Fidelis (solo kornet partisi)
 C:John Philip Sousa (1854–1932) · 1888
@@ -325,7 +326,7 @@ B3 d3 | (c2 d) (A2 c) | !f!(B2 c) (A2 B) | (G2 A) (F2 G) |
 (e3 f3 | ^f3 g3) | e z e e z ^d | e3- e2 G |
 (e3 f3 | ^f3 g3) | f z f f z e | f3- f2 e |
 !>!(d3 ^c3 | d2) (G ^F2 G) | (e3 ^d3 | e2) (G ^F2 G) |
-!f!(A3 f3) | (e2 c d2 B) | (c6 | c2) !ff!.C .C.B,.A, |:
+!f!(A3 f3) | (e2 c d2 B) | c6- | c2 !ff!.C .C.B,.A, |:
 !>!^G,2 .f .f.e.d | c2 .C .C.B,.A, | !>!^G,2 .f .f.e.d | c2 .C .C.B,.A, |
 !>!^G,2 .f .f.e.d | c2 c dcd | e2 z e2 z | e2 .E .E.D.C |
 !>!B,2 .a .a.g.f | e2 .E .E.D.C | !>!B,2 .a .a.g.f | e2 .E .E.D.C |
@@ -339,7 +340,7 @@ _A,2 _E C2 !>!^F | !>!G2 !>!d !>!g3 | _A,2 _E C2 !>!^F | !>!G2 !>!d !>!g3 |
 !>!e3 !>!f3 | !>!^f3 !>!g3 | !fff!!>!e z e e z ^d | e3- e2 G |
 !>!e3 !>!f3 | !>!^f3 !>!g3 | !f!!>!f z f f z e | f3- f2 e |
 !>!d3 !>!^c3 | d2 (G ^F2 G) | !>!e3 !>!^d3 | e2 (G ^F2 G) |
-!>!A3 !>!f3 | !>!(e2 c) !>!(d2 B) |1 (c6 | c2) .C .C.B,.A, :|2 (c6 | c2) z !>!c2 z |]
+!>!A3 !>!f3 | !>!(e2 c) !>!(d2 B) |1 c6- | c2 .C .C.B,.A, :|2 c6- | c2 z !>!c2 z |]
 `
   });
 
@@ -358,7 +359,7 @@ K:C
 % Kaynak: Entry of the Gladiators, March of Triumph; piyano baskısı, Hawkes & Son, London 1903 (H. & S. 3742; kamu malı); archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch.
 % Baskıdan BlokFlüt için yazıldı: marşın ilk bölümü bir oktav aşağıda; girişteki inişler, ikinci bölüm ve trionun ara bölümü sol eldeki ezgidir. Baskıdaki Fa majör triodan sonra başa dönülmez.
 !f!!>!e6 ee | !>!e6 ee | (e_ed_d c=B_BA | _AG_GF E_ED^C) |
-!>!^f6 ff | !>!f6 ff | (^f=fe_e d_dc=B | _BA_AG ^F=F=E^D) |
+!>!^f6 ff | !>!^f6 ff | (^f=fe_e d_dc=B | _BA_AG ^F=F=E^D) |
 !ff!!>!g6 gg | !>!g6 gg | !mf!(G,^G,A,^A, B,C^CD | ^DEF^F G^GAB) |:
 !ff!.c2 .B2 ._B._c._B.=A | ._A2 .G2 !>!(^F2 G2) | .=A2 ._A2 .G._A.G.^F | .=F2 .E2 (^D2 E2) |
 G z .F.F !>!(^C2 D2) | G z .F.F !>!(^C2 D2) | (B,C^CD ^DEF^F | G^GAB) (A2 =G2) |
@@ -370,18 +371,18 @@ A6 G2 | FGFE DEFD | !>!C6 E2 | !>!G,6 z2 |
 C6 G,2 | C2 B,C DEFG | ^F6 !>!A2 | !>!c4 (B2 c2) |
 !>!e4 !>!c4 | !>!d4 !>!G4 | c z .B.A .G.F.E.D |1 C2 z2 !>!G,4 :|2 C z .c.c .c2 z2 ||
 [K:F] !f!(F6 E2) | (D2 C2) (DCDE) | !mf!(F6 E2) | (D2 C2) (DCDE) |
-!p!(A,8 | B,4 =B,4) | (C8 | D4 E4) | (F8 | _E4 _D4) | (C8 | C4) !>!C4 |
+!p!(A,8 | B,4 =B,4) | (C8 | D4 E4) | (F8 | _E4 _D4) | C8- | C4 !>!C4 |
 (D8 | B4) B4 | (A8 | G4 F4) | (A8 | G4 ^F4) | (A4 G4 | E4 D2 _D2) |
 !mf!(A8 | B4 =B4) | (c8 | d4 e4) | (f8 | g4 ^g4) | (a8 | f4) f4 |
-(_a8 | g4 f4) | !>!d4 !>!c4 | !>!A4 !>!F4 | G4 D4 | E4 G4 | (F8 | F2) AA A2 A2 ||
+(_a8 | g4 f4) | !>!d4 !>!c4 | !>!A4 !>!F4 | G4 D4 | E4 G4 | F8- | F2 AA A2 A2 ||
 !mf!(A,2 A,=B, C^CD^D | E) z .E2 .^C2 .A,2 | F2 (ED) (^CD).E.C | .A,2 {C}.B,2 A,4 |
 (C2 C^C DEF^F | G) z .G2 .E2 .C2 | _B2 (^FA) .G2 .C2 | B2 (^FA) .G2 .C2 |
 C^CD^D EF^FG | !>!^G2 !>!A2 !>!_B2 !>!=B2 || !fff!A8 | B4 =B4 |
-c8 | d4 e4 | (f8 | ._e4 ._d4) | (c8 | c4) c4 |
+c8 | d4 e4 | (f8 | ._e4 ._d4) | c8- | c4 c4 |
 d8 | b4 b4 | a8 | g4 f4 | a8 | g4 ^f4 |
 !>!a4 !>!g4 | !>!e4 !>!d2 !>!_d2 | {Cc}A8 | B4 =B4 | c8 | d4 e4 |
 f8 | g4 ^g4 | (a8 | f4) f4 | !>!f8 | !>!e4 !>!d4 |
-!>!d4 !>!c4 | !>!f4 !>!A4 | (c8 | c4) c4 | f2 !>!(eg) f2 !>!(eg) | f2 z2 !>!f2 z2 |]
+!>!d4 !>!c4 | !>!f4 !>!A4 | c8- | c4 c4 | f2 !>!(eg) f2 !>!(eg) | f2 z2 !>!f2 z2 |]
 `
   });
 
@@ -404,6 +405,29 @@ K:F
 c F A B | c2 A2 | F2 A2 | G4- |
 G A A G | F3 F | A2 c2 | c B3- |
 B B A B | c2 A2 | F2 G2 | F4 :|
+`
+  });
+
+  add({
+    id: 'trompet-amazing-grace',
+    group: 'Kolay parçalar',
+    title: 'Geleneksel · Amazing Grace',
+    tip: 'Sekizlikleri eşit ve bağlı çal, üçüncü vuruşta acele etme. Ortadaki uzun Do beş vuruş sürer: ondan önce derin nefes al.',
+    abc: String.raw`X:1
+T:Geleneksel · Amazing Grace
+C:Geleneksel · Amerikan ilahi ezgisi "New Britain", 1829'dan beri basılı
+M:3/4
+L:1/8
+Q:1/4=72
+K:F
+% Kaynak: MuseScore, "Amazing Grace" (MuseScore 28992), lisans: kamu malı; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Ezgi anonimdir. Kaynakta sol majör; trompetin rahat sesleri için bir tam ton pes, fa majörde yazıldı (mi bemol majör duyulur).
+% Bağlar şarkının hecelerine göre. İki ayrı dizgiyle (MuseScore 1288711 ve 5046708) karşılaştırıldı: ezgi aynı; onlarda bazı
+% ölçülerde iki sekizlik yerine üçleme var.
+!mf!C2 | F4 (AF) | A4 G2 | F4 D2 | C4 C2 |
+F4 (AF) | A4 G2 | c6- | c4 A2 |
+(c3 A) (cA) | F4 C2 | (D3 F) (FD) | C4 C2 |
+F4 (AF) | A4 G2 | F6- | F4 |]
 `
   });
 
@@ -450,25 +474,27 @@ B2 B2 A2 (AB) | G4 A4 | B2 d2 A2 (AB) | G6 |]
   });
 
   add({
-    id: 'trompet-amazing-grace',
+    id: 'trompet-arban-etut-11',
     group: 'Kolay parçalar',
-    title: 'Geleneksel · Amazing Grace',
-    tip: 'Sekizlikleri eşit ve bağlı çal, üçüncü vuruşta acele etme. Ortadaki uzun Do beş vuruş sürer: ondan önce derin nefes al.',
+    title: 'Arban · İlk Etütler, No. 11',
+    tip: 'Trompetçilerin temel metodundan, dil ve parmak çalıştıran bir etüt. Yarım notaları dolu tut, dörtlüklerin her birine ayrı ve kısa bir "tu" de. 7. ölçünün sonundaki Si natürel 2., 8. ölçüdeki Si♭ 1. pistondur: ikisini karıştırma.',
     abc: String.raw`X:1
-T:Geleneksel · Amazing Grace
-C:Geleneksel · Amerikan ilahi ezgisi "New Britain", 1829'dan beri basılı
-M:3/4
+T:Arban · İlk Etütler, No. 11
+C:Jean-Baptiste Arban (1825–1889) · Kornet Metodu, 1864
+M:4/4
 L:1/8
-Q:1/4=72
+Q:1/4=108
 K:F
-% Kaynak: MuseScore, "Amazing Grace" (MuseScore 28992), lisans: kamu malı; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
-% Ezgi anonimdir. Kaynakta sol majör; trompetin rahat sesleri için bir tam ton pes, fa majörde yazıldı (mi bemol majör duyulur).
-% Bağlar şarkının hecelerine göre. İki ayrı dizgiyle (MuseScore 1288711 ve 5046708) karşılaştırıldı: ezgi aynı; onlarda bazı
-% ölçülerde iki sekizlik yerine üçleme var.
-!mf!C2 | F4 (AF) | A4 G2 | F4 D2 | C4 C2 |
-F4 (AF) | A4 G2 | c6- | c4 A2 |
-(c3 A) (cA) | F4 C2 | (D3 F) (FD) | C4 C2 |
-F4 (AF) | A4 G2 | F6- | F4 |]
+% Kaynak: Mutopia, "Method for the Cornet. First Studies", No. 11, dizgi: Michael Firbank, lisans: CC0 1.0; kaynağı Carl Fischer
+% baskısı, 1893 (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1842).
+% Etüdün tamamı, metottaki tonda: fa majör okunur, mi bemol majör duyulur. Vurgu ve kısa nota işaretleri kaynaktaki gibi yalnız
+% ilk iki ölçüde.
+% Mutopia'nın MIDI dosyasıyla ve ayrı bir dizgiyle (MuseScore 5576034, CC0, PDMX arşivi) nota nota, eski Fransız baskısıyla
+% (Paris, Escudier, s. 29) ölçü ölçü karşılaştırıldı.
+!>!F4 !wedge!A2 !wedge!F2 | !wedge!c2 !wedge!A2 !wedge!F2 !wedge!A2 | G4 E4 | C2 D2 E2 C2 |
+F4 A2 F2 | E2 G2 c2 B2 | A2 d2 c2 =B2 | c2 _B2 A2 G2 |
+F4 A2 F2 | D4 B4 | A2 c2 F2 A2 | G4 C4 |
+F4 A2 F2 | c2 F2 A2 c2 | B2 E2 G2 C2 | F2 A2 F2 z2 |]
 `
   });
 
@@ -572,6 +598,33 @@ G4 !trill!A3 G/A/ | B3 c B2 A2 | GAGA !trill!A3 G | G8 |]
   });
 
   add({
+    id: 'trompet-gounod-askerler-korosu',
+    group: 'Orta parçalar',
+    title: 'Gounod · Askerler Korosu (Faust)',
+    tip: 'On iki sekizlik dört büyük vuruştur: ayağınla dört say, her vuruşa üç sekizlik sığdır. Uzun notaları dolu tut, kısa notalara ayrı ve net "tu" de. Ara bölümde Re♯ (2-3), La♯ (1) ve Do♯ (1-2) gelir: orayı önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Gounod · Askerler Korosu (Faust)
+C:Charles Gounod (1818–1893) · Faust operası, 4. perde, 1859
+M:12/8
+L:1/8
+Q:3/8=112
+K:G
+% Kaynak: "Faust, a lyric drama in five acts", ses ve piyano, G. Schirmer, New York 1902, baskı no. 16100, s. 213-216
+% (https://archive.org/details/faustlyricdramai1902goun); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Koronun kendi içinde
+% kapanan ana bölümü: tema, ara bölüm ve temanın dönüşü (1. tenor sesi); "Vers nos foyers" ile başlayan orta kesim ve son alınmadı.
+% Baskıda si bemol majör; burada trompetin rahat aralığı için sol majör okunur, fa majör duyulur.
+% Ayrı bir dizgiyle (MuseScore 5745717, kamu malı işareti, PDMX arşivi) nota nota karşılaştırıldı: 127 notanın hepsi aynı, yalnız
+% iki uzun notanın bitişi baskıya göre bir sekizlik kısa.
+!f!G6 D3 G3 | ABG A2A d3- d z z | B6 G3 E3 | FGE F2F B3- B z z |
+G6 D3 G3 | ABG A2A d3- d z d | def g z G ABc d z D | (d3- dc)A G3- G z z |
+!p!E z z F z z GFE B3- | BB,^D F2F F3- F z z | !<(!G z z A z z BAG d3- | dDF A2A A3- A z z!<)! |
+!f!B z z ^c z z dcB f3- | fF^A ^c2c c3- c z A | B^cB d z d ded f z =A | A3- AB^c d3- d z z |
+!pp!G6 D3 G3 | ABG A2A d3- d z z | !<(!B6 G3 E3 | FGE F2F B3- B z z |
+G6 D3 G3 | ABG A2A d3- d z d!<)! | !ff!def g z B (d3- dc)A | G3- G z z z6 |]
+`
+  });
+
+  add({
     id: 'trompet-last-post',
     group: 'Orta parçalar',
     title: 'İngiliz borusu · Last Post (gün sonu çağrısı)',
@@ -596,6 +649,32 @@ e2 g2 e2 c2 | G2 G3/2G/ G2 z2 | g2 ec g2 ec | G2 G3/2G/ G2 z C |
   });
 
   add({
+    id: 'trompet-reveille',
+    group: 'Orta parçalar',
+    title: 'Amerikan borusu · Reveille (kalk borusu)',
+    tip: 'Bütün notalar pistonsuzdur (0): yalnız dudağın ve havan değişir. Önce Sol-Do-Mi\'yi ağır ve bağlı çalış, sonra hızlan. Bağlı iki onaltılıkta (Mi-Do) dil yalnız ilk notaya değer; orta bölümdeki tekrarlanan Mi\'ler kısa ve eşit olsun.',
+    abc: String.raw`X:1
+T:Amerikan borusu · Reveille (kalk borusu)
+C:Bestecisi bilinmiyor · Amerikan ordu ve donanma borusu
+M:2/4
+L:1/8
+Q:1/4=132
+K:C
+% Kaynak: Nathan C. Lombard, "The Trumpeters' Manual, for the use of trumpeters in the military and naval forces of the United
+% States", 2. baskı, John Worley Company, Boston 1910, s. 86, No. 26 "Reveille, Army & Navy"
+% (https://archive.org/details/trumpetersmanual00lomb); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Borunun tamamı; baştan
+% tekrar (D.C., "End" işaretine kadar) açık yazıldı.
+% Ayrı bir dizgiyle (MuseScore 5848311, Amerikan boru çağrıları kitapçığı, CC0, PDMX arşivi) nota nota karşılaştırıldı: aynı.
+G | c(e/c/) Ge | c(e/c/) Ge | c(e/c/) Gc | (e2 c)G |
+c(e/c/) Ge | c(e/c/) Ge | c(e/c/) GG | c3 e |
+eeee | (g2 e)c | ecec | (e2 c)e |
+eeee | (g2 e)c | ecGG | c3 G |
+c(e/c/) Ge | c(e/c/) Ge | c(e/c/) Gc | (e2 c)G |
+c(e/c/) Ge | c(e/c/) Ge | c(e/c/) GG | c3 |]
+`
+  });
+
+  add({
     id: 'trompet-handel-hornpipe',
     group: 'Orta parçalar',
     title: 'Händel · Hornpipe (Su Müziği, HWV 349)',
@@ -615,6 +694,36 @@ K:C
 e4 d2 cB c2 A2 | G2 FE F2 ED EF G2 | C2 A4 Bc ^F2 D2 | G2 B,2 A,2 ^F2 G4 :|
 |: !mf!d4 B2 AG c2 d2 | e2 E4 A2 ^G2 E2 | fe d2 ed c2 dc B2 | c2 A2 E2 D2 C2 A,2 |
 G4 ^CD E2 A,2 A2 | FG A2 D2 d2 B2 G2 | !f!d4 F4 E2 DC | D2 c2 G2 B2 c4 :|
+`
+  });
+
+  add({
+    id: 'trompet-stanley-voluntary',
+    group: 'Orta parçalar',
+    title: 'Stanley · Trumpet Voluntary (Op. 6 No. 5): Andante Largo, ilk bölüm',
+    tip: 'Noktalı ritim bu müziğin özüdür: uzun notayı dolu tut, ardındaki onaltılık kısa ve hafif kalsın. Trilleri üstteki notadan başlat; zor gelirse ilk çalışmada atla. 15, 18 ve 19. ölçülerde Mi natürel gelir (pistonsuz), öbür yerlerde Mi♭ (2) çal.',
+    abc: String.raw`X:1
+T:Stanley · Trumpet Voluntary (Op. 6 No. 5): Andante Largo, ilk bölüm
+C:John Stanley (1712–1786) · Org için on Voluntary, Op. 6, 1752
+M:4/4
+L:1/8
+Q:1/4=100
+K:Bb
+% Kaynak: John Stanley, "Ten Voluntaries for the Organ or Harpsichord", Op. VI, No. 5, s. 12, eski Londra baskısı (tarama 1785 diye
+% kayıtlı, https://archive.org/details/tenvoluntariesfo00stan); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Orgun trompet
+% sesiyle çalınan "Andante Largo" bölümünün başından ilk tam kapanışa kadar; ardından gelen yankılı bölüm ve son alınmadı. Çift
+% notalarda üstteki ses alındı. Baskıda re majör; burada si bemol majör okunur, la bemol majör duyulur.
+% İki ayrı dizgiyle nota nota karşılaştırıldı: orgun kendisi (MuseScore 1814311, kamu malı işareti) aynı; trompet uyarlaması
+% (MuseScore 6295084, CC0) çaldığı yerlerde yalnız 10. ölçünün ilk notasında ayrılır (fa yerine si bemol), orada baskı izlendi;
+% 22-24. ölçülerde yer yer susar.
+!pralltriller!f4- f>e d>c | !trill!B6 B2 | c>B c>d c>c d>e | !trill!d>c B2 z2 !trill!f2 |
+g>e f>g B>g !trill!f>e | f>d e>f B>f e>d | e>c d>e F>c d>e | !trill!d6 e2 |
+f>d c>B g>e d>c | f2 F2 B2 e2 | d>c B>c !trill!c3 B | B6 {Bc}d2 |
+c2 F2 z2 {cd}e2 | !trill!d>c B2 z2 f2 | =e2 f>g B>d c>B | c2 F2 z2 c2 |
+!trill!d4 z2 d2 | !trill!=e4 z2 f>c | d>B d>g !trill!=e3 f | f6 f2 |
+f2 e2 e2 e2 | !trill!e2 d2 z2 f2 | f2 e2 e2 e2 | e2 d2 z2 f2 |
+f2 e2 e2 d2 | d2 c2 z2 F2 | B>B c>d c>c d>e | d>d e>f e>e f>g |
+f2 e>d !trill!c3 B | B2 z2 z4 |]
 `
   });
 
@@ -652,7 +761,7 @@ d2 g2 d2 dc | B2 AB cdBc | AdcB !trill!A3 G | G6 |]
     id: 'trompet-handel-deidamia-marsi',
     group: 'Orta parçalar',
     title: 'Händel · Marş (Deidamia, HWV 42)',
-    tip: 'On altılıkları tek dilde, eşit çal; hızlanma. 5-8. ve 13-16. ölçülerde trompetler susar, sen kemanların cevabını çalarsın: oraları biraz hafif al.',
+    tip: 'Onaltılıkları tek dilde, eşit çal; hızlanma. 5-8. ve 13-16. ölçülerde trompetler susar, sen kemanların cevabını çalarsın: oraları biraz hafif al.',
     abc: String.raw`X:1
 T:Händel · Marş (Deidamia, HWV 42)
 C:Georg Friedrich Händel (1685–1759) · Deidamia operası, 1740
@@ -677,7 +786,7 @@ d4 g2d2 e4 c2BA | d2cB A2G2 A6 B2 | G2AB c2B2 A2Bc d2e2 | d2cB A3G G8 |]
     id: 'trompet-handel-rejouissance',
     group: 'Zor parçalar',
     title: 'Händel · La Réjouissance (Havai Fişek Müziği, HWV 351)',
-    tip: 'Tekrarlanan sekizlikleri kısa ve eşit bir "tu" ile çal; dilin yorulursa hızı düşür. İkinci bölümde noktalı notayı dolu tut, ardındaki on altılıklar hafif aksın.',
+    tip: 'Tekrarlanan sekizlikleri kısa ve eşit bir "tu" ile çal; dilin yorulursa hızı düşür. İkinci bölümde noktalı notayı dolu tut, ardındaki onaltılıklar hafif aksın.',
     abc: String.raw`X:1
 T:Händel · La Réjouissance (Havai Fişek Müziği, HWV 351)
 C:Georg Friedrich Händel (1685–1759) · Kraliyet Havai Fişekleri için Müzik, 4. bölüm, 1749
@@ -694,6 +803,65 @@ d2ed c2B2 A6 d2 | d2ed c2B2 A3BA3B | ABAB ABAB A6 A2 | B^cde c3d d6 :|
 |: A2 | A2Bc d2B2 A6 GB | A6 GB A4 A2d2 | d2ef g2e2 d6 ce | d6 ce d6 d2 |
 e2e3dce d2d3cBd | c2c3BAc B2B3AGB | A2A3BcA B2G2 G2AB | c2A2 A2Bc d2B2 B2cd |
 e3cd3B c2BA d2c2 | B3AA3G G6 :|
+`
+  });
+
+  add({
+    id: 'trompet-musorgski-promenad',
+    group: 'Zor parçalar',
+    title: 'Musorgski · Promenad (Bir Sergiden Tablolar)',
+    tip: 'Ölçüler beş ve altı vuruş arasında değişir: dörtlükleri yürür gibi eşit say, sekizliklerde hızlanma. Her notayı geniş ve dolu çal. Sona doğru gelen tiz Do\'lar zor gelirse yalnız o sekizlikleri bir oktav aşağıdan al.',
+    abc: String.raw`X:1
+T:Musorgski · Promenad (Bir Sergiden Tablolar)
+C:Modest Musorgski (1839–1881) · Bir Sergiden Tablolar, 1874
+M:5/4
+L:1/8
+Q:1/4=100
+K:C
+% Kaynak: Mutopia, "Pictures at an Exhibition: Promenade" (promenade-1.ly), dizgi: stelios, lisans: CC0 1.0 (dosyanın başlığında;
+% sayfadaki CC BY-SA 4.0, Knute Snortum'un dizdiği öbür bölümler içindir); kaynağı Pavel Lamm'ın baskısı
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=475). Piyano için yazılmış ilk Promenad'ın ezgisi, bütünü: her yerde
+% en üstteki ses alındı, eşlik alınmadı. Ravel'in orkestrası kullanılmadı.
+% Eserin kendi tonunda: do majör okunur, si bemol majör duyulur. 13-15. ölçüler trompet için bir oktav aşağı alındı.
+% Mutopia'nın MIDI dosyasının üst sesiyle ve ayrı bir dizgiyle (MuseScore 5842273, CC0, PDMX arşivi) nota nota, 1886 tarihli
+% Bessel baskısıyla ölçü ölçü karşılaştırıldı.
+!f!!tenuto!A2 !tenuto!G2 !tenuto!c2 (!tenuto!dg !tenuto!e2) | [M:6/4](!tenuto!dg !tenuto!e2) !tenuto!c2 !tenuto!d2 !tenuto!A2 !tenuto!G2 | [M:5/4]A2 G2 c2 dg e2 | [M:6/4]dg e2 c2 d2 A2 G2 |
+[M:5/4]!tenuto!G2 !tenuto!A2 !tenuto!E2 (!tenuto!GA !tenuto!D2) | [M:6/4](!tenuto!AB !tenuto!G2) g2 e2 dc G2 | [M:5/4]!tenuto!G2 !tenuto!A2 !tenuto!E2 (!tenuto!GA !tenuto!F2) | [M:6/4](!tenuto!cd !tenuto!_B2) _b2 g2 f_e B2 |
+_B2 c2 B2 cdfc B2 | _ef g_b_ag fage f2 | [M:5/4]_B2 c2 B2 cdfc | [M:6/4]d2 e2 d2 egae d2 |
+GA BdcB AcBG A2 | B^F G2 B2 E2 B2 E2 | GD E2 G2 E2 GD E2 | d2 B2 c2 d2 B2 ce |
+d2 B2 d2 g2 fedc | d2 e2 g2 ac' g2 a2 | g2 fedc d2 e2 g2 | ac' g2 a2 g2 A2 G2 |
+ac' g2 a2 g2 A2 G2 | c2 dg e2 dg e2 c2 | d2 A2 G2 A2 G2 c2 | dg e2 c2 f2 d2 c2 |]
+`
+  });
+
+  add({
+    id: 'trompet-haydn-andante',
+    group: 'Zor parçalar',
+    title: 'Haydn · Trompet Konçertosu, 2. bölüm: Andante (Hob. VIIe:1)',
+    tip: 'Cümleler uzundur: nefesi yalnız suslarda al. 6. ölçüdeki otuzikilikleri önce yavaş ve eşit çalış; dil yalnız ilk notaya değer. 12. ölçüde yarım ses yarım ses çıkarken (Sol♭-Sol-La♭-La) havayı hiç kesme.',
+    abc: String.raw`X:1
+T:Haydn · Trompet Konçertosu, 2. bölüm: Andante (Hob. VIIe:1)
+C:Joseph Haydn (1732–1809) · Mi bemol majör trompet konçertosu, 1796
+M:6/8
+L:1/16
+Q:1/8=88
+K:Bb
+% Kaynak: MuseScore, "Haydn Trumpet Concerto - II" (MuseScore 6262327, si bemol trompet için), lisans: CC0;
+% dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Solo trompet partisinin bütünü, kaynaktaki tonda: si bemol majör okunur, la bemol majör duyulur. Orkestranın yalnız çaldığı
+% ölçüler çıkarıldı: baştaki sekiz ölçü, 17. ölçüden sonra üç, 8. ve 28. ölçülerden sonra birer ölçü. Bağlar iki dizginin ortaklaşa
+% gösterdiği gibidir. Ayrı bir dizgiyle (S. S. Ellis, 2009, serbestçe dağıtılır,
+% https://archive.org/details/imslp-concerto-hobviie1-haydn-joseph) ölçü ölçü karşılaştırıldı: bütün notalar aynı.
+!pp!(B3cd2) (c2e2A2) | (B4 d2) f2z2f2- | f2e2(d2- d2)c2(B2- | B2)(AcBG) F4 z2 |
+(B3cd2) (c2e2A2) | !<(!(B2- B/c/B/A/B/c/d/e/) f4 ^f2!<)! | !>(!g4 (=f/e/d/c/) (B3c)A2!>)! | (.B2.F2).d2 .B2 z4 |
+z4 z2 z4 !p!f2 | (_g4 A2) (B4 c2) | (e4 _d2) c2 z2 F2 | (_G4 =G2 _A4 =A2) |
+(B4 c2) (_d2f2)_a2 | !p!(B2e2)(_ge) !>(!(_d3e)c2!>)! | !pp!(._d2.d2).f2 .d4 z2 | !>(!(A6 _A2) z4!>)! |
+!>(!(A6 _A2) z4!>)! | !p!F2F2F2 _G6 | F2F2F2 _G6 | F2 z4 z6 |
+!pp!(B3cd2) (c2e2A2) | (B4 d2) f2z2f2- | f2e2(d2- d2)c2(B2- | B2)(AcBG) F4 z2 |
+(B3cd2) (c2e2A2) | !<(!(B2- B/c/B/A/B/c/d/e/) f2(b2^f2)!<)! | !>(!g4 (=f/e/d/c/) (B3c)A2!>)! | !pp!(.B2.F2).d2 .B2 z4 |
+z4 z2 z4 !pp!f2 | !<(!(=efgfga!<)! !>(!b4 _a2)!>)! | !p!g2 z2 (f2 e2) z2 d2 | !pp!(c2e2g2) (B3cA2) |
+(.B2.F2).d2 .B2 z2 F2 | (_G6 F2) z2 F2 | (_G6 F2) z2 !ppp!F2 | F2 z2 F2 F2F2F2 |
+F2 z4 z6 |]
 `
   });
 
@@ -722,6 +890,50 @@ dc=Bc)(Ac) (FA)(CF).A.d | (c=BcA_B^F) G2z(c=Bc | _dc=Bcdc =dcBc_Bc) | (BAdc^GA) 
 dc=Bc)(Ac) (FA)(CF).A.d | (c=BcA_B^F) G2z(c=Bc | _dc=Bcdc =dcBc_Bc) | (BAdc^GA) A2z2c2 |
 (cf)(fA)(Ac) (cF)(FA).G.F | .E(EG)(GB)(B d2)z(c=Bc) | (_dc).c(eg)(c e)(B=d)(GB).E | (GFEF).A.c f4c2 |
 (cf)(fA)(Ac) (cF)(FA).G.F | .E(EG)(GB)(B d2)z(c=Bc) | (_dc).c(eg)(c e)(B=d)(GB).E | (GFEF).A.c f2z2 |]
+`
+  });
+
+  add({
+    id: 'trompet-haydn-final',
+    group: 'Zor parçalar',
+    title: 'Haydn · Trompet Konçertosu, 3. bölüm: Rondo teması (Hob. VIIe:1)',
+    tip: 'Onaltılıkları önce yavaş, eşit ve hafif bir dille çalış. Süslü Do\'larda 1. piston bir kez çabucak inip kalkar (Do-Re-Do). Ara bölümün sonundaki tiz Do\'dan önce derin nefes al; zor gelirse o üç ölçüyü bir oktav aşağıdan çal.',
+    abc: String.raw`X:1
+T:Haydn · Trompet Konçertosu, 3. bölüm: Rondo teması (Hob. VIIe:1)
+C:Joseph Haydn (1732–1809) · Mi bemol majör trompet konçertosu, 1796
+M:2/4
+L:1/8
+Q:1/4=132
+K:F
+% Kaynak: MuseScore, "Haydn Trumpet Concerto - III" (MuseScore 6262328, si bemol trompet için), lisans: CC0;
+% dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Son bölümden kendi içinde kapanan bir seçme, kaynaktaki tonda (fa majör okunur, mi bemol majör duyulur): ana tema, do majöre
+% giden ilk ara bölüm ve temanın dönüşü. Orkestranın yalnız çaldığı ölçüler ve partinin geri kalanı alınmadı.
+% Ayrı bir dizgiyle (S. S. Ellis, 2009, serbestçe dağıtılır, https://archive.org/details/imslp-concerto-hobviie1-haydn-joseph)
+% ölçü ölçü karşılaştırıldı. Ayrıldıkları iki yer: 31. ölçünün ortası (kaynakta mi, öbüründe fa; fa akoru olduğu için fa yazıldı) ve
+% 49. ölçünün sonu (kaynakta do-mi, öbüründe do; bölümün bir MIDI kaydı da do-mi çalar). Nüanslar öbür dizgidendir.
+!p!c3 f | d3 f | eg ce | f2 z f |
+eg ce | f2 z f | e/f/g/e/ c/d/e/c/ | f3 g/a/ |
+bb aa | gg ff | e/f/g/a/ g/f/e/d/ | c2 z2 |
+c3 f | d3 f | eg ce | f2 z f |
+eg ce | f2 z f | e/f/g/e/ c/d/e/c/ | f3 g/a/ |
+bb aa | gg ff | g/a/b/g/ e/f/g/e/ | f2 z2 |
+!f!g4- | g4 | g3 e/c/ | =Bd G z |
+g3 e/c/ | =Bd G z | A/c/!trill!c f/c/!trill!c | a2 z2 |
+G/c/!trill!c e/c/!trill!c | g2 z2 | A/c/!trill!c f/c/!trill!c | a2 z2 |
+G/c/!trill!c e/c/!trill!c | g4 | ^f4 | =f4 |
+e2 _e2- | e2 dc | =B2 z2 | df a2- |
+a2 g2 | gf f2- | f2 e2 | {/e}dc/d/ ce |
+{/e}dc/d/ ce | z2 z g | c'4 | b4 |
+a4 | gf ed | c4 | !trill!d3 c/d/ |
+c2 z2 | z2 GG/G/ | c2 z2 | z2 GG/G/ |
+c2 z2 | !p!c4- | c4 | c3 f |
+d3 f | eg ce | f2 z f | eg ce |
+f2 z f | e/f/g/e/ c/d/e/c/ | f3 g/a/ | bb aa |
+gg ff | e/f/g/a/ g/f/e/d/ | c2 z2 | c3 f |
+d3 f | eg ce | f2 z f | eg ce |
+f2 z f | e/f/g/e/ c/d/e/c/ | f3 g/a/ | bb aa |
+gg ff | g/a/b/g/ e/f/g/e/ | f2 z2 |]
 `
   });
 

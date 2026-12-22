@@ -11,10 +11,34 @@
   const add = (song) => BF.library.add(Object.assign({ instrument: 'mandolin' }, song));
 
   add({
+    id: 'mandolin-santa-lucia',
+    group: 'Kolay parçalar',
+    title: 'Cottrau · Santa Lucia (Napoli barkarolü)',
+    tip: 'Uzun notaları tremoloyla tut. Kıtada noktalı sekizlikten sonraki onaltılık kısa ve hafif olsun. 6. ölçüde Sol♯\'den Sol\'e inilir: ikisi de Re telinde, 6. ve 5. perdede; parmağını bir perde geri kaydır.',
+    abc: String.raw`X:1
+T:Cottrau · Santa Lucia (Napoli barkarolü)
+C:Napoli halk ezgisi, yay. Teodoro Cottrau (1827–1879)
+M:3/4
+L:1/8
+Q:1/4=104
+K:D
+% Kaynak: "Funiculi Funicula and Santa Lucia, Mandoline or Violin", düz. Domenico Tipaldi, A. Cortada & Co., New York 1886;
+% Library of Congress taraması (archive.org), telif süresi dolmuş baskı. Giriş kadansı alınmadı, yalnız şarkının ezgisi yazıldı.
+% Baskı 3/8'liktir; burada bütün süreler iki katına çıkarılıp 3/4 yazıldı. Baskıda iki kez yazılı kıta burada tekrar işaretiyle.
+% Baskı nakaratın yalnız ikinci dolabını verir; birinci dolap ve son ölçü PDMX derlemesinden (4677710, kamu malı) alındı.
+% Baskı, PDMX'teki üç ayrı dizgi ve J. B. Chatterton'ın eski arp baskısıyla nota nota karşılaştırıldı.
+|: !mf!A2 A3 d | d>c c4 | G2 G3 B | B>A A4 |
+F2 B3 A | A>^G =G4 | G2 F2 E2 | B2 A4 ::
+!f!f2 e2 d2 | c>B e4 | !p!e2 d2 B2 | ^G>A d4 |
+(fd) (dA) (AF) | (Ge) !>!e4 |1 e2 B3 c | e2 d4 :|2 e2 !fermata!f3 e | e2 d4 |]
+`
+  });
+
+  add({
     id: 'mandolin-mozart-komm-liebe-zither-ezgi',
     group: 'Kolay parçalar',
     title: 'Mozart · Komm, liebe Zither, komm (K. 351), şarkının ezgisi',
-    tip: 'Uzun tutulan Do ve Mi\'leri tremoloyla doldur, ama tremoloyu sayıyı bozmadan bitir. Ortada iki ölçüye yakın bir boşluk var: orada saymayı sürdür. Bu şarkının mandolin eşliği de listede ayrı bir parçadır; iki kişi birlikte çalabilirsiniz.',
+    tip: 'Uzun tutulan Do ve Mi\'leri tremoloyla doldur, ama tremoloyu sayıyı bozmadan bitir. Ortada iki ölçüden biraz uzun bir boşluk var: orada saymayı sürdür. Bu şarkının mandolin eşliği de listede ayrı bir parçadır; iki kişi birlikte çalabilirsiniz: eşlik önce başlar, sen onun 3. ölçüsünün son sekizliğinde girersin.',
     abc: String.raw`X:1
 T:Mozart · Komm, liebe Zither, komm (K. 351), şarkının ezgisi
 C:Wolfgang Amadeus Mozart (1756–1791)
@@ -30,6 +54,94 @@ c3- cBA | dgB dcA | G3 z2 z | z6 |
 z2 z z2 G | d2 d dcd | e3 c2 B | (AB)c (de)f |
 (c2 d) BzG | e3- (ed)c | A2 d c2 B | e3- edc |
 d2 e/f/ c2 B | c2 z z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-rosas-sobre-las-olas',
+    group: 'Kolay parçalar',
+    title: 'Rosas · Sobre las Olas (Dalgaların Üstünde), 1. vals',
+    tip: 'Ezgi Sol telinde başlar: Si 4., La♯ 3. perdede. Uzun notaları tremoloyla tut; ölçü çizgisini aşan bağda penayı durdurma. Noktalı dörtlüğün ardından gelen sekizlik kısa ve hafif olsun.',
+    abc: String.raw`X:1
+T:Rosas · Sobre las Olas (Dalgaların Üstünde), 1. vals
+C:Juventino Rosas (1868–1894)
+M:3/4
+L:1/4
+Q:1/4=144
+K:G
+% Kaynak: "Over the Waves Waltz", A. Cox & Co., Toronto (1897 ile 1921 arası, piyano); Toronto Üniversitesi taraması (archive.org),
+% telif süresi dolmuş baskı. Vals dizisinin yalnız ilk valsi, yalnız ezgisi; ilk bölümün oktavla yazılı son sekiz ölçüsünde alt ses alındı.
+% Piyano bağları, ikinci bölümün tekrarı ve "D.C." (ilk bölüme dönüş) yazılmadı.
+% PDMX derlemesindeki dizgiyle (4674593, kamu malı) nota nota karşılaştırıldı; 22. ölçünün son notasında ve 42. ölçünün ritminde baskıya uyuldu.
+% İkinci bir baskı (banjo için, "Turner's Banjo Budget" No. 681, John Alvey Turner, Londra, 1900 dolayı; archive.org) bu iki yeri doğrular.
+% 41. ölçüdeki p o baskıdandır; Toronto baskısında orada "Sentimental" yazar.
+|: !pp!B,3 | ^A, B, D | G3- | G F G |
+A G F | G B, D | F3- | F z z |
+C3 | B, C D | F3- | F ^E F |
+G F ^E | F C F | B,3- | B, z z |
+B,3 | ^A, B, D | G3- | G F G |
+A G F | G B, E | E3- | E z z |
+!ff!E3 | A c e | d3- | d c B |
+A G F | E F A | G3- | G z z :|
+!ff!{Bc}B ^A B | g f>e | !>!g3- | g f e |
+{Bc}B ^A B | e d>c | !>!F3- | F z z |
+!p!{FG}F ^E F | e d ^c | !>!e3- | e d c |
+{FG}F ^E F | c B A | !>!G3- | G z z |
+!ff!{Bc}B ^A B | g f>e | !>!g3- | g f e |
+{Bc}B ^A B | e d>c | !>!E3- | E z z |
+!p!{EF}E ^D E | c B A | G3- | G F ^E |
+F A c | e2 d | G3- | G z z |]
+`
+  });
+
+  add({
+    id: 'mandolin-de-curtis-torna-a-surriento',
+    group: 'Kolay parçalar',
+    title: 'De Curtis · Torna a Surriento (Sorrento\'ya Dön)',
+    tip: 'İki vuruşluk notaları tremoloyla tut. Baştaki yedi ölçü re minördür, sonra Fa ile Do diyez, Si natürel olur. 21, 23 ve 30. ölçülerdeki Fa ile 29. ölçüdeki Si♭ yeniden minörün sesleridir: onları karıştırma.',
+    abc: String.raw`X:1
+T:De Curtis · Torna a Surriento (Sorrento'ya Dön)
+C:Ernesto De Curtis (1875–1937)
+M:3/4
+L:1/8
+Q:1/4=80
+K:Dm
+% Kaynak: "Torna a Surriento (Come Back to Sorrento)", yay. haz. Mario Favilli, Oliver Ditson Company, 1909; Brigham Young University
+% taraması (archive.org), telif süresi dolmuş baskı. Yalnız ses partisindeki ezgi alındı. Baskı mi minör/mi majördür; burada bir tam ton
+% pes, re minör/re majör yazıldı.
+% Bir kıta ve bitiş; piyano girişi ve ikinci kıtanın tekrarı yok. Baskıdaki alternatif küçük notalar alınmadı.
+% PDMX derlemesindeki re minör dizgiyle (4587112, kamu malı) nota nota karşılaştırıldı.
+!p!DEFGAF | A2 A4 | GABGBG | d2 d4 |
+defede | A2 A4 | GAGFEF |[K:D] D4- D z |
+dcABcA | B2 B4 | cBABcA | B2 B4 |
+FGAFED | G2 G4 | ABcBAc | F4- F z |
+dcABcA | B2 B4 | edcdec | d2 d4 |
+!f!de=fede | A2 A4 | GAG=F!fermata!EF | D4 z2 |
+(de) !fermata!c3 B | d6 | z cdecB | A2 A4 |
+!f!!>!G2 !>!_B2 !>!d2 | !>!(=f3 e) d2- | de !fermata!c3 c | d4 !fermata!z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-katibim',
+    group: 'Kolay parçalar',
+    title: 'Türk halk ezgisi · Kâtibim (Üsküdar\'a Gider İken)',
+    tip: 'Ara nağme eşit sekizliklerden kurulu: penayı aşağı, yukarı sırayla vur. Kıta boş La telinden boş Mi teline atlar. Dört vuruşluk notaları tremoloyla tut. Sol♯, Re telinin 6. perdesindedir.',
+    abc: String.raw`X:1
+T:Türk halk ezgisi · Kâtibim (Üsküdar'a Gider İken)
+C:Türk halk ezgisi
+M:4/4
+L:1/8
+Q:1/4=138
+K:Am
+% Kaynak: PDMX derlemesi (MuseScore), "Katibim" (5885169), CC0 1.0; kullanıcı dizgisi. Üstteki ezgi alındı, bas eşliği alınmadı.
+% Sıra: ara nağme, kıta (iki kez), nakarat.
+% TRT repertuvarındaki nihavent biçimle (SymbTr derlemesi, yalnız karşılaştırma için) nota nota karşılaştırıldı.
+efed cBcd | efed cBA2 | efed cBcd | e8 |
+efed cBcd | efed cBA2 | BdcB BAA^G | A8 |:
+A3 e e2 e2 | fefg e2 e2 | d2 dd c2 d2 | e8 :|
+A3 B c2 d2 | efed cBA2 | BdcB BA^GA | B8 |
+A3 B c2 d2 | efed cBA2 | BdcB BAA^G | A8 |]
 `
   });
 
@@ -64,29 +176,179 @@ D3 z2 !fermata!z |]
   });
 
   add({
-    id: 'mandolin-gimo-allegro-do-major',
+    id: 'mandolin-iradier-la-paloma',
     group: 'Orta parçalar',
-    title: 'Anonim · Allegro, Do majör (iki mandolin için trio, 3. bölüm)',
-    tip: '11–17. ölçülerde ezgi La teliyle Mi teli arasında gidip gelir ve Sol–Fa♯–Sol, La–Sol♯–La diye bir perde kayar: önce çok yavaş çal, her nota temiz duyulsun. Pena hep aşağı, yukarı diye sırayla vursun.',
+    title: 'Iradier · La Paloma (Güvercin)',
+    tip: 'Bir vuruşta bazen üç, bazen iki nota var: önce tek telde yalnız ritmi çalış. Uzun notaları tremoloyla tut. Son bölüm Sol telindedir: Do 5., Si 4. perdede, Sol boş tel.',
     abc: String.raw`X:1
-T:Anonim · Allegro, Do majör (iki mandolin için trio, 3. bölüm)
-C:Bestecisi bilinmiyor (yaklaşık 1760)
-M:3/8
-L:1/16
-Q:1/8=132
+T:Iradier · La Paloma (Güvercin)
+C:Sebastián de Iradier (1809–1865)
+M:2/4
+L:1/8
+Q:1/4=60
 K:C
-% Kaynak: Mutopia Project, "Trio a due mandolini e Basso" (Gimo 359), 3. bölüm, 1. mandolin; dizgi Erik Sandberg,
-% CC0 1.0 (Mutopia-2013/04/10-334). Dayandığı el yazması: Gimo koleksiyonu, Uppsala, yaklaşık 1760; bestecisi yazılı değil.
-% 1. mandolinin tamamı; 2. mandolin ve bas yok. Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
-c6 | d6 | efgage | d2e2f2 |
-efgage | d2e2f2 | edc2z2 | ecBce2 |
-dBABd2 | eca^fdc | Bg^fgBg | cg^fgcg |
-Bg^fgBg | cg^fgcg | ^ca^gaca | da^gada |
-^ca^gaca | ^fedefg | a^fd=cAc | B2c2d2 |
-e2^f2g2 | (3edcB2A2 | G6 | c6 |
-d6 | efgage | d2e2f2 | efgage |
-d2e2f2 | ecBcEc | FcBc^Fc | GABcde |
-f2e2d2 | egfedc | d2c2B2 | [G,Ec]4 !fermata!z2 |]
+% Kaynak: "La Paloma. Original edition. English version by H. Millard" (ses ve piyano), IMSLP PMLP100689'un archive.org'daki taraması,
+% telif süresi dolmuş 19. yüzyıl baskısı. Ses partisinin tamamı kendi tonunda; piyanonun giriş müziği yok.
+% Son bölüm (açık Sol telindeki kısım) baskıda yazılı olan pes oktavdadır.
+% PDMX derlemesindeki yaylı dörtlü (4816894, CC0) ve koro düzenlemesinin (5940912, CC0) ezgisiyle nota nota karşılaştırıldı; ikinci bir
+% baskının (Century Music Publishing Co., New York 1906; Brigham Young University taraması, archive.org) ses partisi, son bölüm de içinde,
+% ritmiyle birlikte aynıdır.
+G | G4- | (3GEF GA | (3BcA BG | F4 |
+z2 z d | d4- | (3dec dB | (3(c{dc}BA) GF | E4- |
+E2 z G | G4- | (3GEF GA | (3BcA BG | F4- |
+F2 z d | d4- | (3dec dB | (3(c{dc}BA) GF | E4 |
+(3ccc cB | (3ddc BA | A G3- | G4 |
+(3BBB BA | (3AGG GA | G/F/ E3- | E4 |
+(3ccc cB | (3ddc BA | A G3- | G4 |
+(3BBB BA | (3AGG GA | G/F/ E3- | (3EGG (3GA^F |
+G4 | (3zGG (3GGA | B2 d2- | (3dec (3dBc |
+(3ABc ed | (3DEF AG | E4 | (3zGG (3GA^F |
+G4 | (3zGG (3GGA | B2 d2- | (3(d!>!f7/4e/4) (3(de)c |
+(3(dB3/2c/) ed | (3DEF AG | C>G, CG, | C>G, CG, |
+B,>G, B,G, | B,/B,/B,/G,/ B,G, | C>G, CG, | (3(CCG,) CG, |
+B,>G, B,G, | (3(B,B,G,) B,G, | C>G, CG, | C/C/C/G,/ CG, |
+B,>G, B,G, | (3B,B,B, B,G, | C>G, CG, | (3CCG, CG, |
+B,>G, B,G, | B,/B,/B,/G,/ B,G, | C2 !fermata!z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-pestalozza-ciribiribin',
+    group: 'Orta parçalar',
+    title: 'Pestalozza · Ciribiribin (vals)',
+    tip: 'Uzun notaları tremoloyla tut, bağlı olanları ölçü çizgisinin üstünden sürdür. Nakarata götüren Re–Re♭–Do–Si, La telinin 5, 4, 3 ve 2. perdeleridir: önce yavaş çal, dört nota da temiz duyulsun.',
+    abc: String.raw`X:1
+T:Pestalozza · Ciribiribin (vals)
+C:Alberto Pestalozza (1851–1934)
+M:3/4
+L:1/8
+Q:1/4=150
+K:G
+% Kaynak: "Ciribiribin, Waltz", piyano için düz. M. Greenwald, Century Music Publishing Co., New York 1909 (üstte şarkının ezgisi ve
+% sözleri); Brigham Young University taraması (archive.org), telif süresi dolmuş baskı. Yalnız Pestalozza'nın ezgisi alındı; giriş, piyano
+% dolguları ve nakaratın bir oktav tiz tekrarı yok.
+% Baskı fa majördür; burada bir tam ton tiz, sol majör yazıldı. Orta bölüm baskıda bir oktav tizdedir, burada alt oktavda.
+% PDMX derlemesindeki sol majör dizgiyle (5126492, kamu malı) nota nota karşılaştırıldı; ayrıldıkları yerlerde baskıya uyuldu.
+!p!d2 B2 | A4 G2 | F4 G2 | EF D4- | D2 G2 A2 |
+B4 d2 | e4 g2 | f6- | f z f2 a2 |
+e4 g2 | f4 e2 | fe A4- | A z A2 B2 |
+c4 d2 | e4 f2 | d6- | d z d2 B2 |
+A4 G2 | F4 G2 | EF D4- | D2 d2 e2 |
+=f4 f2 | =f4 f2 | e6- | e z A2 B2 |
+c4 B2 | A4 e2 | dB G4- | G z G2 A2 |
+B2 d2 B2 | !fermata!A4 d2 | G4 z2 | !mf!B2 !>!B3 B |
+e6 | B2 !>!B3 B | !>!f6 | B2 !>!B3 B |
+B6 | F2 !>!G3 A | !>!B6- | B2 z2 !f!!>!B2 |
+!>!B6 | !>!B4 !>!d2 | !>!d6- | d2 (d_dcB) |
+d z (d_dcB) | d z (d_dcB) | d6- | d z !p!(d_dcB) |
+d4 B2 | A4 G2 | D4 G2 | A4 G2 |
+d4 B2 | A4 G2 | !f!c6- | c z (e_edc) |
+f4 e2 | c4 B2 | A4 A2 | B4 A2 |
+e4 g2 | f4 e2 | !f!e6- | e z !p!(d_dcB) |
+d4 B2 | A4 G2 | D4 G2 | A4 G2 |
+d4 B2 | A4 G2 | !f!e6- | e z (fe^de) |
+!>!g6- | g z (fe^de) | !>!g6- | g z !p!(BA^GA) |
+c4 F2 | !fermata!B4 A2 | G6- | G2 z2 z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-denza-funiculi-funicula',
+    group: 'Orta parçalar',
+    title: 'Denza · Funiculì, Funiculà',
+    tip: 'Girişte ve nakaratta La–Si çift sesi var: La, Re telinin 7. perdesinde; Si, La telinin 2. perdesinde. Sol–Si\'ye geçerken Si yerinde kalır, alttaki ses 5. perdeye iner. Kıtadaki uzun notaları tremoloyla tut.',
+    abc: String.raw`X:1
+T:Denza · Funiculì, Funiculà
+C:Luigi Denza (1846–1922)
+M:6/8
+L:1/8
+Q:3/8=112
+K:G
+% Kaynak: "Funiculi Funicula and Santa Lucia, Mandoline or Violin", düz. Domenico Tipaldi, A. Cortada & Co., New York 1886, mandolin
+% partisi; Library of Congress taraması (archive.org), telif süresi dolmuş baskı. Çift sesler o partidendir,
+% Denza'nın piyano partisinde de vardır.
+% Kıtadan önceki üç ölçülük piyano geçişi alınmadı. Mandolin partisinde kıtanın sonundaki bir ölçü eksiktir (şarkıda aynı ölçü iki kez
+% gelir) ve bir nota farklıdır; o iki yer şarkının baskısına göre yazıldı (G. Schirmer, New York 1886, Brigham Young University taraması).
+% Mandolin partisinin 5. ve 6. ölçülerinde ikinci akorun yalnız üst sesi (Mi) var; alt sesi (Do) nakarattan ve piyano partisinden
+% tamamlandı. Kıtanın son ölçüsünün sonundaki sekizlik La, şarkıda orada sus olduğu için alınmadı.
+% İki baskı ve PDMX derlemesindeki la majör dizgi (4969413, kamu malı) nota nota karşılaştırıldı.
+!f!([df]3 [ce]) z z | ([df]3 [ce]) z z | g2 f e2 g | f3- f z z |
+([df]3 [ce]) z z | ([df]3 [ce]) z z | g2 f e2 g | !pp!d z B B2 B |
+[AB]2 [AB] [AB]2 [AB] | [GB]2 [GB] [GB]2 [GB] | [AB]2 [AB] [AB]2 [AB] | !f![Bg]6 |
+a2 g e2 g | d z B B2 c | d2 c B2 A | G z z z2 !f!d |
+g6- | g2 g f2 f | d2 d e2 e | B3 B3- |
+B2 B A2 G | !p!G6- | G2 B A2 G | G6- |
+G4 z !f!d | g6- | g2 g f2 f | d2 d e2 e |
+B3 !>!B3- | B2 B A2 G | !p!G6- | G2 B A2 G |
+G6- | G4 z !p!B | B6- | B2 B ^c2 c |
+B2 B ^c2 c | B3 !>!B3- | B2 F F2 F | F6- |
+F z F F z F | F6- | F4 z d | d6- |
+d2 d e2 e | d2 d e2 e | d3 d3- | d2 A A2 A |
+A6- | A z A A z A | A6- | A4 z z ||
+|: !p!([df]3 [ce]) z z | ([df]3 [ce]) z z | g2 f e2 g | f3- f z z |
+([df]3 [ce]) z z | ([df]3 [ce]) z z | g2 f e2 g | d z !pp!B B2 B |
+[AB]2 [AB] [AB]2 [AB] | [GB]2 [GB] [GB]2 [GB] | [AB]2 [AB] [AB]2 [AB] | !f![Bg]6 |
+a2 g e2 g | d2 B B2 c | d2 c B2 A |1 G3- G2 z :|2 G2 z [G,DBg]2 z |]
+`
+  });
+
+  add({
+    id: 'mandolin-monti-csardas-largo',
+    group: 'Orta parçalar',
+    title: 'Monti · Csárdás: Largo',
+    tip: 'Ezgi Sol telinde başlar: La 2., Si♭ 3. perdede. Uzun La ve Si♭\'leri tremoloyla tut. Küçük yazılı notalar çarpmadır: kısa çal, vurgu büyük notada olsun.',
+    abc: String.raw`X:1
+T:Monti · Csárdás: Largo
+C:Vittorio Monti (1868–1922)
+M:4/4
+L:1/8
+Q:1/4=54
+K:Dm
+% Kaynak: PDMX derlemesi (MuseScore), "Csardas" keman partisi (1787756; ilk yarı) ve "Czardas for a Clarinet Duo" (5973346; ikinci yarı),
+% ikisi de CC0 1.0, kullanıcı dizgileri. Eser 1904'te keman, mandolin ya da piyano için yazıldı (Wikipedia). Burada baştaki ağır bölümün
+% solo partisi var; eşliğin dört ölçülük girişi yok. İki dizgiyle daha (4792995 ve G. dos Santos'un keman partisi) nota nota
+% karşılaştırıldı; dizgilerin ayrıldığı yerlerde birbirini tutan iki ve daha çok dizginin notası yazıldı.
+% İki CC0 dizgiyle daha (5951904 ve 1783226) ve basılı bir yayınla (S. Galas, akordeon için, PWM, Kraków 1960; yalnız karşılaştırma için)
+% denetlendi: ezgi aynıdır. Kapanıştaki re–do diyez üç dizgide noktalıdır; burada o yayındaki ve kaynak dizgilerindeki gibi eşit.
+!p!(A,{C}B,A,) | (A4- AF)(FG) | {FG}(FE) (B4- BB,) | (B,A,^CE G)(GFC) | (ED) {DE}(D/^C/D/E/) F(A,{=C}B,A,) |
+(A4- AF)(FG) | {FG}(FE) (B4- BB,) | (B,A,) (D^C) (G3 E) | !f!(ED) {DE}(D^C) D2 z2 |:
+!mf!(C2- (3C/E/G/(3B/c/e/ g/>f/e/>d/) (cB) | (BA) {AB}(A>^G) A4 | (A,2- (3A,/^C/E/(3G/A/^c/ e)(caA) | (ed) {de}(d/^c/d/e/ f2) f2 |
+(f2 B2- !fermata!B/)(7:6:7e/4f/4e/4^d/4e/4f/4e/4 (3(gfe) | (eA) A2- (A^G/A/) (B/A/!fermata!c/>B/) | ({Bc}B/A/{AB}A/G/ {GA}G/F/{FG}F/E/) (A3 E) | !f!(ED) {DE}(D^C) D2 z2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-beethoven-sonatin-do-minor',
+    group: 'Orta parçalar',
+    title: 'Beethoven · Sonatin, Do minör (WoO 43a), mandolin partisi',
+    tip: 'Küçük yazılı notalar çarpmadır: kısa çal, vurgu ardından gelen notada olsun. Orta bölümde üç bemol kalkar; en tiz nota Mi telinin 8. perdesindeki Do\'dur. Sona yakın Fa–Do–La♭ akorunda pena yan yana üç telden tek harekette geçer.',
+    abc: String.raw`X:1
+T:Beethoven · Sonatin, Do minör (WoO 43a), mandolin partisi
+C:Ludwig van Beethoven (1770–1827)
+M:6/8
+L:1/8
+Q:3/8=48
+K:Cm
+% Kaynak: G. Grove (yay.), "A Dictionary of Music and Musicians", 2. cilt, Londra 1880, "Mandoline" maddesi (A. J. Hipkins), Beethoven'ın
+% elyazmasından, muhtemelen ilk baskısı; Wikisource LilyPond dizgisi, CC BY-SA 4.0 (Wikisource gönüllüleri).
+% Mandolin partisinin tamamı; çembalo yok. "D.C." yazıyla açıldı: orta bölümden sonra baştaki iki bölüm bir kez daha, tekrarsız.
+% Wikisource'un MIDI dosyasıyla ve 1880 baskısının sayfa görüntüsüyle nota nota karşılaştırıldı. Bitiş bölümündeki çarpma notası baskıda
+% sol'dür; benzer yerlerdeki gibi ve Wikisource'ta olduğu gibi la bemol yazıldı.
+|: G | c2 c e2 e | {e}d d/c/=B/d/ c2 d | e2 f g2 a | d2 e d2 d |
+e2 e f2 f | {e}d d/e/f/g/ a2 a | g2 f e2 d | f3 e2 ::
+g | g2 f =e2 g | c2 c c2 c | a2 g f2 _e | d2 e d2 G |
+c2 c e2 e | {e}d d/c/=B/d/ c2 d | e2 =e f2 ^f | g2 =B c2 ::
+[K:C] G | e3 dfB | ceg g2 g | g^f=f edc | e3 d z d |
+c'/b/a/g/^f/e/ d2 c | Bc^c d2 e | dBG cA^F | A3 G z ::
+G | f/e/d/c/B/c/ d2 z | z2 z z z G | f/e/d/c/B/c/ d2 d | e2 {g}f d2 G |
+e3 d!f!fB | ceg fc'a | gec fdB | d3 c2 :|
+[K:Cm] G | c2 c e2 e | {e}d d/c/=B/d/ c2 d | e2 f g2 a | d2 e d2 d |
+e2 e f2 f | {e}d d/e/f/g/ a2 a | g2 f e2 d | f3 e2 g |
+g2 f =e2 g | c2 c c2 c | a2 g f2 _e | d2 e d2 G |
+c2 c e2 e | {e}d d/c/=B/d/ c2 d | e2 =e f2 ^f | g2 =B c2 d |
+e2 =e f2 a | g2 b !fermata![Fca]2 c | f2 f a2 a | {a}g g/f/=e/g/ f2 a |
+c2 c d2 =B | c2 z g2 f | e2 z df=B | c2 z g2 f |
+e3 df=B | c2 z [=B,G]2 z | [CG]2 z !fermata!z3 |]
 `
   });
 
@@ -110,33 +372,6 @@ K:G
 (3(dcB) (3(Bcd) (3(de=f) | (3edc (3dcB c2 | (3(ed^c) (3(cde) (3(efg) | (3fed (3ed^c d2 |
 (3(_BAB) (3(dcB) (3(BAG) | (3(FED) D2 z2 | (3(cBc) (3(agf) (3(edc) | (3(BAB) (3(gfe) (3(dcB) |
 (3ABc (3Bcd (3FGA | G2 G,2 !fermata!z2 :|
-`
-  });
-
-  add({
-    id: 'mandolin-cocchi-largo-sol-minor',
-    group: 'Orta parçalar',
-    title: 'Cocchi · Largo, Sol minör (iki mandolin için sinfonia, 2. bölüm)',
-    tip: 'Uzun çift sesleri tremoloyla tut, arkasından gelen üçlemeye acele etmeden gir. Mi♭ La telinin, Si♭ Mi telinin 6. perdesindedir ve ikisi de sık gelir: parmağını oraya önceden hazırla.',
-    abc: String.raw`X:1
-T:Cocchi · Largo, Sol minör (iki mandolin için sinfonia, 2. bölüm)
-C:Gioacchino Cocchi (1712–1796)
-M:2/4
-L:1/16
-Q:1/4=52
-K:Gm
-% Kaynak: Mutopia Project, "Sinfonia a due mandolini e Basso" (Gimo 76), 2. bölüm "Largo"; dizgi Erik Sandberg,
-% CC0 1.0 (Mutopia-2013/04/10-324). Dayandığı el yazması: Gimo koleksiyonu, Uppsala, yaklaşık 1760.
-% Bu bölümde iki mandolin aynı notaları çalar; burada o partinin tamamı var, bas yok.
-% Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
-g2 [Bg]4 (3bag | d2 [^Fd]4 (3(edc) | B2 [GB]4 (3cBA | G2D2 G,4 |
-g2 [Bg]4 (3bag | d2 [^Fd]4 (3edc | B2 [GB]4 (3cBA | G2D2 G,2(3bag |
-f2 [Af]4 (3gfe | d2 [Fd]4 (3fed | c2(3edc (3gfe(3dcB | (3AGF F4 (3agf |
-(3bag {f}e4 (3gfe | (3agf d4 (3fed | (3gfe(3dec B2A2 | B6 (3dcB |
-f2 [=Bf]4 (3_agf | (3edc c4 (3edc | g2 [^cg]4 (3bag | (3^f=ed d4 (3_edc |
-[DB]2(3dcB [DA]2(3edc | {c}B3A/B/ A2(3edc | [DB]2(3dcB [DA]2(3edc | [DBg]3(^f/g/) (3agf(3edc |
-[G,DB]3(c/d/) (3edc(3BAG | D3(G/A/) A4 | [DBg]3^f/g/ (3agf(3edc | [G,DB]3c/d/ (3edc(3BAG |
-D3G/A/ A4 | G2D2 G,4 |]
 `
   });
 
@@ -167,10 +402,87 @@ K:C
   });
 
   add({
+    id: 'mandolin-gimo-allegro-do-major',
+    group: 'Orta parçalar',
+    title: 'Anonim · Allegro, Do majör (iki mandolin için trio, 3. bölüm)',
+    tip: '11–17. ölçülerde ezgi La teliyle Mi teli arasında gidip gelir ve Sol–Fa♯–Sol, La–Sol♯–La diye bir perde kayar: önce çok yavaş çal, her nota temiz duyulsun. Pena hep aşağı, yukarı diye sırayla vursun.',
+    abc: String.raw`X:1
+T:Anonim · Allegro, Do majör (iki mandolin için trio, 3. bölüm)
+C:Bestecisi bilinmiyor (yaklaşık 1760)
+M:3/8
+L:1/16
+Q:1/8=132
+K:C
+% Kaynak: Mutopia Project, "Trio a due mandolini e Basso" (Gimo 359), 3. bölüm, 1. mandolin; dizgi Erik Sandberg,
+% CC0 1.0 (Mutopia-2013/04/10-334). Dayandığı el yazması: Gimo koleksiyonu, Uppsala, yaklaşık 1760; bestecisi yazılı değil.
+% 1. mandolinin tamamı; 2. mandolin ve bas yok. Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
+c6 | d6 | efgage | d2e2f2 |
+efgage | d2e2f2 | edc2z2 | ecBce2 |
+dBABd2 | eca^fdc | Bg^fgBg | cg^fgcg |
+Bg^fgBg | cg^fgcg | ^ca^gaca | da^gada |
+^ca^gaca | ^fedefg | a^fd=cAc | B2c2d2 |
+e2^f2g2 | (3edcB2A2 | G6 | c6 |
+d6 | efgage | d2e2f2 | efgage |
+d2e2f2 | ecBcEc | FcBc^Fc | GABcde |
+f2e2d2 | egfedc | d2c2B2 | [G,Ec]4 !fermata!z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-cocchi-largo-sol-minor',
+    group: 'Orta parçalar',
+    title: 'Cocchi · Largo, Sol minör (iki mandolin için sinfonia, 2. bölüm)',
+    tip: 'Uzun çift sesleri tremoloyla tut, arkasından gelen üçlemeye acele etmeden gir. Mi♭, La telinin; Si♭, Mi telinin 6. perdesindedir ve ikisi de sık gelir: parmağını oraya önceden hazırla.',
+    abc: String.raw`X:1
+T:Cocchi · Largo, Sol minör (iki mandolin için sinfonia, 2. bölüm)
+C:Gioacchino Cocchi (1712–1796)
+M:2/4
+L:1/16
+Q:1/4=52
+K:Gm
+% Kaynak: Mutopia Project, "Sinfonia a due mandolini e Basso" (Gimo 76), 2. bölüm "Largo"; dizgi Erik Sandberg,
+% CC0 1.0 (Mutopia-2013/04/10-324). Dayandığı el yazması: Gimo koleksiyonu, Uppsala, yaklaşık 1760.
+% Bu bölümde iki mandolin aynı notaları çalar; burada o partinin tamamı var, bas yok.
+% Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
+g2 [Bg]4 (3bag | d2 [^Fd]4 (3(edc) | B2 [GB]4 (3cBA | G2D2 G,4 |
+g2 [Bg]4 (3bag | d2 [^Fd]4 (3edc | B2 [GB]4 (3cBA | G2D2 G,2(3bag |
+f2 [Af]4 (3gfe | d2 [Fd]4 (3fed | c2(3edc (3gfe(3dcB | (3AGF F4 (3agf |
+(3bag {f}e4 (3gfe | (3agf d4 (3fed | (3gfe(3dec B2A2 | B6 (3dcB |
+f2 [=Bf]4 (3_agf | (3edc c4 (3edc | g2 [^cg]4 (3bag | (3^f=ed d4 (3_edc |
+[DB]2(3dcB [DA]2(3edc | {c}B3A/B/ A2(3edc | [DB]2(3dcB [DA]2(3edc | [DBg]3(^f/g/) (3agf(3edc |
+[G,DB]3(c/d/) (3edc(3BAG | D3(G/A/) A4 | [DBg]3^f/g/ (3agf(3edc | [G,DB]3c/d/ (3edc(3BAG |
+D3G/A/ A4 | G2D2 G,4 |]
+`
+  });
+
+  add({
+    id: 'mandolin-soldiers-joy',
+    group: 'Orta parçalar',
+    title: 'Geleneksel · Soldier\'s Joy',
+    tip: 'İlk bölümün kalıbı La–Fa♯–Re–Fa♯: La boş La teli, Fa♯ Re telinin 4. perdesi, Re ise boş Re telidir. Parmağını her Re\'de az kaldır, tele yakın tut. Sekizliklerde pena hep aşağı, yukarı vursun.',
+    abc: String.raw`X:1
+T:Geleneksel · Soldier's Joy
+C:İskoç–Amerikan halk dansı
+M:4/4
+L:1/8
+Q:1/4=168
+K:D
+% Kaynak: "The Violin Made Easy", Oliver Ditson, Boston 1851, s. 25; Toronto Üniversitesi taraması (archive.org), telif süresi dolmuş baskı.
+% Baskı sol majördür; burada bir dörtlü pes, halk çalgıcılarının tonu olan re majörde yazıldı.
+% PDMX derlemesindeki iki dizgiyle (5033251 ve 4581746) ve "Smith's Two Hundred Old Favorites for Mandolin" (New York 1926) baskısıyla
+% nota nota karşılaştırıldı.
+|: FG | AFDF AFDF | A2 d2 d2 cB | AFDF AFDF | G2 E2 E2 FG |
+AFDF AFDF | A2 d2 d2 de | fafd egec | d2 d2 d2 ::
+de | f2 f2 fagf | e2 e2 egfe | f2 f2 fagf | edcB A2 de |
+f2 f2 fagf | e2 e2 egfe | fafd egec | d2 d2 d2 :|
+`
+  });
+
+  add({
     id: 'mandolin-mozart-komm-liebe-zither',
     group: 'Orta parçalar',
     title: 'Mozart · Komm, liebe Zither, komm (K. 351), mandolin partisi',
-    tip: 'Onaltılıkların çoğu kırık akordur: her grupta parmaklarını akor olarak bir kez yerleştir, sonra notaları tek tek çal. 3., 5., 8. ve 23. ölçülerdeki üç sesli akorlarda pena yan yana üç telden tek harekette geçer. En tiz nota Mi telinin 8. perdesindeki Do\'dur.',
+    tip: 'Onaltılıkların çoğu kırık akordur: her grupta parmaklarını akor olarak bir kez yerleştir, sonra notaları tek tek çal. 3, 5, 8 ve 23. ölçülerdeki üç sesli akorlarda pena yan yana üç telden tek harekette geçer. En tiz nota Mi telinin 8. perdesindeki Do\'dur.',
     abc: String.raw`X:1
 T:Mozart · Komm, liebe Zither, komm (K. 351), mandolin partisi
 C:Wolfgang Amadeus Mozart (1756–1791)
@@ -193,7 +505,7 @@ ccecBc AcGcFc | EGcegc' afdBGB | c2[CEc]2[CEc]2 [CEc]4 z2 |]
 
   add({
     id: 'mandolin-mozart-canzonetta',
-    group: 'Orta parçalar',
+    group: 'Zor parçalar',
     title: 'Mozart · Deh, vieni alla finestra (Don Giovanni, K. 527), mandolin partisi',
     tip: '2. ölçüde ezgi Mi telinde 10. perdeye, Re\'ye çıkar: Sol–La–Si–Do♯–Re dizisinde elini nerede kaydıracağına baştan karar ver ve hep orada kaydır. Kırık akorlarda parmaklarını akor olarak yerleştir, pena sırasını (aşağı, yukarı) tel değişince de bozma.',
     abc: String.raw`X:1
@@ -217,6 +529,28 @@ defgaf d2f2A2 | ^GBeBGB AcecAc | FAdAfd ceacB^g | Aceaec AcecAc |
 AdfdAd ^GBeBGB | AecAEC [A,EA]4 z2 | FcacFc FB^dBFB | GBeBGB =ceaece |
 Ddgagd Ddfafd | gab=c'd'b g2b2d'2 | defgad g2b2d'2 | Fdadad Fd^adad |
 Gdbdbd Adfdgc | dAFDfd cdefge | defgaf efgabc' | d'2z2z2 z4 z2 |]
+`
+  });
+
+  add({
+    id: 'mandolin-devils-dream',
+    group: 'Zor parçalar',
+    title: 'Geleneksel · Devil\'s Dream',
+    tip: 'Önce yarı hızda çalış. La–Sol♯–La–Mi\'de La 5., Sol♯ 4. perdede, Mi boş teldir: iki parmağın da Mi telinin üstünde hazır dursun. İkinci bölümün başında pena her notada La teliyle Mi teli arasında gidip gelir.',
+    abc: String.raw`X:1
+T:Geleneksel · Devil's Dream
+C:Geleneksel halk dansı (reel)
+M:2/4
+L:1/16
+Q:1/4=104
+K:A
+% Kaynak: PDMX derlemesi (MuseScore), "Devil's Dream, reel" (4572193), kamu malı işaretli; kullanıcı dizgisi.
+% Aynı derlemedeki ikinci bir dizgiyle (687696, kamu malı) ve "Smith's Two Hundred Old Favorites for Mandolin" (New York 1926) baskısının
+% sol majör biçimiyle nota nota karşılaştırıldı: üçü de aynı.
+|: e2 | agae agae | agae fedc | dfBf dfBf | dfBf agfe |
+agae agae | agae fedc | dfed cABA | E2A2 A2 ::
+e2 | ceAe ceAe | ceAe fedc | dfBf dfBf | dfBf agfe |
+ceAe ceAe | ceAe fedc | dfed cABA | E2A2 A2 :|
 `
   });
 
@@ -254,6 +588,35 @@ defg fedc | defg fedc | defg afed | bgfe fdec |
 defg fedc | defg fedc | defg afed | bgfe fdec |
 d2[DAf]2 [DBg]2[Ace]2 | [DAf]2[Ddf]2 [GBe]2[Ace]2 | [DAf]2[DAf]2 [DBg]2[Ace]2 | [DAf]2[Ddf]2 [GBe]2[Ace]2 |
 DFAd DFAd | DdcB AGFE | [DAf]4 !fermata!z4 |]
+`
+  });
+
+  add({
+    id: 'mandolin-monti-csardas-allegro',
+    group: 'Zor parçalar',
+    title: 'Monti · Csárdás: Allegro vivace',
+    tip: 'Onaltılıkları kısa ve eşit çal, pena hep aşağı, yukarı vursun. İlk ölçüde Mi telinin 10. perdesindeki Re\'ye atlanır: elini oraya önceden hazırla. Önce yarı hızda çalış, sonra hızı yavaş yavaş artır.',
+    abc: String.raw`X:1
+T:Monti · Csárdás: Allegro vivace
+C:Vittorio Monti (1868–1922)
+M:2/4
+L:1/16
+Q:1/4=144
+K:Dm
+% Kaynak: PDMX derlemesi (MuseScore), "Csardas" keman partisi (1787756) ve "Czardas for a Clarinet Duo" (5973346), ikisi de CC0 1.0,
+% kullanıcı dizgileri. Eser 1904'te keman, mandolin ya da piyano için yazıldı (Wikipedia). Burada yalnız hızlı bölümün re minör kısmı var:
+% kendi içinde başlar ve biter, iki yarısı da tekrarlanır. İki dizgiyle daha (4792995 ve G. dos Santos'un keman partisi) nota nota
+% karşılaştırıldı: ikisiyle bütün notalar aynı; öteki ikisi birkaç ölçüde sadeleştirilmiş ya da ayrı yazılmıştır, oralarda bu ikisine uyuldu.
+% Bir CC0 dizgiyle daha (5951904) ve basılı bir yayınla (S. Galas, akordeon için, PWM, Kraków 1960; yalnız karşılaştırma için) denetlendi:
+% bütün notalar aynıdır.
+|: !p!.d2.d'2 z2.b2 | z2.a2 z2.f2 | (e2!>!d4^c2) | d4- d2z2 |
+.d.e.f.e .d.e.f.e | .d.e.f.e .d.e.f.d | !f!f2!>!e4^d2 | e4- e2z2 |
+!p!.g.a.b.a .g.a.b.a | .g.a.b.a .g.b.a.g | .f.g.a.g .f.g.a.g | .f.g.a.g .f.a.g.f |
+.A.=B.^c.d .e.f.g.a | ._b.a.g.f .e.d.^c.e | .e2!>!d4.^c2 | d4 z4 ::
+!mf!{cd}.c.=B.c.e .g._b.g.e | {cd}.c.=B.c.e .g._b.g.e | ._B.A.B.c .d.e.f.g | a4- a2z2 |
+!p!{B}.A.^G.A.^c .e.=g.e.c | {B}.A.^G.A.^c .e.=g.e.c | {B}.A.^G.A.=B .^c.d.e.d | f4- f2z2 |
+!pp!.b.a.g.a .b.a.g.a | .b.a.g.a .b.a.g.b | .a.g.f.g .a.g.f.g | .a.g.f.g .a.g.f.a |
+.A.=B.^c.d .e.f.g.a | ._b.a.g.f .e.d.^c.e | .e2!>!d4.^c2 | !f!d4 z4 :|
 `
   });
 

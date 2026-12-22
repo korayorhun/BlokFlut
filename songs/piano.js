@@ -52,7 +52,7 @@ K:E phr
     id: 'piyano-mars-sehzade-suleyman',
     group: 'Marşlar',
     title: 'Şehzade Sultan Süleyman Marşı',
-    tip: 'Sol el her ölçüde iki dörtlük çalar, çoğu kez bir kalın ses, bir çift ses. 3. ölçüde sağ elde üçleme varken sol el eşit iki vuruş çalar; üçlemeyi iki vuruşa yayarak say.',
+    tip: 'Sol el her ölçüde iki dörtlük çalar, çoğu kez bir kalın ses, bir çift ses. 3. ölçünün ilk vuruşunda sağ elde üçleme vardır: üç eşit notayı sol elin tek dörtlüğüne sığdır, ikinci vuruştaki iki sekizliği de eşit çal.',
     abc: String.raw`X:1
 T:Şehzade Sultan Süleyman Marşı
 C:Muallim Kâzım Uz (1873–1943) · piyano düzenlemesi
@@ -335,7 +335,7 @@ K:G
     id: 'piyano-mars-ordunun-duasi',
     group: 'Marşlar',
     title: 'Ordunun Duası',
-    tip: 'Sol el hep dörtlük basar, çoğu kez önce tek kalın ses, sonra çift ses. 9. ölçüde iki el birlikte basamak basamak iner: sağda Mi♭–Re–Do, solda Do–Si♭–La; bu ölçüyü önce iki elle çok yavaş çal.',
+    tip: 'Sol el hep dörtlük basar, çoğu kez önce tek kalın ses, sonra çift ses. Baştaki tekrardan sonraki üçüncü ölçüde iki el birlikte basamak basamak iner: sağda Mi♭–Re–Do, solda Do–Si♭–La; bu ölçüyü önce iki elle çok yavaş çal.',
     abc: String.raw`X:1
 T:Ordunun Duası
 C:Ali Rıfat Çağatay (1867–1935) · piyano düzenlemesi
@@ -364,7 +364,7 @@ K:Gm
 [V:RH] a2g2 (^fe)d2 e4 z4 | g2d2 e2g2 d4 z4 | (e6 dc) (c6 B2) | (d6 cB) (B6 A2) |
 [V:LH] D,4 [^F,C]4 C,4 [G,C]4 | B,,4 C,4 D,4 [^F,A,]4 | C,4 [G,C]4 A,,4 [F,C]4 | B,,4 [F,B,]4 D,4 [D,^F,]4 |
 [V:RH] d2B2 A2G2 d4 z4 | (e6 dc) (c6 B2) | (d6 cB) (B4 A2G2) | d2B2 A2d2 G4 z4 |]
-[V:LH] G,,4 C,4 D,4 [^F,A,]4 | C,4 [G,C]4 A,,4 [F,C]4 | B,,4 [F,B,]4 D,4 D,4 | [D,B,]4 [D,C]4 [G,B,]4 G,,4 |]
+[V:LH] G,,4 C,4 D,4 [^F,A,]4 | C,4 [G,C]4 A,,4 [F,C]4 | B,,4 [F,B,]4 D,4 D,4 | [D,B,]4 [^F,C]4 [G,B,]4 G,,4 |]
 `
   });
 
@@ -372,10 +372,10 @@ K:Gm
     id: 'piyano-mars-cihadi-ekber',
     group: 'Marşlar',
     title: 'Cihad-ı Ekber Marşı (Mehter Marşı)',
-    tip: 'Sağ elde bir vuruşa üç eşit nota düşen üçlemeler vardır, sol el o sırada tek dörtlük basar: önce yalnız sağ eli eşit say. Bas Re–Do–Si♭ diye inerken ezgi de Fa–Mi–Re diye iner; o ölçüde iki eli birlikte çalış.',
+    tip: 'Sağ elde bir vuruşa üç eşit nota düşen üçlemeler vardır, sol el o sırada tek dörtlük basar: önce yalnız sağ eli, üçlemeleri eşit sayarak çal. Bas Re–Do–Si♭ diye inerken ezgi de Fa–Mi–Re diye iner; o ölçüde iki eli birlikte çalış.',
     abc: String.raw`X:1
 T:Cihad-ı Ekber Marşı (Mehter Marşı)
-C:Muallim İsmail Hakkı Bey (1866–1927) · piyano düzenlemesi
+C:Muallim İsmail Hakkı Bey (1865–1927) · piyano düzenlemesi
 M:4/4
 L:1/8
 Q:1/4=96
@@ -412,7 +412,7 @@ K:F
     id: 'piyano-mars-gafil-ne-bilir',
     group: 'Marşlar',
     title: 'Gafil Ne Bilir (Mehter Marşı)',
-    tip: 'Sol el hep dörtlük basar ve çoğu zaman basamak basamak yürür: önce yalnız onu, kalın sesleri sayarak çal. Ortadaki bölümde sağ elde Mi♭ ile Fa♯ yan yanadır; orada sol el Re\'yi davul gibi tekrarlar.',
+    tip: 'Sol el hep dörtlük basar; kalın sesler kimi yerde basamak basamak yürür, kimi yerde sıçrar: önce yalnız sol eli, vuruşları sayarak çal. Ortadaki bölümde sağ elde Mi♭ ile Fa♯ yan yanadır; orada sol el Re\'yi davul gibi tekrarlar.',
     abc: String.raw`X:1
 T:Gafil Ne Bilir (Mehter Marşı)
 C:Muallim İsmail Hakkı Bey (1865–1927) · piyano düzenlemesi
@@ -461,7 +461,7 @@ K:G
     id: 'piyano-mars-genc-osman',
     group: 'Marşlar',
     title: 'Genç Osman (Mehter Marşı)',
-    tip: 'Aranağmede sol el hep aynı kalıbı çalar: bir kalın ses, sonra iki kısa çift ses. Onu ezberleyip sağ eli üstüne koy; sağ elde yalnız Mi♭ ile Sol♯ siyah tuştur.',
+    tip: 'Ara nağmede sol el hep aynı kalıbı çalar: bir kalın ses, sonra iki kısa çift ses. Onu ezberleyip sağ eli üstüne koy; sağ elde yalnız Mi♭ ile Sol♯ siyah tuştur.',
     abc: String.raw`X:1
 T:Genç Osman (Mehter Marşı)
 C:Anonim · mehter marşı · piyano düzenlemesi
@@ -509,7 +509,7 @@ K:Am
     id: 'piyano-mars-izmir',
     group: 'Marşlar',
     title: 'İzmir Marşı',
-    tip: 'Sol elin kalıbı çoğu yerde aynıdır: önce tek kalın ses, sonra iki ses birden, hepsi eşit sekizlik; önce yalnız onu çalış. Trioya dönmeden önceki üç ölçüde bas Re\'den Fa♯\'e basamak basamak iner: orada iki eli çok yavaş birleştir.',
+    tip: 'Sol elin kalıbı çoğu yerde aynıdır: önce tek kalın ses, sonra iki ses birden, hepsi eşit sekizlik; önce yalnız onu çalış. f ile p\'nin art arda değiştiği bölümün son üç ölçüsünde bas Re\'den Fa♯\'e basamak basamak iner: orada iki eli çok yavaş birleştir.',
     abc: String.raw`X:1
 T:İzmir Marşı
 C:Mehmet Ali Bey (1825–1895) · piyano düzenlemesi
@@ -595,10 +595,10 @@ K:Gm
   add({
     id: 'piyano-mars-amalimiz-efkarimiz',
     group: 'Marşlar',
-    title: 'Amalimiz Efkarımız',
+    title: 'Âmâlimiz Efkârımız',
     tip: 'İlk ölçüde iki el aynı ezgiyi bir oktav arayla çalar: önce ayrı ayrı, sonra birlikte çalış. Son bölümde sağ elin noktalı notaları hızlanır, sol el sekizliklerle bir kalın ses, bir çift ses çalar; orayı yarı hızda öğren.',
     abc: String.raw`X:1
-T:Amalimiz Efkarımız
+T:Âmâlimiz Efkârımız
 C:Rıfat Bey (1820–1888) · piyano düzenlemesi
 M:4/4
 L:1/16
@@ -607,7 +607,7 @@ Q:1/4=70
 V:RH clef=treble
 V:LH clef=bass
 K:D phr
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Amalimiz Efkarımız" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): BlokFlüt kitaplığındaki "Âmâlimiz Efkârımız" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % Rıfat Bey'in 1. si bemol trompet (kornet) partisi (MSBMA 55); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 4
 % Telif: Rıfat Bey 1888'de öldü; ezgi serbest.
 % Sol el: Düzenleme: BlokFlüt için yazıldı.
@@ -627,11 +627,11 @@ K:D phr
 [V:RH] B4 ^c4 d4 ^c3e | d4 D3D D4 D4 |: d4 c3A B4 G4 | A7^F D4 D4 |
 [V:LH] G,,4 A,,4 B,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 |
 [V:RH] d7A G3^F E3F | D4 D3D D4 D4 :| d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
-[V:LH] B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :| G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
+[V:LH] B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :| G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
 [V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 |
-[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 |
 [V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 | D3^F AGFE D3F AGFE | D2{^c}d2 D2{^c}d2 D2z2 ^c4 |
-[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | D,3^F, A,G,F,E, D,3F, A,G,F,E, | D,,2D,2 D,,2D,2 D,,2z2 [A,,G,]4 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2C,2 D,2[^F,A,]2 D,2z2 | D,3^F, A,G,F,E, D,3F, A,G,F,E, | D,,2D,2 D,,2D,2 D,,2z2 [A,,G,]4 |
 % 1. bölüm
 [V:RH] d7^c d4 A4 | B7A G4 ^F4 | G4 A4 B4 ^c4 | d4 ^c3e d2z2 D4 |
 [V:LH] D,4 [^F,A,]4 D,4 [^F,A,]4 | G,,4 [D,B,]4 C,4 D,4 | G,,4 ^F,,4 G,,4 A,,4 | D,4 A,,4 D,4 D,,4 |
@@ -648,9 +648,9 @@ K:D phr
 [V:LH] |: G,,4 ^F,,4 G,,4 [D,B,]4 | D,4 [^F,A,]4 D,4 C,4 | B,,4 [G,B,]4 G,,4 A,,4 | D,4 [^F,A,]4 [^F,A,]4 D,4 :|
 % 4. bölüm (hızlı)
 [V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2D2 |
-[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |
 [V:RH] d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2d/2^c3/2e/2 d2d3/2d/2 d2z2 | d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D2D3/2D/2 D2z2 |]
-[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,B,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |]
+[V:LH] G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2A,,2 D,2[^F,A,]2 D,2z2 | G,,2[D,B,]2 B,,2[D,G,]2 C,2[E,G,]2 D,2[^F,A,]2 | G,,2[D,G,]2 D,2C,2 D,2[^F,A,]2 D,2z2 |]
 `
   });
 
@@ -942,7 +942,7 @@ K:F
     id: 'piyano-mars-mahmudiye',
     group: 'Marşlar',
     title: 'Mahmudiye Marşı',
-    tip: 'Sol el bir kalın ses, bir çift ses çalar: aradaki sıçramayı tuşlara bakmadan bulana kadar onu tek başına çalış. Trioda sağ el bir vuruşta dört nota birden iner (Sol–Fa–Mi–Re); orada sol eli hafif tut.',
+    tip: 'Sol el bir kalın ses, bir çift ses çalar: aradaki sıçramayı tuşlara bakmadan bulana kadar onu tek başına çalış. Üçüncü bölümde sağ el bir vuruşta dört nota birden iner (Sol–Fa–Mi–Re); orada sol eli hafif tut.',
     abc: String.raw`X:1
 T:Mahmudiye Marşı
 C:Giuseppe Donizetti Paşa (1788–1856) · piyano düzenlemesi
@@ -1001,7 +1001,7 @@ K:F
     tip: 'Sol el önce tek kalın ses, sonra üçlü akor çalar; 4. ve 28. ölçülerde ise ezgiyi sağ elle birlikte oktavlarla koşar. Bu koşuyu önce yalnız serçe parmağının çaldığı alt seslerle, yavaş çalış, sonra başparmağı ekle.',
     abc: String.raw`X:1
 T:Sivastopol Marşı
-C:Rifat Bey (1820–1888) · piyano düzenlemesi
+C:Rıfat Bey (1820–1888) · piyano düzenlemesi
 M:2/4
 L:1/16
 Q:1/4=84
@@ -1014,7 +1014,7 @@ K:G
 % https://cdn.istanbul.edu.tr/statics/osmanlimuzigi.istanbul.edu.tr/wp-content/uploads/2022/04/Besikten_Mektebe-kapak_ve_ic_sayfalar.pdf
 % Sol el, bu dönem baskısının özgün sol elidir, hiçbir sesi değiştirilmedi. Sağ el kitaplıktaki "Sivastopol Marşı" ezgisidir; baskının
 % sağ eliyle 24 ölçüde de aynıdır.
-% Telif: Rifat Bey 1888'de öldü. Baskıda düzenleyenin adı yok; adsız eser, 1928'den önce yayımlanmış: serbest.
+% Telif: Rıfat Bey 1888'de öldü. Baskıda düzenleyenin adı yok; adsız eser, 1928'den önce yayımlanmış: serbest.
 % Ton: kitaplıkta do majör; burada tam dörtlü pes, baskının kendi tonu sol majör.
 % Yazılmayan: baskının 14. ölçüsünde sağ elde fazladan duran es (baskı yanlışı) ve sondaki "A.D.C." (her kıta için başa dön).
 % Sol el, fotoğrafın dokuz kat büyütülmüş görüntüsünden, dizek çizgilerine göre ses ses okundu.
@@ -1118,7 +1118,7 @@ K:Cm
 [V:RH] |: G2c2 (d8 e4) | c2e2 (^f8 g4) | a2=b2 (d'8 c'4) | (c'2g)z g8 g4 |
 [V:LH] |: C,4 [E,G,]4 C,4 [G,C]4 | C,4 [E,C]4 C,4 [E,G,]4 | G,,4 [F,=B,]4 [F,=B,]4 C,4 | C,4 [E,G,]4 C,4 [E,G,]4 |
 [V:RH] (f2d'2) (g8 f4) | (e2c'2) (f8 e4) | (d2=b2) (e8 d4) | (c2=B2c2d2) G4 z4 |
-[V:LH] G,,4 [F,=B,]4 D,4 [F,=B,]4 | C,4 [E,G,]4 C,4 [E,G,]4 | G,,4 [D,=B,]4 G,,4 [F,=B,]4 | C,4 D,4 G,,4 z4 |
+[V:LH] G,,4 [F,=B,]4 D,4 [F,=B,]4 | C,4 [E,G,]4 C,4 [E,G,]4 | G,,4 [F,=B,]4 G,,4 [F,=B,]4 | C,4 D,4 G,,4 z4 |
 [V:RH] G2c2 (d8 e4) | c2e2 (^f8 g4) | a2=b2c'2b2 (d'2c'2)f2a2 | (a2g)z g8 g4 |
 [V:LH] C,4 [E,G,]4 C,4 [G,C]4 | C,4 [E,C]4 C,4 [E,G,]4 | G,,4 [D,F,]4 F,4 [A,C]4 | C,4 [E,G,]4 C,4 [E,G,]4 |
 [V:RH] (g2b2) a4- a2f2e2d2 | (^f2a2) g4- g2e2d2c2 | (g2^f2)g2a2 (g2^f2)e2d2 | (c2e2)g2c'2 c4 z4 :|
@@ -1139,7 +1139,7 @@ K:Cm
     id: 'piyano-mars-kacanik',
     group: 'Marşlar',
     title: 'Kaçanik Marşı (kısa)',
-    tip: 'Girişte sağ el trompet çağrısını çalar, sol el altında hep Si♭ ile Fa\'yı davul gibi basar. 1. bölüm beş bemollüdür: önce sağ elin on altılıklarını dört dört, siyah tuşların yerini bularak çalış.',
+    tip: 'Girişte sağ el trompet çağrısını çalar, sol el altında hep Si♭ ile Fa\'yı davul gibi basar. 1. bölüm beş bemollüdür: önce sağ elin onaltılıklarını dört dört, siyah tuşların yerini bularak çalış.',
     abc: String.raw`X:1
 T:Kaçanik Marşı (kısa)
 C:İbrahim Mehmet Ali (1874–1936) · piyano düzenlemesi
@@ -1211,7 +1211,7 @@ K:Bbm
     id: 'piyano-mars-estergon-kalasi',
     group: 'Marşlar',
     title: 'Estergon Kal\'ası',
-    tip: 'Ölçü 2+2+2+3 sayılır: son vuruş bir sekizlik uzundur. Önce yalnız sol eli çalıp bu sayımı otur. Ezgi on altılıklarla inerken bas Sol–Fa♯–Mi–Si diye iner: o ölçüyü iki elle çok yavaş çalış.',
+    tip: 'Ölçü 2+2+2+3 sayılır: son vuruş bir sekizlik uzundur. Önce yalnız sol eli çalıp bu sayımı oturt. Ezgi onaltılıklarla inerken bas Sol–Fa♯–Mi–Si diye iner: o ölçüyü iki elle çok yavaş çalış.',
     abc: String.raw`X:1
 T:Estergon Kal'ası
 C:Anonim · Rumeli serhat türküsü · piyano düzenlemesi
@@ -1411,6 +1411,45 @@ K:C
   });
 
   add({
+    id: 'piyano-schumann-mirildanma',
+    group: 'Kolay parçalar',
+    title: 'Schumann · Mırıldanma Şarkısı (Op. 68 No. 3)',
+    tip: 'Sol elde her ikinci sekizlik neredeyse hep aynı Sol\'dür: onu çok hafif çal, aradaki kalın notalar duyulsun. Ortada iş değişir: sağ el hem ezgiyi tutar hem altındaki sekizlikleri çalar, sol el de fa anahtarına geçer. O bölümü önce ellerini ayırarak öğren.',
+    abc: String.raw`X:1
+T:Schumann · Mırıldanma Şarkısı (Op. 68 No. 3)
+C:Robert Schumann (1810–1856)
+M:4/4
+L:1/8
+Q:1/4=100
+%%score {(RH RH2) | LH}
+V:RH clef=treble
+V:RH2 clef=treble
+V:LH clef=treble
+K:C
+% Kaynak: Mutopia Project, Op. 68 No. 3 (Mutopia-2011/09/18-651), dizgi Philippe Hézaine, CC BY-SA 4.0; dayandığı baskı: Peters.
+% İkinci kaynak: Schuberth & Co. baskısı, Leipzig 1867 (archive.org); baştan sona karşılaştırıldı, notalar aynı. İki p işareti o baskıdan alındı; 8. ölçünün son akorunda sol elin kaynakta ters duran iki parmağı ona göre düzeltildi.
+[V:RH] (!p!!3!e2 d2 c2 d2 | e2 f2 g4) | (!4!f2 g2 e2 f2 | d2 f2 c2 d2) |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] (!3!CG!4!B,G !5!A,GB,G | !4!CG!3!DG !2!EGEG) | (!3!DG!5!B,G !3!CG!5!A,G | !4!B,G!2!DG !5!A,G!4!B,G) |
+[V:RH] (!3!e2 d2 c2 d2 | e2 f2 g4) | (!4!f2 g2 e2 f2 | d4 c2) z2 |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] (!3!CGB,G A,GB,G | CGDG EGEG) | (DGB,G CGA,G | B,GB,F [!4!C!2!E]2) z2 |
+[V:RH] (!5!B2 A2 G2 A2 | !5!B2 !4!c2 d4) | (!4!c2 d2 B2 c2 | !3!A2 !5!c2 !3!G2 A2) |
+[V:RH2] BDAD GDAD | B!1!GcG dG^FG | cGdA BGcG | ADcD GDAD |
+[V:LH] [K:clef=bass] (!3!G,2 ^F,2 E,2 F,2 | [K:clef=bass] G,2 A,2 B,4) | [K:clef=bass] (!4!E,2 ^F,2 G,2 E,2 | [K:clef=bass] ^F,2 A,2 E,2 F,2) |
+[V:RH] (!5!B2 A2 G2 A2 | !5!B2 !3!c2 d2 e2 | c2 d2 B2 c2) | ([^FA]4 !1!G)Bcd |
+[V:RH2] BDAD GDAD | BGcG dGeG | cGd!1!^F B!1!GcG | x8 |
+[V:LH] [K:clef=bass] (!2!G,2 ^F,2 E,2 F,2 | [K:clef=bass] G,2 A,2 !2!B,2 C2 | [K:clef=bass] !2!A,2 B,2 !2!G,2 !4!E,2) | [K:clef=bass] ([D,C]4 [G,B,])(G,A,B,) |
+[V:RH] (!p!e2 d2 c2 d2 | e2 f2 g4) | (f2 g2 e2 f2 | d2 f2 c2 d2) |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] [K:clef=treble] (!3!CGB,G A,GB,G | CGDG EGEG) | (DGB,G CGA,G | B,GDG A,GB,G) |
+[V:RH] (e2 d2 c2 d2 | e2 f2 g2 a2) | (f2 g2 e2 f2 | d4 c2) z2 |]
+[V:RH2] x8 | x8 | x8 | x8 |]
+[V:LH] (CGB,G A,GB,G | CGDG EGFG) | (DGB,G CGA,G | B,GG,F [CE]2) z2 |]
+`
+  });
+
+  add({
     id: 'piyano-streabbog-vals',
     group: 'Kolay parçalar',
     title: 'Streabbog · Vals (Altın Yıldızlar No. 1)',
@@ -1471,10 +1510,84 @@ K:C
   });
 
   add({
+    id: 'piyano-bach-defteri-menuet-116',
+    group: 'Kolay parçalar',
+    title: 'Anna Magdalena Defteri · Menuet, Sol majör (BWV Anh. 116)',
+    tip: 'Baştaki kalıbı iki el sırayla çalar: önce sağ el Sol Si Re Sol diye tırmanır, bir ölçü sonra sol el aynı notalarla karşılık verir. İki tırmanışı ayrı ayrı çalış, sonra durmadan birbirine bağla.',
+    abc: String.raw`X:1
+T:Anna Magdalena Defteri · Menuet, Sol majör (BWV Anh. 116)
+C:Besteci bilinmiyor (yaklaşık 1725)
+M:3/4
+L:1/8
+Q:1/4=120
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+% Kaynak: Mutopia Project, BWV Anh. 116 (Mutopia-2013/01/06-77), dizgi Allen Garvin, CC0; dayandığı baskı: Bach-Gesellschaft.
+% Anna Magdalena Bach'ın nota defterinden (1725); bestecisi bilinmiyor.
+% İkinci kaynak: defterin 1906 baskısı (Callwey, Münih; archive.org), sayfa 50; bütün ölçüler okundu. Tek fark 15. ölçüde: sol elin ikinci notası orada Re, burada Do.
+% Kontrol: Mutopia MIDI dosyasıyla nota nota aynı. Bağımsız bir MusicXML dizgisiyle de aynı; yalnız orada 39. ölçünün ilk vuruşu üçlemedir (La Si Do).
+[V:RH] GBdgAf | g2 G2 G2 | GBdgAf | g2 G2 G2 |
+[V:LH] G,4 D,2 | G,,B,,D,G,D,B,, | G,,4 D,2 | G,,B,,D,G,D,B,, |
+[V:RH] e2 e2 eg | d2 d2 dg | c2 dcBc | A6 |
+[V:LH] C,2 G,2 C,2 | B,,2 G,2 B,,2 | A,,2 F,2 G,2 | D,E,F,D,E,F, |
+[V:RH] GBdgAf | g2 G2 G2 | GBdgAf | g2 G2 G2 |
+[V:LH] G,4 D,2 | G,,B,,D,G,D,B,, | G,,4 D,2 | G,,B,,D,G,D,B,, |
+[V:RH] e2 dcBA | d2 cBAG | (3(ABc) D2 F2 | G6 :|
+[V:LH] C,2 E,2 G,2 | B,,2 D,2 G,2 | C,2 C,2 D,2 | G,2 D,2 G,,2 :|
+[V:RH] |: GABAGF | G2 E2 E2 | gfegfe | f2 B2 B2 |
+[V:LH] |: E,2 ^D,2 B,,2 | E,2 B,,2 E,,2 | E,2 G,2 B,2 | B,,^D,F,B,F,D, |
+[V:RH] gfegfe | f2 B2 e2 | (3(fga) B2 ^d2 | e2 ^de f2 |
+[V:LH] E,2 G,2 B,2 | B,,2 A,2 G,2 | A,2 B,2 B,,2 | E,6 |
+[V:RH] g2 gfed | e2 edcB | c2 cBAG | F2 EF D2 |
+[V:LH] B,,2 D,2 G,2 | C,2 D,2 E,2 | A,,2 B,,2 C,2 | D,2 A,,2 D,,2 |
+[V:RH] A2 D2 D2 | B2 D2 D2 | c2 dcBc | A6 |
+[V:LH] F,D,F,D,F,D, | G,D,G,D,G,D, | F,2 D,2 G,2 | D,E,F,D,E,F, |
+[V:RH] GBdgAf | g2 G2 G2 | GBdgAf | g2 G2 G2 |
+[V:LH] G,4 D,2 | G,,B,,D,G,D,B,, | G,,4 D,2 | G,,B,,D,G,D,B,, |
+[V:RH] e2 dcBA | d2 cBAG | AB D2 F2 | G6 :|
+[V:LH] C,2 E,2 G,2 | B,,2 D,2 G,2 | C,4 D,2 | G,2 D,2 G,,2 :|
+`
+  });
+
+  add({
+    id: 'piyano-cpe-bach-mars-re-major',
+    group: 'Kolay parçalar',
+    title: 'C. P. E. Bach · Marş, Re majör (BWV Anh. 122)',
+    tip: 'Her ölçüyü iki geniş vuruş olarak say ve sağlam yürü. 5. ölçüden başlayarak sol el kalın Re ile bir oktav üstündeki Re arasında sıçrar: elini bir oktav açık tut. İkinci bölümde sol el susarken sağ elin sekizlikleri hızlanmasın.',
+    abc: String.raw`X:1
+T:C. P. E. Bach · Marş, Re majör (BWV Anh. 122)
+C:Carl Philipp Emanuel Bach (1714–1788)
+M:2/2
+L:1/8
+Q:1/2=76
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:D
+% Kaynak: MuseScore, "4 Pieces for Anna Magdalena Bach: 1. Marche" (MuseScore 5841493), lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Anna Magdalena Bach'ın nota defterinden (1725). Defterin 1906 baskısıyla (Callwey, Münih; archive.org, sayfa 60 ve 61) ölçü ölçü, nota nota karşılaştırıldı: aynı;
+% yalnız 8. ölçüdeki trilli Si'nin uzatma noktası o baskıda görünmez, ölçü onsuz eksik kalır.
+% İkinci bölümün sonundaki tekrar işareti dizgide yoktu; o baskıdaki gibi eklendi.
+[V:RH] A2 | d2 A4 Bc | d2 A4 Bc | defg agfe | f2 d4 fe |
+[V:LH] z2 | D,2 G,2 F,2 E,2 | D,2 G,2 F,2 E,2 | F,2 D,2 C,2 A,,2 | D,,2 D,C, D,2 D,,2 |
+[V:RH] f2 d4 BA | B^G e2- edcB | A3 d {c}!trill!B3 A | A2 EA cAce | a6 :|
+[V:LH] D,,2 D,C, D,2 D,,2 | D,,2 D,C, D,2 D,,2 | C,,2 F,,2 D,,2 E,,2 | A,,2 A,,A,, A,,A,,A,,A,, | A,,2 E,2 A,2 :|
+[V:RH] |: e2 | a2 e4 f^g | a2 e4 f^g | a2 =gf efge | f2 d2- dAB=c |
+[V:LH] |: z2 | A,2 D2 C2 B,2 | A,2 D2 C2 B,2 | A,2 B,2 C2 A,2 | D2 D,E, F,2 D,2 |
+[V:RH] Bdef gB^cd | cefg acde | dgba gfed | c2 A4 dA |
+[V:LH] G,2 z4 ^G,2 | A,2 z4 ^A,2 | B,2 G,2 E,2 G,2 | A,A,,A,G, F,E,F,D, |
+[V:RH] BAGF GBeB | cABc defg | a2 d2 fedc | d2 Ad fdfa | d'6 :|
+[V:LH] G,,2 z4 G,2 | A,2 z4 G,2 | F,2 B,2 G,2 A,2 | D,2 D,,D,, D,,D,,D,,D,, | D,,2 A,,2 D,2 :|
+`
+  });
+
+  add({
     id: 'piyano-schumann-asker-marsi',
     group: 'Orta parçalar',
     title: 'Schumann · Asker Marşı (Op. 68 No. 2)',
-    tip: 'İki el hep birlikte çalar: noktalı sekizlik, on altılık, sekizlik ve es. Esleri say, notaları uzatma; sağ eldeki iki nota aynı anda insin.',
+    tip: 'İki el hep birlikte çalar: noktalı sekizlik, onaltılık, sekizlik ve es. Esleri say, notaları uzatma; sağ eldeki iki nota aynı anda insin.',
     abc: String.raw`X:1
 T:Schumann · Asker Marşı (Op. 68 No. 2)
 C:Robert Schumann (1810–1856)
@@ -1632,7 +1745,7 @@ K:Em
     id: 'piyano-schumann-halk-turkusu',
     group: 'Orta parçalar',
     title: 'Schumann · Halk Türküsü (Op. 68 No. 9)',
-    tip: 'Baş ve son bölüm yavaş ve ağır, orta bölüm neşelidir. Ortadaki kısa otuz ikilikleri önce çok yavaş say.',
+    tip: 'Baş ve son bölüm yavaş ve ağır, orta bölüm neşelidir. Ortadaki kısa otuzikilikleri önce çok yavaş say.',
     abc: String.raw`X:1
 T:Schumann · Halk Türküsü (Op. 68 No. 9)
 C:Robert Schumann (1810–1856)
@@ -1800,7 +1913,7 @@ K:G
     id: 'piyano-burgmuller-masumiyet',
     group: 'Orta parçalar',
     title: 'Burgmüller · Masumiyet (Op. 100 No. 5)',
-    tip: 'Sağ el on altılıklarla basamak basamak iner; ilk ölçüde her dörtlü grup 4. parmakla başlar. Grubun ilk notasına hafifçe yaslan, gerisi eşit aksın.',
+    tip: 'Sağ el onaltılıklarla basamak basamak iner; ilk ölçüde her dörtlü grup 4. parmakla başlar. Grubun ilk notasına hafifçe yaslan, gerisi eşit aksın.',
     abc: String.raw`X:1
 T:Burgmüller · Masumiyet (Op. 100 No. 5)
 C:Friedrich Burgmüller (1806–1874)
@@ -1829,7 +1942,7 @@ K:F
     id: 'piyano-caykovski-sabah-duasi',
     group: 'Orta parçalar',
     title: 'Çaykovski · Sabah Duası (Op. 39 No. 1)',
-    tip: 'Dört ses birlikte yürür, koro gibi: en üst sesi öne çıkar, öbürlerini hafif tut. Son dizelerde kalın Sol hiç değişmeden yinelenir; onu yumuşak çal.',
+    tip: 'Dört ses birlikte yürür, koro gibi: en üst sesi öne çıkar, öbürlerini hafif tut. 16. ölçüden başlayarak kalın Sol hiç değişmeden yinelenir; onu yumuşak çal.',
     abc: String.raw`X:1
 T:Çaykovski · Sabah Duası (Op. 39 No. 1)
 C:Pyotr İlyiç Çaykovski (1840–1893)
@@ -1977,52 +2090,250 @@ K:Bm
 % Üst dizekte yazılı orta akorlar sol elin olduğu için alt dizeğe alındı; yalnız iki ölçüde (37 ve 45) sağ eldedir.
 [V:RH] |: z3 | z3 | z3 | z3 |
 [V:RH2] |: x3 | x3 | x3 | x3 |
-[V:LH] |: G,,3 | D,,3 | G,,3 | D,,3 |
-[V:LH2] |: z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH] |: z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH2] |: G,,3 | D,,3 | G,,3 | D,,3 |
 [V:RH] x !pp!!<(!(f a | g f c | B !<)!c !>(!d | A3 |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] G,,3 | D,,3 | G,,3 | D,,3 |
-[V:LH2] z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH] z [B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH2] G,,3 | D,,3 | G,,3 | D,,3 |
 [V:RH] !>)!F3-) | F3- | F3- | F3 |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] G,,3 | D,,3 | G,,3 | D,,3 |
-[V:LH2] z !f![B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH] z !f![B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH2] G,,3 | D,,3 | G,,3 | D,,3 |
 [V:RH] x !<(!(f a | g f c | B c !<)!d | !>(!A3 |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] G,,3 | D,,3 | G,,3 | D,,3 |
-[V:LH2] z !pp![B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH] z !pp![B,DF]2 | z [A,CF]2 | z [B,DF]2 | z [A,CF]2 |
+[V:LH2] G,,3 | D,,3 | G,,3 | D,,3 |
 [V:RH] c3 | f3 | !>)!E3-) | E3- |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] F,,3 | B,,,3 | E,,3 | E,,3 |
-[V:LH2] z [A,CF]2 | z [B,DF]2 | z [G,B,]2 | z [B,DG]2 |
+[V:LH] z [A,CF]2 | z [B,DF]2 | z [G,B,]2 | z [B,DG]2 |
+[V:LH2] F,,3 | B,,,3 | E,,3 | E,,3 |
 [V:RH] E3 | !<(!(A B =c | e d B | d =c !<)!B |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] D,,3 | A,,,3 | D,,3 | D,,3 |
-[V:LH2] z [=F,A,D]2 | z !p![A,=CE]2 | z [G,B,E]2 | z [D,G,B,E]2 |
+[V:LH] z [=F,A,D]2 | z !p![A,=CE]2 | z [G,B,E]2 | z [D,G,B,E]2 |
+[V:LH2] D,,3 | A,,,3 | D,,3 | D,,3 |
 [V:RH] !>(!d3- | !>)!d2) !<(!(d | e =f g | a =c !<)!d |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] D,,3 | D,,3 | D,,3 | D,,3 |
-[V:LH2] z [=C,E,A,D]2 | z [=C,F,A,D]2 | z [A,=C=F]2 | z [A,=CE]2 |
+[V:LH] z [=C,E,A,D]2 | z [=C,F,A,D]2 | z [A,=C=F]2 | z [A,=CE]2 |
+[V:LH2] D,,3 | D,,3 | D,,3 | D,,3 |
 [V:RH] !>(!e d B | !>)!d3- | d2) d |1 !<(!(g3 |
 [V:RH2] x3 | x3 | x3 |1 x3 |
-[V:LH] D,,3 | D,,3 | D,,3 |1 E,,3 |
-[V:LH2] z [D,G,B,E]2 | z [=C,E,A,D]2 | z [=C,F,A,D]2 |1 z [B,EG]2 |
+[V:LH] z [D,G,B,E]2 | z [=C,E,A,D]2 | z [=C,F,A,D]2 |1 z [B,EG]2 |
+[V:LH2] D,,3 | D,,3 | D,,3 |1 E,,3 |
 [V:RH] !<)!f3 | B A B | c d e | c !>(!d e |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] F,,3 | B,,,3 | E,,3 | E,,3 |
-[V:LH2] z [A,CF]2 | z [B,DF]2 | z [CEA]2 | z [A,CFA]2 |
+[V:LH] z [A,CF]2 | z [B,DF]2 | z [CEA]2 | z [A,CFA]2 |
+[V:LH2] F,,3 | B,,,3 | E,,3 | E,,3 |
 [V:RH] F3 | !>)![=CEA=c]3) | [DFAd]3 :|2
 [V:RH2] x [A,D] [B,DG] | x3 | x3 :|2
-[V:LH] E,,3 | [A,,G,]3 | [D,,A,,D,]3 :|2
-[V:LH2] z B,, E, | x3 | x3 :|2
+[V:LH] z B,, E, | x3 | x3 :|2
+[V:LH2] E,,3 | [A,,G,]3 | [D,,A,,D,]3 :|2
 [V:RH] !<(!(g3 | !<)!=f3 | B =c =f | e d =c |
 [V:RH2] x3 | x3 | x3 | x3 |
-[V:LH] E,,3 | E,,3 | E,,3 | E,,3 |
-[V:LH2] z [B,EG]2 | z [A,D=FA]2 | z [A,=C=F]2 | z [=CEA]2 |
+[V:LH] z [B,EG]2 | z [A,D=FA]2 | z [A,=C=F]2 | z [=CEA]2 |
+[V:LH2] E,,3 | E,,3 | E,,3 | E,,3 |
 [V:RH] e d !>(!=c | =F3 | [=CEA=c]3 | !>)![D=FAd]3) |]
 [V:RH2] x3 | x [A,D] [B,DG] | x3 | x3 |]
-[V:LH] E,,3 | E,,3 | [A,,G,]3 | [D,,A,,D,]3 |]
-[V:LH2] z [A,=C=FA]2 | z B,, E, | x3 | x3 |]
+[V:LH] z [A,=C=FA]2 | z B,, E, | x3 | x3 |]
+[V:LH2] E,,3 | E,,3 | [A,,G,]3 | [D,,A,,D,]3 |]
+`
+  });
+
+  add({
+    id: 'piyano-satie-gnossienne-1',
+    group: 'Orta parçalar',
+    title: 'Satie · Gnossienne No. 1',
+    tip: 'Sol el hep aynı kalıbı çalar: önce kalın bir nota, sonra aynı akor iki kez. Kalın notayı pedalla uzat, akorları hafif çal. Sağ elin küçük süs notalarını ana notadan hemen önce çal. Baskıda ölçü çizgisi yoktur: buradaki çizgilere vurgu yapma, ezgi serbestçe süzülsün.',
+    abc: String.raw`X:1
+T:Satie · Gnossienne No. 1
+C:Erik Satie (1866–1925)
+M:4/4
+L:1/8
+Q:1/4=66
+%%score {RH | (LH LH2)}
+V:RH clef=treble
+V:LH clef=bass
+V:LH2 clef=bass
+K:Fm
+% Kaynak: Mutopia Project, Gnossienne No. 1 (Mutopia-2015/07/23-2035), dizgi Knute Snortum, CC BY-SA 4.0; dayandığı baskı: Salabert, Paris 1913.
+% Baskıda ölçü sayısı ve ölçü çizgisi yoktur; burada okunması kolay olsun diye 4/4 yazıldı. Sol elin iki porteye dağılan akorları tek akor olarak yazıldı.
+% Son: kaynakta eşlik bir ölçü daha sürüyor; üç ayrı dizgide (MuseScore 3159826 ve 6113833, CC0; Les Éditions Outremontaises 2006) son akor bir kez çalınıp tutulur, burada da öyle.
+% Kaynakta olmayan p ve f işaretleri (27, 47, 55 ve 63. ölçüler) MuseScore 6113833 dizgisindendir (CC0, PDMX arşivi: https://zenodo.org/records/15571083).
+% Kontrol: son iki ölçü dışında Mutopia MIDI dosyasıyla nota nota aynı; iki MusicXML dizgisiyle ölçü ölçü karşılaştırıldı.
+[V:RH] z2 (!p!ce =d2 c2 | {c}=B4 {c}=B4) | z2 (ce =d2 c2 | {=e}f4 {=e}f4) | z2 (ce =d2 c2 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 | F,,8 | F,,8 |
+[V:RH] {c}=B4 {A}G4 | {F}G2 {F}G4- G) z | {A}!f!G2 {G}F2- F4- | F8 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [E,G,C]4 [E,G,C]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | C,8 | F,,8 | F,,8 |
+[V:RH] z2 (!p!ce =d2 c2 | {c}=B4 {c}=B4) | z2 (ce =d2 c2 | {=e}f4 {=e}f4) | z2 (ce =d2 c2 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 | F,,8 | F,,8 |
+[V:RH] {c}=B4 {A}G4 | {F}G2 {F}G4- G) z | {A}!f!G2 {G}F2- F4- | F8 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [E,G,C]4 [E,G,C]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | C,8 | F,,8 | F,,8 |
+[V:RH] ({A}!f!B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] ({A}!f!B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] z (!p!c =d=e fg =bg | f2 {g}f2- f4 | {g}f4 {f}=e4 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] {d}c4 {c}=B4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] z (c =d=e fg =bg | f2 {g}f2- f4 | {g}f4 {f}=e4 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] {d}c4 {c}=B4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] ({A}!f!B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] ({A}B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] z2 (!p!ce =d2 c2 | {c}=B8) | z2 (ce =d2 c2 | {=e}f8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 | F,,8 |
+[V:RH] z2 (ce =d2 c2 | {c}=B8) | z2 (ce =d2 c2 | {=e}f8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 | F,,8 |
+[V:RH] ({A}!f!B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] ({A}B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] z (!p!c =d=e fg =bg | f2 {g}f2- f4 | {g}f4 {f}=e4 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] {d}c4 {c}=B4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] z (c =d=e fg =bg | f2 {g}f2- f4 | {g}f4 {f}=e4 |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] {d}c4 {c}=B4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] F,,8 | F,,8 | F,,8 |
+[V:RH] ({A}!f!B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F2- F4- | F8) |
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]4 [A,CF]2 | z2 [A,CF]4 [A,CF]2 |
+[V:LH2] B,,,8 | B,,,8 | F,,8 | F,,8 |
+[V:RH] ({A}B4 {A}G4 | {A}B4 {A}G4 | {A}G2 {G}F6) |]
+[V:LH] z2 [F,B,D]4 [F,B,D]2 | z2 [F,B,D]4 [F,B,D]2 | z2 [A,CF]6 |]
+[V:LH2] B,,,8 | B,,,8 | F,,8 |]
+`
+  });
+
+  add({
+    id: 'piyano-chopin-prelud-28-7',
+    group: 'Orta parçalar',
+    title: 'Chopin · Prelüd, La majör (Op. 28 No. 7)',
+    tip: 'Bütün cümleler aynı kalıptadır: bir dörtlük, noktalı sekizlikle onaltılık, sonra yinelenen akorlar. Sol elin kalın notadan akora sıçrayışını tek başına çalış. En geniş akorda başparmak alttaki iki siyah tuşa birlikte basar, akoru aşağıdan yukarı kır.',
+    abc: String.raw`X:1
+T:Chopin · Prelüd, La majör (Op. 28 No. 7)
+C:Frédéric Chopin (1810–1849)
+M:3/4
+L:1/8
+Q:1/4=92
+%%score {(RH RH2) | LH}
+V:RH clef=treble
+V:RH2 clef=treble
+V:LH clef=bass
+K:A
+% Kaynak: Mutopia Project, Op. 28 No. 7 (Mutopia-2015/01/17-470), dizgi Magnus Lewis-Smith, CC0; dayandığı baskı: Edition Peters.
+% Sondan bir önceki ölçünün üçüncü vuruşunda sol elin alttaki Mi notası kaynakta eksikti; ilk Alman baskısındaki (Breitkopf & Härtel 1839)
+% ve Schirmer 1915 baskısındaki gibi eklendi. Pedal ve büyüyüp küçülen gürlük işaretleri (çatallar) alınmadı. Kaynaktaki tek parmak numarası
+% (geniş akorda alttaki iki siyah tuşu birlikte alan 1. parmak) akorun tepesinde görüneceği için yazılmadı.
+% Kontrol: Mutopia MIDI dosyasıyla nota nota aynı (eklenen Mi dışında); ilk Alman baskısının Humdrum dizgisiyle (Chopin Enstitüsü) ölçü ölçü karşılaştırıldı.
+[V:RH] (!p!E2 | c3/2d/ [DGB]2 [DGB]2 | [DGB]4) ([df]2 | [^B^d]3/2[ce]/ [ca]2 [ca]2 | [ca]4) ([Ec]2 |
+[V:RH2] x2 | x6 | x6 | x6 | x6 |
+[V:LH] z2 | E,,2 [E,E]2 [E,E]2 | [E,E]4 z2 | A,,2 [A,E]2 [A,E]2 | [A,E]4 z2 |
+[V:RH] [C^A]3/2B/ [Fd]2 [Fd]2 | [Fd]4) ([DG]2 | [DG]3/2[CA]/ [Cc]2 [Cc]2 | [Cc]4) x2 |
+[V:RH2] x3/2 D/- D4- | D4 x2 | x6 | x4 E2- |
+[V:LH] E,,2 [E,B,]2 [E,B,]2 | [E,B,]4 z2 | A,,,2 [E,A,E]2 [E,A,E]2 | [E,A,E]4 z2 |
+[V:RH] (c3/2d/ [DGB]2 [DGB]2 | [DGB]4) ([df]2 | [^B^d]3/2 x/ [ac']2 [ac']2 | !arpeggio![^Ace^ac']4) ([Ac]2 |
+[V:RH2] [EG]2 x4 | x6 | x3/2 [ce]/- [ce]4 | x6 |
+[V:LH] E,,2 [E,E]2 [E,E]2 | [E,E]4 z2 | A,,2 [A,EA]2 [A,EA]2 | [F,CEF]4 z2 |
+[V:RH] [^Ac]3/2[Bd]/ [Bf]2 [=Af]2 | [Gf]4) ([DG]2 | [DB]3/2[CA]/ [ca]2 [ca]2 | [ca]4) z2 |]
+[V:RH2] x6 | x6 | x2 {/A}A4- | A4 x2 |]
+[V:LH] B,,,2 [F,D]2 [F,B,D]2 | [E,B,D]4 z2 | A,,,2 [E,A,E]2 [E,A,E]2 | [A,E]4 z2 |]
+`
+  });
+
+  add({
+    id: 'piyano-chopin-prelud-28-4',
+    group: 'Orta parçalar',
+    title: 'Chopin · Prelüd, Mi minör (Op. 28 No. 4)',
+    tip: 'Sol el neredeyse hep sekizlik akor çalar ve akorun çoğu kez yalnız bir sesi yarım ses iner: her değişimde hangi parmağın kımıldadığını bul, akorları çok hafif ve eşit çal. Sağ elin uzun notaları onların üstünde sönmeden sürsün.',
+    abc: String.raw`X:1
+T:Chopin · Prelüd, Mi minör (Op. 28 No. 4)
+C:Frédéric Chopin (1810–1849)
+M:2/2
+L:1/8
+Q:1/4=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:Em
+% Kaynak: Mutopia Project, Op. 28 No. 4 (Mutopia-2016/10/28-468), dizgi Magnus Lewis-Smith, CC0; dayandığı baskı: Peters 1879.
+% Kaynakta 16. ölçüdeki (uygulamada 17.) grupettonun çift diyezi yanlışlıkla Sol notasına konmuş; Schirmer 1915 ve ilk Alman baskısındaki
+% (Breitkopf & Härtel 1839) gibi Sol naturel yazıldı: grupettonun alt notası Sol çift diyezdir. Son iki ölçüde sağ el akorlarının hepsi sağ el sesindedir.
+% Pedal, büyüyüp küçülen gürlük işaretleri (çatallar) ve "stretto", "smorz." yazıları alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla nota nota aynı (düzeltilen Sol dışında); iki Humdrum dizgisi ve bir MusicXML dizgisiyle ölçü ölçü karşılaştırıldı.
+[V:RH] (!p!B,3/2B/ | B6 c2 | B6 c2 | B6 c2 | B6 _B2 |
+[V:LH] z2 | ([G,B,E][G,B,E][G,B,E][G,B,E] [G,B,E][G,B,E][G,B,E][G,B,E] | [F,A,E][F,A,E][F,A,E][F,A,E] [F,A,^D][F,A,D][F,A,D][F,A,D] | [=F,A,^D][F,A,D][F,A,D][F,A,D] [F,A,=D][F,A,D][F,^G,D][F,G,D] | [E,^G,D][E,G,D][E,G,D][E,G,D] [E,=G,D][E,G,D][E,G,^C][E,G,C] |
+[V:RH] A6 =B2 | A6 B2 | A6 B3/2A/ | A6) (!>!^G2- |
+[V:LH] [E,G,C][E,G,C][E,G,C][E,G,C] [E,F,C][E,F,C][E,F,C][E,F,C] | [E,F,C][E,F,C][E,F,C][E,F,C] [^D,F,C][D,F,C][D,F,C][D,F,C] | [D,F,C][D,F,C][D,F,C][D,F,C] [D,F,C][D,F,C][D,F,C][D,F,C] | [D,=F,C][D,F,C][D,F,C][D,F,C] [D,F,B,][D,F,B,][D,F,B,][D,F,B,] |
+[V:RH] G2 AB dcEA | F6) (A2 | F6) ({/B}A2 | =GF!>!CB, ^DF(3=dcB |
+[V:LH] [C,E,B,][C,E,B,][C,E,A,][C,E,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,E,A,][B,,E,A,][B,,^D,A,][B,,D,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,^D,A,][B,,D,A,][B,,D,A,][B,,D,A,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,^D,A,]2) z2 z4 |
+[V:RH] (!p!B6) c2 | B6 c2 | B6 c2 | B3/2^A/ !turn!A2 g2 f3/2e/ |
+[V:LH] ([G,B,E][G,B,E][G,B,E][G,B,E] [G,B,E][G,B,E][G,B,E][G,B,E] | [F,A,E][F,A,E][F,A,E][F,A,E] [=F,A,^D][F,A,D][F,A,D][F,A,D] | [=F,^G,^D][F,G,D][F,G,=D][F,G,D] [E,G,D][E,G,D][E,G,D][E,G,D] | [E,G,D][E,G,D][E,G,^C][E,G,C] [^C,E,^A,][C,E,A,][=C,E,=A,][C,E,A,] |
+[V:RH] !f!e^dc'd degB | =dc(3eEA F3 A | !p!F6) ({/B}A2 | F6- F3/2E/ |
+[V:LH] [B,,,B,,])([A,CFA][A,CFA][A,CFA] [G,B,^DF][G,B,E][G,B,E][G,B,E] | [A,CE][A,CE]A,,[E,F,C] [B,,E,B,][B,,E,B,][C,E,A,][C,E,A,] | [B,,E,B,][B,,E,B,][B,,E,B,][B,,E,B,] [C,E,A,][C,E,A,][C,E,A,][C,E,A,] | [B,,E,B,][B,,E,B,][B,,E,B,][B,,E,B,] [B,,^D,B,][B,,D,B,][B,,D,A,][B,,D,A,] |
+[V:RH] E6 F2 | E6 F2 | E4) !fermata!z4 | [K:clef=bass] (!pp![E,F,B,E]4 [^D,F,B,^D]4 |
+[V:LH] [C,G,][C,G,][C,G,][C,G,] [C,_B,][C,B,][C,E,A,][C,E,A,] | [B,,E,A,][B,,E,A,][B,,E,^G,][B,,E,G,] [B,,E,=G,][B,,E,G,][B,,E,G,][B,,E,G,] | [_B,,C,G,]4) !fermata!z4 | ([=B,,,=B,,]4 [B,,,F,,B,,]4 |
+[V:RH] [K:clef=bass] !fermata![E,G,B,E]8) |]
+[V:LH] !fermata![E,,,E,,]8) |]
+`
+  });
+
+  add({
+    id: 'piyano-chopin-prelud-28-20',
+    group: 'Orta parçalar',
+    title: 'Chopin · Prelüd, Do minör (Op. 28 No. 20)',
+    tip: 'Son akora kadar her ölçünün ritmi aynıdır: iki dörtlük, noktalı sekizlikle onaltılık, bir dörtlük. Akorların en üst notası ezgidir, onu öbürlerinden güçlü çal. 2, 6 ve 10. ölçülerde sağ el bir oktavdan fazla açılır: elin yetişmezse o akoru aşağıdan yukarı kır.',
+    abc: String.raw`X:1
+T:Chopin · Prelüd, Do minör (Op. 28 No. 20)
+C:Frédéric Chopin (1810–1849)
+M:4/4
+L:1/8
+Q:1/4=42
+%%score {(RH RH2) | LH}
+V:RH clef=bass
+V:RH2 clef=bass
+V:LH clef=bass
+K:Cm
+% Kaynak: Mutopia Project, Op. 28 No. 20 (Mutopia-2011/06/19-472), dizgi Magnus Lewis-Smith, CC0; dayandığı baskı: Edition Peters.
+% 3. ölçünün son akoru bu baskıda minördür (Mi bemol); ilk Alman baskısında (Breitkopf & Härtel 1839) majördür (Mi naturel).
+% ff, p ve pp işaretleri kaynaktandır; pedal, "cresc." ve "riten." yazıları alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla nota nota aynı; iki Humdrum dizgisiyle ölçü ölçü karşılaştırıldı.
+[V:RH] (!ff![G,CEG]2 [A,CEA]2 [EG]3/2[DF]/ [E,G,CE]2) | ([E,A,CE]2 [F,A,_DF]2 [CE]3/2[B,D]/ [C,E,A,C]2) | ([D,F,=B,D]2 [=E,G,_B,C=E]2 G3/2F/ [G,C_E]2 | [^F,CD]2 [G,=B,DG]2 [K:clef=treble] =B3/2=A/ [B,DG]2) |
+[V:RH2] x4 [K:clef=bass] [G,=B,]2 x2 | x4 [_D,E,G,]2 x2 | x4 [A,C]2 x2 | x4 [K:clef=treble] [CD^F]2 x2 |
+[V:LH] [C,,C,]2 [F,,,F,,]2 [G,,,G,,]2 [C,,G,,C,]2 | [A,,,A,,]2 [_D,,,_D,,]2 [E,,,E,,]2 [A,,,A,,]2 | [G,,,G,,]2 [C,,,C,,]2 [F,,,F,,]2 [C,,C,]2 | [D,,=A,,D,]2 [G,,,G,,]2 [D,,,D,,]2 [G,,,G,,]2 |
+[V:RH] [K:clef=treble] (!p![EGe]2 [EAe]2 [Dd]2 [DGd]2 | [K:clef=treble] [CGc]2 [CD^Fd]2 [DG=B]3/2[C=A]/ [=B,DG]2 |
+[V:RH2] x4 A3/2^F/ x2 | x8 |
+[V:LH] ([C,,C,]2 [C,C]2 [=B,,=B,]2 [_B,,_B,]2 | [=A,,=A,]2 [_A,,_A,]2 [G,,G,]2 [F,,F,]2 |
+[V:RH] [K:clef=treble] [CGc]2 [A,CA]2 [G,D]2 [G,CE]2 | [K:clef=bass] [E,A,CE]2 [F,A,_DF]2 E3/2=D/ [E,G,C]2) | [K:clef=treble] (!pp![EGe]2 [EAe]2 [Dd]2 [DGd]2 | [K:clef=treble] [CGc]2 [CD^Fd]2 [DG=B]3/2[C=A]/ [=B,DG]2 |
+[V:RH2] x4 G3/2F/ x2 | [K:clef=bass] x4 [F,G,=B,]2 x2 | [K:clef=treble] x4 A3/2^F/ x2 | x8 |
+[V:LH] [E,,E,]2 [F,,F,]2 [=B,,,=B,,]2 [C,,C,]2 | [A,,,A,,]2 [_D,,,_D,,]2 [G,,,G,,]2 [C,,,C,,]2) | ([C,,C,]2 [C,C]2 [=B,,=B,]2 [_B,,_B,]2 | [=A,,=A,]2 [_A,,_A,]2 [G,,G,]2 [F,,F,]2 |
+[V:RH] [K:clef=treble] [CGc]2 [A,CA]2 [G,D]2 [G,CE]2 | [K:clef=bass] [E,A,CE]2 [F,A,_DF]2 E3/2=D/ [E,G,C]2) | [K:clef=treble] !>!!fermata![CEGc]8 |]
+[V:RH2] x4 G3/2F/ x2 | [K:clef=bass] x4 [F,G,=B,]2 x2 | [K:clef=treble] x8 |]
+[V:LH] [E,,E,]2 [F,,F,]2 [=B,,,=B,,]2 [C,,C,]2 | [A,,,A,,]2 [_D,,,_D,,]2 [G,,,G,,]2 [C,,,C,,]2) | !>!!invertedfermata![C,G,]8 |]
 `
   });
 
@@ -2066,10 +2377,59 @@ K:C
   });
 
   add({
+    id: 'piyano-bach-prelud-do-major',
+    group: 'Orta parçalar',
+    title: 'Bach · Prelüd, Do majör (BWV 846)',
+    tip: 'Hemen her ölçü iki kez kırılan tek bir akordur: önce beş sesi birden basıp ellerinin yerini öğren, sonra sırayla çal. Sol elin iki notasını sağ el çalarken basılı tut.',
+    abc: String.raw`X:1
+T:Bach · Prelüd, Do majör (BWV 846)
+C:Johann Sebastian Bach (1685–1750) · İyi Düzenlenmiş Klavye I
+M:4/4
+L:1/16
+Q:1/4=66
+%%score {RH | (LH LH2)}
+V:RH clef=treble
+V:LH clef=bass
+V:LH2 clef=bass
+K:C
+% Kaynak: Mutopia Project, BWV 846 (Mutopia-2011/09/12-5), dizgi Tobias Erbsland (nota girişi Shay Rojansky), CC0; dayandığı baskı kaynakta belirtilmemiş.
+% Kontrol: Mutopia MIDI dosyasıyla iki el ayrı ayrı karşılaştırıldı, 549 notanın 549'u aynı; Bach-Gesellschaft baskısına dayanan bağımsız bir dizgiyle (Humdrum, CCARH) de aynı.
+% Parmak numarası kaynakta yok. 23. ölçüden sonra sonradan eklenen "Schwencke ölçüsü" bu metinde yoktur.
+[V:RH] z2 Gc eGce z2 Gc eGce | z2 Ad fAdf z2 Ad fAdf | z2 Gd fGdf z2 Gd fGdf | z2 Gc eGce z2 Gc eGce |
+[V:LH] z E3- E4 z E3- E4 | z D3- D4 z D3- D4 | z D3- D4 z D3- D4 | z E3- E4 z E3- E4 |
+[V:LH2] C8 C8 | C8 C8 | B,8 B,8 | C8 C8 |
+[V:RH] z2 Ae aAea z2 Ae aAea | z2 ^FA dFAd z2 FA dFAd | z2 Gd gGdg z2 Gd gGdg | z2 EG cEGc z2 EG cEGc |
+[V:LH] z E3- E4 z E3- E4 | z D3- D4 z D3- D4 | z D3- D4 z D3- D4 | z C3- C4 z C3- C4 |
+[V:LH2] C8 C8 | C8 C8 | B,8 B,8 | B,8 B,8 |
+[V:RH] z2 EG cEGc z2 EG cEGc | z2 D^F cDFc z2 DF cDFc | z2 DG BDGB z2 DG BDGB | z2 EG ^cEGc z2 EG cEGc |
+[V:LH] z C3- C4 z C3- C4 | z A,3- A,4 z A,3- A,4 | z B,3- B,4 z B,3- B,4 | z _B,3- B,4 z B,3- B,4 |
+[V:LH2] A,8 A,8 | D,8 D,8 | G,8 G,8 | G,8 G,8 |
+[V:RH] z2 DA dDAd z2 DA dDAd | z2 DF BDFB z2 DF BDFB | z2 CG cCGc z2 CG cCGc | z2 A,C FA,CF z2 A,C FA,CF |
+[V:LH] z A,3- A,4 z A,3- A,4 | z _A,3- A,4 z A,3- A,4 | z G,3- G,4 z G,3- G,4 | z F,3- F,4 z F,3- F,4 |
+[V:LH2] F,8 F,8 | F,8 F,8 | E,8 E,8 | E,8 E,8 |
+[V:RH] z2 A,C FA,CF z2 A,C FA,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F | z2 G,C EG,CE z2 G,C EG,CE | z2 _B,C EB,CE z2 B,C EB,CE |
+[V:LH] z F,3- F,4 z F,3- F,4 | z D,3- D,4 z D,3- D,4 | z E,3- E,4 z E,3- E,4 | z G,3- G,4 z G,3- G,4 |
+[V:LH2] D,8 D,8 | G,,8 G,,8 | C,8 C,8 | C,8 C,8 |
+[V:RH] z2 A,C EA,CE z2 A,C EA,CE | z2 A,C _EA,CE z2 A,C EA,CE | z2 B,C DB,CD z2 B,C DB,CD | z2 G,B, DG,B,D z2 G,B, DG,B,D |
+[V:LH] z F,3- F,4 z F,3- F,4 | z C,3- C,4 z C,3- C,4 | z F,3- F,4 z F,3- F,4 | z F,3- F,4 z F,3- F,4 |
+[V:LH2] F,,8 F,,8 | ^F,,8 F,,8 | _A,,8 A,,8 | G,,8 G,,8 |
+[V:RH] z2 G,C EG,CE z2 G,C EG,CE | z2 G,C FG,CF z2 G,C FG,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F | z2 A,C ^FA,CF z2 A,C FA,CF |
+[V:LH] z E,3- E,4 z E,3- E,4 | z D,3- D,4 z D,3- D,4 | z D,3- D,4 z D,3- D,4 | z _E,3- E,4 z E,3- E,4 |
+[V:LH2] G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 |
+[V:RH] z2 G,C GG,CG z2 G,C GG,CG | z2 G,C FG,CF z2 G,C FG,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F |
+[V:LH] z =E,3- E,4 z E,3- E,4 | z D,3- D,4 z D,3- D,4 | z D,3- D,4 z D,3- D,4 |
+[V:LH2] G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 |
+[V:RH] z2 G,_B, EG,B,E z2 G,B, EG,B,E | [K:clef=bass] z2 F,A, CFCA, CA,F,A, F,D,F,D, | [K:clef=treble] z2 GB dfdB dBGB DFED | !fermata!!arpeggio![EGc]16 |]
+[V:LH] z C,3- C,4 z C,3- C,4 | z C,3- C,4- C,8 | z B,,3- B,,4- B,,8 | !arpeggio!C,16 |]
+[V:LH2] C,,8 C,,8 | C,,16 | C,,16 | !arpeggio!!fermata!C,,16 |]
+`
+  });
+
+  add({
     id: 'piyano-burgmuller-balad',
     group: 'Orta parçalar',
     title: 'Burgmüller · Balad (Op. 100 No. 15)',
-    tip: 'Baştaki ezgi sol eldedir: on altılıkları önce yavaş ve eşit çalış, sağ elin kısa akorları onu örtmesin. Do majör orta bölümde ezgi sağ ele geçer.',
+    tip: 'Baştaki ezgi sol eldedir: onaltılıkları önce yavaş ve eşit çalış, sağ elin kısa akorları onu örtmesin. Do majör orta bölümde ezgi sağ ele geçer.',
     abc: String.raw`X:1
 T:Burgmüller · Balad (Op. 100 No. 15)
 C:Friedrich Burgmüller (1806–1874)
@@ -2135,59 +2495,10 @@ K:Cm
   });
 
   add({
-    id: 'piyano-bach-prelud-do-major',
-    group: 'Orta parçalar',
-    title: 'Bach · Prelüd, Do majör (BWV 846)',
-    tip: 'Hemen her ölçü iki kez kırılan tek bir akordur: önce beş sesi birden basıp ellerinin yerini öğren, sonra sırayla çal. Sol elin iki notasını sağ el çalarken basılı tut.',
-    abc: String.raw`X:1
-T:Bach · Prelüd, Do majör (BWV 846)
-C:Johann Sebastian Bach (1685–1750) · İyi Düzenlenmiş Klavye I
-M:4/4
-L:1/16
-Q:1/4=66
-%%score {RH | (LH LH2)}
-V:RH clef=treble
-V:LH clef=bass
-V:LH2 clef=bass
-K:C
-% Kaynak: Mutopia Project, BWV 846 (Mutopia-2011/09/12-5), dizgi Tobias Erbsland (nota girişi Shay Rojansky), CC0; dayandığı baskı kaynakta belirtilmemiş.
-% Kontrol: Mutopia MIDI dosyasıyla iki el ayrı ayrı karşılaştırıldı, 549 notanın 549'u aynı; Bach-Gesellschaft baskısına dayanan bağımsız bir dizgiyle (Humdrum, CCARH) de aynı.
-% Parmak numarası kaynakta yok. 23. ölçüden sonra sonradan eklenen "Schwencke ölçüsü" bu metinde yoktur.
-[V:RH] z2 Gc eGce z2 Gc eGce | z2 Ad fAdf z2 Ad fAdf | z2 Gd fGdf z2 Gd fGdf | z2 Gc eGce z2 Gc eGce |
-[V:LH] z E3- E4 z E3- E4 | z D3- D4 z D3- D4 | z D3- D4 z D3- D4 | z E3- E4 z E3- E4 |
-[V:LH2] C8 C8 | C8 C8 | B,8 B,8 | C8 C8 |
-[V:RH] z2 Ae aAea z2 Ae aAea | z2 ^FA dFAd z2 FA dFAd | z2 Gd gGdg z2 Gd gGdg | z2 EG cEGc z2 EG cEGc |
-[V:LH] z E3- E4 z E3- E4 | z D3- D4 z D3- D4 | z D3- D4 z D3- D4 | z C3- C4 z C3- C4 |
-[V:LH2] C8 C8 | C8 C8 | B,8 B,8 | B,8 B,8 |
-[V:RH] z2 EG cEGc z2 EG cEGc | z2 D^F cDFc z2 DF cDFc | z2 DG BDGB z2 DG BDGB | z2 EG ^cEGc z2 EG cEGc |
-[V:LH] z C3- C4 z C3- C4 | z A,3- A,4 z A,3- A,4 | z B,3- B,4 z B,3- B,4 | z _B,3- B,4 z B,3- B,4 |
-[V:LH2] A,8 A,8 | D,8 D,8 | G,8 G,8 | G,8 G,8 |
-[V:RH] z2 DA dDAd z2 DA dDAd | z2 DF BDFB z2 DF BDFB | z2 CG cCGc z2 CG cCGc | z2 A,C FA,CF z2 A,C FA,CF |
-[V:LH] z A,3- A,4 z A,3- A,4 | z _A,3- A,4 z A,3- A,4 | z G,3- G,4 z G,3- G,4 | z F,3- F,4 z F,3- F,4 |
-[V:LH2] F,8 F,8 | F,8 F,8 | E,8 E,8 | E,8 E,8 |
-[V:RH] z2 A,C FA,CF z2 A,C FA,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F | z2 G,C EG,CE z2 G,C EG,CE | z2 _B,C EB,CE z2 B,C EB,CE |
-[V:LH] z F,3- F,4 z F,3- F,4 | z D,3- D,4 z D,3- D,4 | z E,3- E,4 z E,3- E,4 | z G,3- G,4 z G,3- G,4 |
-[V:LH2] D,8 D,8 | G,,8 G,,8 | C,8 C,8 | C,8 C,8 |
-[V:RH] z2 A,C EA,CE z2 A,C EA,CE | z2 A,C _EA,CE z2 A,C EA,CE | z2 B,C DB,CD z2 B,C DB,CD | z2 G,B, DG,B,D z2 G,B, DG,B,D |
-[V:LH] z F,3- F,4 z F,3- F,4 | z C,3- C,4 z C,3- C,4 | z F,3- F,4 z F,3- F,4 | z F,3- F,4 z F,3- F,4 |
-[V:LH2] F,,8 F,,8 | ^F,,8 F,,8 | _A,,8 A,,8 | G,,8 G,,8 |
-[V:RH] z2 G,C EG,CE z2 G,C EG,CE | z2 G,C FG,CF z2 G,C FG,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F | z2 A,C ^FA,CF z2 A,C FA,CF |
-[V:LH] z E,3- E,4 z E,3- E,4 | z D,3- D,4 z D,3- D,4 | z D,3- D,4 z D,3- D,4 | z _E,3- E,4 z E,3- E,4 |
-[V:LH2] G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 |
-[V:RH] z2 G,C GG,CG z2 G,C GG,CG | z2 G,C FG,CF z2 G,C FG,CF | z2 G,B, FG,B,F z2 G,B, FG,B,F |
-[V:LH] z =E,3- E,4 z E,3- E,4 | z D,3- D,4 z D,3- D,4 | z D,3- D,4 z D,3- D,4 |
-[V:LH2] G,,8 G,,8 | G,,8 G,,8 | G,,8 G,,8 |
-[V:RH] z2 G,_B, EG,B,E z2 G,B, EG,B,E | [K:clef=bass] z2 F,A, CFCA, CA,F,A, F,D,F,D, | [K:clef=treble] z2 GB dfdB dBGB DFED | !fermata!!arpeggio![EGc]16 |]
-[V:LH] z C,3- C,4 z C,3- C,4 | z C,3- C,4- C,8 | z B,,3- B,,4- B,,8 | !arpeggio!C,16 |]
-[V:LH2] C,,8 C,,8 | C,,16 | C,,16 | !arpeggio!!fermata!C,,16 |]
-`
-  });
-
-  add({
     id: 'piyano-fur-elise',
     group: 'Orta parçalar',
     title: 'Beethoven · Für Elise (WoO 59)',
-    tip: 'Sol el üç notayı (La Mi La) bitirir bitirmez sağ el aynı hızla sürdürür: ikisini tek bir çizgi gibi, çok yavaş birleştir. Otuz ikilik notalı kısa bölümü ayrı çalış ve bütün parçayı o bölümü çalabildiğin hızda tut.',
+    tip: 'Sol el üç notayı (La Mi La) bitirir bitirmez sağ el aynı hızla sürdürür: ikisini tek bir çizgi gibi, çok yavaş birleştir. Otuzikilik notalı kısa bölümü ayrı çalış ve bütün parçayı o bölümü çalabildiğin hızda tut.',
     abc: String.raw`X:1
 T:Beethoven · Für Elise (WoO 59)
 C:Ludwig van Beethoven (1770–1827) · La minör Bagatel, WoO 59
@@ -2313,11 +2624,11 @@ K:C#m
 [V:RH2] (3(!1!E,!4!C!2!G, (3!5!E!1!C!2!G (3!1!E!4!c!2!G (3!5!e!4!c!2!G) | (3(!1!C!3!^^F!2!E (3!5!^A!1!F!3!c (3!2!A!4!e!2!c (3!5!^^f!1!e!4!^a) | (3(!1!^F!3!^B!2!=A (3!5!d!1!B!3!f (3!2!d!4!a!3!f (3!5!^b!1!a!4!d') | (3(!2!^b!1!f!5!a (3!2!d!3!f!1!^B (3!4!d!1!A!5!B (3!2!F!4!A!1!D |
 [V:LH] [G,,,G,,]8 | [G,,,G,,]8 | [G,,,G,,]8- | [G,,,G,,]8- |
 [V:LH2] x8 | x8 | x8 | x8 |
-[V:RH] x4 [K:clef=bass] (3:2:2A, (D,2 C,2 | [K:clef=bass] ^B,,4) (D,2 !1!C,2 | [K:clef=bass] ^B,,4) (!2!=D,2 !2!C,2 | [K:clef=bass] ^B,,4) x4 |
+[V:RH] x2 [K:clef=bass] x2 (3:2:2A, (D,2 C,2 | [K:clef=bass] ^B,,4) (D,2 !1!C,2 | [K:clef=bass] ^B,,4) (!2!=D,2 !2!C,2 | [K:clef=bass] ^B,,4) x4 |
 [V:RH2] (3!4!F!1!^B,!4!D [K:clef=bass] (3!1!A,!5!B,!2!F,) (3!4!A,!1!D,!4!F, (3!2!C,!4!F,!5!A, | (3!1!^B,,F,G, (3A,G,F, (3!2!D,F,A, (3C,F,A, | (3!1!^B,,F,G, (3A,G,F, (3=D,F,A, (3C,F,A, | (3!1!^B,,F,G, (3A,G,F, (3!2!C,!2!E,C (3C,E,C |
 [V:LH] [G,,,G,,]8 | [G,,,G,,]8 | [G,,,G,,]8 | [G,,,G,,]4 [!4!A,,,A,,]4 |
 [V:LH2] x8 | x8 | x8 | x8 |
-[V:RH] [K:clef=bass] x8 | [K:clef=bass] x6 [K:clef=treble] !pp!G3/2G/ | G6 G3/2G/ | (!5!G4 !5!A4 |
+[V:RH] [K:clef=bass] x8 | [K:clef=bass] x2 [K:clef=treble] x4 !pp!G3/2G/ | G6 G3/2G/ | (!5!G4 !5!A4 |
 [V:RH2] (3D,!4!A,C (3D,A,C (3D,!3!G,^B, (3D,!2!F,B, | (3E,!2!G,!4!C [K:clef=treble] (3!2!G,!4!C!5!E (3!1!G,CE (3G,CE | (3G,DF (3G,DF (3G,DF (3G,DF | (3G,CE (3G,C!3!E (3A,CF (3A,CF |
 [V:LH] [F,,,F,,]4 [!4!G,,,G,,]4 | [C,,G,,C,]8 | [^B,,,G,,^B,,]8 | [!5!C,,C,]4 [!5!F,,,F,,]4 |
 [V:LH2] x8 | x8 | x8 | x8 |
@@ -2337,11 +2648,11 @@ K:C#m
 [V:RH2] (3A,EG (3A,D!3!F (3G,DF (3G,C!3!E | (3F,CD (3F,CD (3G,CD (3A,C!3!D | (3G,!2!C!3!E (3G,C!4!E (3F,^B,!3!D (3F,B,!4!D | (3E,G,!4!C (3!2!G,!4!C!5!E (3G,CE (3G,CE |
 [V:LH] [!5!C,,C,]2 [!4!D,,D,]2 [!5!^B,,,^B,,]2 [!4!C,,C,]2 | [A,,,A,,]4 [G,,,G,,]2 [F,,,F,,]2 | [G,,,G,,]4 [G,,,G,,]4 | G,,6 !1!G,,3/2!2!G,,/ |
 [V:LH2] x8 | x8 | x8 | C,,8 |
-[V:RH] x8 | x8 | x6 [K:clef=bass] !5!^B,2 | [K:clef=treble] x8 |
+[V:RH] x8 | x8 | x4 [K:clef=bass] x2 !5!^B,2 | [K:clef=treble] x8 |
 [V:RH2] (3!2!G,!4!D!5!F (3G,DF (3G,DF (3G,DF | (3(!1!G,!4!E!2!C (3!5!G!1!E!4!c (3!1!G!4!e!2!c (3!5!gec | (3!1!^B!3!d!1!A (3!5!B!2!F!4!A [K:clef=bass] (3!1!D!3!F!1!A,- (3A,!3!G,!2!F, | [K:clef=treble] (3[!1!E,!4!C])!5!E!1!C (3!3!G!2!E!5!c (3!1!G!4!e!2!c (3!5!g!4!e!2!c |
 [V:LH] !1!G,,6 G,,3/2G,,/ | G,,6 G,,3/2G,,/ | G,,6 G,,3/2G,,/ | G,,6 G,,3/2G,,/ |
 [V:LH2] ^B,,,8 | !3!C,,8 | !5!G,,,8 | !4!C,,8 |
-[V:RH] x6 [K:clef=bass] !5!^B,2 | [K:clef=bass] x8 | [K:clef=bass] x8 | [K:clef=bass] z4 !pp![E,G,C]4 |
+[V:RH] x4 [K:clef=bass] x2 !5!^B,2 | [K:clef=bass] x8 | [K:clef=bass] x8 | [K:clef=bass] z4 !pp![E,G,C]4 |
 [V:RH2] (3!1!^B!3!d!1!A (3!5!B!3!F!4!A [K:clef=bass] (3!2!D!3!F!1!A,- (3A,!3!G,!2!F, | (3[!1!E,!4!C]G,C (3ECG, (3z (E,G, (3CG,E,) | (3z (C,E, (3G,E,C,) x4 | x8 |
 [V:LH] G,,6 G,,3/2G,,/ | !1!G,,4 !1!C,4 | G,,4 (3G,,C,G,, (3!4!E,,G,,E,, | !pp!C,,4 [C,,G,,C,]4 |
 [V:LH2] !5!G,,,8 | C,,8- | C,,8 | x8 |
@@ -2349,6 +2660,174 @@ K:C#m
 [V:RH2] x8 |]
 [V:LH] !fermata![C,,G,,C,]8 |]
 [V:LH2] x8 |]
+`
+  });
+
+  add({
+    id: 'piyano-schumann-traumerei',
+    group: 'Zor parçalar',
+    title: 'Schumann · Träumerei (Op. 15 No. 7)',
+    tip: 'Birkaç ses birlikte yürür: önce yalnız en üst sesi çalıp cümlelerini öğren, sonra öbür sesleri daha hafif ekle. Sol el kalın Fa\'dan ortadaki akora sıçrar; Fa\'yı pedalla sürdür. Sağ elin uzun notasını, altındaki sesler başlarken bırakma.',
+    abc: String.raw`X:1
+T:Schumann · Träumerei (Op. 15 No. 7)
+C:Robert Schumann (1810–1856) · Çocuk Sahneleri, Op. 15
+M:4/4
+L:1/8
+Q:1/4=60
+%%score {(RH RH2 RH3) | (LH LH2)}
+V:RH clef=treble
+V:RH2 clef=treble
+V:RH3 clef=treble
+V:LH clef=bass
+V:LH2 clef=bass
+K:F
+% Kaynak: Mutopia Project, Op. 15 No. 7 (Mutopia-2005/12/27-504), dizgi Ying-Chun Liu, CC0; dayandığı baskı: Leichte Stücke, 1900.
+% Sondan bir önceki ölçünün ikinci vuruşunda sol elin tuttuğu ince Do kaynakta eksikti; Presser 1907 baskısındaki (archive.org) gibi eklendi.
+% İki sesin birlikte çaldığı sesler bir kez yazıldı; aynı anda üst üste gelecek parmak numaralarından yalnız üst sesinki alındı.
+% Pedal, gürlük çatalları ve "ritardando" yazıları alınmadı. Parmak numaraları kaynaktandır.
+% Kontrol: Mutopia MIDI dosyasıyla nota nota karşılaştırıldı; bağımsız bir dizgiyle (DCML) ve 1907 baskısının sayfa görüntüsüyle de karşılaştırıldı.
+[V:RH] (!p!!2!C2 |: !5!F4- F) (!2!E!3!F!1!A | c!4!f) (!5!f4 ed | cf) (!2!G!4!A !3!Bd) (!3!F[EG] | [!2!F!3!A]c [E!3!G]4) (!2!C2 |
+[V:RH2] x2 |: x2 [F,!3!C]6 | x2 F6- | F2 E4 C2- | C2 C4 x2 |
+[V:RH3] x2 |: x8 | x8 | x8 | x8 |
+[V:LH] z2 |: x2 [!3!C,A,]6- | [C,A,]2 (D4 !1!CB, | !1!A,2) (!2!B,!1!A, !2!G,2) (!2!F,!1!G, | !1!A,2 !1!G,4) x2 |
+[V:LH2] x2 |: F,,8- | F,,2 {B,,F,}F,6 | C,2 !p!C,4 (A,,C, | F,2) (C,!2!D, C,B,, G,,A,, |
+[V:RH] !5!F4- F) (!2!EF!1!A | ca) (a3 !4!g fe | !4!fa d!5!f !4!e3 !5!_e | !5!d2 e2 {/c}!4!c2) z (!2!C :|
+[V:RH2] x2 [F,!3!C]6 | x2 [A-G]6 | [A]3 (_A G!3!c E^F | F4) E2 x2 :|
+[V:RH3] x8 | x8 | x8 | x8 :|
+[V:LH] x2 [!3!C,A,]6- | [C,A,]2 E6 | D3 [!4!F,C-] [!3!G,C]3 ([!4!A,C] | =B,G A,!2!B, C) x3 :|
+[V:LH2] F,,8-) | F,,2 {^C,A,}A,6- | [D,A,]3 x4 x | G,4 (C,!2!D, !3!_B,,!4!G,, :|
+[V:RH] !5!F4- F) (!2!EF!1!A | !2!c!3!_e) (!4!e4 !5!dc | !3!Bd !2!G!4!A !5!B3 !4!A | !3!G3 !3!D- D2) z (!2!F |
+[V:RH2] x2 [F,!3!C]6 | x B A4 A2 | G3 _E DG B,C | x3 C B,2 x2 |
+[V:RH3] x8 | x4 x ^F x2 | x8 | x8 |
+[V:LH] x2 [!3!C,A,]6 | z (!1!G, !2!^F,A, D4- | [!3!G,D]3 [!4!C,!2!^F,] [!3!D,!1!G,]3 !4!_E, | !2!B,D G,)(A,- A,!1!G, G,,A,, |
+[V:LH2] F,,8) | x C, D,4- D,!4!^F, | x8 | D,3 D,- D, x3 |
+[V:RH] !5!B4- B) (!2!AB!1!d | f!5!b) (!4!b4 !5!ag | fa !2!d!4!e !5!f3 !4!e | !3!d3 !3!A- A2 !5!G2) |
+[V:RH2] x2 [B,!3!F]6 | f2 e4 e2 | d3 (B Ad) FG | F!2!A x G F2 E2 |
+[V:RH3] x8 | x4 x ^c x2 | x8 | x8 |
+[V:LH] B,,,2) [!4!F,D]6 | z (!1!D !2!^CE A4- | [!3!DA]3 [!5!G,!2!^C] [!4!A,!1!D]3 !3!B, | x2 !1!D)[!3!^C!2!E] !1!D2 !1!=C x |
+[V:LH2] x8 | x G, A,4- A,!4!^C | x8 | !5!A,4- A,!3!B,- B,!4!=C, |
+[V:RH] {/C}!5!F4- F (!2!EF!1!A | c!4!f) (!5!f4 ed | cf) (!2!G!4!A !3!Bd) (!3!F[EG] | [!2!F!3!A]c [EG]4) (!2!C2 |
+[V:RH2] x2 [F,C]6 | x2 F6- | F2 E4 C2- | C2 C4 x2 |
+[V:RH3] x8 | x8 | x8 | x8 |
+[V:LH] x2 [!3!C,A,]6- | [C,A,]2 (D4 !1!CB, | !1!A,2) (!2!B,A, !2!G,2) (!2!F,!1!G, | !1!A,2 !1!G,4) x2 |
+[V:LH2] F,,8- | F,,2 {B,,F,}F,6 | C,2 C,4 (A,,C, | F,2) (C,!2!D, C,B,, G,,A,, |
+[V:RH] F4- F) (!2!EF!1!A | ca) (!fermata!a3 !5!g f!3!d | !2!cf) (!2!G!4!A !3!Bd) (!3!G[^FA] | [!2!G!3!B]d) (!p!!3!D[C-E] !fermata![CF]4) |]
+[V:RH2] x2 [F,C]6 | x2 [F-Gd]6 | [F]2 E4 D2- | D2 B,2 A,4 |]
+[V:RH3] x8 | x8 | x8 | x8 |]
+[V:LH] x2 [!3!C,A,]6- | [C,A,]2 !fermata![!5!G,,!4!=B,,=B,]6 | [C,A,C]2 (!2!B,!2!A, !3!G,2) ([!5!B,,!2!G,][!4!D,!1!A,] | [!2!G,!1!B,]2) [G,C,-]2 !fermata![!3!F,,C,]4 |]
+[V:LH2] F,,8-) | F,,2 x6 | x2 [C,C]4 x2 | x3 C,, x4 |]
+`
+  });
+
+  add({
+    id: 'piyano-brahms-vals-39-15',
+    group: 'Zor parçalar',
+    title: 'Brahms · Vals, La bemol majör (Op. 39 No. 15)',
+    tip: 'Sağ el ezgiyi iki, üç sesi birlikte basarak söyler: en üstteki notayı öne çıkar. Sol elde dalgalı çizgili akorları aşağıdan yukarıya çabucak kır; kalın notadan akora sıçrayışı tek başına, bakmadan bulana kadar çalış.',
+    abc: String.raw`X:1
+T:Brahms · Vals, La bemol majör (Op. 39 No. 15)
+C:Johannes Brahms (1833–1897) · Valsler, Op. 39
+M:3/4
+L:1/8
+Q:1/4=108
+%%score {(RH RH2) | LH}
+V:RH clef=treble
+V:RH2 clef=treble
+V:LH clef=bass
+K:Ab
+% Kaynak: Mutopia Project, Op. 39 No. 15 (Mutopia-2006/07/30-794), dizgi Brian D. Rude, CC0; dayandığı baskı: R. Joseffy (1852–1915) yayını.
+% Brahms'ın kendi iki elli piyano düzenlemesi. Kaynakta yalnız notalar vardı: yaylar, kısa çalma noktaları, kırık akor işaretleri ve "p"ler özgün baskıdan
+% (J. Rieter-Biedermann, Leipzig, baskı no. 524; archive.org, 31761040750861) alındı. Kaynakta açık yazılmış ilk tekrar, o baskıdaki gibi dönüşle yazıldı.
+% Sondan ikinci ölçünün başında alttaki iki nota baskıda bir dörtlüktür; burada bağlı iki sekizlik olarak yazıldı (ses aynıdır). 3., 18. ve 32. basılı ölçülerdeki iki onaltılık özgün baskıda küçük süs notasıdır. Gürlük çatalları, "dolce" ve "poco cresc." alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla (tekrarla birlikte) nota nota aynı; özgün baskının sayfa görüntüsüyle ölçü ölçü okundu. Parmak numarası yoktur.
+[V:RH] |: (!p![Ec]3 [CA]) ([CA][Ec]) | ([Ec]3 [CA]) ([CA][Ec]) | (de/d/) (.c2 .B2) | ([EAc]3 A) (A[ce]) |
+[V:RH2] |: x6 | x6 | [FA]2 [EA]2 [DA]2 | x6 |
+[V:LH] |: .A,,2 !arpeggio!.[E,A,C]2 !arpeggio!.[C,E,A,]2 | .A,,,2 !arpeggio!.[E,A,C]2 !arpeggio!.[C,E,A,]2 | .A,,2 !arpeggio!.[D,F,D]2 .[F,A,]2 | .A,,,2 !arpeggio!.[E,A,C]2 !arpeggio!.[C,E,A,]2 |
+[V:RH] ([Acf]3 [Ac]) ([Ac]e) | ([Acf]3 [Ac]) ([Ac]e) | (gf) (.e2 .=d2) |1 [Gce]3 [EG] ([EG]c) :|
+[V:RH2] x6 | x6 | [Gc]2 [Gc]2 [F=B]2 |1 x6 :|
+[V:LH] F,,2 !arpeggio![F,A,CF]2 !arpeggio![A,,E,C]2 | F,,2 !arpeggio![F,A,CF]2 !arpeggio![A,,E,C]2 | E,,2 [E,G,C]2 !arpeggio![G,,F,=B,]2 |1 C,,2 [E,G,C]2 [C,E,]2 :|
+[V:RH] [2 [Gce]3 [EGc] ([EGc]e) || ([EGBde]3 [EGB]) ([EGB][de]) | ([EAce]3 [Ac]) ([Ac]e) | ([Ace_ga]3 [Ace]) ([Ace][ga]) |
+[V:RH2] [2 x6 || x6 | x6 | x6 |
+[V:LH] [2 C,,2 [E,G,C]2 [C,E,G,]2 || E,,2 [E,G,D]2 [E,G,]2 | A,,2 [E,A,C]2 [E,A,]2 | A,,,2 [A,C_G]2 [A,C]2 |
+[V:RH] ([Adfa]3 [Adf]) ([Adf]a) | ([AB=dfb]3 [Bdf]) ([Bdf]a) | (ag) (.f2 .e2) |
+[V:RH2] x6 | x6 | [Bd]2 [Ad]2 [Gd]2 |
+[V:LH] D,,2 [A,DF]2 [A,D]2 | [B,,,B,,]2 [A,B,=DF]2 [F,B,D]2 | E,,2 [E,B,D]2 [E,B,E]2 |
+[V:RH] (!p![Ec]3 [CA]) ([CA][Ec]) | ([Ec]3 [CA]) ([CA][Ec]) | (de/d/) (.c2 .B2) | ([EAc]3 A) (A[ce]) |
+[V:RH2] x6 | x6 | [FA]2 [EA]2 [DA]2 | x6 |
+[V:LH] A,,2 !arpeggio![E,A,C]2 !arpeggio![C,E,A,]2 | A,,,2 !arpeggio![E,A,C]2 !arpeggio![C,E,A,]2 | A,,2 !arpeggio![D,F,D]2 [F,A,]2 | A,,,2 !arpeggio![E,A,C]2 !arpeggio![C,E,A,]2 |
+[V:RH] ([Acf]3 [Ac]) ([Ac]e) | ([Acf]3 [Ac]) ([Ac]e) | (ae) (.d2 .B2) | [CEA]2 z !p![EAc] ([EAc]e) |
+[V:RH2] x6 | x6 | A2 G2 [DE]2 | x6 |
+[V:LH] F,,2 !arpeggio![F,A,CF]2 !arpeggio![A,,E,C]2 | F,,2 !arpeggio![F,A,CF]2 !arpeggio![A,,E,C]2 | C,,2 E,,2 [E,G,]2 | A,,2 [E,A,]2 [E,A,C]2 |
+[V:RH] ([EGBde]3 [EGB]) ([EGB][de]) | ([EAce]3 [Ac]) ([Ac]e) | ([Ace_ga]3 [Ace]) ([Ace][ga]) | ([Adfa]3 [Adf]) ([Adf]a) |
+[V:RH2] x6 | x6 | x6 | x6 |
+[V:LH] E,,2 [E,G,D]2 [E,G,]2 | A,,2 [E,A,C]2 [E,A,]2 | A,,,2 [A,C_G]2 [A,C]2 | D,,2 [A,DF]2 [A,D]2 |
+[V:RH] ([AB=dfb]3 [Bdf]) ([Bdf]a) | (ag) (.f2 .e2) |
+[V:RH2] x6 | [Bd]2 [Ad]2 [Gd]2 |
+[V:LH] [B,,,B,,]2 [A,B,=DF]2 [F,B,D]2 | E,,2 [E,B,D]2 [E,B,E]2 |
+[V:RH] [ec']2 (3z ([CA][Ec] (3[ca][ec'][ca]) | [ec']2 (3z ([CA][Ec] (3[ca][ec'][ca]) | (d'e'/d'/) (.c'2 .b2) | [eac']2 (3z ([CA][Ec] (3[ca][ec']([fc']-) |
+[V:RH2] x6 | x6 | [fa]2 [ea]2 [da]2 | x6 |
+[V:LH] .A,,,2 .[E,A,C]2 .[C,E,A,]2 | .A,,,2 .[E,A,C]2 .[C,E,A,]2 | .D,,2 .[D,A,]2 .[F,A,]2 | A,,,2 [E,A,C]2 [C,E,A,]2 |
+[V:RH] [fac'f']2) (3z ([CA][Ec] (3[ca][ec']([fc']-) | [fac'f']2) (3z ([CA][Ec] (3[ca][ec']([ac']-) | [a-c'-a'][ac'e']) (.d'2 .b2) | [Aca]2 z2 z2 |]
+[V:RH2] x6 | x6 | x2 [dg]2 [Bd]2 | x6 |]
+[V:LH] .F,,2 !arpeggio!.[F,A,C]2 !arpeggio!.[A,,E,A,]2 | F,,2 !arpeggio![F,A,C]2 !arpeggio![A,,E,A,]2 | C,,2 E,,2 [E,G,D]2 | A,,,2 [E,A,C]2 z2 |]
+`
+  });
+
+  add({
+    id: 'piyano-mozart-sonat-k545-1',
+    group: 'Zor parçalar',
+    title: 'Mozart · Sonat, Do majör (K. 545), 1. bölüm',
+    tip: 'Sol el kırık akorlarla başlar (Do Sol Mi Sol): onu ezgiden hafif tut. 5. ölçüden başlayan gamları yavaş ve eşit çalış, başparmak geçerken vurgu çıkmasın. 18. ölçüden başlayarak eller vuruş vuruş yer değiştirir: biri onaltılık çalarken öbürü uzun notada bekler.',
+    abc: String.raw`X:1
+T:Mozart · Sonat, Do majör (K. 545), 1. bölüm
+C:Wolfgang Amadeus Mozart (1756–1791)
+M:4/4
+L:1/16
+Q:1/4=132
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=treble
+K:C
+% Kaynak: Mutopia Project, K. 545 (Mutopia-2013/09/01-998), dizgi Alejandro Sierra, CC BY-SA 4.0; dayandığı baskı: IMSLP (adı belirtilmemiş).
+% 31. ve 32. ölçülerde sol elin gamı kaynakta bir oktav tiz, ikincisinin Do diyezi de naturel yazılmış; bir baskıdaki (Carl Simon, Berlin 1913, archive.org)
+% ve dört ayrı dizgideki gibi düzeltildi. Parmak numaraları ve gürlük işaretleri kaynaktandır; büyüyüp küçülen gürlük işaretleri (çatallar) alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla (düzeltilen iki ölçü dışında) nota nota aynı; bir Humdrum dizgisi, DCML dizgisi ve iki MusicXML dizgisiyle ölçü ölçü karşılaştırıldı.
+[V:RH] (!mp!!1!c8 !3!e4 !5!g4 | !>!!1!B6 cd c4) z4 | (!>!!3!a8 g4 c'4 | !>!!3!g4 !trill!f2ef e4) z4 |
+[V:LH] (!p!!5!C2!1!G2 !3!E2G2 C2G2 E2G2) | !4!D2!1!G2 !2!F2G2 !5!C2!1!G2 !3!E2G2 | C2!1!A2 !2!F2A2 C2!1!G2 !3!E2G2 | !5!B,2!1!G2 !3!D2G2 !4!C2!1!G2 !2!E2G2 |
+[V:RH] (!p!A2Bc !1!defg agfe d!4!cBA | G2AB !1!cdef gfed c!4!BAG | F2GA !1!Bcde fedc B!4!AGF | E2FG !1!ABcd edcB A!4!GFE) |
+[V:LH] F4 z4 z4 [K:clef=bass] .[!4!F,C]4 | [K:clef=bass] .[E,C]4 z4 z4 .[!4!E,C]4 | [K:clef=bass] .[D,C]4 z4 z4 .[!4!D,B,]4 | [K:clef=bass] .[C,C]4 z4 z4 .[!5!C,!3!E,]4 |
+[V:RH] (!p!D2EF !1!GAB^c dABc !1!defg | ab=c'b ag!3!fe fgag fed!2!=c) | (!f!!>!B2g2) .!3!e2.!1!c2 (!2!d2g2) .e2.c2 | .d4 .[Bdg]4 .!2!G4 z4 |
+[V:LH] [K:clef=bass] [!2!F,!1!A,]16 | [K:clef=bass] (!3!F,6 G,2 A,6 !2!^F,2) | [K:clef=bass] (!5!G,,!4!B,,!2!D,G, !5!G,,!3!C,!2!E,G, G,,B,,D,G, G,,C,E,G, | [K:clef=bass] .G,,4) .G,4 .G,,4 z4 |
+[V:RH] z16 | (!mp!d'2b2) (g6 ab a2g2) | ({/a}!trill!!3!g3.!2!^f) !3!f4 z8 | (!mp!d'2b2) (g6 ab a2g2) |
+[V:LH] [K:clef=bass] (!p!!>!!2!^CDCD CDCD !>!!2!=CDCD CDCD) | [K:clef=bass] !>!!3!B,DB,D B,DB,D B,DB,D B,DB,D | [K:clef=bass] !mp!!2!CD!3!B,D !4!A,D!3!B,D CDB,D CDA,D | [K:clef=bass] B,DB,D B,DB,D B,DB,D B,DB,D |
+[V:RH] ({/a}!trill!!3!g3^f) f4 z8 | !>!!5!d'4 z !5!d'!4!b!2!g !1!e4 z (!1!e!2!ge) | !>!c'4 z (c'a^f d4) z (dfd) | !>!!5!b4 z (bge c4) z (cec |
+[V:LH] [K:clef=bass] CDB,D A,DB,D CDB,D CDA,D | [K:clef=treble] z (!5!B,!4!D!2!G B4) z (!5!C!4!E!2!G c4) | z (!5!A,!4!C!2!^F A4) z (!5!B,!4!D!2!F B4) | z (!5!G,!4!B,!2!E G4) z (!5!A,!4!C!2!E A4) |
+[V:RH] !>!!5!a4) z (!5!a!4!^f!2!d B4) z (!5!g!3!d!2!B | !p!A8) {/B}.!3!c4 {/^d}.!3!e4 | {/^g}!>!a6 (b/a/^g/a/ !5!c'2!3!a2) (c'2a2) | (!f!!3!b2!1!g2) (!sfz!!5!d'8 c'bag) |
+[V:LH] z (!5!^F,!4!A,!2!D ^F4) z (!5!G,!4!B,!2!D G4) | .[CE]2.[CE]2 .[CE]2.[CE]2 .[CE]2.[CE]2 .[CE]2.[CE]2 | .[CE]2.[CE]2 .[CE]2.[CE]2 .[CE]2.[CE]2 .[CE]2.[CE]2 | !5!D!1!B!2!GB DBGB DBGB DBGB |
+[V:RH] ({/b}!trill!a16 | {ga}g4) (!2!gdg!4!b !5!d'!4!bg!4!b !5!c'!3!a!2!^f!4!a | .g4) (!2!GDG!4!B !>!d!4!BG!4!B !>!c!3!A!2!^F!4!A | .G4) .[db]4 .[B!4!g]4 z4 :|
+[V:LH] Dc^Fc DcFc DcFc DcFc | [!2!G!1!B]4 z4 z4 [DAc]4 | [!2!G!1!B]4 z4 z4 [K:clef=bass] [D,A,C]4 | [K:clef=bass] [G,B,]4 [G,,G,]4 [G,,G,]4 z4 :|
+[V:RH] |: .G4 (!2!gdg!3!_b !5!d'!3!bgb !5!c'!3!a!2!^f!4!a | .g4) (!2!GDG!3!_B d!3!BGB !5!c!3!A!2!^F!4!A | .G4) z4 z !2!g!4!_ba gf!4!ed | !sfz!.^c4 z4 z (!3!^c'e'd' c'_ba!3!g |
+[V:LH] |: [K:clef=bass] [G,,G,]4 z4 z4 [K:clef=treble] ([DAc]4 | [!3!G!1!_B]4) z4 z4 [K:clef=bass] [D,A,C]4 | [K:clef=bass] z (!5!G,,A,,_B,, C,D,!3!E,^F, !sfz!.G,4) z4 | [K:clef=bass] z (!5!A,,B,,^C, D,E,!3!^F,^G, !sfz!.A,4) z4 |
+[V:RH] !sfz!f4) (!2!d!1!Ad!4!f a!4!f!2!df !5!g!3!e!2!^c!4!e | .d4) !2!DA,D!4!F AF!2!DF !5!G!3!E^CE | z (!1!DEF !1!GAB^c !sfz!.d4) z4 | z (!1!Bcd !1!e^f^ga !sfz!.b4) z4 |
+[V:LH] [K:clef=bass] [D,,D,]4 z4 z4 [K:clef=treble] ([A,EG]4 | .[!3!D!1!F]4) z4 z4 [K:clef=bass] ([A,,E,G,]4 | [K:clef=bass] .[!5!D,!4!F,]4) z4 z (!3!DFE D!1!CB,A, | [K:clef=bass] !sfz!.^G,4) z4 z (!3!G,B,A, G,!1!=F,E,D, |
+[V:RH] z (!1!a!5!e'd' c'bag !sfz!.f4) z4 | z (!1!g!5!d'c' bag!3!f !sfz!.e4) z4 | z (!1!f!5!c'b agf!3!e !sfz!.d4) z4 | z (!1!e!5!ba ^gfe!3!d !sfz!.c4) z4 |
+[V:LH] [K:clef=bass] !sfz!.C,4) z4 [K:clef=treble] z (!5!D!1!AG F!1!EDC | !sfz!.B,4) z4 z (!5!CGF E!1!DCB, | !sfz!.A,4) z4 z (!5!B,FE D!1!CB,A, | [K:clef=bass] !sfz!.^G,4) z4 z (!3!A,!1!CB, A,!1!=G,F,E, |
+[V:RH] z !3!_Bdc BAG!3!F E!1!FGA B!1!cde | (!mp!!1!f8 !3!a4 !5!c'4 | !>!!1!e6 fg f4) z4 | (!>!!3!d'8 c'4 f'4 |
+[V:LH] [K:clef=bass] !sfz!D,8) !sfz![C,G,_B,]8 | [K:clef=treble] (!p!!5!F2!1!c2 !3!A2c2 F2c2 A2c2) | !4!G2!1!c2 !2!_B2c2 !5!F2!1!c2 !3!A2c2 | F2!1!d2 !2!_B2d2 F2!1!c2 !3!A2c2 |
+[V:RH] !>!!3!c'4 !trill!_b2ab a4) z4 | (!p!d2ef !1!ga_bc' d'c'ba g!4!fed | c2de !1!fga_b c'bag f!3!edc | _B2cd !1!efga _bagf !3!edc!2!B |
+[V:LH] !5!E2!1!c2 !3!G2c2 !4!F2!1!c2 !2!A2c2 | _B4 z4 z4 [K:clef=bass] .[!4!_B,F]4 | [K:clef=bass] .[A,F]4 z4 z4 .[!4!A,F]4 | [K:clef=bass] .[G,F]4 z4 z4 .[!4!G,E]4 |
+[V:RH] A2_Bc !1!defg agfe d!3!cBA) | .a4 z4 z4 .[c!5!a]4 | .[c!4!g]4 z4 z4 .[c!5!g]4 | .[c!4!f]4 z4 z4 .[B!5!f]4 |
+[V:LH] [K:clef=bass] .[F,F]4 z4 z8 | [K:clef=bass] (!5!F,2G,A, _B,C!3!DE FE!1!DC B,!1!A,G,F, | [K:clef=bass] E,2F,G, A,!4!B,CD EDCB, !1!A,G,F,E, | [K:clef=bass] D,2E,F, G,A,!3!B,C DCB,A, !1!G,F,E,D, |
+[V:RH] .[!2!c!4!e]4 z4 z4 .[ce]4 | (!5!dDEF GAB^c d!1!ABc !1!def!1!g | abc'b agfe fgag fed!2!c) | (!f!!>!B2g2) .!3!e2.!1!c2 (!2!d2g2) .e2.c2 |
+[V:LH] [K:clef=bass] !5!C,2D,E, F,G,!3!A,B, CB,!1!A,G, F,!1!E,D,C, | [K:clef=bass] !p![!2!F,!1!A,]16) | [K:clef=bass] !3!F,6 G,2 A,6 !2!^F,2 | [K:clef=bass] (!5!G,,!4!B,,!2!D,G, !5!G,,!3!C,!2!E,G, G,,B,,D,G, G,,C,E,G, |
+[V:RH] .d4 .[Bdg]4 .!2!G4 z4 | z16 | (!mp!g2e2) (c6 de d2c2) | ({/d}!trill!!3!c3.!2!B) !3!B4 z8 |
+[V:LH] [K:clef=bass] .G,,4) .G,4 .G,,4 z4 | [K:clef=treble] (!p!!>!!2!^FGFG FGFG !>!!2!=FGFG FGFG) | !>!!3!EGEG EGEG EGEG EGEG | !mp!!2!FG!3!EG !4!DG!3!EG FGEG FGDG |
+[V:RH] (!mp!g2e2) (c6 de d2c2) | ({/d}!trill!!3!c3B) B4 z8 | !>!!5!g4 z !5!g!4!e!2!c !1!A4 z (!1!A!2!cA) | !>!f4 z (fdB G4) z (gbg) |
+[V:LH] EGEG EGEG EGEG EGEG | FGEG DGEG FGEG FGDG | z (!5!E,!4!G,!2!C E4) z (!5!F,!4!A,!2!C F4) | z (!5!D,!4!F,!2!B, D4) z (!5!E,!4!G,!2!B, E4) |
+[V:RH] !>!!5!e'4 z (e'c'a f4) z (faf | !>!!5!d'4) z (!5!d'!4!b!2!g e4) z (!5!c'!3!g!2!e | !p!d8) {/^c}.d4 {/^c}.d4 | !p!a8 {/^g}.a4 {/^g}.a4 |
+[V:LH] z (!5!C!4!E!2!A c4) z (!5!D!4!F!2!A d4) | z (!5!B,!4!D!2!G B4) z (!5!C!4!E!2!G c4) | z2 .[FA]2 .[FA]2.[FA]2 .[FA]2.[FA]2 .[FA]2.[FA]2 | [K:clef=bass] z2 .[^F,C_E]2 .[F,CE]2.[F,CE]2 .[F,CE]2.[F,CE]2 .[F,CE]2.[F,CE]2 |
+[V:RH] (!f!!1!g2ab !1!c'd'e'd' c'!4!bag f!3!edc) | ({/e}!trill!d16 | {cd}.c4) (!2!c!>!Gc!4!e g!4!ec!4!e !>!f!3!dB!3!d | .c4 !2!C!>!G,C!4!E G!4!EC!4!E !>!F!3!DB,!3!D) | .C4 .[!1!e!2!g!5!c']4 !2!c4 z4 :|
+[V:LH] [K:clef=bass] !5!G,E!2!CE !5!G,E!2!CE !5!G,E!2!CE !5!G,E!2!CE | [K:clef=bass] G,FB,F G,FB,F G,FB,F G,FB,F | [K:clef=bass] .[!2!C!1!E]4 z4 z4 ([G,DF]4 | [K:clef=bass] .[!3!C!1!E]4) z4 z4 ([G,,D,F,]4 | [K:clef=bass] [C,E,]4) .[C,C]4 [C,,C,]4 z4 :|
 `
   });
 
@@ -2474,6 +2953,92 @@ K:Am
 [V:RH] !tenuto![Aa]6 .[cc']2 | !f!.[Aa]2.[cc']2 .[Aa]2.[ee']2 | .[Aa]4 (!ff!.[Acea]4 | .[Acea]4) z4 |]
 [V:RH2] x8 | x8 | x8 | x8 |]
 [V:LH] {A,,C,E,}!>!.A,2.A,2 .A,2.A,2 | {A,,C,E,}!>!.A,2.A,2 {A,,C,E,}!>!.A,2.A,2 | .A,,4 (.[A,,C,E,A,]4 | .[A,,C,E,A,]4) z4 |]
+`
+  });
+
+  add({
+    id: 'piyano-chopin-nokturn-9-2',
+    group: 'Zor parçalar',
+    title: 'Chopin · Noktürn, Mi bemol majör (Op. 9 No. 2)',
+    tip: 'Sol el neredeyse her vuruşta aynı hareketi yapar: önce kalın bir nota, sonra iki akor. Bu sıçrayışı ezgisiz ve çok hafif çalış. Ezgi her dönüşünde biraz daha süslenir, süsler aceleye gelmesin. Sondaki serbest kadansta aynı dört nota arka arkaya yinelenir, sonra aşağı süzülür: orada vuruş sayma.',
+    abc: String.raw`X:1
+T:Chopin · Noktürn, Mi bemol majör (Op. 9 No. 2)
+C:Frédéric Chopin (1810–1849)
+M:12/8
+L:1/8
+Q:3/8=44
+%%score {RH | (LH LH2)}
+V:RH clef=treble
+V:LH clef=bass
+V:LH2 clef=bass
+K:Eb
+% Kaynak: Mutopia Project, Op. 9 No. 2 (Mutopia-2014/12/18-1590), dizgi Renato Biolcati Rinaldi, CC BY-SA 4.0; dayandığı baskı: G. Schirmer, New York 1881.
+% İkinci kaynak: Durand baskısı, Paris 1915 (archive.org); bütün ölçüler okunarak karşılaştırıldı. Kaynaktaki üç nota ona göre düzeltildi (baskının ölçü sayısıyla): 13. ölçünün
+% üçüncü vuruşunda sol elin eksik Mi bemolü eklendi, 30. ölçünün son akorundaki Do bemol ile kadansın sonundaki inişin (Fa-Re-Mi bemol-Do) Do bemolü naturel yapıldı. Sondan bir önceki bölümdeki serbest kadans (senza tempo)
+% baskıda tek ölçüdür; burada dört ölçüye bölündü, baskıda bir oktav aşağı yazılıp 8 çizgisiyle gösterilen tiz notalar gerçek yerinde yazıldı.
+% [|] görünmez bir çizgidir: telefonda sığmayan uzun ölçü orada alt satıra geçer.
+% Pedal, "cresc." gibi yazılar ve büyüyüp küçülen gürlük işaretleri (çatallar) alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla (düzeltilen üç nota dışında) nota nota aynı; ilk Alman baskısının Humdrum dizgisi ve iki MusicXML dizgisiyle ölçü ölçü karşılaştırıldı.
+[V:RH] !1!B |
+[V:LH] z |
+[V:LH2] x |
+[V:RH] !5!g3- g(!3!f!4!g !3!f3 !2!e2) (!1!B | !5!g2 !turn!!1!c !5!c'2 !2!g !4!b3 !3!a2 !2!g) |
+[V:LH] .E,,([G,E][B,EG]) .E,([A,D][_CDA]) .E,,([G,E][B,EG]) .D,,([G,E][B,EG]) | .C,,([G,=E][B,EG]) .C,([G,E][CEB]) .F,,([F,_D][B,D=E]) .F,,([F,C][A,CF]) |
+[V:LH2] x12 | x12 |
+[V:RH] !1!f3 (!3!g2 !1!d) !2!e3 !1!c3 | (!f!!1!B!5!d')(!4!c' !3!b/a/g/!4!a/)(c/d/ e3) z2 (!1!B |
+[V:LH] .B,,([F,=D][B,DA]) .=B,,([G,F][DFG]) .C,([G,E][CEG]) .=A,,([_G,E][CE_G]) | .B,,([F,E][B,E_A]) .B,,,([F,D][B,A]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] !p!!5!g3 (!3!f/)g/!pralltriller!f/=e/f/g/ .!3!f) (!>!!2!_e2- e/f/!pralltriller!e/d/e/f/ | !4!g/)(=B/c/)(!>!!3!_d/!1!c/)(!>!!2!f/!1!=e/)(!>!!3!a/!1!g/)(!4!_d'/c'/)g/ [|] (!3!_b3 !2!a2 !1!g) |
+[V:LH] .E,([G,E][B,EG]) .E,([A,D][_CDA]) .E,([G,E][B,EG]) .D,([G,E][B,EG]) | .C,([G,=E][B,EG]) .C,([G,E][CEB]) [|] .F,,([F,_D][B,D=E]) .F,,([F,C][A,CF]) |
+[V:LH2] x12 | x6 [|] x6 |
+[V:RH] !trill!!2!f3 {=ef}.!3!g(!4!g!1!d) (!2!_e3 !1!c3) | (!f!!1!B.!5!d')(.!4!c' .!3!b/.a/.!1!g/.a/{/a}!1!c/d/) !3!e3- e!2!de |
+[V:LH] .B,,([F,=D][B,DA]) .=B,,([G,F][DFG]) .C,([G,E][CEG]) .=A,,([_G,E][CE_G]) | .B,,([F,E][B,E_A]) .B,,,([F,D][B,A]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] !p!!4!f3 (!5!g2 f) (!pp!f3 c3) | (.!4!e.!3!e.!2!e .!1!e)(!2!d/e/!4!f3/4!3!e/4) (!2!e3 !1!B3) |
+[V:LH] .B,,([F,D][B,DF]) .B,,([F,D][B,DF]) .=A,,([F,C][CF]) .A,,([F,C][CF]) | ._A,,([E,C][A,CE]) .A,,,([E,_C][A,CE]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] (!f!!5!b3 !4!=a2 !3!g) [!1!=A!5!f]3 [!2!B!4!d]3 | ([!1!G!5!e]3 .[!2!=A!5!d].[Ac].[Ad]) (.[!1!F!3!B].[!2!^F!4!=B].[=E!4!B] .[E!3!_Bc].[=FA!4!c].[!2!_A!5!d]) |
+[V:LH] .=E,,([=E,_D][B,DG]) .E,,([E,C][B,CG]) .F,,([F,_E][CEF]) .G,,([G,=D][B,DG]) | .C,,([G,E][CEG]) .F,,([F,E][CEF]) (.[B,D].[=A,^D].^G, .=G,.[F,C_E].[B,F]) |
+[V:LH2] x12 | x12 |
+[V:RH] {GBe}!p!g2 (=A/B/ !tenuto!_c/B/!4!^c/!1!d/!5!g3/4)!4!f/4 !3!f2 !>!!2!e- (e/f/!pralltriller!e/!1!d/e/f/ | .g/)(!1!=B/!2!c/)(!3!_d/!1!c/)(!2!f/ !1!=e/)(!3!a/!1!g/)(_d'/c'/g/ (!3!_b3) !2!a2 !1!g) |
+[V:LH] .E,,([G,E][B,EG]) .E,([A,D][B,DA]) .E,([G,E][B,EG]) .D,([G,E][B,EG]) | .C,([G,=E][B,EG]) .C,([G,E][CEB]) .F,,([F,_D][B,D=E]) .F,,([F,C][A,CF]) |
+[V:LH2] x12 | x12 |
+[V:RH] !p!!trill!!2!f3 {=ef}.!3!g(!>!!4!g!1!d) !2!_e3 !1!c3 | (!f!!1!Bd')(.!4!^c' .!5!=c'/4.!3!=b/4.!4!_b/4.!5!=a/4._a/4.f/4.d/4!>!._c/4)B/4d/4(3!5!g/4!4!f/4!2!e/4 [|] !1!e3- ede |
+[V:LH] .B,,([F,=D][B,DA]) .=B,,([G,F][DFG]) .C,([G,E][CEG]) .=A,,([_G,E][CE_G]) | .B,,([F,E][B,E_A]) .B,,,([F,D][B,DA]) [|] .E,,([G,E][B,G]) .E,([G,E][B,G]) |
+[V:LH2] x12 | x6 [|] x6 |
+[V:RH] (!p!!3!f3 !4!g2 f) (!4!f3 !1!c3) | (4((!p!.!3!e.e.e.e) (e!2!d/e/f3/4e/4)) (e3 B3) |
+[V:LH] .B,,([F,D][B,DF]) .B,,([F,D][B,DF]) .=A,,([F,C][CF]) .A,,([F,C][CF]) | ._A,,([E,C][A,CE]) .A,,,([E,_C][A,CE]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] (!f!!5!b3 =a2 g) ([!1!=A!5!f]3 [!2!B!4!d]3) | ([Ge]3 (.[=A!5!d].[A!4!c].[Ad])) (.[!1!F!3!B].[^F=B].[=EB] .[E_Bc].[=FAc].[_Ad]) |
+[V:LH] .=E,,([=E,_D][B,DG]) .E,,([E,C][B,CG]) .F,,([F,_E][CE=A]) .G,,([G,=D][B,DB]) | .C,,([G,E][CEG]) .F,,([F,E][CEF]) (.[B,D].[=A,^D].^G, .=G,.[F,C_E].[B,F]) |
+[V:LH2] x12 | x12 |
+[V:RH] {GBe}!p!g2 (=A/B/ !>!_c/B/^c/!1!d/!>!!4!g3/4f/4) (f2 !>!!2!e-) e/(f/!trill!e/d/e/f/ | g/)(!1!=B/!2!c/)(!>!!3!_d/!1!c/)(!>!!2!f/ !1!=e/)(!>!!3!a/!1!g/)(_d'/c'/g/ ({/g}_b3) a2 !1!g) |
+[V:LH] .E,,([G,E][B,EG]) .E,([A,D][B,DA]) .E,([G,E][B,EG]) .D,([G,E][B,EG]) | .C,([G,=E][B,EG]) .C,([G,E][CEB]) .F,,([F,B,_D][B,D=E]) .F,,([F,C][A,CF]) |
+[V:LH2] x12 | x12 |
+[V:RH] !trill!!2!f3 {=ef}.g(!4!g!1!d) (!2!_e3 !1!c3) | (!f!.!1!B/!5!d'.!4!^c'/.!5!=c'/.!4!=b/4 .!3!_b/.!5!=a/)!wedge!!4!_a/4(!1!=A/4!2!B/4!1!=B/4=c/4^c/4!1!d/4(3!4!g/4!3!f/4!2!e/4 [|] !>!!1!e6) |
+[V:LH] .B,,([F,=D][B,DA]) .=B,,([G,F][DFG]) .C,([G,E][CEG]) .=A,,([_G,E][CE_G]) | .B,,([F,E][B,E_A]) .B,,,([F,D][B,DA]) [|] .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x6 [|] x6 |
+[V:RH] (!p!!3!e3 fef g6) | (!pp!e3- e/(f/e/)(f/e/f/ g2)) (!turn!!2!e (.!5!e').!5!d'.!5!c') |
+[V:LH] .E,,([A,_CE][CEA]) .E,([A,CE][CEA]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) | .E,,([A,_CE][CEA]) .E,([A,CE][CEA]) .E,,([G,B,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] (!pp!!4!b2 (!5!=a _a)cd) e(f/!pralltriller!e/d/e/) {/e}.g'(.!5!f'/.!4!e'/.!5!d'/.!5!c'/ | !tenuto!!5!_c'!tenuto!!4!b!tenuto!!5!__b) (!5!b/!4!a/) (!4!a/!5!g/)(!5!g3/4!4!f/4 !>!!3!e6) |
+[V:LH] .E,([F,D][B,_A]) .E,([F,D][B,A]) .E,([G,E][B,G]) .=A,,([F,E][CEF]) | .B,,([F,E][B,E_A]) .B,,,([F,D][B,DA]) .E,,([G,E][B,EG]) .E,([G,E][B,EG]) |
+[V:LH2] x12 | x12 |
+[V:RH] (!p!e3- (8:6:8e/(f/e/f/e/)(f/e/f/) g3) z2 z | !wedge!e(!2!A/B/!trill!A/G/ !2!A/!1!_c/!2!e/!3!a/!5!e'/) z/4 (!3!f'/4 [|] !4!g'e') !>![e'e'']2 [d'd''][=c'=c''] |
+[V:LH] .A,,,[E,A,_C][A,CE] [CEA][A,CE][E,A,C] .E,,([G,E][B,EG]) .E,([G,E][B,EG]) | .A,,,[E,A,_C][A,CE] [E,A,C][A,CE][E,A,C] [|] .E,,([G,E][B,EG]) =A,,[F,E][=CEF] |
+[V:LH2] x12 | x6 [|] x6 |
+[V:RH] [_c'!5!_c''][b!4!b'][__b!5!__b'] [_a!4!_a'][gg'][d!5!d'] [e!4!e'] !>![e'e'']3 [ff'][=c'=c''] |
+[V:LH] .B,,([F,B,E][B,E_A]) .=B,,([G,F][DFG]) .C,([G,E][CG]) .=A,,[CE][CEF] |
+[V:LH2] x8 x2 F,2 |
+[V:RH] !ff!!^![_c'_c'']6 z2 !fermata![bb']4- | [bb']2 !3!_c''/!2!b'/!4!=c''/!1!=a'/ _c''/b'/=c''/a'/ [|] _c''/b'/=c''/=a'/ _c''/b'/=c''/a'/ _c''/b'/=c''/a'/ |
+[V:LH] (B,,,!1!B,,!3!F,!2!_A,!1!D!5!B, [K:clef=treble] !3!F!2!A) !fermata!!1!d4- | [K:clef=treble] d2 [K:clef=bass] z4 [|] z6 |
+[V:LH2] x12 | x6 [|] x6 |
+[V:RH] _c''/b'/=c''/=a'/ _c''/b'/=c''/a'/ _c''/b'/=c''/a'/ [|] _c''/b'/=c''/=a'/ _c''/b'/=c''/a'/ _c''/b'/=c''/a'/ | _c''/b'/=c''/=a'/ _c''/b'/!5!d''/!4!=c''/ !2!b'/!1!a'/!4!_a'/!3!g'/ [|] !2!f'/(!1!d'/!2!e'/!1!=c'/ !4!b_a=c!3!d) |
+[V:LH] z6 [|] z6 | z6 [|] z6 |
+[V:LH2] x6 [|] x6 | x6 [|] x6 |
+[V:RH] (!pp![G!4!e]!2!Bg [Ge]Bg [Ge]Bg [Ge]Bg | !ppp![Ge]3) [ge']3 !fermata![G,E]6 |]
+[V:LH] (.E,,B,B,, E,B,B,,) (.E,,B,B,, E,B,B,,) | x3 [K:clef=treble] [EB]3 [K:clef=bass] !fermata![E,,B,,]6 |]
+[V:LH2] x B,2 x B,2 x B,2 x B,2- | [E,B,]3 x8 x |]
 `
   });
 
