@@ -1775,10 +1775,194 @@
     }
   }
 
-  // The other instruments' views share these.
-  const K = Object.freeze({ GONE, EARLY, NEXT, LATER, BOLD, QUIET, TAU, EPS, FONT, NEAR_PX, PAD, SOFT, OK_SEC, FLASH_SEC, FLASH_MIN, REF_SPEED, AHEAD_SEC, APPEAR_SEC, WHOLE });
+  // ------------------------------------------------------------------ instruments that lie on their side
 
-  BF.flow = { Flow, noteBars, K, clamp, rgbOf, firstFrom, numPx, namePx, nameGapPx };
+  // How long a landing's ring is seen to run out (seconds).
+  const LAND_SEC = 0.36;
+  // How many seconds of music a stage shows at least, at the starting speed. A phone's is so short that in the fastest
+  // runs the discs lie a little over each other for it, by a fifth at most: the numbers in them stay whole.
+  const LEAST_AHEAD = 2.2;
+  const OVERLAP = 0.8;
+  // What the instrument gives up for the listening chip where that has no room beside it: a line under the names.
+  const CHIP_ROOM = 34;
+  // The room round a disc's sprite for its glow.
+  const HALO = 7;
+  const WHITE = [255, 255, 255];
+  const mix = (a, b, t) => a.map((c, i) => Math.round(c + (b[i] - c) * t));
+  const css = (c, a) => (a == null ? `rgb(${c.join(',')})` : `rgba(${c.join(',')},${a})`);
+
+  /**
+   * What the views of the strings and the valves share (fretboard.js, valves.js): the instrument lies at the left with
+   * the notes' ways running into it, and a note is a disc, or several, with a number that says what to press; a hollow
+   * one where nothing is pressed. A view of these tells where its instrument ends (_standBottom), which discs it needs
+   * (_paintDiscs) and what a pressed note looks like (_drawUnder).
+   */
+  class SideFlow extends Flow {
+    _makeStand() {
+      this.stand = document.createElement('div');
+      this.stand.className = 'flow-stand';
+      this.box.appendChild(this.stand);
+      this.discs = document.createElement('canvas');
+      this.chipRoom = 0;
+      // The note whose landing is still seen, and for how long already; the time, for what swings.
+      this.struck = null;
+      this.struckAge = Infinity;
+      this.clock = 0;
+    }
+
+    load(tl, msPerWhole, names) {
+      this.struck = null;
+      super.load(tl, msPerWhole, names);
+    }
+
+    /**
+     * On a small phone the listening chip would hide the notes' whole way (the recorder ends its rows before the chip):
+     * the instrument gets a little lower there instead, and the chip lies under it.
+     */
+    _layout() {
+      this.chipRoom = 0;
+      super._layout();
+      if (this.L && this.L.cutX < this.L.cw) {
+        this.chipRoom = CHIP_ROOM;
+        super._layout();
+      }
+    }
+
+    /** The height of the notes' names under the instrument, with the gap to it. */
+    _under(lines, s) { return lines ? nameGapPx(s) + this._block(lines) - 2 * PAD : 0; }
+
+    listen(on) {
+      super.listen(on);
+      if (this.L && (this.chipRoom || this.L.cutX < this.L.cw)) this._layout();
+    }
+
+    _chipSpots(clear) {
+      const [over, under] = super._chipSpots(clear);
+      return [over, [Math.max(under[0], this._standBottom() + clear), under[1], 1, this.L.m]];
+    }
+
+    _fitTime(D0) {
+      super._fitTime(D0);
+      const L = this.L;
+      const ahead = L.cw - L.lineX - L.fadeR * 0.5;
+      const wanted = ahead / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
+      if (L.px > wanted) L.px = Math.max(wanted, OVERLAP * L.dot / this.minStep);
+    }
+
+    _restyle() {
+      super._restyle();
+      if (!this.L || !this.color || !this.width) return;
+      const C = this.color;
+      const bg = rgbOf(this.ctx, C.bg);
+      const blue = rgbOf(this.ctx, C.hole);
+      const dark = !C.light;
+      this.tone = { bg, blue, dark, lit: dark ? mix(blue, WHITE, 0.25) : blue, light: mix(blue, WHITE, 0.45) };
+      this._paintDiscs();
+    }
+
+    /** Text in the middle of a disc, by the height of its digits. */
+    _digits(g, text, x, y, size, color) {
+      g.font = '750 ' + size.toFixed(1) + 'px ' + FONT;
+      g.textAlign = 'center';
+      g.textBaseline = 'alphabetic';
+      g.fillStyle = color;
+      g.fillText(text, x, y + (g.measureText('0').actualBoundingBoxAscent || size * 0.7) / 2);
+    }
+
+    /**
+     * Paints a disc round (x, y) with a number in it: the next note's full and glowing, a later one's pale with a rim.
+     * `hollow`: a ring, for nothing to press; `tall`: how much higher than wide it is.
+     */
+    _disc(g, x, y, text, next, hollow, tall = 0) {
+      const { tone: T, dpr } = this;
+      const { bg, blue, dark } = T;
+      const D = this.L.dot;
+      const r = D / 2;
+      const shape = (d) => { g.beginPath(); g.roundRect(x - r + d, y - r - tall / 2 + d, D - 2 * d, D + tall - 2 * d, r - d); };
+      const glow = (a, b, k) => { g.shadowColor = css(blue, dark ? a : b); g.shadowBlur = HALO * dpr * k; };
+      const size = D * (text.length > 1 ? 0.5 : 0.6);
+      g.save();
+      if (hollow) {
+        const w = Math.max(2, D * (next ? 0.12 : 0.075));
+        shape(w / 2);
+        g.fillStyle = css(bg);
+        g.fill();
+        if (next) glow(0.75, 0.4, 0.8);
+        g.lineWidth = w;
+        g.strokeStyle = css(next ? blue : mix(bg, blue, dark ? 0.62 : 0.5));
+        g.stroke();
+        g.restore();
+        this._digits(g, text, x, y, size, css(next ? (dark ? T.light : blue) : dark ? mix(blue, WHITE, 0.4) : mix(bg, blue, 0.75)));
+        return;
+      }
+      shape(0);
+      if (next) {
+        glow(0.75, 0.45, dark ? 0.95 : 0.6);
+        const fill = g.createLinearGradient(0, y - r, 0, y + r);
+        fill.addColorStop(0, css(mix(blue, WHITE, 0.2)));
+        fill.addColorStop(0.55, css(blue));
+        fill.addColorStop(1, css(mix(blue, [4, 14, 60], 0.22)));
+        g.fillStyle = fill;
+      } else {
+        g.fillStyle = css(mix(bg, blue, dark ? 0.34 : 0.17));
+      }
+      g.fill();
+      g.restore();
+      const w = next ? 1 : Math.max(1.2, D * 0.05);
+      g.lineWidth = w;
+      g.strokeStyle = next ? css(mix(blue, WHITE, 0.55), 0.85) : css(mix(bg, blue, dark ? 0.72 : 0.55));
+      shape(w / 2);
+      g.stroke();
+      this._digits(g, text, x, y, size, next ? '#fff' : css(dark ? mix(blue, WHITE, 0.62) : mix(blue, [10, 20, 60], 0.12)));
+    }
+
+    strike(index, kind) {
+      if (kind === 'ok') { super.strike(index, kind); return; }
+      if (!this.visible || !this.L || !this.effects) return;
+      const b = this.bars.find((x) => x.index === index);
+      if (!b || !b.fingering) return;
+      this.struck = b;
+      this.struckAge = 0;
+      this.kick();
+    }
+
+    _age(dt) {
+      this.clock += dt;
+      this.struckAge += dt;
+    }
+
+    /** The note that is to be shown as pressed: the one at the target, as soon as a step has begun (see _press). */
+    _held(strips, F) {
+      return (Math.abs(this.off) * this.L.px > NEAR_PX ? this._find(this.target, strips, this.G) : F).active;
+    }
+
+    /** How far a landing's ring has run out, 0 to 1; 1 when there is none. */
+    _landing(b) {
+      return this.effects && b === this.struck && this.struckAge < LAND_SEC ? this.struckAge / LAND_SEC : 1;
+    }
+
+    /** A ring that runs out from a landing, round a disc or (`tall`) a longer shape. */
+    _ripple(x, y, r, t, tall = 0) {
+      const { ctx } = this;
+      const R = r * (1.05 + 1.05 * t);
+      ctx.globalAlpha = 0.7 * (1 - t);
+      ctx.lineWidth = 1 + 2 * (1 - t);
+      ctx.strokeStyle = css(this.tone.light);
+      ctx.beginPath();
+      ctx.roundRect(x - R, y - R - tall / 2, 2 * R, 2 * R + tall, R);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // The instrument stands still; what is pressed is drawn with the notes.
+    _show() {}
+    _drawGuides() {}
+  }
+
+  // The other instruments' views share these.
+  const K = Object.freeze({ GONE, EARLY, NEXT, LATER, BOLD, QUIET, TAU, EPS, FONT, NEAR_PX, PAD, SOFT, OK_SEC, FLASH_SEC, FLASH_MIN, REF_SPEED, AHEAD_SEC, APPEAR_SEC, WHOLE, HALO });
+
+  BF.flow = { Flow, SideFlow, noteBars, K, clamp, rgbOf, mix, css, firstFrom, numPx, namePx, nameGapPx };
   BF.views = BF.views || {};
   BF.views.holes = {
     Flow,

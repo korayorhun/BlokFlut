@@ -284,7 +284,7 @@ C3C G3G | c4 e4 | c3G G3G | c8 |]`],
 
   brass('trumpet', {
     first: 'Dudaklarını "mmm" der gibi kapat, ağızlığı ortala ve dudakların titreyecek gibi üfle. Sol pistonsuzdur. Çok ince çıkarsa dudağını gevşet, çok kalın çıkarsa biraz sık. Hiç çıkmazsa önce yalnız ağızlıkla dene.',
-    low: 'Re: 1. ve 3. piston. Do: pistonsuz, ama dudakların Sol\'den daha gevşek. Re biraz tiz çıkar: 3. pistonun sürgüsünü yüzük parmağınla azıcık uzat.',
+    low: 'Re: 1. ve 3. piston. Do: pistonsuz, ama dudakların Sol\'den daha gevşek. Re biraz tiz çıkar: 3. pistonun sürgüsünü sol elinin yüzük parmağıyla azıcık uzat.',
     high: 'İnce Do da pistonsuzdur: dudak köşelerini biraz daha sık ve havanı hızlandır. Ağızlığı dudağına bastırma; ses dudaktan değil havadan incelir.',
     izmir: 'Marşın 1. bölümü yavaş hızda. Trompet için La minörde yazılıdır, marşın gerçek tonu Sol minörde duyulur. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.'
   });

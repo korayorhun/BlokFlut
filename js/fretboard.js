@@ -16,26 +16,16 @@
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
-  const { Flow, K, clamp, rgbOf, nameGapPx } = BF.flow;
-  const { NEXT, LATER, TAU, EPS, FONT, NEAR_PX, PAD } = K;
+  const { SideFlow, K, clamp, css, nameGapPx } = BF.flow;
+  const { NEXT, TAU, EPS, PAD, HALO } = K;
   const NS = 'http://www.w3.org/2000/svg';
-  const WHITE = [255, 255, 255];
-  const mix = (a, b, t) => a.map((c, i) => Math.round(c + (b[i] - c) * t));
-  const css = (c, a) => (a == null ? `rgb(${c.join(',')})` : `rgba(${c.join(',')},${a})`);
 
   // The wood beyond the outer strings, against the distance between two of them.
   const WOOD = 0.56;
-  // How long a plucked string is seen to swing (seconds to a third of its first swing), and a landing's ring.
+  // How long a plucked string is seen to swing (seconds to a third of its first swing).
   const SWING_SEC = 0.5;
-  const LAND_SEC = 0.36;
   // The room for the frets' numbers over the neck: under it go the notes' names.
   const NUM_ROOM = 18;
-  // How many seconds of music a stage shows at least, at the starting speed. A phone's is so short that in the fastest
-  // runs the discs lie a little over each other for it, by a fifth at most: the numbers in them stay whole.
-  const LEAST_AHEAD = 2.2;
-  const OVERLAP = 0.8;
-  // What the neck gives up for the listening chip where that has no room beside it: a line under the names.
-  const CHIP_ROOM = 34;
 
   let count = 0;
   function el(tag, attrs, parent) {
@@ -292,26 +282,17 @@
 
   // ------------------------------------------------------------------ the flow
 
-  class StringsFlow extends Flow {
+  class StringsFlow extends SideFlow {
     _says() { return 'Akış: notalar tellerin üstünde sağdan sola akar; sapta basılacak yere vardığı an çalınır'; }
 
     _makeStand() {
-      this.stand = document.createElement('div');
-      this.stand.className = 'flow-neck';
-      this.box.appendChild(this.stand);
-      this.discs = document.createElement('canvas');
+      super._makeStand();
       this.frets = this.inst.strings.shown;
       this.neck = null;
-      this.chipRoom = 0;
-      // The note whose string swings in the picture, and for how long already.
-      this.struck = null;
-      this.struckAge = Infinity;
-      this.clock = 0;
     }
 
     load(tl, msPerWhole, names) {
       this.frets = fretsFor(this.inst, tl.events.filter((e) => e.kind === 'note'));
-      this.struck = null;
       super.load(tl, msPerWhole, names);
     }
 
@@ -337,28 +318,7 @@
 
     // ---------------------------------------------------------------- layout
 
-    /**
-     * On a small phone the listening chip would hide the notes' whole way (the recorder ends its rows before the chip):
-     * the neck gets a little lower there instead, and the chip lies under it.
-     */
-    _layout() {
-      this.chipRoom = 0;
-      super._layout();
-      if (this.L && this.L.cutX < this.L.cw) {
-        this.chipRoom = CHIP_ROOM;
-        super._layout();
-      }
-    }
-
-    listen(on) {
-      super.listen(on);
-      if (this.L && (this.chipRoom || this.L.cutX < this.L.cw)) this._layout();
-    }
-
-    _chipSpots(clear) {
-      const [over, under] = super._chipSpots(clear);
-      return [over, [Math.max(under[0], this.neck.bottom + clear), under[1], 1, this.L.m]];
-    }
+    _standBottom() { return this.neck.bottom; }
 
     _fullScale() { return this._wholeScale(0); }
 
@@ -372,22 +332,11 @@
       return Math.min(wood, named, n > 4 ? 72 : 94, this._edge() * (n > 4 ? 0.27 : 0.36)) / 48;
     }
 
-    /** The height of the notes' names under the neck, with the gap to it. */
-    _under(lines, s) { return lines ? nameGapPx(s) + this._block(lines) - 2 * PAD : 0; }
-
     /** The neck's right end: a third of a wide stage, a little more of a phone's, and where the song goes up the neck. */
     _edge() {
       const W = this.width;
       const small = W < 520;
       return Math.round(clamp(W * (small ? 0.38 : 0.335), Math.min(W * (small ? 0.46 : 0.5), small ? 40 + this.frets * 19 : 44 + this.frets * 34), 560));
-    }
-
-    _fitTime(D0) {
-      super._fitTime(D0);
-      const L = this.L;
-      const ahead = L.cw - L.lineX - L.fadeR * 0.5;
-      const wanted = ahead / (LEAST_AHEAD * K.REF_SPEED * 1000 / this.msPerWhole);
-      if (L.px > wanted) L.px = Math.max(wanted, OVERLAP * L.dot / this.minStep);
     }
 
     _fit(lines) {
@@ -440,32 +389,24 @@
 
     _restyle() {
       super._restyle();
-      if (!this.L || !this.color || !this.width) return;
-      this._paintDiscs();
       const L = this.L;
-      const blue = this.tone.blue;
+      if (!this.tone || !L) return;
       // The lit string: full over the neck, fading out over the first part of the notes' way.
       const reach = L.edge + (this.width - L.edge) * 0.3;
       const g = this.ctx.createLinearGradient(L.edge, 0, reach, 0);
       g.addColorStop(0, css(this.tone.lit));
-      g.addColorStop(1, css(blue, 0));
+      g.addColorStop(1, css(this.tone.blue, 0));
       L.lit = g;
       L.litEnd = reach;
     }
 
     /**
-     * The discs, one per fret of the song and strength: the next one full, the later ones pale with a rim; an open
-     * string's is a ring. Then the open strings' names as they light up, and as they are next.
+     * The discs, one per fret of the song and strength, an open string's hollow. Then the open strings' names as they
+     * light up, and as they are next.
      */
     _paintDiscs() {
-      const { dpr, L, color: C } = this;
-      const bg = rgbOf(this.ctx, C.bg);
-      const blue = rgbOf(this.ctx, C.hole);
-      const dark = !C.light;
-      const T = this.tone = { bg, blue, lit: dark ? mix(blue, WHITE, 0.25) : blue, light: mix(blue, WHITE, 0.45) };
-      const D = L.dot;
-      const halo = 7;
-      const side = D + 2 * halo;
+      const { dpr, L, tone: T } = this;
+      const side = L.dot + 2 * HALO;
       const cell = Math.ceil(side * dpr);
       const S = this.inst.strings;
       const [pillW, pillH] = plateOf(L.nameSize, this.neck.gap);
@@ -475,56 +416,10 @@
       c.width = 2 * Math.max(cell, pill.cw);
       c.height = pill.y0 + S.names.length * pill.ch;
       const g = c.getContext('2d');
-      const digits = (text, x, y, size, color) => {
-        g.font = '750 ' + size.toFixed(1) + 'px ' + FONT;
-        g.textAlign = 'center';
-        g.textBaseline = 'alphabetic';
-        g.fillStyle = color;
-        g.fillText(text, x, y + (g.measureText('0').actualBoundingBoxAscent || size * 0.7) / 2);
-      };
-      const mid = side / 2;
       for (let f = 0; f < rows; f++) {
-        for (const kind of [NEXT, LATER]) {
-          const next = kind === NEXT;
+        for (const next of [true, false]) {
           g.setTransform(dpr, 0, 0, dpr, next ? 0 : cell, f * cell);
-          const size = D * (f > 9 ? 0.5 : 0.6);
-          const r = D / 2;
-          g.save();
-          g.beginPath();
-          if (f) {
-            g.arc(mid, mid, r, 0, TAU);
-            if (next) {
-              g.shadowColor = css(blue, dark ? 0.75 : 0.45);
-              g.shadowBlur = halo * dpr * (dark ? 0.95 : 0.6);
-              const fill = g.createLinearGradient(0, mid - r, 0, mid + r);
-              fill.addColorStop(0, css(mix(blue, WHITE, 0.2)));
-              fill.addColorStop(0.55, css(blue));
-              fill.addColorStop(1, css(mix(blue, [4, 14, 60], 0.22)));
-              g.fillStyle = fill;
-            } else {
-              g.fillStyle = css(mix(bg, blue, dark ? 0.34 : 0.17));
-            }
-            g.fill();
-            g.restore();
-            const w = next ? 1 : Math.max(1.2, D * 0.05);
-            g.lineWidth = w;
-            g.strokeStyle = next ? css(mix(blue, WHITE, 0.55), 0.85) : css(mix(bg, blue, dark ? 0.72 : 0.55));
-            g.beginPath();
-            g.arc(mid, mid, r - w / 2, 0, TAU);
-            g.stroke();
-            digits(String(f), mid, mid, size, next ? '#fff' : css(dark ? mix(blue, WHITE, 0.62) : mix(blue, [10, 20, 60], 0.12)));
-          } else {
-            const w = Math.max(2, D * (next ? 0.12 : 0.075));
-            g.arc(mid, mid, r - w / 2, 0, TAU);
-            g.fillStyle = css(bg);
-            g.fill();
-            if (next) { g.shadowColor = css(blue, dark ? 0.75 : 0.4); g.shadowBlur = halo * dpr * 0.8; }
-            g.lineWidth = w;
-            g.strokeStyle = css(next ? blue : mix(bg, blue, dark ? 0.62 : 0.5));
-            g.stroke();
-            g.restore();
-            digits('0', mid, mid, size, css(next ? (dark ? T.light : blue) : dark ? mix(blue, WHITE, 0.4) : mix(bg, blue, 0.75)));
-          }
+          this._disc(g, side / 2, side / 2, String(f), next, !f);
         }
       }
       this.disc = { side, cell };
@@ -534,9 +429,9 @@
           g.beginPath();
           g.roundRect(4, 4, pillW, pillH, pillH / 2);
           if (on) {
-            g.fillStyle = css(blue);
+            g.fillStyle = css(T.blue);
             g.fill();
-            digits(name, 4 + pillW / 2, 4 + pillH / 2, L.nameSize, '#fff');
+            this._digits(g, name, 4 + pillW / 2, 4 + pillH / 2, L.nameSize, '#fff');
           } else {
             g.lineWidth = 1.6;
             g.strokeStyle = css(T.light);
@@ -548,28 +443,9 @@
 
     // ---------------------------------------------------------------- a frame
 
-    strike(index, kind) {
-      if (kind === 'ok') { super.strike(index, kind); return; }
-      if (!this.visible || !this.L || !this.effects) return;
-      const b = this.bars.find((x) => x.index === index);
-      if (!b || !b.fingering) return;
-      this.struck = b;
-      this.struckAge = 0;
-      this.kick();
-    }
-
-    _age(dt) {
-      this.clock += dt;
-      this.struckAge += dt;
-    }
-
     _alive() { return !!this.struck && this.struckAge < 4 * SWING_SEC; }
 
     _topRow(b) { return b.fingering ? b.fingering.string : 0; }
-
-    // The instrument stands still; what is pressed is drawn with the notes.
-    _show() {}
-    _drawGuides() {}
 
     /**
      * Where a disc stands whose time is at x: on its way there; past the neck's end it goes on to its fret, or an open
@@ -588,8 +464,7 @@
 
     /** Under the notes: where the next one is pressed, the sounding one's place and its string. */
     _drawUnder(strips, F) {
-      const T = Math.abs(this.off) * this.L.px > NEAR_PX ? this._find(this.target, strips, this.G) : F;
-      const b = T.active;
+      const b = this._held(strips, F);
       const next = F.next && F.next.fingering && F.next !== b ? F.next.fingering : null;
       const p = b && b.fingering;
       if (next && !(p && p.string === next.string && p.fret === next.fret)) this._drawHint(next);
@@ -643,7 +518,7 @@
         ctx.fill();
         ctx.globalAlpha = 1;
       }
-      const land = this.effects && age < LAND_SEC ? age / LAND_SEC : 1;
+      const land = this._landing(b);
       if (p.fret) {
         const x = G.spots[p.fret];
         const d = this.disc;
@@ -654,18 +529,6 @@
         if (land < 1) this._ripple(L.head, y, this.pill.h / 2, land);
         this._pillAt(p.string, 1);
       }
-    }
-
-    /** A ring that runs out from a landing. */
-    _ripple(x, y, r, t) {
-      const { ctx } = this;
-      ctx.globalAlpha = 0.7 * (1 - t);
-      ctx.lineWidth = 1 + 2 * (1 - t);
-      ctx.strokeStyle = css(this.tone.light);
-      ctx.beginPath();
-      ctx.arc(x, y, r * (1.05 + 1.05 * t), 0, TAU);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
     }
 
     /** The discs, the furthest first: where two meet the earlier one lies on top. */

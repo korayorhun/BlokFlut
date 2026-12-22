@@ -487,6 +487,39 @@
     box.remove();
   });
 
+  // ------------------------------------------------------------------ the valves beside the score, and their small pictures
+  await test('valves', () => {
+    const trumpet = I.get('trumpet');
+    const box = document.createElement('div');
+    document.getElementById('paper').appendChild(box);
+    const P = BF.views.valves.panel(box, trumpet, { orientation: 'vertical' });
+    // The three buttons, the numbers on the casings and the ring for no valve: x pressed, n pressed by the next note.
+    const state = (sel) => [...box.querySelectorAll(sel)].map((g) => (g.classList.contains('is-on') ? 'x' : g.classList.contains('is-next') ? 'n' : 'o')).join('');
+    const seen = () => [state('.vp'), state('.vp-plate'), state('.vp-none')].join(' ');
+    eq('valves: three, numbered, none pressed', [[...box.querySelectorAll('.vp-plate')].map((g) => g.textContent).join(''), seen()], ['123', 'ooo ooo o']);
+    const shown = (midi, o) => { P.show(midi && { midi }, o); return seen(); };
+    eq('valves: Re presses the first and the third', shown(62), 'xox xox o');
+    eq('valves: for Sol there is a ring over all three', shown(67), 'ooo ooo x');
+    eq('valves: the next one while nothing sounds is pale', [shown(64, { ghost: true }), shown(72, { ghost: true })], ['nno nno o', 'ooo ooo n']);
+    eq('valves: nothing for a rest or for a note the instrument has not', [shown(null), shown(40)], ['ooo ooo o', 'ooo ooo o']);
+    shown(59);
+    const tall = box.querySelector('svg').viewBox.baseVal.height;
+    P.setOrientation('horizontal');
+    check('valves: lower on a narrow screen, with the same note', box.querySelector('svg').viewBox.baseVal.height < 0.75 * tall && seen() === 'oxo oxo o', box.querySelector('svg').viewBox.baseVal.height + ' of ' + tall + ', ' + seen());
+
+    const mini = (midi) => { box.innerHTML = BF.views.valves.mini(trumpet, midi); return [...box.querySelectorAll('circle')].map((c) => (c.getAttribute('class') === 'm-down' ? 'x' : 'o')).join('') + ' ' + box.textContent + (box.querySelector('.mini-none') ? ' none' : ''); };
+    eq('valves: the small picture', [mini(56), mini(60), mini(61), mini(40)], ['oxx 123', 'ooo 123', 'xxx 123', 'ooo 123 none']);
+    box.remove();
+
+    // What is said of a note: what tells it from the others with the same valves comes first; the notes that are sharp by
+    // nature get the slide on a trumpet.
+    eq('valves: a note in words', [59, 60, 61, 69, 76, 84].map((m) => trumpet.where(m)), ['kalın · 2. piston', 'pistonsuz', '1, 2 ve 3. piston', '1 ve 2. piston', 'ince · pistonsuz', 'çok ince · pistonsuz']);
+    const slid = [];
+    for (let m = trumpet.min; m <= trumpet.max; m++) if (trumpet.tips(m).some((t) => /sürgü/.test(t))) slid.push(I.VALVES[m]);
+    eq('valves: the slide for the first and the third valve together', slid, ['xxx', 'xox', 'xxx', 'xox']);
+    check('valves: no such advice for the baritone', [54, 55, 61, 62].every((m) => !I.get('baritone').tips(m).some((t) => /sürgü/.test(t))), I.get('baritone').tips(62).join(' | '));
+  });
+
   // ------------------------------------------------------------------ player (fake clock)
   class FakeEngine {
     constructor() { this.t = 0; this.notes = []; this.clicks = []; }
@@ -2797,6 +2830,161 @@
         P.play({ countIn: false });
         vsync(90);
         eq(id + ' flow: no swinging with the effects turned off', flow.struck, null);
+        P.pause();
+        vsync(60);
+        eq(id + ' flow: no script errors', w.__bfErrors, []);
+      } finally {
+        hand.free();
+      }
+      f.remove();
+    });
+  }
+
+  for (const id of ['trumpet', 'baritone']) {
+    await test('app: ' + id, async () => {
+      const inst = I.get(id);
+      const f = await loadFrame('../index.html?test&theme=dark&inst=' + id + '#/' + (id === 'trumpet' ? 'trompet-03/2' : 'bariton-07/8'), 1280, 800);
+      await wait(300);
+      const w = f.contentWindow;
+      const d = f.contentDocument;
+      const app = w.BF.app;
+      const $ = (x) => d.getElementById(x);
+      const pressed = (root) => [...root.querySelectorAll('.vp')].map((g) => (g.classList.contains('is-on') ? 'x' : 'o')).join('');
+      // The buttons at once where they go: the runner's clock does not carry their short way.
+      d.head.appendChild(d.createElement('style')).textContent = '.vp-top, .vp-blue { transition: none !important; }';
+      eq(id + ': started with its lesson', [w.__bfErrors, app.instrument.id, $('instName').textContent, $('chartTitle').textContent, d.querySelector('.app').dataset.family], [[], id, inst.name, inst.chart, 'valves']);
+      // The note in the address: the trumpet's low Re, the baritone's Si♭.
+      eq(id + ': the note in words and on the valves', [$('nowSub').textContent, pressed($('flute'))], id === 'trumpet' ? ['Re4 · 1 ve 3. piston · 4 vuruş', 'xox'] : ['Si♭4 · 1. piston · 1 vuruş', 'xoo']);
+      {
+        const at = (sel) => [...$('flute').querySelectorAll(sel)].map((g) => g.getBoundingClientRect());
+        const tops = at('.vp-top').map((r) => r.top);
+        const apart = at('.vp')[1].left - at('.vp')[0].left;
+        const down = tops.map((y) => (y - Math.min(...tops)) / apart);
+        check(id + ': pressed buttons have gone in, by about a quarter of the way to the next valve', apart > 40 && down.every((x, i) => (pressed($('flute'))[i] === 'x' ? x > 0.2 && x < 0.32 : x < 0.01)), JSON.stringify([down, apart]));
+      }
+      check(id + ': which fingers, how the lips are', id === 'trumpet' ? /1\. pistona işaret, 3\. pistona yüzük parmağınla/.test($('nowTips').textContent) && /sürgü/.test($('nowTips').textContent) : /1\. pistona işaret parmağınla/.test($('nowTips').textContent) && /Dudaklar biraz sıkı/.test($('nowTips').textContent), $('nowTips').textContent);
+      const helpFor = [...d.querySelectorAll('#dlgHelp [data-for]')].filter((x) => !x.hidden).map((x) => x.dataset.for);
+      check(id + ': help speaks of valves only', helpFor.length >= 4 && helpFor.every((x) => x.split(' ').some((y) => y === 'valves' || y === id)), helpFor.join(' | '));
+      $('btnChart').click();
+      eq(id + ': a chart of every note, each with its picture', [d.querySelectorAll('.chart-cell').length, d.querySelectorAll('.chart-cell svg.mini-valves').length], [inst.max - inst.min + 1, inst.max - inst.min + 1]);
+      $('dlgChart').close();
+      app.openSong('izmir-marsi');
+      // The same valves give the low La and the one above it: only the word tells them apart.
+      const at = app.state.tl.events.find((e, i, all) => e.kind === 'note' && e.midi === 59 && all.slice(i + 1).find((x) => x.kind === 'note').midi === 57);
+      app.player.seek(at.index);
+      eq(id + ': a low note is told by its word in the small pictures too', [d.querySelector('#nextNotes .nn b').textContent, [...d.querySelectorAll('#songNotes .sn')].some((b) => /kalın La/.test(b.textContent))], ['kalın La', true]);
+
+      app.setView('flow');
+      const flow = app.flow;
+      const hand = inHand(w);
+      const { P, eng, sounded, frames, vsync, pointer } = hand;
+      // How much of a spot, r pixels to every side, is blue.
+      const blueShare = (x, y, r) => {
+        const n = Math.max(1, Math.round(2 * r * flow.dpr));
+        const p = flow.ctx.getImageData(Math.round((x - r) * flow.dpr), Math.round((y - r) * flow.dpr), n, n).data;
+        let k = 0;
+        for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 150 && p[i + 2] > p[i] + 50) k++;
+        return k / (n * n);
+      };
+      try {
+        for (const [fw, fh] of STAGES) {
+          f.width = fw;
+          f.height = fh;
+          await wait(120);
+          flow._resize();
+          vsync(40);
+          flow.draw();
+          const L = flow.L;
+          const B = flow.block;
+          const tag = id + ' flow ' + fw + '×' + fh + ': ';
+          const view = flow.box.getBoundingClientRect();
+          check(tag + 'fills the stage, the page no wider than the screen', view.width > w.innerWidth - 40 && Math.abs(L.cw - flow.box.clientWidth) < 1 && d.documentElement.scrollWidth <= w.innerWidth, [view.width, L.cw, d.documentElement.scrollWidth, w.innerWidth].join(' '));
+          check(tag + 'the song list beside the view switch, not under it', [d.querySelector('.topbar .seg-top')].every((s) => { const a = $('songSelect').getBoundingClientRect(); const b = s.getBoundingClientRect(); return a.right <= b.left + 0.5 || a.bottom <= b.top + 0.5; }), 'they overlap');
+          check(tag + 'the three valves and the names in the stage', B.top >= 6 && B.bottom <= flow.height && L.cy + L.nameY >= B.bottom - 4 && L.cy + L.nameY + L.nameH <= flow.height + 5, JSON.stringify([B, L.cy + L.nameY, L.nameH, flow.height]));
+          check(tag + 'the valves over a fifth to a third of the stage, a disc smaller than their distance', B.face / flow.width > 0.2 && B.face / flow.width < 0.34 && L.dot >= 13 && L.dot < 0.6 * B.pitch, JSON.stringify([B.face, flow.width, L.dot, B.pitch]));
+          const sec = (L.cw - L.lineX) / L.px * flow.msPerWhole / 1000 / 0.7;
+          check(tag + 'one and a half to three and a half seconds ahead', sec > 1.5 && sec < 3.6, sec.toFixed(2));
+          // Notes side by side keep clear of each other, in the whole song; on a phone they may overlap by a fifth.
+          let least = Infinity;
+          for (let i = 1; i < flow.bars.length; i++) least = Math.min(least, (flow.bars[i].w0 - flow.bars[i - 1].w0) * L.px);
+          check(tag + 'the notes keep apart', least >= (fw > 800 && fh > 400 ? L.dot + 2 : 0.8 * L.dot - 1e-6), least.toFixed(1) + ' for discs of ' + L.dot.toFixed(1));
+          // On a note: its discs rest against their buttons, which they have pushed in; without valves its ring stands
+          // before all three.
+          for (const open of [false, true]) {
+            const k = flow.bars.findIndex((b, i) => i > 6 && (b.fingering === 'ooo') === open && flow.bars[i + 1] && (flow.bars[i + 1].w0 - b.w0) * L.px > 2 * L.dot + B.pitch * 0.3);
+            const b = flow.bars[k];
+            const n = b.fingering;
+            // The app lays the song out again a moment after its window has changed: that is waited for.
+            P.seek(b.index);
+            await wait(60);
+            vsync(60);
+            flow.draw();
+            eq(tag + (open ? 'no button goes in for a note without valves' : 'the note\'s buttons are pressed'), pressed(flow.box), n);
+            const x = flow._heldX(n);
+            const c = flow.canvas.getBoundingClientRect();
+            const gaps = [...flow.box.querySelectorAll('.vp-top')].map((g, i) => (open || n[i] === 'x' ? c.left + x - L.dot / 2 - g.getBoundingClientRect().right : 0));
+            check(tag + (open ? 'the ring stands at the buttons' : 'the discs lie against them'), gaps.every((g) => Math.abs(g) < 1.5), gaps.map((g) => g.toFixed(1)).join(' '));
+            // Left of the number; the ring, which has its number in the second row, glows a little inwards too.
+            const middle = [0, 1, 2].map((i) => (open ? (i === 1 ? 0 : blueShare(x, L.rowY[i], 0.5)) : blueShare(x - L.dot * 0.33, L.rowY[i], 1)));
+            const side = [0, 1, 2].map((i) => blueShare(x - L.dot / 2 + 1, L.rowY[i], 0.5));
+            check(tag + (open ? 'as a ring, blue along its sides and empty within' : 'blue in the rows of the valves and nowhere else'), [0, 1, 2].every((i) => (open ? middle[i] === 0 && side[i] > 0 : n[i] === 'x' ? middle[i] > 0.9 : middle[i] === 0 && side[i] === 0)), JSON.stringify([n, middle, side]));
+          }
+          flow.listen(true);
+          flow.hear('Sol♯ +50 sent', false, 61);
+          vsync(2);
+          flow.draw();
+          const chip = flow.chip.getBoundingClientRect();
+          const N = flow.block;
+          check(tag + 'the listening chip inside the stage, clear of the valves, the discs and the names', chip.width > 0 && chip.left >= view.left && chip.right <= view.right && chip.bottom <= view.bottom && flow.L.cutX === flow.L.cw &&
+            (chip.bottom <= view.top + N.first - flow.L.dot / 2 || chip.top >= view.top + Math.max(N.bottom, flow.L.cy + flow.L.hitBottom)) && (chip.left >= view.left + N.face || chip.top >= view.top + N.bottom),
+            JSON.stringify([chip.left - view.left, chip.top - view.top, chip.width, chip.height, N, flow.L.cutX, flow.L.cw]));
+          flow.listen(false);
+          eq(tag + 'and the valves as before without it', [flow.block.top, flow.block.bottom], [B.top, B.bottom]);
+        }
+        // Steering: a disc that is tapped is gone to, a drag to the left goes forward.
+        f.width = 1280;
+        f.height = 800;
+        await wait(120);
+        flow._resize();
+        vsync(40);
+        flow.draw();
+        const ahead = flow.hits.find((h) => h.index > app.state.cursor + 1 && h.x0 > flow.L.bodyRight + 40);
+        pointer('pointerdown', (ahead.x0 + ahead.x1) / 2, ahead.y0 + flow.L.dot / 2);
+        pointer('pointerup', (ahead.x0 + ahead.x1) / 2, ahead.y0 + flow.L.dot / 2);
+        eq(id + ' flow: a tapped note is gone to', app.state.cursor, ahead.index);
+        vsync(60);
+        const before = flow.target;
+        pointer('pointerdown', 900, 60);
+        pointer('pointermove', 600, 60);
+        const dragged = flow.drag.w;
+        pointer('pointerup', 600, 60);
+        check(id + ' flow: dragged to the left, the notes come nearer', Math.abs(dragged - before - 300 / flow.L.px) < 0.01, [before, dragged, 300 / flow.L.px].join(' '));
+        // Playing: the valves change with what is heard, never a frame late or early; a landing shows its ring.
+        app.settings.sparks = flow.effects = true;
+        P.setEngine(eng); // a tap in the flow starts the real sound
+        P.rewind();
+        P.play({ countIn: false });
+        const wrong = [];
+        let changes = 0;
+        for (let i = 0, was = ''; i < 600; i++) {
+          vsync(1);
+          const b = flow.active;
+          const now = pressed(flow.box);
+          // While the picture still glides to its start, the buttons are there already.
+          if (!flow.off && now !== (b ? b.fingering : 'ooo')) wrong.push(i + ': ' + now + ' for ' + (b && b.fingering));
+          if (now !== was) changes++;
+          was = now;
+        }
+        check(id + ' flow: the buttons go with the sounding notes', !wrong.length && changes > 10, changes + ' changes; ' + wrong.slice(0, 5).join(', '));
+        check(id + ' flow: notes sound at the instrument\'s pitch, a landing is seen', sounded[0] === flow.bars[0].midi + inst.concert && !!flow.struck, JSON.stringify([sounded.slice(0, 3), flow.bars[0].midi]));
+        P.pause();
+        vsync(260);
+        check(id + ' flow: the drawing rests', flow.raf === 0 && frames.length === 0, [flow.raf, frames.length].join(' '));
+        flow.struck = null;
+        flow.effects = false;
+        P.play({ countIn: false });
+        vsync(90);
+        eq(id + ' flow: no rings with the effects turned off', flow.struck, null);
         P.pause();
         vsync(60);
         eq(id + ' flow: no script errors', w.__bfErrors, []);

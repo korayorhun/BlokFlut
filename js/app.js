@@ -431,7 +431,10 @@
       const d = el('div', 'nn');
       d.title = solOct(e.midi, e.letter);
       d.innerHTML = view.mini(inst, e.midi, e);
-      d.appendChild(el('b', '', N.noteName(e.midi, e.letter)));
+      const name = el('b', '', N.noteName(e.midi, e.letter));
+      const word = inst.alike && inst.inRange(e.midi) ? inst.word(e.midi) : '';
+      if (word) name.prepend(el('i', '', word + ' '));
+      d.appendChild(name);
       box.appendChild(d);
       n++;
     }

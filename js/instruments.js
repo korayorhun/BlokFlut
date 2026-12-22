@@ -187,15 +187,22 @@
       const f = VALVES[m];
       if (!f) return [];
       const on = [0, 1, 2].filter((i) => f[i] === 'x');
-      const out = [on.length ? on.map((i) => (i + 1) + ' ' + VALVE_FINGERS[i]).join(' · ') + ' parmağı.' : 'Piston basma; sesi yalnız dudağın ve havan belirler.'];
+      const out = [!on.length ? 'Piston basma; sesi yalnız dudağın ve havan belirler.' : on.length === 3 ? 'Üç pistona da bas: 1 işaret, 2 orta, 3 yüzük parmağı.' :
+        on.map((i) => (i + 1) + '. pistona ' + VALVE_FINGERS[i]).join(', ') + ' parmağınla bas.'];
       out.push(lipText(m));
-      if (slide && (m === 61 || m === 62)) out.push('Bu nota biraz tiz çıkar: 3. pistonun sürgüsünü yüzük parmağınla biraz uzat.');
+      // The first and the third valve together leave the tube a little short, whatever the note.
+      if (slide && f[0] === 'x' && f[2] === 'x') out.push('Bu nota biraz tiz çıkar: 3. pistonun sürgüsünü sol elinin yüzük parmağıyla biraz uzat.');
       return out;
     };
   }
 
   function brassWord(m) {
     return m < 60 ? 'kalın' : m < 72 ? '' : m < 84 ? 'ince' : 'çok ince';
+  }
+
+  /** What tells a brass player's note from the others with the same valves comes first. */
+  function brassWhere(m) {
+    return (brassWord(m) ? brassWord(m) + ' · ' : '') + valveText(VALVES[m] || 'ooo');
   }
 
   // ------------------------------------------------------------------ piano keys
@@ -240,6 +247,8 @@
     inRange(m) { return m >= this.min && m <= this.max; },
     /** The word that goes before the note's name ("ince Do"), or ''. */
     word() { return ''; },
+    // Whether two notes of the same name can look alike in the small pictures, so that the word has to stand there too.
+    alike: false,
     /** What it takes to play a note, for the drawings; null when it cannot be played. */
     fingering() { return null; },
     /** Where the note is found on the instrument, in a few words. */
@@ -342,7 +351,6 @@
   const BRASS_KEYS = { 0: 0, 1: 0.3, 2: 1, 3: 2.4, 4: 4, 5: 6, 6: 8, '-1': 0, '-2': 0.4, '-3': 1.4, '-4': 3, '-5': 5 };
 
   define({
-    soon: true,
     id: 'trumpet', family: 'valves', sound: 'trumpet',
     name: 'Trompet', about: 'Notalar sağdan pistonlara akar', full: 'Trompet (Si♭)', of: 'trompetin', to: 'trompete', mine: 'trompetini',
     chart: 'Trompet piston tablosu', chartShort: 'Piston tablosu', outText: 'trompetin aralığı dışında',
@@ -353,12 +361,12 @@
     firstSong: 'trompet-01', lessons: 'Adım adım',
     word: brassWord,
     fingering(m) { return VALVES[m] || null; },
-    where(m) { return valveText(VALVES[m] || 'ooo'); },
+    where: brassWhere,
+    alike: true,
     tips(m) { return this.inRange(m) ? valveTips(true)(m) : tooFar(this, m); }
   });
 
   define({
-    soon: true,
     id: 'baritone', family: 'valves', sound: 'baritone',
     name: 'Bariton', about: 'Trompetle aynı parmaklar, kalın ses', full: 'Bariton (Si♭)', of: 'baritonun', to: 'baritona', mine: 'baritonunu',
     chart: 'Bariton piston tablosu', chartShort: 'Piston tablosu', outText: 'baritonun aralığı dışında',
@@ -370,7 +378,8 @@
     firstSong: 'bariton-01', lessons: 'Adım adım',
     word: brassWord,
     fingering(m) { return VALVES[m] || null; },
-    where(m) { return valveText(VALVES[m] || 'ooo'); },
+    where: brassWhere,
+    alike: true,
     tips(m) { return this.inRange(m) ? valveTips(false)(m) : tooFar(this, m); }
   });
 

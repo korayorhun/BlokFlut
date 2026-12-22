@@ -230,6 +230,7 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 }
 .nn svg { width: 26px; height: 88px; }
 .nn b { font-size: 13px; }
+.nn i { font-style: normal; font-weight: 650; font-size: 0.82em; color: var(--muted); }
 
 .heard { display: grid; gap: 4px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--line-strong); }
 .heard-note { font-weight: 800; font-size: 20px; }
@@ -299,8 +300,31 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .fb-spot text, .fb-open text { fill: #fff; font-weight: 800; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .fb-spot.is-on, .fb-open.is-on { opacity: 1; }
 .fb-spot.is-next, .fb-open.is-next { opacity: 0.5; }
-.flow-neck { position: absolute; inset: 0; pointer-events: none; }
-.flow-neck svg { width: 100%; height: 100%; }
+/* ---------------------------------------------------------------- the valves of the brass instruments (js/valves.js) */
+.vb { display: block; }
+.flute .vb { width: 100%; height: auto; overflow: visible; }
+.vb-body { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.32)); }
+.vb-mill { fill: none; stroke: rgba(74, 44, 4, 0.55); }
+.vp-top { transition: transform 0.07s ease-out; }
+.vp.is-on .vp-top { transform: translateY(var(--vp-go)); }
+.vp-blue { fill: var(--hole-on); opacity: 0; transition: opacity 0.06s linear; }
+.vp.is-on .vp-blue { opacity: 1; }
+.vp.is-next .vp-blue { opacity: 0.5; }
+.vp-plate circle { fill: #3c2505; opacity: 0.82; }
+.vp-plate text { fill: #fbe8b8; font-weight: 800; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.vp-plate.is-on circle { fill: var(--hole-on); opacity: 1; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.2; }
+.vp-plate.is-on text { fill: #fff; }
+.vp-none { opacity: 0; transition: opacity 0.1s ease; }
+.vp-none rect { fill: none; stroke: var(--hole-on); stroke-width: 3; }
+.vp-none text { fill: var(--hole-on); font-weight: 800; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.vp-none.is-on { opacity: 1; }
+.vp-none.is-next { opacity: 0.5; }
+.mini-valves .m-up { fill: none; stroke: var(--faint); stroke-width: 1.4; }
+.mini-valves .m-down { fill: var(--hole-on); stroke: var(--hole-on); stroke-width: 1.4; }
+.mini-valves .m-num { fill: #fff; font: 800 10.5px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
+.mini-valves .m-num.off { fill: var(--muted); font-weight: 650; }
+.flow-stand { position: absolute; inset: 0; pointer-events: none; }
+.flow-stand svg { width: 100%; height: 100%; }
 .mini-frets .m-string { stroke: var(--line-strong); stroke-width: 0.8; }
 .mini-frets .m-fret { stroke: var(--faint); stroke-width: 0.8; }
 .mini-frets .m-nut { stroke: var(--muted); stroke-width: 2.2; }
@@ -313,9 +337,9 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .app:not([data-family="holes"]) .flute-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 16px 16px 12px; gap: 12px; }
 .app:not([data-family="holes"]) .flute-panel .flute { height: auto; }
 .app:not([data-family="holes"]) .flute-panel .flute svg { width: 100%; }
-.nn svg:is(.mini-keys, .mini-frets) { width: 58px; height: 36px; }
-.sn svg:is(.mini-keys, .mini-frets) { width: 42px; height: 26px; }
-.chart-cell svg:is(.mini-keys, .mini-frets) { width: 66px; height: 41px; margin: 4px 0; }
+.nn svg:is(.mini-keys, .mini-frets, .mini-valves) { width: 58px; height: 36px; }
+.sn svg:is(.mini-keys, .mini-frets, .mini-valves) { width: 42px; height: 26px; }
+.chart-cell svg:is(.mini-keys, .mini-frets, .mini-valves) { width: 66px; height: 41px; margin: 4px 0; }
 
 /* ---------------------------------------------------------------- score */
 .score-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; position: relative; }
@@ -810,12 +834,13 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .app:not([data-family="holes"]) .now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-content: center; }
   .app:not([data-family="holes"]) .now-name { font-size: 30px; }
   .app:not([data-family="holes"]) .now-sub { grid-column: 1; line-height: 1.25; }
-  /* A string and its fret take two lines, an open string one: the panel must not jump from note to note. */
-  .app[data-family="strings"] .now-sub { min-height: 2.5em; }
+  /* A string and its fret take two lines, an open string one, and so with valves: the panel must not jump from note to
+     note. */
+  .app:is([data-family="strings"], [data-family="valves"]) .now-sub { min-height: 2.5em; }
   .app:not([data-family="holes"]) .next { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   .app:not([data-family="holes"]) .next-notes { flex-wrap: nowrap; gap: 6px; }
   .app:not([data-family="holes"]) .heard { grid-column: 1 / -1; margin-top: 6px; }
-  .nn svg:is(.mini-keys, .mini-frets) { width: 45px; height: 28px; }
+  .nn svg:is(.mini-keys, .mini-frets, .mini-valves) { width: 45px; height: 28px; }
 }
 @media (max-width: 349px) {
   .inst-btn .inst-arrow { display: none; }
