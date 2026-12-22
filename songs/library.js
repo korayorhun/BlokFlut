@@ -3843,7 +3843,7 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
 
   // The recorder's groups, and those of the other instruments, whose own pieces come before what they share with it.
   const GROUPS = ['Marşlar', 'Adım adım', 'Klasik · kolay', 'Klasik · orta', 'Klasik · zor', 'Melodiler'];
-  const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
+  const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Marşlar · yalnız ezgi', 'Dünya marşları', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
   // Which of the songs above suit another instrument as well: ids by the instrument's, and the group its marches come
   // under (its own song file says both).
   const shared = {}, marches = {};

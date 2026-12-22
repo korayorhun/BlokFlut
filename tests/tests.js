@@ -266,6 +266,7 @@
   // ------------------------------------------------------------------ the other instruments' own pieces, and every list
   const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton' };
   const LEVELS = ['Kolay parçalar', 'Orta parçalar', 'Zor parçalar'];
+  const MARCHES = ['Marşlar', 'Dünya marşları'];
   for (const id of Object.keys(PREFIX)) {
     await test('own: ' + id, async () => {
       const paper = document.createElement('div');
@@ -278,9 +279,9 @@
         const say = (what) => bad.push(s.id + ': ' + what);
         const march = s.id.startsWith(PREFIX[id] + '-mars-');
         if (!s.id.startsWith(PREFIX[id] + '-')) say('is named for another instrument');
-        if (s.group !== 'Marşlar' && !LEVELS.includes(s.group) || march !== (s.group === 'Marşlar')) say('stands in ' + s.group);
+        if (![...MARCHES, ...LEVELS].includes(s.group) || march !== MARCHES.includes(s.group)) say('stands in ' + s.group);
         if (s.title !== (/^T:(.*)$/m.exec(s.abc) || [])[1]) say('has another title in its score');
-        if (!march && !s.title.includes(' · ') && !/^Menuet/.test(s.title)) say('does not name its composer: ' + s.title);
+        if (s.group !== 'Marşlar' && !s.title.includes(' · ') && !/^Menuet/.test(s.title)) say('does not name its composer: ' + s.title);
         if (!s.tip || s.tip.length < 40 || s.tip.length > 330 || !/[.”"]$/.test(s.tip) || s.tip.includes('!')) say('has no proper advice: ' + s.tip);
         if (!/^% Kaynak[^:]*: ./m.test(s.abc)) say('does not say where it comes from');
         if (!licences.includes(s.title.replace(/\|/g, '/'))) say('is missing in LICENSES.md');

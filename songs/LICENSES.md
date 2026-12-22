@@ -90,6 +90,15 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 
 | Parça | Dizen | Lisans | Kullanılan baskı |
 |---|---|---|---|
+| [Alford · Colonel Bogey](https://archive.org/details/CSM_00034) | baskıdan BlokFlüt için yazıldı | kamu malı (Alford 1945'te öldü) | Hawkes & Son, London 1916, piyano |
+| [Planquette · Sambre et Meuse Alayı](https://zenodo.org/records/15571083) | Maurice van Ploeg (MuseScore 2357331, PDMX arşivi) | CC0 1.0 | French National Defile March, düzenleme Seredy ve Laurendeau, bando notası |
+| [J. F. Wagner · Çift Başlı Kartal (op. 159)](https://archive.org/details/CSM_002169) | baskıdan BlokFlüt için yazıldı | kamu malı (Wagner 1908'de öldü) | Whaley, Royce & Co., Toronto 1904, piyano |
+| [Sousa · The Washington Post](https://archive.org/details/washingtonpostma00john) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Bosworth & Co., Leipzig 1895, piyano |
+| [Sousa · The Thunderer (solo kornet partisi)](https://archive.org/details/imslp-thunderer-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Carl Fischer, New York 1889, bando partileri |
+| [Sousa · Semper Fidelis (solo kornet partisi)](https://archive.org/details/imslp-fidelis-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Carl Fischer, New York 1888, bando partileri |
+| [Teike · Alte Kameraden (Eski Silah Arkadaşları)](https://archive.org/details/imslp-kameraden-teike-carl) | baskıdan BlokFlüt için yazıldı | kamu malı (Teike 1922'de öldü) | Friedrich Mörike Nachf., Stettin, piyano |
+| [Sousa · The Liberty Bell (Özgürlük Çanı)](https://archive.org/details/imslp-bell-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | The John Church Company, Cincinnati 1893, piyano |
+| [Fučík · Gladyatörlerin Girişi (op. 68)](https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch) | baskıdan BlokFlüt için yazıldı | kamu malı (Fučík 1916'da öldü) | Hawkes & Son, London 1903, piyano |
 | [Geleneksel · When the Saints Go Marching In](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 93548, PDMX arşivi) | kamu malı işareti | geleneksel ezgi, belirtilmemiş |
 | [Charpentier · Te Deum: Prelüdün nakaratı (H. 146)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 44378, PDMX arşivi) | CC0 1.0 | belirtilmemiş |
 | [Silcher · İyi Arkadaş (Ich hatt' einen Kameraden)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 6329227, PDMX arşivi) | CC0 1.0 | belirtilmemiş |
@@ -109,6 +118,15 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 
 | Parça | Dizen | Lisans | Kullanılan baskı |
 |---|---|---|---|
+| [Alford · Colonel Bogey](https://archive.org/details/CSM_00034) | baskıdan BlokFlüt için yazıldı | kamu malı (Alford 1945'te öldü) | Hawkes & Son, London 1916, piyano |
+| [Planquette · Sambre et Meuse Alayı](https://zenodo.org/records/15571083) | Maurice van Ploeg (MuseScore 2357331, PDMX arşivi) | CC0 1.0 | French National Defile March, düzenleme Seredy ve Laurendeau, bando notası |
+| [J. F. Wagner · Çift Başlı Kartal (op. 159)](https://archive.org/details/CSM_002169) | baskıdan BlokFlüt için yazıldı | kamu malı (Wagner 1908'de öldü) | Whaley, Royce & Co., Toronto 1904, piyano |
+| [Sousa · The Washington Post](https://archive.org/details/washingtonpostma00john) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Bosworth & Co., Leipzig 1895, piyano |
+| [Sousa · The Thunderer (bariton partisi)](https://archive.org/details/imslp-thunderer-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Carl Fischer, New York 1889, bando partileri |
+| [Sousa · Semper Fidelis (bariton partisi)](https://archive.org/details/imslp-fidelis-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | Carl Fischer, New York 1888, bando partileri |
+| [Teike · Alte Kameraden (Eski Silah Arkadaşları)](https://archive.org/details/imslp-kameraden-teike-carl) | baskıdan BlokFlüt için yazıldı | kamu malı (Teike 1922'de öldü) | Friedrich Mörike Nachf., Stettin, piyano |
+| [Sousa · The Liberty Bell (Özgürlük Çanı)](https://archive.org/details/imslp-bell-sousa-john-philip) | baskıdan BlokFlüt için yazıldı | kamu malı (Sousa 1932'de öldü) | The John Church Company, Cincinnati 1893, piyano |
+| [Fučík · Gladyatörlerin Girişi (op. 68)](https://archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch) | baskıdan BlokFlüt için yazıldı | kamu malı (Fučík 1916'da öldü) | Hawkes & Son, London 1903, piyano |
 | [Vaccai · 1. Ders: Gam (Metodo pratico)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2245) | Anonymous | CC0 1.0 | Practical Vocal Method for Alto, Baritone, G. Schirmer, New York 1894 |
 | [Bishop · Home, Sweet Home](https://github.com/OpenScore/Lieder/tree/main/scores/Bishop%2C_Henry/_/Home%2C_Sweet_Home) | OpenScore (lc6486038) | CC0 1.0 | Goulding, D'Almaine & Co., Londra, 5. baskı |
 | [Holst · Jüpiter: Thaxted ilahisi (Gezegenler)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=527) | Peter Chubb | CC0 1.0 | Methodist Hymnbook 1933, No. 900 |

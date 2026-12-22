@@ -10,8 +10,8 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım
 | **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım; iki elle çalınan 10 marş ve 24 piyano parçası |
 | **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım; melodisi ve bası birlikte 12 marş ve 11 gitar parçası |
 | **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Mozart'tan ve 18. yüzyılın mandolin müziğinden 9 parça |
-| **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; trompetin bilinen ezgileri ve boru çağrılarından 14 parça |
-| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın | 12 adım; bando soloları ve şarkılardan 13 parça |
+| **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; 9 ünlü dünya marşı, trompetin bilinen ezgileri ve boru çağrılarından 14 parça |
+| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın | 12 adım; 9 ünlü dünya marşı, bando soloları ve şarkılardan 13 parça |
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
@@ -32,6 +32,8 @@ Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra mar
 - **Mandolin:** Mozart'ın Komm, liebe Zither'i ve Don Giovanni'deki serenadın mandolin partisi; Gervasio, Barbella ve Cocchi'nin mandolin için yazdıklarından bölümler.
 - **Trompet:** Charpentier'nin Te Deum'u, Clarke'ın Danimarka Prensi'nin Marşı, Mouret'nin Rondeau'su, Händel'in Hornpipe'ı, La Réjouissance'ı ve Zafer Korosu, Arban'ın Venedik Karnavalı, Last Post, Taps, Amazing Grace, When the Saints.
 - **Bariton:** Holst'un 2. Süit'indeki bariton solosu ve Jüpiter ilahisi, Vaccai'nin ilk dersi; Bishop, Schubert, Schumann, Brahms, Dvořák, Fauré, Massenet ve Leoncavallo'dan şarkılar.
+
+Trompet ve baritonda bandoların çaldığı **Dünya marşları** da vardır: Alford'un Colonel Bogey'i, Planquette'in Sambre et Meuse'ü, J. F. Wagner'in Çift Başlı Kartal'ı, Teike'nin Alte Kameraden'i, Fučík'in Gladyatörlerin Girişi, Sousa'nın Washington Post'u, The Thunderer'ı, Semper Fidelis'i ve Liberty Bell'i. Thunderer, Semper Fidelis, Washington Post ve Liberty Bell'de iki çalgının partisi ayrıdır.
 
 Bir enstrümanın kendi parçaları yazıldığı tonda durur. Ortak marşlar ve ezgiler enstrümana kolay gelen tona ve oktava kendiliğinden kaydırılır (Ayarlar → **Ton**). Bariton burada trompet gibi sol anahtarıyla yazılır.
 
