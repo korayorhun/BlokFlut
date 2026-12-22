@@ -3838,5 +3838,8 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
 `
   });
 
+  // The steps teach the recorder's fingers; the other instruments have their own (lessons.js).
+  for (const s of songs) if (s.group === 'Adım adım') s.instrument = 'alto';
+
   BF.library = { songs, add, groups: ['Marşlar', 'Adım adım', 'Klasik · kolay', 'Klasik · orta', 'Klasik · zor', 'Melodiler'] };
 })(typeof window !== 'undefined' ? window : globalThis);

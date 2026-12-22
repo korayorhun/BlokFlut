@@ -418,10 +418,20 @@
       };
       this.sectionButtons = Array.from(this.el.main.querySelectorAll('[data-needs-section]'));
       const narrow = matchMedia('(max-width: 760px), (max-height: 500px)');
-      const orientation = () => (narrow.matches ? 'horizontal' : 'vertical');
-      this.flute = BF.recorder.create(this.el.flute, { orientation: orientation() });
-      narrow.addEventListener('change', () => this.flute.setOrientation(orientation()));
+      this.orientation = () => (narrow.matches ? 'horizontal' : 'vertical');
+      this.setInstrument(BF.instruments.get('alto'));
+      narrow.addEventListener('change', () => this.panel.setOrientation(this.orientation()));
       this._bind();
+    }
+
+    /** The instrument that is played along: its drawing shows the notes that are heard. */
+    setInstrument(inst) {
+      this.inst = inst;
+      this.el.flute.textContent = '';
+      this.panel = BF.views[inst.family].panel(this.el.flute, inst, { orientation: this.orientation() });
+      // The notes heard so far were another instrument's.
+      this.notes = [];
+      this._renderNotes();
     }
 
     // ---------------------------------------------------------------- opening and closing
@@ -701,7 +711,9 @@
     async toggleMic() {
       if (this.mic) { this._stopMic(); return; }
       const engine = this.deps.audio();
-      const mic = new BF.pitch.Listener((p, rms) => this._onPitch(p, rms));
+      const I = this.inst;
+      const mic = new BF.pitch.Listener((p, rms) => this._onPitch(p, rms), I.id === 'alto' ? undefined
+        : { minFreq: BF.notes.midiToFreq(Math.max(I.min, 40) + I.concert), maxFreq: BF.notes.midiToFreq(Math.min(I.max, 90) + I.concert) });
       try {
         if (!engine) throw new Error('no audio');
         await mic.start(engine.ctx);
@@ -729,7 +741,7 @@
       e.heardSub.textContent = this.mic ? 'Bir nota çal' : 'Mikrofonu açınca çaldığın nota burada görünür.';
       e.heard.textContent = '—';
       e.needle.style.left = '50%';
-      this.flute.setFingering(null);
+      this.panel.show(null);
     }
 
     /** The microphone also hears the loudspeaker, so it only counts while the video is silent. */
@@ -753,12 +765,14 @@
     }
 
     _showNote(midi) {
-      const N = BF.notes;
       const e = this.el;
-      const f = N.fingering(midi);
-      this.flute.setFingering(f);
-      e.heard.textContent = heardName(midi);
-      e.heardSub.textContent = f ? N.registerLabel(midi) : 'alto aralığı dışında';
+      // Shown as it is written for the instrument.
+      const written = midi - this.inst.concert;
+      const f = this.inst.fingering(written);
+      if (f) this.panel.setRange(written, written);
+      this.panel.show(f ? { midi: written } : null);
+      e.heard.textContent = heardName(written);
+      e.heardSub.textContent = f ? this.inst.where(written) : this.inst.outText;
     }
 
     /** A bar between the notes of two attempts. */
@@ -780,7 +794,7 @@
         }
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = heardName(midi);
+        b.textContent = heardName(midi - this.inst.concert);
         b.title = 'Parmağını göster, sesini duy';
         b.addEventListener('click', () => {
           this._showNote(midi);

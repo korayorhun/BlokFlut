@@ -108,21 +108,21 @@
   const nameGapPx = (s) => clamp(Math.round(6 * s + 1), 5, 10);
 
   /** The notes to draw. A tied note is one bar: its event already carries the total length. */
-  function noteBars(events) {
+  function noteBars(events, instrument) {
     const N = BF.notes;
+    const I = instrument || BF.instruments.get('alto');
     const bars = events.filter((e) => e.kind === 'note').map((e) => {
-      const inRange = N.inRange(e.midi);
-      const reg = inRange ? N.registerLabel(e.midi) : '';
+      const inRange = I.inRange(e.midi);
       return {
         index: e.index,
         w0: e.startW,
         w1: e.startW + e.durW,
         midi: e.midi,
         name: N.noteName(e.midi, e.letter),
-        // The register word of the app's note chips: none for the low notes.
-        reg: reg === 'kalın' ? '' : reg,
+        // The register word of the app's note chips: none for the instrument's usual notes.
+        reg: inRange ? I.word(e.midi) : '',
         out: !inRange,
-        fingering: N.fingering(e.midi),
+        fingering: I.fingering(e.midi, e),
         // The line its name goes on at the current size, or -1 for none, and the line it takes as the next note or
         // the one after it where it has none (see _assign, _alts); how far its name goes into the body on its last
         // `exit` pixels to the holes, and on how many it comes out where it has no line (see _gives, _drawNames).
@@ -201,22 +201,25 @@
     return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
   }
 
+  /**
+   * The view as the recorder has it. The other instruments' views build on it (valves.js, fretboard.js, keyboard.js):
+   * what moves and when, loops, names, taps and the listening chip are the same for all of them; a view of its own
+   * makes its stand (_makeStand, _placeStand, _show), lays its rows out (_fullScale, _fit) and draws its marks
+   * (_drawDots, _markPath).
+   */
   class Flow {
     /**
      * hooks.onPick(index): a note was tapped. hooks.onScrub(index): the picture is being dragged and this
-     * note is now nearest to the holes.
+     * note is now nearest to the holes. `instrument` is one of BF.instruments, the alto recorder when not given.
      */
-    constructor(container, player, hooks) {
+    constructor(container, player, hooks, instrument) {
       this.player = player;
       this.hooks = Object.assign({ onPick() {}, onScrub() {} }, hooks);
+      this.inst = instrument || BF.instruments.get('alto');
       this.box = container;
-      // The score view's recorder, upright at the left. It lets the pointer through, so that a drag anywhere in
-      // the view moves the song.
-      this.recBox = document.createElement('div');
-      this.recBox.className = 'flow-rec';
-      container.appendChild(this.recBox);
-      this.rec = BF.recorder.create(this.recBox, REC_OPTIONS);
-      this.spots = BF.recorder.holesFor(REC_OPTIONS);
+      // Ends the listeners on the box, which outlives this view (see destroy).
+      this.gone = new AbortController();
+      this._makeStand();
       // The count-in's number, large and faint behind the columns: an element touched only when it changes.
       this.countEl = document.createElement('div');
       this.countEl.className = 'flow-count';
@@ -226,7 +229,7 @@
       this.countShown = 0;
       this.canvas = document.createElement('canvas');
       this.canvas.setAttribute('role', 'img');
-      this.canvas.setAttribute('aria-label', 'Akış: notalar sağdan gelip flütün deliklerine varır; vardığı an çalınır');
+      this.canvas.setAttribute('aria-label', this._says());
       container.appendChild(this.canvas);
       // Transparent: the recorder and the count-in's number lie under it.
       this.ctx = this.canvas.getContext('2d');
@@ -323,11 +326,35 @@
       this._onDpr = () => { this._watchDpr(); this._resize(); };
       this._bindPointer();
       this._watchDpr();
-      new ResizeObserver(() => this._resize()).observe(container);
+      this.sizes = new ResizeObserver(() => this._resize());
+      this.sizes.observe(container);
+    }
+
+    /** Takes the view out of its box, so that another instrument's can stand there. */
+    destroy() {
+      this.show(false);
+      this.gone.abort();
+      this.sizes.disconnect();
+      if (this.dprQuery) this.dprQuery.removeEventListener('change', this._onDpr);
+      this.dprQuery = null;
+      this.box.textContent = '';
+    }
+
+    /** What a screen reader says the picture is. */
+    _says() { return 'Akış: notalar sağdan gelip flütün deliklerine varır; vardığı an çalınır'; }
+
+    /** The instrument the notes come to, under the canvas. It lets the pointer through: a drag may start anywhere. */
+    _makeStand() {
+      // The score view's recorder, upright at the left.
+      this.recBox = document.createElement('div');
+      this.recBox.className = 'flow-rec';
+      this.box.appendChild(this.recBox);
+      this.rec = BF.recorder.create(this.recBox, REC_OPTIONS);
+      this.spots = BF.recorder.holesFor(REC_OPTIONS);
     }
 
     load(tl, msPerWhole, names) {
-      this.bars = noteBars(tl.events);
+      this.bars = noteBars(tl.events, this.inst);
       // Each bar points at its name's sprites by number, so drawing needs no string keys.
       const ids = new Map();
       this.labels = [];
@@ -474,15 +501,12 @@
       const W = this.width;
       const H = this.height;
       if (!W || !H) return;
-      const R = BF.recorder;
-      const E = R.EXTENT.vertical;
-      const vb = R.BOX.vertical;
       const L = this.L = {};
       L.m = clamp(Math.round(Math.min(W, H) * 0.025), 6, 16);
       // The names' size follows the scale, which the names' room changes in turn: a few passes settle both. The size
       // only shrinks from pass to pass and a second line of names, once needed, stays, so the passes end.
       const named = this.bars.some((b) => this._labelled(b));
-      let font = namePx((H - 2 * L.m) / (E.bottom - E.top));
+      let font = namePx(this._fullScale());
       let lines = named ? 1 : 0;
       let used = 0;
       for (let pass = 0; pass < 10; pass++) {
@@ -496,12 +520,7 @@
         font = f;
         lines = n;
       }
-      const r = this.recBox.style;
-      r.left = L.recLeft.toFixed(2) + 'px';
-      r.top = L.recTop.toFixed(2) + 'px';
-      r.width = (vb[2] * L.scale).toFixed(2) + 'px';
-      r.height = (vb[3] * L.scale).toFixed(2) + 'px';
-      r.setProperty('--rec-num', (numPx(L.scale) / L.scale).toFixed(2) + 'px');
+      this._placeStand();
       const c = this.canvas;
       c.style.left = L.cx + 'px';
       c.style.top = L.cy + 'px';
@@ -512,13 +531,32 @@
       // The count-in's number: in the middle of the rows' way, behind them.
       const ce = this.countEl.style;
       const from = L.cx + L.bodyRight + 8;
-      const size = Math.round(clamp(Math.min((W - from) * 0.32, (L.rowY[7] - L.rowY[0]) * 0.5), 56, 240));
+      const low = L.rowY[L.rowY.length - 1];
+      const size = Math.round(clamp(Math.min((W - from) * 0.32, (low - L.rowY[0]) * 0.5), 56, 240));
       ce.left = Math.round((from + W) / 2 - size / 2) + 'px';
-      ce.top = Math.round(L.cy + (L.rowY[0] + L.rowY[7]) / 2 - size / 2) + 'px';
+      ce.top = Math.round(L.cy + (L.rowY[0] + low) / 2 - size / 2) + 'px';
       ce.width = ce.height = size + 'px';
       ce.fontSize = Math.round(size * 0.8) + 'px';
       this._placeChip();
       this._restyle();
+    }
+
+    /** The scale the drawing would have with the whole height to itself: the names' size starts from it. */
+    _fullScale() {
+      const E = BF.recorder.EXTENT.vertical;
+      return (this.height - 2 * this.L.m) / (E.bottom - E.top);
+    }
+
+    /** Puts the instrument where _fit laid it. */
+    _placeStand() {
+      const L = this.L;
+      const vb = BF.recorder.BOX.vertical;
+      const r = this.recBox.style;
+      r.left = L.recLeft.toFixed(2) + 'px';
+      r.top = L.recTop.toFixed(2) + 'px';
+      r.width = (vb[2] * L.scale).toFixed(2) + 'px';
+      r.height = (vb[3] * L.scale).toFixed(2) + 'px';
+      r.setProperty('--rec-num', (numPx(L.scale) / L.scale).toFixed(2) + 'px');
     }
 
     /** The names' block: its lines, each with room for a register word, and the sprites' margins; 0 for none. */
@@ -569,7 +607,6 @@
       const spots = this.spots;
       const L = this.L;
       const m = L.m;
-      const c = L.cls;
       const block = this._block(lines);
       // A dot is as large as a hole's cover; the lowest dots are hole 7's.
       const dotU = spots[1].r + R.COVER;
@@ -624,7 +661,22 @@
         const parts = h.double ? [R.DOUBLE.big, R.DOUBLE.small] : [{ dv: 0, r: h.r }];
         return parts.map((d) => ({ x: X(E.mid + h.v + d.dv) - cx, y: Y(h.u) - top, r: (d.r + R.COVER) * s, small: d === R.DOUBLE.small }));
       });
-      L.fadeR = Math.round(clamp(W * 0.05, Math.max(24, D0 + 4), 64));
+      // The empty band between rows 6 and 7 (the lower joint), where the listening chip may go.
+      L.band = [6, 7];
+      this._fitTime(D0);
+      // The names: centred under their columns on `lines` lines, the first just under the lowest dots; none comes
+      // nearer the body than nameMinX.
+      this._fitNames(lines, block, nameTop - top);
+      let bodyU = 0;
+      for (let u = (nameTop - recTop) / s + vb[1]; u <= (nameTop + block - recTop) / s + vb[1] + 1; u += 2) bodyU = Math.max(bodyU, R.halfWidth(u));
+      L.nameMinX = X(E.mid + bodyU) + 4 - cx;
+      L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + L.dot / 2;
+    }
+
+    /** The scale of time and the dots' size, D0 at most, from the width right of the line the notes land on. */
+    _fitTime(D0) {
+      const L = this.L;
+      L.fadeR = Math.round(clamp(this.width * 0.05, Math.max(24, D0 + 4), 64));
       // The scale: about AHEAD_SEC seconds of music at the starting speed from the holes to the right edge. Where
       // the song's closest notes would then come nearer than GAP_SHARE of a dot, the dots get a little smaller, down
       // to four fifths of a hole's cover (so that a dot still fills its hole), and past that the music in view gets
@@ -644,18 +696,18 @@
       L.dot = D;
       L.gap = gapOf(D);
       L.ringW = Math.max(1.5, D * 0.1);
-      // The names: centred under their columns on `lines` lines, the first just under the lowest dots; none comes
-      // nearer the body than nameMinX.
+    }
+
+    /** Where the names' lines go, from y down, and the room names keep from each other. */
+    _fitNames(lines, block, y) {
+      const L = this.L;
+      const c = L.cls;
       L.lines = lines;
       L.nameH = block;
-      L.nameY = nameTop - top;
+      L.nameY = y;
       L.nameBase = L.nameY + PAD + c.looks[BOLD].head;
       L.nameSpace = Math.round(c.size * 0.6);
       L.nameSep = Math.max(SEP_LEAST, Math.round(c.size * SEP_SHARE));
-      let bodyU = 0;
-      for (let u = (nameTop - recTop) / s + vb[1]; u <= (nameTop + block - recTop) / s + vb[1] + 1; u += 2) bodyU = Math.max(bodyU, R.halfWidth(u));
-      L.nameMinX = X(E.mid + bodyU) + 4 - cx;
-      L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + D / 2;
     }
 
     /**
@@ -948,9 +1000,9 @@
       const right = this.width - m;
       const spots = [
         [m, L.cy + L.rowY[0] - L.dot / 2 - clear, 0],
-        [L.cy + L.hitBottom + clear, this.height - m, 1],
-        [L.cy + L.rowY[6] + L.dot / 2 + clear, L.cy + L.rowY[7] - L.dot / 2 - clear, 0.5]
+        [L.cy + L.hitBottom + clear, this.height - m, 1]
       ];
+      if (L.band) spots.push([L.cy + L.rowY[L.band[0]] + L.dot / 2 + clear, L.cy + L.rowY[L.band[1]] - L.dot / 2 - clear, 0.5]);
       st.right = m + 'px';
       st.bottom = '';
       // Measured with about the widest note it shows, so that no heard note widens it (leftwards: it is pinned on
@@ -1083,13 +1135,18 @@
         if (this.flashBar && (this.flashAge += dt) >= FLASH_SEC) this.flashBar = null;
         if (this.okAge < OK_SEC) this.okAge += dt;
         if (this.appear < APPEAR_SEC) this.appear += dt;
+        this._age(dt);
         this.draw();
-        again = this.player.playing || !!this.drag || !!this.flashBar || this.okAge < OK_SEC || this.off !== 0 || this.appear < APPEAR_SEC;
+        again = this.player.playing || !!this.drag || !!this.flashBar || this.okAge < OK_SEC || this.off !== 0 || this.appear < APPEAR_SEC || this._alive();
       } finally {
         // Exactly one loop: whatever happened in this frame, at most one next frame is asked for, here.
         this.raf = this.visible && (again || this.kicked) ? requestAnimationFrame(this._tick) : 0;
       }
     }
+
+    /** What a view of its own moves by itself (sparks, a string), and whether any of it still moves. */
+    _age() {}
+    _alive() { return false; }
 
     /**
      * On a display faster than about 105 Hz (six of the last eight vsyncs) a playing view is drawn on every other
@@ -1164,9 +1221,12 @@
       }
       if (Math.abs(w - this.target) < EPS) return;
       this.target = w;
-      const most = this.width * 0.4 / this.L.px;
+      const most = this._span() * 0.4 / this.L.px;
       this.off = clamp(before - w, -most, most);
     }
+
+    /** The view's length along the notes' way, in pixels. */
+    _span() { return this.width; }
 
     /**
      * A note starts: with effects on, its holes brighten for a moment, for notes long enough to see it end.
@@ -1250,10 +1310,14 @@
       this._drawGlow();
       this._fadeEdge();
       this._press(strips, F);
-      if (F.active !== this.spoken) {
-        this.spoken = F.active;
-        if (F.active) this.live.textContent = (F.active.reg ? F.active.reg + ' ' : '') + F.active.name;
-      }
+      this._speak(F);
+    }
+
+    /** Says the note at the holes to a screen reader, once per note. */
+    _speak(F) {
+      if (F.active === this.spoken) return;
+      this.spoken = F.active;
+      if (F.active) this.live.textContent = (F.active.reg ? F.active.reg + ' ' : '') + F.active.name;
     }
 
     /** How near to a note's start (in W) the picture counts as being at it: NEAR_PX, and the float's slack. */
@@ -1319,7 +1383,17 @@
       const shown = T.active ? T.active.fingering : null;
       if (shown === this.recShown) return;
       this.recShown = shown;
-      this.rec.setFingering(shown);
+      this._show(shown);
+    }
+
+    /** Shows what plays the sounding note on the instrument, or nothing (null). */
+    _show(fingering) {
+      this.rec.setFingering(fingering);
+    }
+
+    /** The top of a column, for taps: the thumb's row where the note closes the thumb's hole, whose dot is part of it. */
+    _topRow(b) {
+      return b.fingering && b.fingering[0] !== 'o' ? 0 : 1;
     }
 
     /**
@@ -1363,8 +1437,7 @@
           hit.index = b.index;
           hit.x0 = x - r - 2;
           hit.x1 = x + r + 2;
-          // From the thumb's row where the note closes the thumb's hole: its dot is part of the column.
-          hit.y0 = (b.fingering && b.fingering[0] !== 'o' ? L.rowY[0] : L.rowY[1]) - r;
+          hit.y0 = L.rowY[this._topRow(b)] - r;
           hit.y1 = L.hitBottom;
           hits[n] = hit;
           n++;
@@ -1391,7 +1464,7 @@
     _drawGuides() {
       const { ctx, L, color: C, dpr } = this;
       ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < L.rowY.length; i++) {
         const y = Math.round(L.rowY[i] * dpr - 0.5) / dpr;
         ctx.rect(L.guideX[i], y, L.cutX - L.guideX[i], 1 / dpr);
       }
@@ -1549,13 +1622,13 @@
      */
     _drawGlow() {
       const { ctx, L, color: C } = this;
-      if (this.flashBar && this._holePath(this.flashBar.fingering, (1 + 3 * this.flashAge / FLASH_SEC) * L.scale)) {
+      if (this.flashBar && this._markPath(this.flashBar.fingering, (1 + 3 * this.flashAge / FLASH_SEC) * L.scale)) {
         const k = 1 - this.flashAge / FLASH_SEC;
         ctx.globalAlpha = (C.light ? 0.55 : 0.36) * k * k;
         ctx.fillStyle = C.light ? C.flash : '#fff';
         ctx.fill();
       }
-      if (this.okBar && this.okAge < OK_SEC && this._holePath(this.okBar.fingering, 2 * L.scale)) {
+      if (this.okBar && this.okAge < OK_SEC && this._markPath(this.okBar.fingering, 2 * L.scale)) {
         ctx.globalAlpha = 0.55 * (1 - this.okAge / OK_SEC);
         ctx.fillStyle = C.ok;
         ctx.fill();
@@ -1564,7 +1637,7 @@
     }
 
     /** A path round the covers a fingering closes, grown by `grow` pixels; false for none. */
-    _holePath(f, grow) {
+    _markPath(f, grow) {
       if (!f) return false;
       const ctx = this.ctx;
       const holes = this.L.holes;
@@ -1629,26 +1702,30 @@
       return best;
     }
 
+    /** The pointer's place along the notes' way: it grows against their movement. */
+    _along(e) { return e.clientX; }
+
     /** Dragging anywhere in the view, over the recorder too, moves the song; a tap on a column goes there. */
     _bindPointer() {
       const box = this.box;
+      const until = { signal: this.gone.signal };
       box.addEventListener('pointerdown', (e) => {
         if (e.button || !this.L) return;
         // The column under the finger is taken as it goes down: while playing, the view moves on before it lifts.
-        this.drag = { id: e.pointerId, x: e.clientX, from: this.target, w: this.target, moved: false, pick: this._pickAt(e) };
+        this.drag = { id: e.pointerId, x: this._along(e), from: this.target, w: this.target, moved: false, pick: this._pickAt(e) };
         try { box.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer has nothing to capture */ }
-      });
+      }, until);
       box.addEventListener('pointermove', (e) => {
         const d = this.drag;
         if (!d || d.id !== e.pointerId) return;
-        const dx = e.clientX - d.x;
+        const dx = this._along(e) - d.x;
         if (!d.moved && Math.abs(dx) < 7) return;
         d.moved = true;
         d.w = clamp(d.from - dx / this.L.px, 0, this.endW);
         const i = this.nearest(d.w);
         if (i >= 0 && (i !== this.player.cursor || this.player.playing)) this.hooks.onScrub(i);
         this.kick();
-      });
+      }, until);
       const done = (e) => {
         const d = this.drag;
         if (!d || d.id !== e.pointerId) return;
@@ -1659,8 +1736,8 @@
         }
         this.kick();
       };
-      box.addEventListener('pointerup', done);
-      box.addEventListener('pointercancel', done);
+      box.addEventListener('pointerup', done, until);
+      box.addEventListener('pointercancel', done, until);
     }
 
     /**
@@ -1684,5 +1761,22 @@
     }
   }
 
-  BF.flow = { Flow, noteBars };
+  // The other instruments' views share these.
+  const K = Object.freeze({ GONE, EARLY, NEXT, LATER, BOLD, QUIET, TAU, EPS, FONT, NEAR_PX, PAD, SOFT, OK_SEC, FLASH_SEC, FLASH_MIN, REF_SPEED, AHEAD_SEC, APPEAR_SEC, WHOLE });
+
+  BF.flow = { Flow, noteBars, K, clamp, rgbOf, firstFrom, numPx, namePx, nameGapPx };
+  BF.views = BF.views || {};
+  BF.views.holes = {
+    Flow,
+    /** The recorder beside the score. */
+    panel(container, instrument, options) {
+      const rec = BF.recorder.create(container, options);
+      return {
+        show(note, o) { rec.setFingering(note ? instrument.fingering(note.midi) : null, o); },
+        setOrientation(x) { rec.setOrientation(x); },
+        setRange() {}
+      };
+    },
+    mini(instrument, midi) { return BF.recorder.mini(instrument.fingering(midi)); }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

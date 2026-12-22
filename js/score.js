@@ -376,18 +376,25 @@
 
   /**
    * Prepares a song for display: transposes (user shift + automatic octave), labels notes and drops
-   * header lines the app shows itself. Returns { text, shift, autoOctave, info, base }.
+   * header lines the app shows itself. Returns { text, shift, autoOctave, move, info, base }.
+   *
+   * With an `instrument` other than the recorder (BF.instruments) the song, which is written at the pitch it sounds,
+   * goes where that instrument's player reads it and then, with autoOctave, to the key and octave that suit it best
+   * (`move`, in semitones). A song made for the instrument (`written`: its own lessons) stands as it should already.
    */
   function prepare(abc, options) {
-    const o = Object.assign({ transpose: 0, autoOctave: true, names: true }, options);
+    const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false }, options);
     abc = oneTempo(abc);
     const tunes = parseTunes(abc);
     const base = timeline(tunes[0]);
     const songInfo = info(tunes[0], abc);
     const user = o.transpose | 0;
-    const midis = base.events.filter((e) => e.kind === 'note').map((e) => e.midi + user);
-    const auto = o.autoOctave ? bestOctave(midis) : 0;
-    let shift = user + 12 * auto;
+    const inst = o.instrument && o.instrument.fit ? o.instrument : null;
+    const midis = base.events.filter((e) => e.kind === 'note').map((e) => e.midi + (inst ? -inst.concert : user));
+    const auto = o.autoOctave && !inst ? bestOctave(midis) : 0;
+    let move = inst && o.autoOctave && !o.written ? inst.move(midis, songInfo.key) : 0;
+    // The user's own shift comes on top of the move: taken into it, the best key would only undo it.
+    let shift = user + 12 * auto + (inst && !o.written ? move - inst.concert : 0);
     let text = abc;
     let warning = null;
     if (shift) {
@@ -396,6 +403,7 @@
       } catch (err) {
         text = abc;
         shift = 0;
+        move = 0;
         warning = 'Ton değiştirilemedi; nota yazıldığı gibi gösteriliyor.';
       }
     }
@@ -413,6 +421,7 @@
       text: stripHeader(text),
       shift,
       autoOctave: warning ? 0 : auto,
+      move,
       info: songInfo,
       range: shifted.range,
       base,

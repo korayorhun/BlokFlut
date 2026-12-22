@@ -1,12 +1,21 @@
 # BlokFlüt
 
-Alto (Fa) blok flüt için adım adım çalışma uygulaması: nota, hangi deliklerin kapanacağını gösteren flüt resmi ve ayarlanabilir hız. İçinde marşlar (**İzmir Marşı**, **Osman Paşa Marşı**, **Gençlik Marşı**, **Hoş Gelişler Ola**, **Ceddin Deden**, **Ey Şanlı Ordu**, **Gafil Ne Bilir**, **Genç Osman**, **Estergon Kal'ası**, **Sivastopol Marşı**, **Sancak Marşı**, **Ordunun Duası**, **Cihad-ı Ekber Marşı**, **Şehzade Sultan Süleyman Marşı**, **Alay Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, İstiklal Marşı'nın 1924'teki **ilk bestesi**, Osmanlı saray marşları **Mahmudiye**, **Mecidiye** ve **Aziziye**, **Kaçanik Marşı** kısa sürümü), **klasik eserler** ve yeni başlayanlar için 16 adımlık **Adım adım** yolu var. Klasikler zorluğa göre üçe ayrılır (kolay, orta, zor): Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Nokturn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı. Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
+Blok flüt ve piyano için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
+
+| Enstrüman | Akışta notalar | Adım adım | Şarkıların tonu |
+|---|---|---|---|
+| **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım | yazıldığı gibi; sığmayan bir oktav kayar |
+| **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım (sağ el) | yazıldığı gibi; sağ ele rahat gelen oktavda |
+
+İçinde marşlar (**İzmir Marşı**, **Osman Paşa Marşı**, **Gençlik Marşı**, **Hoş Gelişler Ola**, **Ceddin Deden**, **Ey Şanlı Ordu**, **Gafil Ne Bilir**, **Genç Osman**, **Estergon Kal'ası**, **Sivastopol Marşı**, **Sancak Marşı**, **Ordunun Duası**, **Cihad-ı Ekber Marşı**, **Şehzade Sultan Süleyman Marşı**, **Alay Marşı**, **Amalimiz Efkarımız**, **Neşide-i Zafer**, İstiklal Marşı'nın 1924'teki **ilk bestesi**, Osmanlı saray marşları **Mahmudiye**, **Mecidiye** ve **Aziziye**, **Kaçanik Marşı** kısa sürümü), **klasik eserler** ve her enstrümanın kendi **Adım adım** yolu var. Klasikler zorluğa göre üçe ayrılır (kolay, orta, zor): Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Nokturn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı. Blok flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi, başparmak yarım ince sesler ve İzmir Marşı'nın notalarına kadar gider. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
 ![Akış görünümü: solda dik duran flüt; notalar sağdan sola, kapatılacak deliklerin hizasında mavi noktalar olarak gelip çalındıkları anda deliklere girer](img/screenshot-flow.png)
+
+![Piyanoda akış: notalar yukarıdan tuşlara düşer, değdikleri tuş mavi yanar](img/screenshot-piano.png)
 
 ## Kurulum
 
@@ -24,17 +33,21 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 
 ## Kullanım
 
-1. Üstten şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: dolu delik kapalı, boş delik açık. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
+1. En üstten enstrümanını, sonra şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki resim, çalman gereken notayı gösterir: piyanoda basacağın tuş mavidir; flütte dolu delik kapalı, boş delik açıktır. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
 2. → ve ← ile notaları tek tek gez; her adımda nota çalar.
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
 5. **Dinle** (mikrofon): ekrandaki notayı çaldığında uygulama seni duyar ve sıradaki notaya geçer.
-6. **Akış** (başlığın sağında): notalar sağdan sola akar ve çalınacağı anda soldaki dik flütün deliklerine girer.
+6. **Akış** (başlığın sağında), blok flütte: notalar sağdan sola akar ve çalınacağı anda soldaki dik flütün deliklerine girer.
    - Her nota, kapatacağın deliklerin hizasında birer mavi noktadır; delikler nota bitene kadar mavi kalır. Kesik çizgili halka (0), flütün arkasındaki başparmak deliğidir.
    - Yarım dolu nokta: başparmakta deliği tırnakla yarım kapat. 6 ve 7 ikiz deliktir; yarım dolu noktada yalnız büyük deliği kapat.
    - Sıradaki nota parlak, sonrakiler soluk görünür. Notanın adı altında yazar; ince seslerde adın üstünde küçük “ince” ya da “çok ince” yazar. Adı kırmızı olan notayı bu flüt çalamaz: Ayarlar → **Ton**'dan şarkıyı bir oktav kaydırabilirsin.
    - **Dinle** açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.
    - Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin; Nota–Akış düğmesi o sırada en üstteki çubukta durur.
+7. **Akış**, piyanoda: notalar yukarıdan düşer ve çalınacağı anda tuşuna değer.
+   - Çubuğun boyu notanın süresidir: çubuk bitene kadar tuşu basılı tut. Kısa çubukta bas ve bırak.
+   - Parlak çubuk sıradaki notadır; tuşunda küçük bir nokta durur. Koyu ve dar çubuklar siyah tuşlardır.
+   - Işık ve kıvılcımları Ayarlar → **Akışta ışık efekti**'nden kapatabilirsin.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 
@@ -67,7 +80,7 @@ Parmak tablosu **barok (İngiliz)** sistemdir; alto flütlerin çoğu böyledir.
 
 ## Yeni şarkı ekleme
 
-**Nota ekle** düğmesiyle:
+**Nota ekle** düğmesiyle (telefonda şarkı listesinin sonundaki “Nota ekle…” ile):
 
 - **Do-Re-Mi** yaz: `Do Re Mi Fa | Sol:2 Sol:2 | La La La La | Sol:4`. `:2` iki vuruş, `|` ölçü çizgisi, `Sol#` diyez, `Sib` bemol, `ince Do` bir oktav yukarı.
 - **ABC** notası yapıştır.
@@ -95,17 +108,21 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/recorder.js` | Flüt çizimi |
 | `js/score.js` | Nota okuma, ton kaydırma, nota çizimi (abcjs) |
 | `js/player.js` | Zamanlayıcı: çalma, metronom, döngü |
+| `js/instruments.js` | Enstrümanlar: aralık, parmak, öğütler, şarkıyı enstrümana uydurma |
 | `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve flüt |
-| `js/audio.js` | Flüt sesi (Web Audio) |
+| `js/keyboard.js` | Piyano: klavye ve yukarıdan düşen notalar |
+| `js/audio.js` | Flüt sesi ve metronom (Web Audio) |
+| `js/voices.js`, `audio/` | Öteki enstrümanların sesi ve kayıtları ([kaynaklar](audio/LICENSES.md)) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |
 | `js/pitch.js` | Mikrofonla perde algılama |
 | `js/video.js` | Dinleyerek çalış: YouTube oynatıcısı, tekrar eden bölüm, duyulan notalar |
 | `js/app.js` | Arayüz |
 | `songs/library.js` | Şarkılar |
+| `songs/lessons.js` | Öteki enstrümanların Adım adım yolları |
 | `sw.js`, `manifest.webmanifest` | Kurulum, internetsiz çalışma, güncelleme |
 
 ## Lisans
 
 [MIT](LICENSE.txt) © 2026 Koray Orhun.
 
-Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). Uygulamadaki bütün notalar kamu malı eserlerdir: bestecileri 70 yıldan uzun süre önce öldü ya da ezgi anonimdir. Her şarkının kaynağı ABC'sindeki yorumlarda yazar. Marşlar Millî Savunma Bakanlığı Müzik Arşivi'nin özgün partilerinden, eski el yazmalarından ve basılı notalardan; klasikler Mutopia Project, OpenScore ve MuseScore'daki serbest dizgilerden (Public Domain, CC0) ve archive.org'daki telif süresi dolmuş baskılardan alındı. Şu dizgiler atıf ister, yalnız eserin notaları kullanıldı: Händel ve Marcello (Björn Sothmann, CC BY-SA 3.0), Vivaldi (smailliw, CC BY-SA 3.0), Dvořák (Keith OHara, CC BY-SA 3.0), Pachelbel (Michael Fischer v. Mollard, CC BY 4.0); hepsi Mutopia Project. Beethoven'ın 5., 9. ve Pastoral senfonilerinde ezginin hangi çalgıda olduğuna bakarken OpenScore / Hauptstimme projesinin işaretlerinden de yararlanıldı (Mark Gotham ve arkadaşları, CC BY-SA). Telifi süren eserler eklenmez; onlar için **Nota ekle** kullanılır, eklenen nota yalnız o cihazda kalır.
+Nota çizimi [abcjs](https://github.com/paulrosen/abcjs) ile yapılır (MIT, [vendor/abcjs-LICENSE.md](vendor/abcjs-LICENSE.md)). Piyano sesi [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) kayıtlarındandır (Alexander Holm, CC BY 3.0; kısaltıldı); bütün seslerin kaynakları [audio/LICENSES.md](audio/LICENSES.md) dosyasındadır. Uygulamadaki bütün notalar kamu malı eserlerdir: bestecileri 70 yıldan uzun süre önce öldü ya da ezgi anonimdir. Her şarkının kaynağı ABC'sindeki yorumlarda yazar. Marşlar Millî Savunma Bakanlığı Müzik Arşivi'nin özgün partilerinden, eski el yazmalarından ve basılı notalardan; klasikler Mutopia Project, OpenScore ve MuseScore'daki serbest dizgilerden (Public Domain, CC0) ve archive.org'daki telif süresi dolmuş baskılardan alındı. Şu dizgiler atıf ister, yalnız eserin notaları kullanıldı: Händel ve Marcello (Björn Sothmann, CC BY-SA 3.0), Vivaldi (smailliw, CC BY-SA 3.0), Dvořák (Keith OHara, CC BY-SA 3.0), Pachelbel (Michael Fischer v. Mollard, CC BY 4.0); hepsi Mutopia Project. Beethoven'ın 5., 9. ve Pastoral senfonilerinde ezginin hangi çalgıda olduğuna bakarken OpenScore / Hauptstimme projesinin işaretlerinden de yararlanıldı (Mark Gotham ve arkadaşları, CC BY-SA). Telifi süren eserler eklenmez; onlar için **Nota ekle** kullanılır, eklenen nota yalnız o cihazda kalır.

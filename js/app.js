@@ -1,10 +1,10 @@
 /*
- * BlokFlüt — application: wires the score, the recorder drawing, the player and the dialogs together,
+ * BlokFlüt — application: wires the score, the instrument's drawing, the player and the dialogs together,
  * keeps settings in localStorage and makes the app installable and self-updating (service worker).
  *
  * URL parameters: #/<song id>/<note number> opens a song at a note; ?theme=light|dark forces a theme;
- * ?view=score|flow opens that view; ?nosw skips the service worker; ?test keeps settings in memory and
- * skips the service worker (tests).
+ * ?view=score|flow opens that view; ?inst=<instrument id> (see instruments.js) opens with that instrument;
+ * ?nosw skips the service worker; ?test keeps settings in memory and skips the service worker (tests).
  */
 (function () {
   'use strict';
@@ -14,6 +14,7 @@
   const params = new URLSearchParams(location.search);
   const TEST = params.has('test');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 760px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   window.__bfErrors = window.__bfErrors || [];
   window.addEventListener('error', (e) => window.__bfErrors.push(String(e.message)));
@@ -26,7 +27,10 @@
   const VIDEOS_KEY = 'blokflut.videos.v1';
   const DEFAULTS = {
     theme: 'auto', speed: 0.7, metronome: false, countIn: true, accel: false,
-    names: true, autoOctave: true, melody: 0.8, click: 0.6, view: 'score', sparks: true, lastSong: 'izmir-marsi', songs: {}
+    names: true, autoOctave: true, melody: 0.8, click: 0.6, view: 'score', sparks: true, lastSong: 'izmir-marsi', songs: {},
+    // The instrument's id ('' until one is chosen), and what belongs to each one: { lastSong, songs }. The recorder's
+    // stay where they always were (lastSong and songs above).
+    instrument: '', byInstrument: {}
   };
   const memoryStore = {};
 
@@ -48,20 +52,39 @@
 
   const settings = Object.assign({}, DEFAULTS, readJson(SETTINGS_KEY, {}));
   if (!settings.songs || typeof settings.songs !== 'object') settings.songs = {};
+  if (!settings.byInstrument || typeof settings.byInstrument !== 'object') settings.byInstrument = {};
   let saveTimer = 0;
   function saveSettings() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => writeJson(SETTINGS_KEY, settings), 200);
   }
+
+  // The instrument the app is used with, and how it is drawn (BF.views).
+  let inst = BF.instruments.get('alto');
+  let view = BF.views[inst.family];
+
+  /** Where the last song and the songs' settings of the instrument are kept: { lastSong, songs }. */
+  function ownSettings() {
+    if (inst.id === 'alto') return settings;
+    const own = settings.byInstrument;
+    if (!own[inst.id]) own[inst.id] = { lastSong: '', songs: {} };
+    return own[inst.id];
+  }
   function prefs(id) {
-    if (!settings.songs[id]) settings.songs[id] = { transpose: 0, loop: false, from: 0, to: 0 };
-    return settings.songs[id];
+    const songs = ownSettings().songs;
+    if (!songs[id]) songs[id] = { transpose: 0, loop: false, from: 0, to: 0 };
+    return songs[id];
   }
 
   function userSongs() { return readJson(SONGS_KEY, []).filter((s) => s && s.id && s.abc); }
   function setUserSongs(list) { writeJson(SONGS_KEY, list); }
+  /** The songs for the instrument: its own lessons, the pieces that suit them all, and the user's. */
   function allSongs() {
-    return BF.library.songs.concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
+    const mine = userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true }));
+    const all = BF.library.songs.filter((s) => !s.instrument || s.instrument === inst.id);
+    // The recorder's list keeps the order it always had; on an instrument that is new here, its first steps come first.
+    if (inst.id !== 'alto') all.sort((a, b) => !a.instrument - !b.instrument);
+    return all.concat(mine);
   }
   function findSong(id) { return allSongs().find((s) => s.id === id) || null; }
 
@@ -72,7 +95,7 @@
     needsRender: false, renderedWidth: 0, listen: null, installEvt: null, updateReady: null,
     preview: null, resizeTimer: 0, hashTimer: 0
   };
-  let flute = null;
+  let panel = null;
   let flow = null;
   let practice = null;
   const player = new BF.Player({ onEvent: showEvent, onCount: showCount, onState: onPlayerState, onLoop: onLoopWrap });
@@ -84,6 +107,7 @@
       eng.setMelodyLevel(settings.melody);
       eng.setClickLevel(settings.click);
     }
+    if (eng) eng.sound = inst.sound;
     return eng;
   }
 
@@ -99,8 +123,8 @@
     return name(tl.range.min) + '–' + name(tl.range.max);
   }
   function niceName(m, letter) {
-    const reg = N.inRange(m) ? N.registerLabel(m) : '';
-    return (reg && reg !== 'kalın' ? reg + ' ' : '') + N.noteName(m, letter);
+    const word = inst.inRange(m) ? inst.word(m) : '';
+    return (word ? word + ' ' : '') + N.noteName(m, letter);
   }
   function beats(w) {
     const b = Math.round((w / (state.tl ? state.tl.beatW : 0.25)) * 4) / 4;
@@ -185,6 +209,8 @@
 
   // Videos are listed with the songs, because that is where a piece without notes is looked for.
   const VIDEO_PREFIX = 'video:';
+  // The song list's last entry opens the dialog for new songs: a phone's top bar has no room for its button.
+  const ADD_SONG = 'add:';
   function videos() { return readJson(VIDEOS_KEY, []).filter((v) => v && v.id); }
 
   function fillSongSelect() {
@@ -206,23 +232,28 @@
     for (const v of videos()) og.appendChild(new Option(v.title || 'YouTube videosu', VIDEO_PREFIX + v.id));
     og.appendChild(new Option('YouTube bağlantısı ekle…', VIDEO_PREFIX));
     sel.appendChild(og);
+    const mine = document.createElement('optgroup');
+    mine.label = 'Yeni nota';
+    mine.appendChild(new Option('Nota ekle…', ADD_SONG));
+    sel.appendChild(mine);
     if (state.song) sel.value = state.song.id;
   }
 
   function onSongPicked(value) {
-    if (!value.startsWith(VIDEO_PREFIX)) { openSong(value); return; }
+    if (!value.startsWith(VIDEO_PREFIX) && value !== ADD_SONG) { openSong(value); return; }
     $('songSelect').value = state.song.id; // the score underneath stays where it was
+    if (value === ADD_SONG) { openAdd(); return; }
     const id = value.slice(VIDEO_PREFIX.length);
     practice.show(id ? { id } : 'home');
   }
 
   function openSong(id, options) {
     const o = options || {};
-    const song = findSong(id) || BF.library.songs[0];
+    const song = findSong(id) || findSong(inst.firstSong) || allSongs()[0];
     if (player.playing) player.pause();
     state.song = song;
     state.lastLine = null;
-    settings.lastSong = song.id;
+    ownSettings().lastSong = song.id;
     saveSettings();
     $('songSelect').value = song.id;
     $('scoreScroll').scrollTop = 0;
@@ -235,7 +266,10 @@
   function rebuild(options) {
     const p = prefs(state.song.id);
     try {
-      state.prep = BF.score.prepare(state.song.abc, { transpose: p.transpose, autoOctave: settings.autoOctave, names: settings.names });
+      state.prep = BF.score.prepare(state.song.abc, {
+        transpose: p.transpose, autoOctave: settings.autoOctave, names: settings.names,
+        instrument: inst, written: state.song.instrument === inst.id
+      });
     } catch (err) {
       state.prep = null;
       state.tl = null;
@@ -258,6 +292,8 @@
     state.lit = [];
     const tl = BF.score.render($('score'), state.prep.text, { width });
     state.tl = tl;
+    inst.prepare(tl.events);
+    if (tl.range) panel.setRange(tl.range.min, tl.range.max);
     player.load(tl, state.prep.info.msPerWhole);
     flow.load(tl, state.prep.info.msPerWhole, settings.names);
     applyLoop();
@@ -300,12 +336,12 @@
     const seen = new Map();
     for (const e of state.tl.events) if (e.kind === 'note' && !seen.has(e.midi)) seen.set(e.midi, e);
     for (const e of Array.from(seen.values()).sort((a, b) => a.midi - b.midi)) {
-      const f = N.fingering(e.midi);
+      const f = inst.fingering(e.midi, e);
       const b = el('button', 'sn' + (f ? '' : ' out'));
       b.type = 'button';
       b.dataset.midi = e.midi;
-      b.title = solOct(e.midi, e.letter) + (f ? ' · ' + N.registerLabel(e.midi) : ' · alto aralığı dışında') + ' — dokun, dinle';
-      b.innerHTML = BF.recorder.mini(f);
+      b.title = solOct(e.midi, e.letter) + ' · ' + (f ? inst.where(e.midi, e) : inst.outText) + ' — dokun, dinle';
+      b.innerHTML = view.mini(inst, e.midi, e);
       b.appendChild(el('span', '', niceName(e.midi, e.letter)));
       b.addEventListener('click', () => previewNote(e.midi, e.letter));
       box.appendChild(b);
@@ -321,14 +357,14 @@
     const e = i >= 0 ? tl.events[i] : null;
     // The flow view hides the side panel and the score: they are brought up to date when they show again
     // (applyView), rather than on every note while nobody sees them.
-    const panel = !(flow && flow.visible);
-    state.panelStale = !panel;
-    if (panel) {
+    const shown = !(flow && flow.visible);
+    state.panelStale = !shown;
+    if (shown) {
       for (const x of state.lit) x.classList.remove('bf-on');
       state.lit = [];
     }
     if (e) {
-      if (panel) {
+      if (shown) {
         for (const x of e.els) { x.classList.add('bf-on'); state.lit.push(x); }
         followLine(e);
       }
@@ -350,7 +386,7 @@
       label = state.listen ? 'Şimdi bunu çal' : e.kind === 'tie' ? 'Uzat' : player.playing ? 'Şimdi' : 'Bu nota';
     }
     state.nowEv = nowEv;
-    if (panel) {
+    if (shown) {
       renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
       renderNext(nowEv ? nowEv.index : i);
     }
@@ -365,21 +401,21 @@
     const tips = $('nowTips');
     tips.textContent = '';
     if (!ev) {
-      flute.setFingering(null);
+      panel.show(null);
       $('nowName').textContent = '—';
       $('nowName').classList.remove('out');
       $('nowSub').textContent = '';
       markSongNote(null);
       return;
     }
-    const f = N.fingering(ev.midi);
-    flute.setFingering(f, { ghost: o.ghost });
+    const f = inst.fingering(ev.midi, ev);
+    panel.show(ev, { ghost: o.ghost });
     $('nowName').textContent = N.noteName(ev.midi, ev.letter);
     $('nowName').classList.toggle('out', !f);
-    const sub = [solOct(ev.midi, ev.letter), f ? N.registerLabel(ev.midi) : 'alto aralığı dışında'];
+    const sub = [solOct(ev.midi, ev.letter), f ? inst.where(ev.midi, ev) : inst.outText];
     if (o.dur) sub.push(beats(o.dur) + ' vuruş');
     $('nowSub').textContent = sub.join(' · ');
-    for (const t of N.tips(ev.midi)) tips.appendChild(el('li', '', t));
+    for (const t of inst.tips(ev.midi, ev)) tips.appendChild(el('li', '', t));
     markSongNote(ev.midi);
   }
 
@@ -393,7 +429,7 @@
       if (e.kind !== 'note') continue;
       const d = el('div', 'nn');
       d.title = solOct(e.midi, e.letter);
-      d.innerHTML = BF.recorder.mini(N.fingering(e.midi));
+      d.innerHTML = view.mini(inst, e.midi, e);
       d.appendChild(el('b', '', N.noteName(e.midi, e.letter)));
       box.appendChild(d);
       n++;
@@ -444,11 +480,77 @@
     if (!o.hidden) o.hidden = true;
   }
 
-  /** Shows a note on the recorder and plays it without moving the position. */
+  /** Shows a note on the instrument and plays it without moving the position. */
   function previewNote(midi, letter) {
     const eng = ensureAudio();
     renderNow({ midi, letter, index: -1 }, { label: 'Deneme', ghost: false });
-    if (eng) eng.playNote(midi, eng.now() + 0.02, 0.9);
+    if (eng) eng.playNote(midi + inst.concert, eng.now() + 0.02, 0.9);
+  }
+
+  // ------------------------------------------------------------------ instrument
+
+  /** Puts another instrument in place: its drawing, its flow, its sound, its songs. The caller opens a song next. */
+  function setInstrument(id) {
+    const shownFlow = !!(flow && flow.visible);
+    if (player.playing) player.pause();
+    stopListen();
+    inst = BF.instruments.get(id);
+    view = BF.views[inst.family];
+    const app = document.querySelector('.app');
+    app.dataset.instrument = inst.id;
+    app.dataset.family = inst.family;
+    if (flow) flow.destroy();
+    $('flute').textContent = '';
+    panel = view.panel($('flute'), inst, { orientation: narrow.matches ? 'horizontal' : 'vertical' });
+    flow = new view.Flow($('flow'), player, { onPick: goTo, onScrub: scrubTo }, inst);
+    flow.effects = settings.sparks;
+    player.concert = inst.concert;
+    player.articulation = inst.articulation;
+    const eng = BF.audio.peek();
+    if (eng) eng.sound = inst.sound;
+    // Fetched now rather than at the first note, which should already sound like the instrument.
+    if (inst.sound !== 'recorder' && BF.voices) BF.voices.load(inst.sound);
+    $('btnInstrument').title = 'Enstrüman: ' + inst.full + ' (değiştirmek için bas)';
+    $('btnInstrument').setAttribute('aria-label', 'Enstrüman: ' + inst.full);
+    $('instName').textContent = inst.name;
+    $('instIcon').querySelector('use').setAttribute('href', '#inst-' + inst.id);
+    $('chartTitle').textContent = inst.chart;
+    $('btnChart').querySelector('span').textContent = inst.chartShort;
+    $('btnChart').title = inst.chart;
+    $('autoOctText').textContent = inst.id === 'alto' ? 'Alto flüt aralığına otomatik oktav uydur' : 'Şarkıyı ' + inst.to + ' otomatik uydur';
+    for (const x of document.querySelectorAll('[data-for]')) x.hidden = !x.dataset.for.split(' ').some((f) => f === inst.id || f === inst.family);
+    if (practice) practice.setInstrument(inst);
+    if (shownFlow) flow.show(true);
+  }
+
+  /** The user picked an instrument: it is kept, and its last song (at first its first lesson) opens. */
+  function useInstrument(id, options) {
+    const o = options || {};
+    const change = id !== inst.id;
+    settings.instrument = id;
+    saveSettings();
+    if (!change && !o.song) return;
+    if (change) setInstrument(id);
+    fillSongSelect();
+    openSong(o.song || ownSettings().lastSong || inst.firstSong, { noteNo: o.noteNo });
+  }
+
+  function openInstruments() {
+    const grid = $('instGrid');
+    grid.textContent = '';
+    for (const x of BF.instruments.list) {
+      if (x.soon) continue;
+      const b = el('button', 'inst-card');
+      b.type = 'button';
+      b.dataset.id = x.id;
+      b.setAttribute('aria-pressed', String(x.id === (settings.instrument || inst.id)));
+      b.innerHTML = '<svg aria-hidden="true"><use href="#inst-' + x.id + '"/></svg>';
+      b.appendChild(el('b', '', x.name));
+      b.appendChild(el('small', '', x.about));
+      b.addEventListener('click', () => { $('dlgInstrument').close(); useInstrument(x.id); });
+      grid.appendChild(b);
+    }
+    $('dlgInstrument').showModal();
   }
 
   // ------------------------------------------------------------------ transport
@@ -587,7 +689,7 @@
     if (state.listen) { stopListen(); return; }
     const eng = ensureAudio();
     if (!eng || !state.tl) return;
-    const listener = new BF.pitch.Listener(onPitch);
+    const listener = new BF.pitch.Listener(onPitch, pitchRange());
     try {
       await listener.start(eng.ctx);
     } catch (err) {
@@ -603,6 +705,13 @@
     if (!cur || cur.kind !== 'note') player.step(1, { silent: true });
     else showEvent(state.cursor);
     toast('Dinliyorum: gösterilen notayı çal; doğru çalınca sıradakine geçerim.');
+  }
+
+  /** Where to look for the note played: the song's range and a fifth around it. The recorder keeps the usual search. */
+  function pitchRange() {
+    const r = state.tl && state.tl.range;
+    if (inst.id === 'alto' || !r) return undefined;
+    return { minFreq: N.midiToFreq(r.min + inst.concert - 7), maxFreq: N.midiToFreq(r.max + inst.concert + 7) };
   }
 
   function stopListen() {
@@ -621,19 +730,25 @@
     const note = $('heardNote');
     const needle = $('tunerNeedle');
     const target = state.cursor >= 0 ? state.tl.events[state.cursor] : null;
-    const text = p ? N.noteName(p.midi) + ' ' + (p.cents > 0 ? '+' : '') + p.cents + ' sent' : '—';
+    // Named and compared as it is written for the instrument.
+    const midi = p ? p.midi - inst.concert : null;
+    const text = p ? N.noteName(midi) + ' ' + (p.cents > 0 ? '+' : '') + p.cents + ' sent' : '—';
     const left = p ? clamp(50 + p.cents * 0.9, 3, 97) : 50;
     note.textContent = text;
     needle.style.left = left + '%';
-    const right = !!(p && target && p.midi === target.midi && Math.abs(p.cents) <= 45);
+    const right = !!(p && target && midi === target.midi && Math.abs(p.cents) <= 45);
     note.classList.toggle('ok', right);
     // The flow view hides the side panel and shows the same in a small chip of its own.
     flow.hear(text, right, left);
     if (!target || target.kind !== 'note') return;
     // A repeated note needs a fresh attack: wait for silence, a dip in loudness or another pitch first.
     st.peak = Math.max(rms || 0, st.peak * 0.88);
+    // A string or a hammer fades by itself, which is no new note: there the attack is a sudden rise in loudness.
+    const rings = inst.family === 'keys' || inst.family === 'strings';
+    const rise = rings && (rms || 0) > (st.low || Infinity) * 1.5;
+    st.low = Math.min(rms || 0, (st.low || Infinity) * 1.04) || 1e-4;
     if (st.needOnset) {
-      if (!p || p.midi !== target.midi || (rms || 0) < st.peak * 0.55) st.needOnset = false;
+      if (!p || midi !== target.midi || rise || (!rings && (rms || 0) < st.peak * 0.55)) st.needOnset = false;
       st.hits = 0;
       return;
     }
@@ -671,8 +786,15 @@
     if (prep) {
       const k = keyName(prep.info.key);
       if (k) parts.push('Çalınan ton: ' + k + '.');
+      // A transposing instrument reads another key than the one that sounds.
+      if (k && inst.concert % 12) parts.push('Duyulan ton: ' + keyName(BF.instruments.movedKey(prep.info.key, inst.concert)) + '.');
       if (prep.autoOctave) parts.push(`Alto aralığına sığsın diye ${prep.autoOctave > 0 ? 'bir oktav yukarı' : 'bir oktav aşağı'} alındı.`);
-      if (prep.range && (!N.inRange(prep.range.min) || !N.inRange(prep.range.max))) parts.push('Bazı notalar alto flütün aralığı dışında kalıyor.');
+      if (prep.move) {
+        const n = Math.abs(prep.move);
+        const far = n % 12 ? n + ' yarım ses' : n === 12 ? 'bir oktav' : n / 12 + ' oktav';
+        parts.push(`Şarkı ${inst.to} uysun diye ${far} ${prep.move > 0 ? 'yukarı' : 'aşağı'} alındı.`);
+      }
+      if (prep.range && (!inst.inRange(prep.range.min) || !inst.inRange(prep.range.max))) parts.push(`Bazı notalar ${inst.of} aralığı dışında kalıyor.`);
     }
     $('toneInfo').textContent = parts.join(' ');
     const badge = $('toneBadge');
@@ -1003,9 +1125,10 @@
         }
         setUserSongs(userSongs().filter((x) => x.id !== s.id));
         delete settings.songs[s.id];
+        for (const own of Object.values(settings.byInstrument)) if (own && own.songs) delete own.songs[s.id];
         saveSettings();
         fillSongSelect();
-        if (state.song && state.song.id === s.id) openSong(BF.library.songs[0].id);
+        if (state.song && state.song.id === s.id) openSong(inst.firstSong);
         renderMine();
         toast('“' + s.title + '” silindi.');
       });
@@ -1022,7 +1145,10 @@
     const inSong = new Map();
     if (state.tl) for (const e of state.tl.events) if (e.kind === 'note' && !inSong.has(e.midi)) inSong.set(e.midi, e.letter);
     const only = $('chartOnlySong').checked;
-    for (let m = N.ALTO.min; m <= N.ALTO.max; m++) {
+    // The whole range, or the part of a wide one that is worth learning first, with the song's notes in any case.
+    const played = Array.from(inSong.keys()).filter((m) => inst.inRange(m));
+    const [first, last] = inst.chartRange || [inst.min, inst.max];
+    for (let m = Math.min(first, ...played); m <= Math.max(last, ...played); m++) {
       if (only && !inSong.has(m)) continue;
       const letter = inSong.has(m) ? inSong.get(m) : null;
       const sharp = N.noteName(m, letter);
@@ -1030,13 +1156,13 @@
       const cell = el('button', 'chart-cell' + (inSong.has(m) ? ' in-song' : ''));
       cell.type = 'button';
       cell.title = 'Dokun, dinle';
-      cell.innerHTML = BF.recorder.mini(N.fingering(m));
+      cell.innerHTML = view.mini(inst, m);
       cell.appendChild(el('b', '', sharp));
       cell.appendChild(el('small', '', N.sciName(m, letter) + (letter == null && flat !== sharp ? ' · ' + flat : '')));
       cell.addEventListener('click', () => previewNote(m, letter));
       grid.appendChild(cell);
     }
-    if (!grid.children.length) grid.appendChild(el('p', 'muted', 'Bu şarkıda alto aralığında nota yok.'));
+    if (!grid.children.length) grid.appendChild(el('p', 'muted', `Bu şarkıda ${inst.of} çalabileceği nota yok.`));
   }
 
   // ------------------------------------------------------------------ deep links
@@ -1167,6 +1293,9 @@
 
   function bind() {
     $('songSelect').addEventListener('change', (e) => onSongPicked(e.target.value));
+    $('btnInstrument').addEventListener('click', openInstruments);
+    // Closed without a choice (Esc, ×) the first time: the app stays with the recorder and does not ask again.
+    $('dlgInstrument').addEventListener('close', () => { if (!settings.instrument) { settings.instrument = inst.id; saveSettings(); } });
     $('btnAdd').addEventListener('click', () => openAdd());
     $('btnVideo').addEventListener('click', () => practice.show());
     $('btnChart').addEventListener('click', openChart);
@@ -1274,11 +1403,10 @@
     window.addEventListener('hashchange', () => {
       const h = parseHash();
       if (!h) return;
-      if (!state.song || h.id !== state.song.id) { if (findSong(h.id)) openSong(h.id, { noteNo: h.noteNo }); } else if (h.noteNo) gotoNoteNo(h.noteNo);
+      if (!state.song || h.id !== state.song.id) openLinked(h); else if (h.noteNo) gotoNoteNo(h.noteNo);
     });
 
-    const mqNarrow = matchMedia('(max-width: 760px)');
-    mqNarrow.addEventListener('change', () => flute.setOrientation(mqNarrow.matches ? 'horizontal' : 'vertical'));
+    narrow.addEventListener('change', () => panel.setOrientation(narrow.matches ? 'horizontal' : 'vertical'));
     new ResizeObserver(() => {
       clearTimeout(state.resizeTimer);
       state.resizeTimer = setTimeout(() => {
@@ -1288,6 +1416,13 @@
         renderScore();
       }, 180);
     }).observe($('scoreScroll'));
+  }
+
+  /** Opens a linked song; a lesson of another instrument brings that instrument along. */
+  function openLinked(h) {
+    if (findSong(h.id)) { openSong(h.id, { noteNo: h.noteNo }); return; }
+    const lesson = BF.library.songs.find((s) => s.id === h.id && s.instrument);
+    if (lesson) useInstrument(lesson.instrument, { song: h.id, noteNo: h.noteNo });
   }
 
   function onScoreClick(ev) {
@@ -1409,8 +1544,9 @@
 
   function init() {
     applyTheme();
-    flute = BF.recorder.create($('flute'), { orientation: matchMedia('(max-width: 760px)').matches ? 'horizontal' : 'vertical' });
-    flow = new BF.flow.Flow($('flow'), player, { onPick: goTo, onScrub: scrubTo });
+    const h = parseHash();
+    const linked = h && BF.library.songs.find((s) => s.id === h.id && s.instrument);
+    setInstrument(linked ? linked.instrument : params.get('inst') || settings.instrument || 'alto');
     practice = new BF.video.Practice({
       load: videos,
       save: (list) => writeJson(VIDEOS_KEY, list),
@@ -1422,13 +1558,15 @@
         stopListen();
       }
     });
+    practice.setInstrument(inst);
     fillSongSelect();
     restoreControls();
     bind();
     setupPwa();
-    const h = parseHash();
-    openSong(h && findSong(h.id) ? h.id : settings.lastSong, { noteNo: h && h.noteNo });
+    openSong(h && findSong(h.id) ? h.id : ownSettings().lastSong || inst.firstSong, { noteNo: h && h.noteNo });
     applyView(params.get('view') || settings.view);
+    // The first time, the app asks what it will be used with.
+    if (!settings.instrument && !TEST && !params.has('inst') && !linked) openInstruments();
   }
 
   init();
@@ -1436,6 +1574,7 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles, setView, get flow() { return flow; }, get practice() { return practice; }
+    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments,
+    get flow() { return flow; }, get practice() { return practice; }, get instrument() { return inst; }
   };
 })();

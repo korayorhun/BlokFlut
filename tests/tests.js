@@ -21,6 +21,7 @@
     out.textContent = ['running… ' + group + ' (' + results.length + ' checks so far)'].concat(failedSoFar).join('\n');
     try { await fn(); } catch (e) { check(group + ': threw', false, e && e.stack || String(e)); }
   }
+  const I = BF.instruments;
   const izmir = BF.library.songs.find((s) => s.id === 'izmir-marsi').abc;
   const noteMidis = (tl) => tl.events.filter((e) => e.kind === 'note').map((e) => e.midi);
   /** What the grace notes in front of every played note sound. */
@@ -219,10 +220,12 @@
     for (const song of BF.library.songs) {
       const base = BF.score.parse(song.abc);
       const midis = noteMidis(base);
-      const p = BF.score.prepare(song.abc, {});
+      // An instrument's own lessons are written as its player reads them.
+      const inst = I.get(song.instrument || 'alto');
+      const p = BF.score.prepare(song.abc, { instrument: inst, written: !!song.instrument && inst.id !== 'alto' });
       const played = midis.map((m) => m + p.shift);
       check('library: ' + song.id + ' has notes', midis.length > 0, 'none');
-      check('library: ' + song.id + ' fits the alto recorder', played.every((m) => N.fingering(m)), JSON.stringify(p.range));
+      check('library: ' + song.id + ' fits the ' + inst.id, played.every((m) => inst.fingering(m)), JSON.stringify(p.range));
       const tl = BF.score.render(paper, p.text, { width: 900 });
       eq('library: ' + song.id + ' drawn as parsed', noteMidis(tl), played);
       const written = new Set(tl.events.filter((e) => e.kind === 'note').map((e) => e.startChar)).size;
@@ -237,6 +240,174 @@
       eq('library: ' + song.id + ' keeps its grace notes a tone up', graceMidis(upTl), graceMidis(base).map((x) => x.map((m) => m + 2)));
     }
     paper.remove();
+  });
+
+  // ------------------------------------------------------------------ the instruments: ranges, keys, fingers
+  await test('instruments', () => {
+    eq('instruments: the choice, the recorder first', I.list.map((x) => x.id), ['alto', 'piano', 'guitar', 'mandolin', 'trumpet', 'baritone']);
+    eq('instruments: an unknown one is the recorder', I.get('kaval').id, 'alto');
+    eq('instruments: key signatures', ['C', 'G', 'F', 'Gm', 'F#m', 'Ddor', 'Bb', 'C#', 'Ebm'].map(I.fifthsOf), [0, 1, -1, -2, 3, 0, -2, 7, -6]);
+    eq('instruments: signatures after a move, in their simplest spelling', [I.movedFifths(-2, 2), I.movedFifths(0, 1), I.movedFifths(0, 6), I.movedFifths(1, -2)], [0, -5, 6, -1]);
+    eq('instruments: the key that sounds', [['Am', -2], ['C', -14], ['G', -12], ['F#m', 2], ['Bb', -2]].map(([k, by]) => I.movedKey(k, by)), ['Gm', 'Bb', 'G', 'G#m', 'Ab']);
+    const missing = [];
+    for (const x of I.list) {
+      for (let m = x.min; m <= x.max; m++) if (!x.fingering(m) || (x.id !== 'alto' && (!x.tips(m).length || !x.where(m)))) missing.push(x.id + ' ' + m);
+      for (const m of [x.min - 1, x.max + 1]) if (x.fingering(m) || x.inRange(m)) missing.push(x.id + ' plays ' + m);
+    }
+    eq('instruments: a fingering, a place and advice for every note in range, none outside it', missing, []);
+
+    // Valves as every player knows them, written pitches: the open notes, and the scale of C.
+    eq('valves: the scale of C', [60, 62, 64, 65, 67, 69, 71, 72].map((m) => I.VALVES[m]), ['ooo', 'xox', 'xxo', 'xoo', 'ooo', 'xxo', 'oxo', 'ooo']);
+    eq('valves: the open notes', Object.keys(I.VALVES).filter((m) => I.VALVES[m] === 'ooo').map(Number), [60, 67, 72, 76, 79, 84]);
+    eq('valves: the lowest seven notes add one semitone at a time', [60, 59, 58, 57, 56, 55, 54].map((m) => I.VALVES[m]), ['ooo', 'oxo', 'xoo', 'xxo', 'oxx', 'xox', 'xxx']);
+
+    // Strings: the first position a beginner learns.
+    const spots = (id, midis) => I.get(id).arrange(midis).map((p) => p && [p.string + 1, p.fret, p.finger].join('/'));
+    eq('strings: the scale of C on the guitar', spots('guitar', [60, 62, 64, 65, 67, 69, 71, 72]), ['5/3/3', '4/0/0', '4/2/2', '4/3/3', '3/0/0', '3/2/2', '2/0/0', '2/1/1']);
+    eq('strings: the scale of G on the mandolin', spots('mandolin', [55, 57, 59, 60, 62, 64, 66, 67]), ['4/0/0', '4/2/1', '4/4/2', '4/5/3', '3/0/0', '3/2/1', '3/4/2', '3/5/3']);
+    const wrong = [];
+    for (const id of ['guitar', 'mandolin']) {
+      const x = I.get(id);
+      const run = [];
+      for (let m = x.min; m <= x.max; m++) run.push(m);
+      x.arrange(run).forEach((p, i) => { if (!p || x.strings.open[p.string] + p.fret !== run[i] || p.fret > x.strings.frets || !p.fret !== !p.finger) wrong.push(id + ' ' + run[i]); });
+    }
+    eq('strings: every place sounds its note', wrong, []);
+    eq('strings: a note out of range has no place, its neighbours keep theirs', spots('guitar', [64, 40, 65]), ['4/2/2', null, '4/3/3']);
+
+    // The songs everybody plays, moved to suit each instrument.
+    const shared = BF.library.songs.filter((s) => !s.instrument).map((s) => { const tl = BF.score.parse(s.abc); return { id: s.id, midis: noteMidis(tl), key: tl.info.key }; });
+    for (const x of I.list.filter((y) => y.fit)) {
+      const bad = [];
+      let easy = 0;
+      for (const s of shared) {
+        const written = s.midis.map((m) => m - x.concert);
+        const k = x.move(written, s.key);
+        const now = written.map((m) => m + k);
+        const wide = Math.max(...now) - Math.min(...now) > x.max - x.min;
+        if (!wide && !now.every((m) => x.inRange(m))) bad.push(s.id + ' out of range by ' + k);
+        if (x.fit.octaves && k % 12) bad.push(s.id + ' in another key');
+        if (x.fit.keys) { const f = I.movedFifths(I.fifthsOf(s.key), k); if ((x.fit.keys[f] || 0) <= 3) easy++; } else easy++;
+      }
+      eq('songs: every one in the range of the ' + x.id, bad, []);
+      check('songs: nearly all in a key that is easy on the ' + x.id, easy >= 0.95 * shared.length, easy + ' of ' + shared.length);
+    }
+    const p = BF.score.prepare(izmir, { instrument: I.get('trumpet') });
+    eq('songs: a trumpet reads a tone above what sounds, the song\'s own move apart', [p.shift - p.move, noteMidis(BF.score.parse(p.text))[0] - noteMidis(BF.score.parse(izmir))[0]], [2, p.shift]);
+    eq('songs: without the automatic move only the instrument\'s own reading is left', BF.score.prepare(izmir, { instrument: I.get('guitar'), autoOctave: false }).shift, 12);
+    eq('songs: the recorder\'s way is what it was', [BF.score.prepare(izmir, { instrument: I.get('alto') }).shift, BF.score.prepare(izmir, {}).shift], [0, 0]);
+  });
+
+  // ------------------------------------------------------------------ the lessons of the instruments
+  await test('lessons', () => {
+    for (const x of I.list.filter((y) => y.id !== 'alto')) {
+      const steps = BF.library.songs.filter((s) => s.instrument === x.id);
+      const bad = [];
+      steps.forEach((s, i) => {
+        const p = BF.score.prepare(s.abc, { instrument: x, written: true });
+        const tl = BF.score.parse(p.text);
+        const bar = p.info.meter.num / p.info.meter.den;
+        if (!s.title.startsWith('Adım ' + (i + 1) + ' · ')) bad.push(s.id + ' is titled ' + s.title);
+        if (!s.tip || p.shift || p.move) bad.push(s.id + (s.tip ? ' was moved' : ' has no advice'));
+        tl.measures.forEach((m, k) => { if (Math.abs(m.endW - m.startW - bar) > 1e-6) bad.push(s.id + ' bar ' + (k + 1) + ' lasts ' + (m.endW - m.startW)); });
+      });
+      check('lessons: a course for the ' + x.id, steps.length >= 10 && steps[0].id === x.firstSong, steps.length + ' steps from ' + (steps[0] || {}).id);
+      eq('lessons: numbered, with advice, as written, and with full bars on the ' + x.id, bad, []);
+    }
+  });
+
+  // ------------------------------------------------------------------ the sounds of the instruments
+  await test('voices', async () => {
+    const V = BF.voices;
+    eq('voices: a sound for every instrument but the recorder', I.list.filter((x) => (x.sound === 'recorder') === V.has(x.sound)).map((x) => x.id), []);
+    const gone = [];
+    await settle(Promise.all(V.ids.flatMap((id) => V.files(id)).map(async (f) => {
+      const res = await fetch('../audio/' + f + '?e=' + BF.SOUND_EDITION, { method: 'HEAD' });
+      if (!res.ok) gone.push(f + ' ' + res.status);
+    })), 3000);
+    eq('voices: every recording is there', gone, []);
+    const sr = 44100;
+    /** The pitch at a moment, in cents from a note: the best repetition near its period. */
+    const centsAt = (d, sec, midi) => {
+      const period = sr / (440 * Math.pow(2, (midi - 69) / 12));
+      const at = Math.round(sec * sr);
+      const like = (k) => { let x = 0; let y = 0; let z = 0; for (let i = 0; i < 5000; i++) { const a = d[at + i]; const b = d[at + i + k]; x += a * b; y += a * a; z += b * b; } return x / Math.sqrt(y * z + 1e-12); };
+      let best = 0;
+      let top = -1;
+      for (let k = Math.floor(period * 0.95); k <= Math.ceil(period * 1.05); k++) { const v = like(k); if (v > top) { top = v; best = k; } }
+      const [a, b, c] = [like(best - 1), top, like(best + 1)];
+      return 1200 * Math.log2(period / (best + 0.5 * (a - c) / (a - 2 * b + c)));
+    };
+    const loud = (d, from, to) => { let s = 0; for (let i = Math.round(from * sr); i < to * sr; i++) s += d[i] * d[i]; return 10 * Math.log10(s / ((to - from) * sr) + 1e-12); };
+    for (const x of I.list.filter((y) => V.has(y.sound))) {
+      const ctx = new OfflineAudioContext(1, 8 * sr, sr);
+      // Before its recordings are there, a note sounds all the same.
+      if (!V.ready(x.sound)) {
+        const quick = new OfflineAudioContext(1, sr, sr);
+        const v = V.play(quick, quick.destination, x.sound, 60, 0.05, 0.5, 1);
+        const heard = (await settle(quick.startRendering(), 3000)).getChannelData(0);
+        check('voices: the ' + x.id + ' speaks before its recordings have arrived', !!v && loud(heard, 0.1, 0.4) > -45 && Math.abs(centsAt(heard, 0.15, 60)) < 3, loud(heard, 0.1, 0.4).toFixed(1) + ' dB, ' + centsAt(heard, 0.15, 60).toFixed(1) + ' cents');
+      }
+      check('voices: the ' + x.id + '\'s recordings load', await settle(V.load(x.sound), 3000), 'failed');
+      // A note between two recordings in the middle of the range, then a long one.
+      const mid = Math.round((x.comfortMin + x.comfortMax) / 2) + x.concert;
+      V.play(ctx, ctx.destination, x.sound, mid, 0.05, 0.6, 1);
+      V.play(ctx, ctx.destination, x.sound, mid + 1, 1.5, 6, 1);
+      const d = (await settle(ctx.startRendering(), 3000)).getChannelData(0);
+      const off = [centsAt(d, 0.25, mid), centsAt(d, 1.7, mid + 1)];
+      check('voices: the ' + x.id + ' is in tune', off.every((c) => Math.abs(c) < 15), off.map((c) => c.toFixed(1)).join(' ') + ' cents');
+      // The microphone's ear on the same sound: a frame as Listener takes it, searched in a song's range.
+      const ear = (sec, midi) => {
+        const o = { minFreq: N.midiToFreq(x.comfortMin + x.concert - 7), maxFreq: N.midiToFreq(x.comfortMax + x.concert + 7) };
+        const low = new BF.pitch.Listener(() => {}, o).low;
+        const at = Math.round(sec * sr);
+        const frame = d.slice(at, at + (low ? 4096 : 2048));
+        const r = low ? BF.pitch.yin(BF.pitch.halved(frame), sr / 2, o) : BF.pitch.yin(frame, sr, o);
+        return r && r.clarity >= 0.8 ? 100 * (BF.pitch.freqToMidi(r.freq) - midi) : NaN;
+      };
+      const ears = [ear(0.2, mid), ear(0.4, mid), ear(1.8, mid + 1)];
+      check('voices: the ' + x.id + ' is heard right by the microphone', ears.every((c) => Math.abs(c) < 25), ears.map((c) => c.toFixed(1)).join(' ') + ' cents');
+      check('voices: a note of the ' + x.id + ' ends', loud(d, 1.35, 1.48) < loud(d, 0.1, 0.5) - 20, [loud(d, 0.1, 0.5), loud(d, 1.35, 1.48)].map((v) => v.toFixed(0)).join(' then ') + ' dB');
+      if (x.family === 'valves') {
+        const level = [2, 3, 4, 5, 6, 7].map((t) => loud(d, t, t + 0.4));
+        check('voices: a long note of the ' + x.id + ' holds', Math.max(...level) - Math.min(...level) < 5, level.map((v) => v.toFixed(1)).join(' ') + ' dB');
+      }
+      let peak = 0;
+      for (const v of d) peak = Math.max(peak, Math.abs(v));
+      check('voices: the ' + x.id + ' does not clip', peak < 1.4, peak.toFixed(2)); // the compressor in audio.js comes after
+    }
+  });
+
+  // ------------------------------------------------------------------ the piano's keyboard beside the score
+  await test('keyboard', () => {
+    const box = document.createElement('div');
+    document.getElementById('paper').appendChild(box);
+    const piano = I.get('piano');
+    const P = BF.views.keys.panel(box, piano, { orientation: 'vertical' });
+    const lit = (cls) => [...box.querySelectorAll('.kbd-key.' + cls)].map((k) => Number(k.dataset.midi));
+    const keys = () => [...box.querySelectorAll('.kbd-key')].map((k) => Number(k.dataset.midi)).sort((a, b) => a - b);
+    P.setRange(62, 81);
+    eq('keyboard: whole octaves round the song', [keys()[0], keys().length, box.querySelectorAll('.black').length], [60, 24, 10]);
+    P.show({ midi: 66 });
+    eq('keyboard: the note\'s key', [lit('is-on'), lit('is-next')], [[66], []]);
+    P.show({ midi: 64 }, { ghost: true });
+    eq('keyboard: the next one while nothing sounds', [lit('is-on'), lit('is-next')], [[], [64]]);
+    P.show({ midi: 40 });
+    eq('keyboard: a note elsewhere brings its own octaves', [lit('is-on'), keys()[0]], [[40], 36]);
+    P.show(null);
+    eq('keyboard: nothing pressed', lit('is-on').concat(lit('is-next')), []);
+    const tall = box.querySelector('svg').viewBox.baseVal.height;
+    P.setOrientation('horizontal');
+    check('keyboard: shorter keys on a narrow screen', box.querySelector('svg').viewBox.baseVal.height < 0.75 * tall && keys()[0] === 36, box.querySelector('svg').viewBox.baseVal.height + ' of ' + tall);
+    // Black keys lie between their neighbours: Do♯ over the line of Do and Re, none between Mi and Fa.
+    const row = BF.keyboard.keysFrom(BF.keyboard.whiteIndex(60), 7);
+    eq('keyboard: an octave\'s keys', row.map((k) => k.midi), [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]);
+    check('keyboard: each black key over the gap beside its white one', row.filter((k) => k.black).every((k) => { const left = row.find((z) => z.midi === k.midi - 1); const gap = left.x + 1; return k.x < gap && k.x + k.w > gap; }), JSON.stringify(row));
+    const mini = document.createElement('div');
+    mini.innerHTML = BF.views.keys.mini(piano, 70);
+    const on = mini.querySelectorAll('.m-key-on');
+    check('keyboard: the small picture marks the key', on.length === 1 && on[0].getAttribute('height') === '20', mini.innerHTML.slice(0, 200));
+    box.remove();
   });
 
   // ------------------------------------------------------------------ player (fake clock)
@@ -364,7 +535,7 @@
     const tl = BF.score.parse('X:1\nM:4/4\nL:1/4\nQ:1/4=120\nK:C\ne d z a- | a ^f2 z |]\n');
     const bars = BF.flow.noteBars(tl.events);
     eq('flow: one bar per note, a tie is one bar', bars.map((b) => [b.name, b.w0, b.w1]), [['Mi', 0, 0.25], ['Re', 0.25, 0.5], ['La', 0.75, 1.25], ['Fa♯', 1.25, 1.75]]);
-    eq('flow: the view\'s public parts', Object.keys(BF.flow).sort(), ['Flow', 'noteBars']);
+    eq('flow: a view for every family of instruments', I.list.filter((x) => !BF.views[x.family] || !BF.views[x.family].Flow || !BF.views[x.family].panel || !BF.views[x.family].mini).map((x) => x.id), []);
 
     let c = makePlayer(SIMPLE);
     c.p.countIn = true;
@@ -894,7 +1065,15 @@
     const app = w.BF.app;
     check('app: started', !!app, 'no BF.app');
     eq('app: no script errors', w.__bfErrors, []);
-    eq('app: songs listed', d.querySelectorAll('#songSelect optgroup:not([label="Dinleyerek çalış"]) option').length, BF.library.songs.length);
+    eq('app: the recorder at first, as before there were others', [app.instrument.id, d.querySelector('.app').dataset.family, d.getElementById('instName').textContent], ['alto', 'holes', 'Blok flüt']);
+    eq('app: songs listed, without the other instruments\' lessons', d.querySelectorAll('#songSelect optgroup:not([label="Dinleyerek çalış"], [label="Yeni nota"]) option').length, BF.library.songs.filter((s) => !s.instrument || s.instrument === 'alto').length);
+    {
+      const sel = d.getElementById('songSelect');
+      sel.value = 'add:';
+      sel.dispatchEvent(new w.Event('change'));
+      eq('app: the song list\'s last entry opens the dialog for a new song', [d.getElementById('dlgAdd').open, sel.value, app.state.song.id], [true, 'izmir-marsi', 'izmir-marsi']);
+      d.getElementById('dlgAdd').close();
+    }
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
     eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 455);
     check('app: no tip for a march', d.getElementById('songTip').hidden, d.getElementById('songTip').textContent);
@@ -2220,6 +2399,175 @@
     eq('app: phone frame has no errors', fd.contentWindow.__bfErrors, []);
   });
 
+  // ------------------------------------------------------------------ the app with another instrument
+  await test('app: piano', async () => {
+    const f = await loadFrame('../index.html?test&theme=dark&inst=piano#/piyano-04', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (id) => d.getElementById(id);
+    eq('piano: started with its lesson', [w.__bfErrors, app.instrument.id, app.state.song.id, $('instName').textContent, $('chartTitle').textContent], [[], 'piano', 'piyano-04', 'Piyano', 'Piyano tuşları']);
+    const groups = [...d.querySelectorAll('#songSelect optgroup')].map((g) => g.label);
+    eq('piano: its own steps come first, the recorder\'s are not there', [groups[0], d.querySelector('#songSelect optgroup option').value, [...d.querySelectorAll('#songSelect option')].some((o) => o.value === 'adim-01')], ['Adım adım', 'piyano-01', false]);
+    app.stepNote(1);
+    const ev = app.state.tl.events[app.state.cursor];
+    eq('piano: the first note\'s key is pressed', [...d.querySelectorAll('#flute .kbd-key.is-on')].map((k) => Number(k.dataset.midi)), [ev.midi]);
+    check('piano: its place among the black keys is told', /siyah tuş/.test($('nowTips').textContent) && /tuş/.test($('nowSub').textContent), $('nowSub').textContent + ' | ' + $('nowTips').textContent);
+    const helpFor = () => [...d.querySelectorAll('#dlgHelp [data-for]')].filter((x) => !x.hidden).map((x) => x.dataset.for);
+    check('piano: help speaks of the piano only', helpFor().every((x) => /keys|piano/.test(x)) && helpFor().length >= 4, helpFor().join(' | '));
+    $('btnChart').click();
+    eq('piano: a chart of three octaves', [$('dlgChart').open, d.querySelectorAll('.chart-cell').length], [true, 37]);
+    $('dlgChart').close();
+    // The choice: what can be chosen, and there and back with each instrument's own song.
+    $('btnInstrument').click();
+    eq('choice: every instrument that is ready', [...d.querySelectorAll('.inst-card')].map((c) => [c.dataset.id, c.getAttribute('aria-pressed')]), I.list.filter((x) => !x.soon).map((x) => [x.id, String(x.id === 'piano')]));
+    d.querySelector('.inst-card[data-id="alto"]').click();
+    eq('choice: the recorder with its own last song', [$('dlgInstrument').open, app.instrument.id, app.state.song.id, !!d.querySelector('#flute svg.recorder-vertical'), d.querySelectorAll('#flute .kbd').length], [false, 'alto', 'izmir-marsi', true, 0]);
+    check('choice: help speaks of the recorder only', helpFor().every((x) => x === 'alto'), helpFor().join(' | '));
+    app.useInstrument('piano');
+    eq('choice: and back to where the piano was', [app.instrument.id, app.state.song.id, app.settings.instrument], ['piano', 'piyano-04', 'piano']);
+    // Listening, with the microphone's part played by the test. A piano's note rings on and fades: the same note once
+    // more counts only from a new attack, which is louder.
+    {
+      const Real = w.BF.pitch.Listener;
+      let mic = null;
+      w.BF.pitch.Listener = class { constructor(cb, o) { mic = { cb, o }; } async start() {} stop() { mic = null; } };
+      try {
+        app.openSong('piyano-01');
+        $('btnListen').click();
+        await wait(60);
+        const hear = (midi, levels) => levels.forEach((rms) => mic.cb(midi == null ? null : { freq: 0, midi, cents: 0, rms }, rms));
+        const at = () => app.player.notes.indexOf(app.state.cursor);
+        const steps = [at()];
+        check('piano, listening: the search is kept to the song\'s range', mic.o.minFreq < 262 && mic.o.minFreq > 150 && mic.o.maxFreq > 262 && mic.o.maxFreq < 420, JSON.stringify(mic.o));
+        hear(60, [0.3, 0.29, 0.28]);
+        steps.push(at());
+        hear(60, Array.from({ length: 30 }, (_, i) => 0.27 * Math.pow(0.96, i)));
+        steps.push(at());
+        hear(60, [0.25, 0.26, 0.25, 0.24]);
+        steps.push(at());
+        hear(62, [0.3, 0.3, 0.3, 0.3]);
+        steps.push(at());
+        eq('piano, listening: on after a right note, waiting while it rings, on again at the next attack, not for a wrong note', steps, [0, 1, 1, 2, 2]);
+        $('btnListen').click();
+        check('piano, listening: turned off again', !mic && $('heard').hidden, 'still listening');
+      } finally {
+        w.BF.pitch.Listener = Real;
+      }
+    }
+    const sounded = [];
+    const eng = new FakeEngine();
+    eng.playNote = (m) => { sounded.push(m); return {}; };
+    const P = app.player;
+    const saved = { engine: P.engine, autoTick: P.autoTick };
+    P.autoTick = false;
+    P.setEngine(eng);
+
+    // The flow, with frames and the clock in the test's hand.
+    app.openSong('izmir-marsi');
+    app.setView('flow');
+    const flow = app.flow;
+    const frames = [];
+    const realRaf = w.requestAnimationFrame;
+    const realCaf = w.cancelAnimationFrame;
+    let ids = 0;
+    w.requestAnimationFrame = (cb) => { frames.push({ id: ++ids, cb }); return ids; };
+    w.cancelAnimationFrame = (id) => { const k = frames.findIndex((x) => x.id === id); if (k >= 0) frames.splice(k, 1); };
+    if (flow.raf > 0) { realCaf.call(w, flow.raf); flow.raf = 0; }
+    const vsync = (n) => { for (let k = 0; k < n; k++) { eng.t += 1 / 60; P.tick(); for (const x of frames.splice(0)) x.cb(eng.t * 1000); } };
+    const blueAt = (x, y) => { const dpr = flow.dpr; const p = flow.ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data; return p[3] > 200 && p[2] > p[0] + 60; };
+    try {
+      eq('piano flow: its stage is dark, the side panel and the heading step aside', [flow.box.classList.contains('is-keys'), $('flute').getClientRects().length, d.querySelector('.score-head').getClientRects().length], [true, 0, 0]);
+      for (const [fw, fh] of [[1400, 900], [1280, 593], [768, 1024], [844, 390], [640, 360], [390, 844], [320, 568]]) {
+        f.width = fw;
+        f.height = fh;
+        await wait(120);
+        flow._resize();
+        vsync(40);
+        flow.draw();
+        const L = flow.L;
+        const tag = 'piano flow ' + fw + '×' + fh + ': ';
+        const view = flow.box.getBoundingClientRect();
+        check(tag + 'fills the stage, the page no wider than the screen', view.width > w.innerWidth - 40 && Math.abs(L.cw - flow.box.clientWidth) < 1 && d.documentElement.scrollWidth <= w.innerWidth, [view.width, L.cw, d.documentElement.scrollWidth, w.innerWidth].join(' '));
+        const keys = [...flow.keys.values()];
+        const whites = keys.filter((k) => !k.black);
+        const played = [...new Set(flow.bars.map((b) => b.midi))];
+        check(tag + 'every key of the song in view, between a sixth and three tenths of the height', played.every((m) => flow.keys.has(m)) && whites[0].x >= 0 && whites[whites.length - 1].x + whites[whites.length - 1].w <= L.cw + 0.5 &&
+          L.kh >= 0.16 * flow.height && L.kh <= 0.3 * flow.height, JSON.stringify([whites.length, L.kh, flow.height]));
+        const sec = L.lineY / L.px * flow.msPerWhole / 1000 / 0.7;
+        check(tag + 'one and a half to three seconds ahead', sec > 1.6 && sec < 3.05, sec.toFixed(2));
+        const names = [...flow.tags.values()];
+        check(tag + 'names of 8 px or more, no wider than their bars', names.length > 0 && names.every((t) => t.px >= 8), names.map((t) => t.name + ' ' + t.px).join(', '));
+        // On a note: its bar meets the key it stands for, the key is blue, the next one's key has its dot.
+        const at = flow.bars.findIndex((b, i) => i > 6 && flow.bars[i + 1] && flow.bars[i + 1].midi !== b.midi && Math.abs(flow.bars[i + 1].w0 - b.w1) < 1e-6);
+        P.seek(flow.bars[at].index);
+        vsync(60);
+        flow.draw();
+        const key = flow.keys.get(flow.bars[at].midi);
+        const hit = flow.hits.find((h) => h.index === flow.bars[at].index);
+        check(tag + 'the note\'s bar stands on its key', !!hit && hit.key === key && Math.abs(hit.foot - L.lineY) <= 1 && Math.abs((hit.x0 + hit.x1) / 2 - key.mid) < 1.01, JSON.stringify(hit && [hit.foot, L.lineY, hit.x0, hit.x1, key.mid]));
+        check(tag + 'and the key is blue', blueAt(key.mid - key.w * 0.3, key.black ? L.keyTop + key.h * 0.5 : flow.height - L.kh * 0.08), 'not blue');
+        const others = flow.hits.filter((h) => h.key === key && h.index !== flow.bars[at].index);
+        const long = hit.foot - hit.head;
+        check(tag + 'as tall as it is long', Math.abs(long - (flow.bars[at].w1 - flow.bars[at].w0) * L.px) <= 4, long.toFixed(1) + ' px');
+        check(tag + 'no two bars on one key touch', others.every((h) => h.foot <= hit.head + 0.5), JSON.stringify(others.map((h) => [h.head, h.foot])));
+        flow.listen(true);
+        flow.hear('Sol♯ +50 sent', false, 61);
+        flow.draw();
+        const chip = flow.chip.getBoundingClientRect();
+        check(tag + 'the listening chip inside the stage', chip.width > 0 && chip.left >= view.left && chip.right <= view.right && chip.bottom <= view.top + L.lineY, JSON.stringify([chip.left, chip.right, chip.bottom]));
+        flow.listen(false);
+      }
+      // Steering: a bar that is tapped is gone to, a drag downwards goes forward.
+      f.width = 1280;
+      f.height = 800;
+      await wait(120);
+      flow._resize();
+      vsync(40);
+      flow.draw();
+      const pointer = (type, x, y) => { const r = flow.canvas.getBoundingClientRect(); flow.canvas.dispatchEvent(new w.PointerEvent(type, { pointerId: 1, clientX: r.left + x, clientY: r.top + y, bubbles: true })); };
+      const ahead = flow.hits.find((h) => h.index > app.state.cursor + 1 && h.y1 - h.y0 > 8);
+      pointer('pointerdown', (ahead.x0 + ahead.x1) / 2, (ahead.y0 + ahead.y1) / 2);
+      pointer('pointerup', (ahead.x0 + ahead.x1) / 2, (ahead.y0 + ahead.y1) / 2);
+      eq('piano flow: a tapped bar is gone to', app.state.cursor, ahead.index);
+      vsync(60);
+      const before = flow.target;
+      pointer('pointerdown', 600, 60);
+      pointer('pointermove', 600, 460);
+      const dragged = flow.drag.w;
+      pointer('pointerup', 600, 460);
+      check('piano flow: dragged down, the notes come nearer', Math.abs(dragged - before - 400 / flow.L.px) < 0.01 && P.pos > before, [before, dragged, 400 / flow.L.px, P.pos].join(' '));
+      // Playing: a landing gives off light, which settles again; without the effects there is none of it.
+      app.settings.sparks = flow.effects = true;
+      P.setEngine(eng); // a tap in the flow starts the real sound
+      P.rewind();
+      P.play({ countIn: false });
+      vsync(90);
+      const most = flow.air.n;
+      check('piano flow: notes sound at their pitch as they land, with sparks', sounded.length > 0 && sounded[0] === flow.bars[0].midi && most > 5, JSON.stringify([sounded.slice(0, 3), most]));
+      P.pause();
+      vsync(260);
+      check('piano flow: the light dies away and the drawing rests', flow.air.n === 0 && flow.raf === 0 && frames.length === 0, [flow.air.n, flow.raf, frames.length].join(' '));
+      flow.effects = false;
+      P.play({ countIn: false });
+      vsync(90);
+      eq('piano flow: no sparks with the effects turned off', flow.air.n, 0);
+      P.pause();
+      vsync(60);
+      eq('piano flow: no script errors', w.__bfErrors, []);
+      app.useInstrument('alto');
+      eq('choice: the flow changes with the instrument, and leaves nothing behind', [app.flow !== flow, app.flow.visible, app.flow.box.classList.contains('is-keys'), app.flow.box.querySelectorAll('canvas').length, !!app.flow.box.querySelector('.flow-rec svg')], [true, true, false, 1, true]);
+    } finally {
+      if (P.playing) P.pause();
+      P.setEngine(saved.engine);
+      P.autoTick = saved.autoTick;
+      w.requestAnimationFrame = realRaf;
+      w.cancelAnimationFrame = realCaf;
+    }
+    f.remove();
+  });
+
   // ------------------------------------------------------------------ service worker (only with ?sw)
   // Installs the real service worker, checks the offline cache, then removes both again, so a normal
   // browser profile is left as it was. Run it against the published site after each release.
@@ -2245,6 +2593,20 @@
         if (!(await cache.match(url, { ignoreSearch: true }))) missing.push(a);
       }
       eq('sw: every file cached for offline use', missing, []);
+      // The instruments' recordings have a cache of their own, filled as they are fetched. This page is a folder deeper
+      // than the app, within the worker's reach, but it was loaded before the worker: a frame opened now is served by it.
+      const sounds = 'blokflut-ses-' + BF.SOUND_EDITION;
+      const had = names.includes(sounds);
+      const frame = document.createElement('iframe');
+      frame.src = '../manifest.webmanifest?sw';
+      await new Promise((r) => { frame.onload = r; document.getElementById('frames').appendChild(frame); });
+      const file = BF.voices.files('piano')[0];
+      const got = await frame.contentWindow.fetch(new URL('../audio/' + file + '?e=' + BF.SOUND_EDITION, location.href).href);
+      check('sw: a recording comes through', got.ok && (await got.arrayBuffer()).byteLength > 5000, String(got.status));
+      const kept = await (await caches.open(sounds)).match(new URL('../audio/' + file + '?e=' + BF.SOUND_EDITION, location.href).href);
+      check('sw: and is kept for offline use', !!kept, 'not in ' + sounds);
+      frame.remove();
+      if (!had) await caches.delete(sounds);
       await reg.unregister();
       await caches.delete(name);
     })(), 3000));

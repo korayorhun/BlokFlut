@@ -1,5 +1,6 @@
 /*
- * BlokFlüt — sound: a small recorder synthesizer and a metronome on the Web Audio API.
+ * BlokFlüt — sound: a small recorder synthesizer and a metronome on the Web Audio API. The other instruments sound
+ * through BF.voices (voices.js), into the same reverb and compressor.
  *
  * A recorder tone is almost a sine wave with weak upper partials, a short noisy "chiff" when the note
  * speaks and a little breath noise underneath. Each note is one oscillator (PeriodicWave) plus one
@@ -28,6 +29,8 @@
     constructor(ctx) {
       this.ctx = ctx;
       this.voices = new Set();
+      // Whose sound playNote makes: the recorder's below, or one of BF.voices.
+      this.sound = 'recorder';
       this.melodyLevel = 0.8;
       this.clickLevel = 0.6;
       // latency() is asked about three times per frame; see there.
@@ -119,7 +122,7 @@
     }
 
     /**
-     * Schedules one recorder note. Returns the voice so callers can release or cancel it.
+     * Schedules one note of the chosen instrument. Returns the voice so callers can release or cancel it.
      * @param {number} midi MIDI note number
      * @param {number} when audio-clock start time (seconds)
      * @param {number} duration seconds until the release starts plus the release itself
@@ -127,6 +130,10 @@
     playNote(midi, when, duration, options) {
       const ctx = this.ctx;
       const t0 = Math.max(when, ctx.currentTime);
+      if (this.sound !== 'recorder' && BF.voices) {
+        const v = BF.voices.play(ctx, this.melodyBus, this.sound, midi, t0, duration, options && options.level != null ? options.level : 1);
+        if (v) return this._register(v);
+      }
       const f = 440 * Math.pow(2, (midi - 69) / 12);
       const level = 0.3 * (options && options.level != null ? options.level : 1);
       const dur = Math.max(0.07, duration);

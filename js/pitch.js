@@ -58,14 +58,28 @@
     return { freq: sampleRate / refined, clarity: Math.max(0, Math.min(1, 1 - b)) };
   }
 
+  /** Half as many samples, each the mean of two: enough for low notes. */
+  function halved(buf) {
+    const out = new Float32Array(buf.length >> 1);
+    for (let i = 0; i < out.length; i++) out[i] = (buf[2 * i] + buf[2 * i + 1]) / 2;
+    return out;
+  }
+
   function freqToMidi(f) {
     return 69 + 12 * Math.log2(f / 440);
   }
 
-  /** Listens to the microphone and calls onPitch({ freq, midi, cents, rms }) or onPitch(null) ~22×/s. */
+  /**
+   * Listens to the microphone and calls onPitch({ freq, midi, cents, rms }) or onPitch(null) ~22×/s.
+   * `options` ({ minFreq, maxFreq }) is the range to search, the alto recorder's when not given: an instrument passes
+   * its song's, as the narrower the range, the fewer octave errors.
+   */
   class Listener {
-    constructor(onPitch) {
+    constructor(onPitch, options) {
       this.onPitch = onPitch;
+      this.options = options || {};
+      // A low note needs a longer window to hold two of its periods; taken at half the sample rate it costs the same.
+      this.low = (this.options.minFreq || 300) < 170 && (this.options.maxFreq || 2000) < 1500;
       this.stream = null;
       this.timer = null;
     }
@@ -80,7 +94,7 @@
       });
       this.source = ctx.createMediaStreamSource(this.stream);
       this.analyser = ctx.createAnalyser();
-      this.analyser.fftSize = 2048;
+      this.analyser.fftSize = this.low ? 4096 : 2048;
       this.source.connect(this.analyser);
       this.buf = new Float32Array(this.analyser.fftSize);
       this.timer = setInterval(() => this._poll(), 45);
@@ -92,7 +106,7 @@
       for (let i = 0; i < this.buf.length; i++) sum += this.buf[i] * this.buf[i];
       const rms = Math.sqrt(sum / this.buf.length);
       if (rms < 0.01) { this.onPitch(null, rms); return; }
-      const r = yin(this.buf, this.ctx.sampleRate);
+      const r = this.low ? yin(halved(this.buf), this.ctx.sampleRate / 2, this.options) : yin(this.buf, this.ctx.sampleRate, this.options);
       if (!r || r.clarity < 0.8) { this.onPitch(null, rms); return; }
       const m = freqToMidi(r.freq);
       const midi = Math.round(m);
@@ -108,5 +122,5 @@
     }
   }
 
-  BF.pitch = { yin, freqToMidi, Listener };
+  BF.pitch = { yin, halved, freqToMidi, Listener };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f24" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Alto blok flüt için nota, parmak pozisyonu ve hız ayarıyla adım adım çalışma uygulaması.">
+<meta name="description" content="Blok flüt ve piyano için nota, parmak ve hız ayarıyla adım adım çalışma uygulaması.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlokFlüt">
@@ -22,6 +22,7 @@
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
   <symbol id="i-first" viewBox="0 0 24 24"><path d="M6.5 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 6.4v11.2a.9.9 0 0 1-1.4.74l-7.7-5.6a.9.9 0 0 1 0-1.48l7.7-5.6A.9.9 0 0 1 18 6.4z" fill="currentColor"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-metro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9.3 3.5h5.4l3.8 17H5.5z"/><path d="M12 16l5.2-9"/><path d="M7.2 16.5h9.6"/></g></symbol>
   <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5V10a4 4 0 0 1 4-4h11"/><path d="M16 3l3 3-3 3"/><path d="M20 12.5V14a4 4 0 0 1-4 4H5"/><path d="M8 21l-3-3 3-3"/></g></symbol>
@@ -37,11 +38,55 @@
   <symbol id="i-turn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12M12.5 4.5L16 8l-3.5 3.5"/><path d="M20 16H8M11.5 12.5L8 16l3.5 3.5"/></g></symbol>
   <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5V12a7.5 7.5 0 0 1 15 0v3.5"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.8"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.8"/></g></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 4h4M6.5 7l1 13h9l1-13"/></g></symbol>
+  <!-- The instruments, for the choice and the top bar's button. Fixed colours: wood and brass are the same in both themes. -->
+  <linearGradient id="ig-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87238"/><stop offset=".38" stop-color="#f0cf95"/><stop offset="1" stop-color="#9a6430"/></linearGradient>
+  <linearGradient id="ig-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c983"/><stop offset="1" stop-color="#c98a45"/></linearGradient>
+  <radialGradient id="ig-burst" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f6c468"/><stop offset=".55" stop-color="#d07a2a"/><stop offset="1" stop-color="#5f250c"/></radialGradient>
+  <linearGradient id="ig-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#e3ad45"/><stop offset="1" stop-color="#a3701c"/></linearGradient>
+  <linearGradient id="ig-brass-x" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9842b"/><stop offset=".4" stop-color="#ffe9ae"/><stop offset="1" stop-color="#a3701c"/></linearGradient>
+  <linearGradient id="ig-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4049"/><stop offset="1" stop-color="#15181d"/></linearGradient>
+  <linearGradient id="ig-ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6df"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <symbol id="inst-alto" viewBox="0 0 96 96"><g transform="rotate(45 48 48)">
+    <path d="M44.5-9.5q3.5-2.5 7 0l2 9.500 1.500 28h-14l1.500-28z" fill="url(#ig-wood)"/><rect x="45" y="12" width="6" height="5" rx="1" fill="#3a2110"/>
+    <rect x="39" y="27" width="18" height="8" rx="2" fill="#f4ead2"/><path d="M42 35h12l-1 46h-10z" fill="url(#ig-wood)"/><rect x="39.500" y="80" width="17" height="7" rx="2" fill="#f4ead2"/>
+    <path d="M43 87h10l3.500 18h-17z" fill="url(#ig-wood)"/><g fill="#3a2110"><circle cx="48" cy="41" r="1.900"/><circle cx="48" cy="47.500" r="1.900"/><circle cx="48" cy="54" r="1.900"/><circle cx="48" cy="62" r="1.900"/><circle cx="48" cy="68.500" r="1.900"/><circle cx="47" cy="75" r="1.700"/><circle cx="50.600" cy="75" r="1.100"/><circle cx="47" cy="93" r="1.700"/><circle cx="50.600" cy="93" r="1.100"/></g></g></symbol>
+  <symbol id="inst-piano" viewBox="0 0 96 96"><rect x="5" y="19" width="86" height="58" rx="7" fill="url(#ig-case)"/><rect x="5" y="19" width="86" height="1.500" rx=".7" fill="#fff" opacity=".25"/>
+    <rect x="10" y="33" width="76" height="1.800" fill="#a92f3b"/><g fill="url(#ig-ivory)"><rect x="10" y="35" width="10.300" height="37" rx="1.600"/><rect x="21" y="35" width="10.300" height="37" rx="1.600"/><rect x="32" y="35" width="10.300" height="37" rx="1.600"/><rect x="43" y="35" width="10.300" height="37" rx="1.600"/><rect x="54" y="35" width="10.300" height="37" rx="1.600"/><rect x="65" y="35" width="10.300" height="37" rx="1.600"/><rect x="76" y="35" width="10" height="37" rx="1.600"/></g>
+    <g fill="#1b1e23"><rect x="17.200" y="35" width="6.600" height="22" rx="1.200"/><rect x="28.800" y="35" width="6.600" height="22" rx="1.200"/><rect x="50" y="35" width="6.600" height="22" rx="1.200"/><rect x="61.300" y="35" width="6.600" height="22" rx="1.200"/><rect x="72.700" y="35" width="6.600" height="22" rx="1.200"/></g></symbol>
+  <symbol id="inst-guitar" viewBox="0 0 96 96"><g transform="rotate(42 48 48)">
+    <path d="M48 36c-9 0-15.500 4.500-15.500 12 0 6 2.500 7.500 2 12-.6 5-7.500 8-7.500 18.500C27 91 36 99 48 99s21-8 21-20.500C69 68 62.100 65 61.500 60c-.5-4.500 2-6 2-12 0-7.500-6.500-12-15.500-12z" fill="url(#ig-top)" stroke="#6b3b17" stroke-width="2"/>
+    <circle cx="48" cy="61" r="7.600" fill="#2b170b"/><circle cx="48" cy="61" r="9.300" fill="none" stroke="#7a4a1f" stroke-width="1.600" stroke-dasharray="1.600 1.200"/>
+    <rect x="38" y="80" width="20" height="4.200" rx="1.400" fill="#3a2110"/><rect x="44" y="-3" width="8" height="55" fill="#4a2a16"/><path d="M42.500-17h11l-1 15h-9z" fill="#7a4a22"/><rect x="43.600" y="-3" width="8.800" height="1.800" fill="#f4ead2"/>
+    <g stroke="#f6efe0" stroke-width=".6"><path d="M45.200-3v84M46.900-3v84M48.600-3v84M50.300-3v84"/></g><g stroke="#c9b48a" stroke-width=".7"><path d="M44 7h8M44 16h8M44 24h8M44 31h8M44 37.500h8M44 43h8"/></g>
+    <g fill="#f4ead2"><circle cx="41.500" cy="-13" r="1.700"/><circle cx="41.900" cy="-8.500" r="1.700"/><circle cx="42.300" cy="-4" r="1.700"/><circle cx="54.500" cy="-13" r="1.700"/><circle cx="54.100" cy="-8.500" r="1.700"/><circle cx="53.700" cy="-4" r="1.700"/></g></g></symbol>
+  <symbol id="inst-mandolin" viewBox="0 0 96 96"><g transform="rotate(42 48 48)">
+    <path d="M48 39c-4 6-9.500 9-15 16.500-4.500 6.200-6 11.500-6 17.500 0 13.500 9.500 23 21 23s21-9.500 21-23c0-6-1.500-11.300-6-17.500C57.500 48 52 45 48 39z" fill="url(#ig-burst)" stroke="#43190a" stroke-width="2"/>
+    <ellipse cx="48" cy="64" rx="9" ry="5.600" fill="#210f07"/><ellipse cx="48" cy="64" rx="10.700" ry="7.200" fill="none" stroke="#f1d9a8" stroke-width="1"/>
+    <rect x="39.500" y="80" width="17" height="3" rx="1.200" fill="#2a1409"/><rect x="44.500" y="0" width="7" height="55" fill="#33190c"/><path d="M42.500-15q5.500-4 11 0l-1.500 15h-8z" fill="#2a1409" stroke="#8a4a1d" stroke-width="1"/><rect x="44" y="-.5" width="8" height="1.700" fill="#f4ead2"/>
+    <g stroke="#f6efe0" stroke-width=".55"><path d="M45.600 0v81M46.500 0v81M49.500 0v81M50.400 0v81"/></g><g stroke="#c9b48a" stroke-width=".7"><path d="M44.500 9h7M44.500 17h7M44.500 24h7M44.500 30.500h7M44.500 36h7M44.500 41h7"/></g>
+    <g fill="#f4ead2"><circle cx="41.500" cy="-11.500" r="1.600"/><circle cx="42" cy="-7.500" r="1.600"/><circle cx="42.500" cy="-3.500" r="1.600"/><circle cx="54.500" cy="-11.500" r="1.600"/><circle cx="54" cy="-7.500" r="1.600"/><circle cx="53.500" cy="-3.500" r="1.600"/></g></g></symbol>
+  <symbol id="inst-trumpet" viewBox="0 0 96 96"><g fill="none" stroke-linecap="round">
+    <g stroke="#8a5c14" stroke-width="6.600"><path d="M12 42h50M26 42c-9 0-11 5-11 10.500S17 63 26 63h42c8 0 9-4.500 9-9s-2-7-6-7"/></g>
+    <g stroke="#e9b750" stroke-width="4.600"><path d="M12 42h50M26 42c-9 0-11 5-11 10.500S17 63 26 63h42c8 0 9-4.500 9-9s-2-7-6-7"/></g>
+    <path d="M14 41h48M27 62h40" stroke="#fff2c4" stroke-width="1.200" opacity=".85"/></g>
+    <path d="M58 38.700c14 0 24-4 31-17.200q3.600 20.500 0 41C82 49.500 72 45.300 58 45.300z" fill="url(#ig-brass)" stroke="#8a5c14" stroke-width="1"/><ellipse cx="89.500" cy="42" rx="2.400" ry="20.500" fill="#7d5312"/>
+    <path d="M3 37.500q4 1.200 9 2.700v3.600q-5 1.500-9 2.700z" fill="#d7dbe0" stroke="#7f8790" stroke-width=".8"/>
+    <g stroke="#8a5c14" stroke-width=".8" fill="url(#ig-brass-x)"><rect x="34" y="33" width="8" height="37" rx="2"/><rect x="43.500" y="33" width="8" height="37" rx="2"/><rect x="53" y="33" width="8" height="37" rx="2"/></g>
+    <g fill="#c8cdd3"><rect x="37" y="26" width="2" height="7"/><rect x="46.500" y="26" width="2" height="7"/><rect x="56" y="26" width="2" height="7"/></g><g fill="#f8f5ee" stroke="#8d949c" stroke-width=".8"><rect x="34.200" y="22.600" width="7.600" height="3.800" rx="1.800"/><rect x="43.700" y="22.600" width="7.600" height="3.800" rx="1.800"/><rect x="53.200" y="22.600" width="7.600" height="3.800" rx="1.800"/></g></symbol>
+  <symbol id="inst-baritone" viewBox="0 0 96 96"><g fill="none" stroke-linecap="round">
+    <g stroke="#8a5c14"><path d="M68 40v24c0 16-9 24-21 24S26 80 26 65V52c0-7 4-11 9-11s9 4 9 10" stroke-width="11.500"/><path d="M14 38h14M56 50v18c0 6-4 9-9 9s-9-3-9-9V52" stroke-width="5.600"/></g>
+    <g stroke="#e3ad45"><path d="M68 40v24c0 16-9 24-21 24S26 80 26 65V52c0-7 4-11 9-11s9 4 9 10" stroke-width="9.300"/><path d="M14 38h14M56 50v18c0 6-4 9-9 9s-9-3-9-9V52" stroke-width="3.800"/></g>
+    <path d="M65.500 42v22c0 13-7.500 21-18.500 21" stroke="#fff2c4" stroke-width="1.600" opacity=".8"/></g>
+    <path d="M44 5.500q24 4 48 0C80 14 74 24 73.700 42H62.300C62 24 56 14 44 5.500z" fill="url(#ig-brass-x)" stroke="#8a5c14" stroke-width="1"/><ellipse cx="68" cy="6" rx="24" ry="3.400" fill="#7d5312" stroke="#ffe7a3" stroke-width="1"/>
+    <path d="M5 33.800q4 1.200 9 2.500v3.400q-5 1.300-9 2.500z" fill="#d7dbe0" stroke="#7f8790" stroke-width=".8"/>
+    <g stroke="#8a5c14" stroke-width=".8" fill="url(#ig-brass-x)"><rect x="33" y="47" width="7" height="24" rx="2"/><rect x="41.500" y="47" width="7" height="24" rx="2"/><rect x="50" y="47" width="7" height="24" rx="2"/></g>
+    <g fill="#c8cdd3"><rect x="35.600" y="41" width="1.800" height="6"/><rect x="44.100" y="41" width="1.800" height="6"/><rect x="52.600" y="41" width="1.800" height="6"/></g><g fill="#f8f5ee" stroke="#8d949c" stroke-width=".8"><rect x="33.200" y="37.800" width="6.600" height="3.500" rx="1.700"/><rect x="41.700" y="37.800" width="6.600" height="3.500" rx="1.700"/><rect x="50.200" y="37.800" width="6.600" height="3.500" rx="1.700"/></g></symbol>
 </svg>
 
 <div class="app">
   <header class="topbar">
     <a class="brand" href="./" title="BlokFlüt"><img src="img/icon.svg" alt="" width="30" height="30"><span>BlokFlüt</span></a>
+    <button class="inst-btn" id="btnInstrument" type="button" aria-haspopup="dialog"><svg id="instIcon" aria-hidden="true"><use href="#inst-alto"/></svg><span id="instName">Blok flüt</span><svg class="inst-arrow" aria-hidden="true"><use href="#i-down"/></svg></button>
     <div class="song-pick">
       <label for="songSelect" class="sr-only">Şarkı</label>
       <select id="songSelect"></select>
@@ -152,7 +197,7 @@
       <span class="muted">yarım ses</span>
       <span class="stepper"><button type="button" id="octDown">− oktav</button><button type="button" id="octUp">+ oktav</button></span>
     </div>
-    <label class="check"><input type="checkbox" id="optAutoOct"> Alto flüt aralığına otomatik oktav uydur</label>
+    <label class="check"><input type="checkbox" id="optAutoOct"> <span id="autoOctText">Alto flüt aralığına otomatik oktav uydur</span></label>
     <div class="set-note" id="toneInfo"></div>
   </div>
   <div class="set-block">
@@ -238,7 +283,7 @@
   </form>
   <div class="dlg-body">
     <div class="vid-home" id="vidHome">
-      <p>Notası burada olmayan bir eseri kulaktan çalışmak için: YouTube bağlantısını yapıştır, videoyu yavaşlat, zorlandığın yeri tekrar ettir. Sonra aynısını flütünle dene; mikrofon hangi notayı çaldığını ve parmağını gösterir.</p>
+      <p>Notası burada olmayan bir eseri kulaktan çalışmak için: YouTube bağlantısını yapıştır, videoyu yavaşlat, zorlandığın yeri tekrar ettir. Sonra aynısını kendin çal; mikrofon hangi notayı çaldığını ve nasıl basıldığını gösterir.</p>
       <form class="vid-form" id="vidForm">
         <input id="vidLink" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube bağlantısı">
         <button class="btn btn-accent" type="submit">Aç</button>
@@ -293,7 +338,7 @@
           <div class="now-name" id="vidHeard">—</div>
           <div class="now-sub" id="vidHeardSub">Mikrofonu açınca çaldığın nota burada görünür.</div>
           <div class="tuner" aria-hidden="true"><span class="tuner-mid"></span><span class="tuner-needle" id="vidNeedle"></span></div>
-          <button class="toggle" id="vidMic" type="button" aria-pressed="false" title="Flütünü dinler; video çalarken beklemede kalır"><svg><use href="#i-mic"/></svg><span>Mikrofonu aç</span></button>
+          <button class="toggle" id="vidMic" type="button" aria-pressed="false" title="Seni dinler; video çalarken beklemede kalır"><svg><use href="#i-mic"/></svg><span>Mikrofonu aç</span></button>
           <div class="vid-log">
             <div class="vid-log-head"><span class="now-label">Son çaldıkların</span><button class="icon-btn small" id="vidClear" type="button" hidden title="Temizle" aria-label="Çaldıklarımı temizle"><svg><use href="#i-trash"/></svg></button></div>
             <div class="vid-notes" id="vidNotes"></div>
@@ -309,10 +354,13 @@
   <div class="dlg-body">
     <div class="chart-bar">
       <label class="check"><input type="checkbox" id="chartOnlySong"> Yalnız bu şarkının notaları</label>
-      <span class="muted">Barok parmak sistemi · bir notaya dokun, sesini duy</span>
+      <span class="muted"><span data-for="alto">Barok parmak sistemi · </span>Bir notaya dokun, sesini duy</span>
     </div>
     <div class="chart-grid" id="chartGrid"></div>
-    <p class="muted small">Dolu delik kapalı, boş delik açık. 0 başparmaktır (arkadaki delik). Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak. 6 ve 7 ikiz deliktir; yarım gösterilince yalnız büyük delik kapanır.</p>
+    <p class="muted small" data-for="keys">Mavi tuş, basılacak tuştur. Diyezler ve bemoller siyah tuşlardadır.</p>
+    <p class="muted small" data-for="strings">Nokta, basılacak teli ve perdeyi gösterir; en üstteki çizgi en ince teldir. Boş halka: teli basmadan çal.</p>
+    <p class="muted small" data-for="valves">Dolu piston basılı, boş piston serbest. 1. piston ağızlığa en yakın olandır. Üçü de boşsa sesi yalnız dudağın ve havan belirler.</p>
+    <p class="muted small" data-for="alto">Dolu delik kapalı, boş delik açık. 0 başparmaktır (arkadaki delik). Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak. 6 ve 7 ikiz deliktir; yarım gösterilince yalnız büyük delik kapanır.</p>
   </div>
 </dialog>
 
@@ -322,7 +370,11 @@
     <section>
       <h3>Çalışma düzeni</h3>
       <ol>
-        <li>Üstten şarkıyı seç. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: <b>dolu delik kapalı</b>.</li>
+        <li>En üstten enstrümanını seç: şarkılar, çalışmalar, parmaklar ve ses ona göre gelir.</li>
+        <li data-for="alto">Üstten şarkıyı seç. Soldaki flüt, çalman gereken notanın parmak pozisyonunu gösterir: <b>dolu delik kapalı</b>.</li>
+        <li data-for="keys">Üstten şarkıyı seç. Soldaki klavyede çalman gereken tuş <b>mavi</b> görünür.</li>
+        <li data-for="strings">Üstten şarkıyı seç. Soldaki sapta mavi nokta, basacağın teli ve perdeyi gösterir; içindeki sayı parmağındır. <b>Adım adım</b> çalışmalarıyla başla.</li>
+        <li data-for="valves">Üstten şarkıyı seç. Soldaki pistonlardan <b>mavi</b> olanlara bas. <b>Adım adım</b> çalışmalarıyla başla.</li>
         <li><b>→</b> ve <b>←</b> ile notaları tek tek gez; her adımda nota çalar, böylece sesini ve parmağını öğrenirsin.</li>
         <li>Hızı düşür (%50–70), <b>Metronom</b>'u aç ve <b>Çal</b>'a bas. Uygulama bir ölçü sayar, sonra başlar.</li>
         <li>Zorlandığın yerde dur ve <b>Döngü</b>'yü aç: o ölçüler tekrar tekrar çalar. Ayarlardan “her turda %5 hızlan”ı seçersen tempo kendiliğinden artar.</li>
@@ -331,7 +383,29 @@
     </section>
     <section>
       <h3>Akış görünümü</h3>
-      <ul>
+      <ul data-for="keys">
+        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar yukarıdan düşer ve çalınacağı anda tuşuna değer.</li>
+        <li>Çubuğun <b>boyu</b> notanın süresidir: çubuk bitene kadar tuşu basılı tut. Kısa çubukta bas ve bırak.</li>
+        <li>Parlak çubuk sıradaki notadır; tuşunda küçük bir nokta durur. Koyu ve dar çubuklar siyah tuşlardır.</li>
+        <li>Işık ve kıvılcımları Ayarlar → <b>Akışta ışık efekti</b>'nden kapatabilirsin.</li>
+        <li><b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağ üstteki küçük kutuda görünür.</li>
+        <li>Akışı yukarı aşağı sürükleyerek gezebilir, bir çubuğa dokunup oraya gidebilirsin.</li>
+      </ul>
+      <ul data-for="strings">
+        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar tellerin üstünde sağdan sola akar ve çalınacağı anda sapa varır.</li>
+        <li>Yuvarlağın <b>sırası teli</b>, içindeki <b>sayı perdeyi</b> gösterir; <b>0</b> boş teldir. Vardığı anda sapta basılacak yer mavi olur ve tel titrer.</li>
+        <li>Sıradaki nota parlak, sonrakiler soluk görünür. Adı altında yazar.</li>
+        <li><b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.</li>
+        <li>Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin.</li>
+      </ul>
+      <ul data-for="valves">
+        <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar ve çalınacağı anda pistonlara basar.</li>
+        <li>Her nokta, basacağın bir pistondur. <b>Uzun boş halka</b> pistonsuz notadır: hiçbirine basma.</li>
+        <li>Aynı pistonla birkaç nota çıkar: hangisi olduğunu altındaki ad söyler. İnce seslerde adın üstünde küçük “ince”, kalın seslerde “kalın” yazar.</li>
+        <li><b>Dinle</b> açıkken akış, sen doğru notayı çalana kadar bekler; duyulan nota sağdaki küçük kutuda görünür.</li>
+        <li>Akışı sürükleyerek gezebilir, bir notaya dokunup oraya gidebilirsin.</li>
+      </ul>
+      <ul data-for="alto">
         <li>Başlığın sağındaki <b>Akış</b>'a bas: notalar sağdan sola akar ve çalınacağı anda soldaki flütün deliklerine girer.</li>
         <li>Her nota, kapatacağın deliklerin hizasında birer mavi noktadır; delikler nota bitene kadar mavi kalır. Kesik çizgili halka (0), flütün arkasındaki başparmak deliğidir.</li>
         <li><b>Yarım dolu nokta</b>: başparmakta deliği tırnakla yarım kapat. 6 ve 7 ikiz deliktir; yarım dolu noktada yalnız büyük deliği kapat.</li>
@@ -351,7 +425,42 @@
         <li>Tuşlar: <kbd>Boşluk</kbd> çal / durdur, <kbd>T</kbd> son 5 saniye, <kbd>B</kbd> buradan başla, <kbd>S</kbd> burada bitir, <kbd>L</kbd> döngü, <kbd>←</kbd> <kbd>→</kbd> 2 saniye, <kbd>+</kbd> <kbd>−</kbd> hız.</li>
       </ul>
     </section>
-    <section>
+    <section data-for="piano">
+      <h3>Piyano</h3>
+      <ul>
+        <li>Klavyenin ortasına otur; dirseklerin tuşlarla aynı yükseklikte, bileklerin gevşek olsun.</li>
+        <li>Parmaklarını yuvarlak tut, tuşlara parmak uçlarıyla bas. Baş parmak 1, serçe 5 numaradır.</li>
+        <li>Şarkılar tek sesli ezgilerdir: önce sağ elle çal. Do'yu bulmak için iki siyah tuşun hemen soluna bak.</li>
+      </ul>
+    </section>
+    <section data-for="guitar">
+      <h3>Klasik gitar</h3>
+      <ul>
+        <li>1. tel en incesi (Mi), 6. tel en kalını (Mi). Akort: Mi · Si · Sol · Re · La · Mi.</li>
+        <li>Perde telinin hemen gerisine bas; tam üstüne ya da uzağına basınca ses cızlar. Sol baş parmak sapın arkasında durur.</li>
+        <li>Sağ elde ince telleri işaret ve orta parmakla sırayla, kalın telleri baş parmakla çal.</li>
+        <li>Gitar notaları duyulduğundan bir oktav ince yazılır; uygulama sesi gitarın gerçek sesiyle çalar.</li>
+      </ul>
+    </section>
+    <section data-for="mandolin">
+      <h3>Mandolin</h3>
+      <ul>
+        <li>Dört çift tel vardır; iki teli birden çal. Akort inceden kalına: Mi · La · Re · Sol (kemanla aynı).</li>
+        <li>Bir parmak iki perdeye bakar: işaret 1–2, orta 3–4, yüzük 5–6, serçe 7. perde.</li>
+        <li>Penayı gevşek tut, güçlü vuruşlarda aşağı vur. Uzun notada hızlı aşağı-yukarı vuruş (tremolo) sesi sürdürür.</li>
+      </ul>
+    </section>
+    <section data-for="valves">
+      <h3>Trompet ve bariton</h3>
+      <ul>
+        <li>Pistonlara sağ elin işaret, orta ve yüzük parmağıyla, parmak uçlarınla ve sonuna kadar bas.</li>
+        <li>Dudaklarını “m” der gibi kapat, ağızlığa hafifçe daya, dudağını titreterek üfle. Her notaya “tu” diyerek başla.</li>
+        <li>İnce ses için ağızlığı bastırma: dudak köşelerini sık, havayı hızlandır. Sık sık kısa molalar ver.</li>
+        <li>İkisi de Si♭ enstrümandır: sen Do okurken Si♭ duyulur. Uygulama notayı sana göre yazar, sesi gerçek yüksekliğinde çalar.</li>
+        <li data-for="baritone">Bariton burada trompet gibi sol anahtarıyla yazılır: parmaklar aynıdır, ses trompetten bir oktav kalındır.</li>
+      </ul>
+    </section>
+    <section data-for="alto">
       <h3>Alto blok flüt</h3>
       <ul>
         <li>Sol el üstte, sağ el altta. 0 numaralı delik arkadadır, sol başparmakla kapanır.</li>
@@ -363,11 +472,12 @@
     </section>
     <section>
       <h3>Ton ve oktav</h3>
-      <p>Dinlediğin kayıt başka tondaysa Ayarlar → <b>Ton</b>'dan yarım ses kaydır. Nota alto flütün aralığına sığmıyorsa uygulama onu kendiliğinden bir oktav kaydırır (kapatılabilir).</p>
+      <p data-for="alto">Dinlediğin kayıt başka tondaysa Ayarlar → <b>Ton</b>'dan yarım ses kaydır. Nota alto flütün aralığına sığmıyorsa uygulama onu kendiliğinden bir oktav kaydırır (kapatılabilir).</p>
+      <p data-for="keys strings valves">Şarkılar enstrümanına kolay gelen tona ve oktava kendiliğinden uydurulur (Ayarlar → <b>Ton</b>'dan kapatılabilir). Başka bir tonda çalmak istersen aynı yerden yarım ses kaydır.</p>
     </section>
     <section>
       <h3>Yeni nota ekleme</h3>
-      <p><b>Nota ekle</b>: ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin; bir klasörü ya da birden çok dosyayı seçersen hepsi bir kerede eklenir. Eklediklerin bu cihazda saklanır; “Eklediklerim” sekmesinden indirebilir, silebilir ya da hepsini tek dosyada yedekleyip başka bir cihaza yükleyebilirsin.</p>
+      <p><b>Nota ekle</b> (telefonda şarkı listesinin sonundadır): ABC notası yapıştırabilir, Do-Re-Mi ile yazabilir ya da MusicXML (.musicxml, .mxl), MIDI (.mid) dosyası seçebilirsin; bir klasörü ya da birden çok dosyayı seçersen hepsi bir kerede eklenir. Eklediklerin bu cihazda saklanır; “Eklediklerim” sekmesinden indirebilir, silebilir ya da hepsini tek dosyada yedekleyip başka bir cihaza yükleyebilirsin.</p>
     </section>
     <section id="helpInstall">
       <h3>Kurulum ve güncelleme</h3>
@@ -390,7 +500,15 @@
         <tr><td>Notaya tıkla</td><td>Oraya git (çalarken oradan devam eder)</td></tr>
       </table>
     </section>
-    <p class="muted small">BlokFlüt açık kaynaklıdır (MIT). Nota çizimi: abcjs (MIT). <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">github.com/korayorhun/BlokFlut</a></p>
+    <p class="muted small">BlokFlüt açık kaynaklıdır (MIT). Nota çizimi: abcjs (MIT). Piyano sesi: <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a>, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a>; kısaltıldı). <a href="https://github.com/korayorhun/BlokFlut/blob/main/audio/LICENSES.md" target="_blank" rel="noopener">Bütün seslerin kaynakları</a> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">github.com/korayorhun/BlokFlut</a></p>
+  </div>
+</dialog>
+
+<dialog id="dlgInstrument" class="dlg dlg-inst" aria-labelledby="instTitle">
+  <form method="dialog" class="dlg-head"><h2 id="instTitle">Hangi enstrümanı çalışacaksın?</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
+  <div class="dlg-body">
+    <p class="muted inst-lead">Şarkılar, çalışmalar, parmaklar ve ses seçtiğine göre gelir. Sonra en üstteki düğmeden değiştirebilirsin.</p>
+    <div class="inst-grid" id="instGrid"></div>
   </div>
 </dialog>
 
@@ -400,14 +518,20 @@
 <script src="js/version.js"></script>
 <script src="js/notes.js"></script>
 <script src="js/recorder.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/voices.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/score.js"></script>
 <script src="js/player.js"></script>
 <script src="js/flow.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/fretboard.js"></script>
+<script src="js/valves.js"></script>
 <script src="js/importers.js"></script>
 <script src="js/pitch.js"></script>
 <script src="js/video.js"></script>
 <script src="songs/library.js"></script>
+<script src="songs/lessons.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

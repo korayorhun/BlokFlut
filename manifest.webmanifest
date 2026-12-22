@@ -1,7 +1,7 @@
 {
-  "name": "BlokFlüt — alto blok flüt çalışma",
+  "name": "BlokFlüt — enstrüman çalışma",
   "short_name": "BlokFlüt",
-  "description": "Alto blok flüt için nota, parmak pozisyonu ve hız ayarıyla adım adım çalışma uygulaması.",
+  "description": "Blok flüt ve piyano için nota, parmak ve hız ayarıyla adım adım çalışma uygulaması.",
   "lang": "tr",
   "dir": "ltr",
   "id": "./",

@@ -14,6 +14,7 @@
   const LOOKAHEAD = 0.16;
   const TICK_MS = 25;
   const EPS = 1e-6;
+  // The share of its length a note sounds for, unless the instrument has its own (Player.articulation).
   const ARTICULATION = 0.9;
   const MIN_SPEED = 0.3;
   const MAX_SPEED = 1.5;
@@ -51,6 +52,9 @@
       this.hooks = Object.assign({ onEvent() {}, onCount() {}, onState() {}, onLoop() {} }, hooks);
       this.engine = null;
       this.autoTick = true;
+      // What to add to a written pitch for the one that sounds (BF.instruments), and the share of its length it sounds.
+      this.concert = 0;
+      this.articulation = ARTICULATION;
       this.events = [];
       this.notes = [];
       this.measures = [];
@@ -195,7 +199,7 @@
           if (e.startW >= segEnd - EPS) break;
           const t = timeOf(e.startW);
           if (t >= horizon) break;
-          if (e.kind === 'note') eng.playNote(e.midi, t, Math.min(e.durW, segEnd - e.startW) * spw * ARTICULATION);
+          if (e.kind === 'note') eng.playNote(e.midi + this.concert, t, Math.min(e.durW, segEnd - e.startW) * spw * this.articulation);
           this._queue.push({ t, index: this._nextEv });
           this._nextEv++;
         }
@@ -378,7 +382,7 @@
       const e = this.events[index];
       if (!e || e.kind !== 'note' || !this.engine) return;
       const eng = this.engine;
-      eng.playNote(e.midi, eng.now() + 0.02, Math.min(e.durW * this._spw(), 2) * ARTICULATION);
+      eng.playNote(e.midi + this.concert, eng.now() + 0.02, Math.min(e.durW * this._spw(), 2) * this.articulation);
     }
 
     setSpeed(s) {
