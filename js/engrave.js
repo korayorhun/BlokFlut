@@ -203,21 +203,25 @@
   const BESIDE = 2; // between a note and the accidental of the next one
   const isSign = (x) => /^accidentals/.test(x.name);
   const isPart = (x) => x.type === 'symbol' || x.type === 'stem';
-  // abcjs reckons with a flat as if its bowl hung as far under the line as its stem rises over it. In steps of the staff, going up.
+  // abcjs reckons with a flat as if its bowl hung as far under the line as its stem rises over it, and with a dot as if it
+  // had no size. In steps of the staff, going up.
   const rise = (x) => (/^accidentals\.(dbl)?flat/.test(x.name) ? 1.2 : 0);
-  const sameHeight = (p, q) => p.bottom + rise(p) < q.top + rise(q) && p.top + rise(p) > q.bottom + rise(q);
+  const topOf = (x) => x.top + (x.name === 'dots.dot' ? 0.5 : rise(x));
+  const bottomOf = (x) => x.bottom + (x.name === 'dots.dot' ? -0.5 : rise(x));
+  const sameHeight = (p, q) => bottomOf(p) < topOf(q) && topOf(p) > bottomOf(q);
   /** What the other voices of a staff have at the moment of this one's next note. */
   const beside = (voice, voices) => voices.filter((o) => o !== voice && Math.abs(o.durationindex - voice.durationindex) < 1e-6).map((o) => ({ upper: voices.indexOf(o) < voices.indexOf(voice), next: o.children[o.i] }))
     .filter((x) => x.next && x.next.abcelem.el_type === 'note' && !x.next.abcelem.rest);
 
   /**
    * abcjs puts the accidentals that two voices have at one moment at the same distance from their notes. Where one would lie
-   * on the other, those of the lower voice go to the left. One sign that both have for the same note stays one.
+   * on the other, those of the lower voice go to the left, or those of the voice without grace notes: these would have to go
+   * along. One sign that both have for the same note stays one.
    */
   function partSigns(voice, voices) {
     const next = voice.children[voice.i];
     const signs = next.children.filter(isSign);
-    const there = beside(voice, voices).flatMap((o) => o.next.children.filter((x) => isPart(x) && (o.upper || !isSign(x))));
+    const there = beside(voice, voices).flatMap((o) => o.next.children.filter((x) => isPart(x) && (o.upper || o.next.abcelem.gracenotes || !isSign(x))));
     let by = 0;
     const shared = (p, q) => !by && p.name === q.name && p.pitch === q.pitch && Math.abs(p.dx - q.dx) < 0.1;
     for (let more = 1; more > 0;) {
@@ -226,6 +230,20 @@
     }
     for (const x of signs) x.dx -= by;
     next.extraw -= by;
+  }
+
+  const GRACE_FLAG = 4; // how far the flag of a grace note hangs down, in steps
+  const GRACE_ROOM = 2.5;
+
+  /** A single grace note has a flag, which abcjs forgets when an accidental comes behind it: the grace note goes to the left. */
+  function partGrace(note) {
+    const flag = note.children.find((x) => /^flags\.[ud]8th/.test(x.name) && x.dx < 0);
+    // Those of the grace note come after the note's own.
+    const signs = note.children.filter(isSign).slice(0, note.abcelem.pitches.filter((p) => p.accidental).length);
+    if (!flag || !signs.some((x) => topOf(x) > flag.pitch - GRACE_FLAG && bottomOf(x) < flag.pitch)) return;
+    const left = Math.min(...signs.map((x) => x.dx));
+    for (const x of note.children) if (x.dx < left && (isPart(x) || x.type === 'ledger')) x.dx -= GRACE_ROOM;
+    note.extraw -= GRACE_ROOM;
   }
 
   /**
@@ -251,8 +269,9 @@
   }
 
   /**
-   * Runs a drawing in which accidentals have room among several voices. abcjs 6.7.3 keeps in `minx` where a voice has room
-   * for its next note, and looks at this voice only: a sharp came to lie on the note that another one has there.
+   * Runs a drawing in which accidentals have room behind a grace note and among several voices. abcjs 6.7.3 keeps in `minx`
+   * where a voice has room for its next note, and looks at this voice only: a sharp came to lie on the note that another
+   * one has there.
    */
   function withRoom(run) {
     const ends = new WeakMap();
@@ -271,7 +290,9 @@
       if (!this.staff) return;
       // At the start of a line all of them are set, before the first note is placed.
       const voices = voicesOf.get(this.staff) || [];
-      if (!voices.includes(this)) voicesOf.set(this.staff, voices.concat(this));
+      if (voices.includes(this)) return;
+      voicesOf.set(this.staff, voices.concat(this));
+      for (const x of this.children) if (x.abcelem.gracenotes && x.abcelem.pitches) partGrace(x);
     }, run);
   }
 
@@ -617,6 +638,16 @@
           }
         }
       });
+    }
+  }
+
+  /** An ornament or an accent, which abcjs centers over its note or under it, makes way for the note's accidental. */
+  function settleOrnaments(line) {
+    for (const x of line.group.querySelectorAll('.abcjs-note [data-name^="scripts."]')) {
+      const box = boxOf(x);
+      const signs = [...x.closest('.abcjs-note').querySelectorAll('[data-name^="accidentals."]')].map(boxOf).filter((b) => along(b, box) > -1);
+      const by = Math.max(...signs.map((b) => b.x + b.width + 1.2 - box.x));
+      if (by > 0 && by < 5) move(x, by, 0);
     }
   }
 
@@ -1067,6 +1098,7 @@
     for (const line of lines) {
       settleStart(line);
       settleAccents(line);
+      settleOrnaments(line);
       settleRests(line);
       settleTuplets(line);
       settleHairpins(line);

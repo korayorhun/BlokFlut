@@ -1061,6 +1061,32 @@
     eq('tremolo: names, number, slur, finger and beams from the top down', order, [true, true, true, true]);
   });
 
+  await test('together: an accidental beside a grace note, an ornament and a dot', () => {
+    const one = (notes) => `X:1\nM:3/4\nL:1/8\nK:C\n${notes} |]\n`;
+    const two = (upper, lower) => `X:1\nM:3/4\nL:1/8\n%%score (M A)\nV:M clef=treble stem=up\nV:A clef=treble stem=down\nK:C\n[V:M] ${upper} |]\n[V:A] ${lower} |]\n`;
+    /** The least room between an accidental and the signs of a kind at its height, in the units of the page. */
+    const room = (kind) => (tl, box) => {
+      const svg = box.querySelector('svg');
+      const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      const signs = [...box.querySelectorAll('.abcjs-note [data-name]')].map((x) => ({ x, name: x.getAttribute('data-name'), b: x.getBoundingClientRect() }));
+      const beside = signs.filter((a) => /^accidentals/.test(a.name)).flatMap((a) => signs.filter((o) => o.x !== a.x && kind.test(o.name) && Math.min(a.b.bottom, o.b.bottom) - Math.max(a.b.top, o.b.top) > -k)
+        .map((o) => (Math.max(a.b.left, o.b.left) - Math.min(a.b.right, o.b.right)) / k));
+      return beside.length ? Math.min(...beside) : NaN;
+    };
+    const pieces = {
+      'the flag of a grace note': [one('g2 {/g}_b2 g2'), /^flags\.ugrace/],
+      'the flag of a grace note that has a sharp': [one('g2 {/^g}=b2 g2'), /^flags\.ugrace/],
+      'a trill': [one('c2 !trill!_b2 c2'), /^scripts/],
+      'an accent': [one('c2 !>!^F2 c2'), /^scripts/],
+      'the dot of another voice': [two('f3 f3 | f3 f3', 'B^dBdBd | B^dBdBd'), /^dots/],
+      'the sign of a voice with a grace note': [two('^e2 e2 e2', '{/B}^c2 c2 c2'), /^accidentals/]
+    };
+    for (const [name, [abc, kind]] of Object.entries(pieces)) {
+      const found = [340, 1000].map((w) => drawnAt(BF.score.prepare(abc, { instrument: I.get('piano'), written: true, names: true }), w, room(kind)));
+      check('accidental: clear of ' + name, found.every((x) => x > 0.8), JSON.stringify(found));
+    }
+  });
+
   await test('together: room between the lines', () => {
     /** The names, the lowest signs and the uprights of the endings of every line, in the units of the page. */
     const measure = (id, width) => {
