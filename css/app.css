@@ -463,10 +463,10 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 /* A short landscape screen (a phone on its side) also gets a compact top bar. */
 @media (orientation: landscape) and (max-height: 500px) {
   .app.flow-on .topbar .seg-top span { padding: 5px 10px; font-size: 13px; }
-  .app.flow-on .topbar { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
-  .app.flow-on .song-pick select { padding-top: 5px; padding-bottom: 5px; }
-  .app.flow-on .top-actions .btn { padding: 6px 8px; }
-  .app.flow-on .topbar .icon-btn { width: 34px; height: 34px; }
+  .app .topbar { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+  .app .song-pick select { padding-top: 5px; padding-bottom: 5px; }
+  .app .top-actions .btn { padding: 6px 8px; }
+  .app .topbar .icon-btn { width: 34px; height: 34px; }
 }
 @media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
   .stage.flow-on .flow { margin: 4px 6px 6px; }
@@ -488,20 +488,24 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 /* In the one row of a phone on its side the controls are small; each still takes a tap a finger's height (44 px)
    high, reaching into the transport's padding, and half the gap to its neighbours, without changing its looks. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .app.flow-on .transport :is(.icon-btn, .toggle, .play) { position: relative; }
-  .app.flow-on .transport :is(.icon-btn, .toggle, .play)::before { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 44px; margin-top: -22px; }
+  .app .transport :is(.icon-btn, .toggle, .play) { position: relative; }
+  .app .transport :is(.icon-btn, .toggle, .play)::before { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 44px; margin-top: -22px; }
+}
+/* With a loop's bars in it the transport of a narrow one takes two rows: each control's tap ends at its own row. */
+@media (max-width: 660px) and (orientation: landscape) and (max-height: 500px) {
+  .app .transport:has(.loop-range:not([hidden])) :is(.icon-btn, .toggle, .play)::before { height: 38px; margin-top: -19px; }
 }
 @media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
-  .app.flow-on .transport { gap: 4px; padding: 4px 6px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
-  .app.flow-on .transport .tp-group { order: 0; gap: 4px; }
+  .app .transport { gap: 4px; padding: 4px 6px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  .app .transport .tp-group { order: 0; gap: 4px; }
   /* The speed takes what is left, down to a short slider; the position keeps the room of the longest one. */
-  .app.flow-on .transport .tp-speed { flex: 1 1 0; min-width: 130px; }
-  .app.flow-on .transport .icon-btn { width: 32px; height: 32px; }
-  .app.flow-on .transport .icon-btn.small { width: 30px; height: 30px; }
-  .app.flow-on .transport .play { width: 40px; height: 40px; }
-  .app.flow-on .transport .toggle { padding: 5px 6px; }
-  .app.flow-on .transport .tp-pos { font-size: 12px; min-width: 11ch; }
-  .app.flow-on #speed { min-width: 20px; }
+  .app .transport .tp-speed { flex: 1 1 0; min-width: 130px; }
+  .app .transport .icon-btn { width: 32px; height: 32px; }
+  .app .transport .icon-btn.small { width: 30px; height: 30px; }
+  .app .transport .play { width: 40px; height: 40px; }
+  .app .transport .toggle { padding: 5px 6px; }
+  .app .transport .tp-pos { font-size: 12px; min-width: 11ch; }
+  .app #speed { min-width: 20px; }
 }
 .score-head { display: flex; align-items: flex-end; gap: 12px; padding: 14px 20px 4px; }
 .song-title { min-width: 0; }
@@ -903,9 +907,16 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .next { display: none; }
   /* A phone on its side has room for the score or the advice and the list of notes, not all of them. */
   .song-tip, .song-notes { display: none; }
-  /* The note stands beside a wide drawing, not under it. */
-  .app:not([data-family="holes"]) .flute-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; padding: 5px 12px; gap: 16px; }
+  /* The note stands beside the drawing, not under it. */
+  .app[data-family] .flute-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; padding: 5px 12px; gap: 16px; }
+  /* The recorder's head, which its drawing leaves out where it is narrow, is cut off by the screen's edge. */
+  .app[data-family="holes"] .flute-panel { padding-left: 0; }
   .app:not([data-family="holes"]) .now { grid-template-columns: minmax(0, 1fr); }
+}
+/* On the lowest ones the song's description gives its line to the score. */
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 330px) {
+  .song-meta { display: none; }
+  .score-head { align-items: center; padding-top: 5px; }
 }
 
 /* ---------------------------------------------------------------- phones on their side: give the height to the music */

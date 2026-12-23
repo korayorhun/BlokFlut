@@ -9,8 +9,9 @@
  * the dot is a thin ring with its lower half filled, as the fingering chart draws it. All the dots of a column reach
  * their holes together, at the moment the note is heard, and go into them: those holes turn blue on the recorder and
  * stay so while the note sounds. Under every column goes its note's name, centred, with its register word ("ince")
- * on a small line above it; where names would run into each other they take turns on a second line. The next column
- * is drawn at full strength with its name in bold, the later ones softer.
+ * on a small line above it; where names would run into each other they take turns on a second line. On a small stage
+ * the names' lines are under the recorder's foot, so that each stays with its column as far as the holes. The next
+ * column is drawn at full strength with its name in bold, the later ones softer.
  *
  * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the movement
  * and leaves the picture unchanged. The position comes from the audio clock (Player.heard), which advances in
@@ -52,6 +53,13 @@
   // Below this scale the whole recorder is too small to read (holes under about 10 px across): the view then
   // shows the part with the holes, and the stage's edges cut off the head and the foot.
   const CROP_BELOW = 0.6;
+  // On a stage narrower or lower than this (a phone's, a small tablet's) the names go under the recorder's foot (see
+  // _namesUnder); where the stage's edges cut the head off, the foot fades out over FOOT_FADE pixels above the names.
+  const UNDER_WIDTH = 800;
+  const UNDER_HEIGHT = 480;
+  const FOOT_FADE = 8;
+  // The least width and height for a message beside the recorder's head (messageRoom): two lines of a short one.
+  const MESSAGE_ROOM = [220, 70];
   // Transparent margin round every sprite (CSS pixels), so that antialiased edges are never cut.
   const PAD = 2;
   // The names: the next one's size against the later ones', a register word's against its name's, and the share of
@@ -66,9 +74,9 @@
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
-  // SLIDE_PER_GIVE times as far as it slides where that is longer, so that it goes at most two thirds faster than its
-  // column (over a small dot's few pixels it would dart); one comes out from behind the name before it over at most
-  // SLIDE_DOTS dots' width (see _gives).
+  // SLIDE_PER_GIVE times as far as it slides where that is longer and the step from the note before allows it, so that
+  // it goes at most two thirds faster than its column (over a small dot's few pixels it would dart); one comes out from
+  // behind the name before it over at most SLIDE_DOTS dots' width (see _gives).
   const SEP_SHARE = 0.3;
   const SEP_LEAST = 5;
   const SLIDE_DOTS = 2.5;
@@ -567,6 +575,9 @@
       r.width = (vb[2] * L.scale).toFixed(2) + 'px';
       r.height = (vb[3] * L.scale).toFixed(2) + 'px';
       r.setProperty('--rec-num', (numPx(L.scale) / L.scale).toFixed(2) + 'px');
+      // The part of the foot that the names would lie on fades out above them (older phones know the prefixed name only).
+      const end = L.footEnd - L.recTop;
+      r.webkitMaskImage = r.maskImage = L.footEnd < Infinity ? `linear-gradient(#000 ${(end - FOOT_FADE).toFixed(1)}px, transparent ${end.toFixed(1)}px)` : '';
     }
 
     /** The names' block: its lines, each with room for a register word, and the sprites' margins; 0 for none. */
@@ -574,6 +585,13 @@
       const c = this.L.cls;
       return lines ? c.looks[BOLD].h + (lines - 1) * c.pitch + 2 * PAD : 0;
     }
+
+    /**
+     * Whether the names go under the recorder's foot rather than beside it, where they stop at the body. On a small stage
+     * the next column is never far from the holes, and its name would stand by the body under another column, or slide
+     * into the body before it could be read. Under the foot it stays with its column all the way, as under the valves.
+     */
+    _namesUnder() { return this.width < UNDER_WIDTH || this.height < UNDER_HEIGHT; }
 
     /** The scale at which the whole recorder fits the stage, with this many lines of names under its lowest dots. */
     _wholeScale(lines) {
@@ -583,7 +601,7 @@
       const s = room / (E.bottom - E.top);
       if (!lines) return s;
       // The names reach below the foot's end where it is shorter than they are tall.
-      const lowU = this.spots[7].u + this.spots[1].r + R.COVER;
+      const lowU = this._namesUnder() ? E.bottom : this.spots[7].u + this.spots[1].r + R.COVER;
       return Math.min(s, (room - nameGapPx(s) + PAD - this._block(lines)) / (lowU - E.top));
     }
 
@@ -620,13 +638,15 @@
       const block = this._block(lines);
       // A dot is as large as a hole's cover; the lowest dots are hole 7's.
       const dotU = spots[1].r + R.COVER;
-      const lowU = spots[7].u + dotU;
+      const under = lines > 0 && this._namesUnder();
+      let lowU = under ? E.bottom : spots[7].u + dotU;
       // The whole recorder; on a low stage only its holes, from the thumb's hole (or its number beside it, if that is
       // taller) down to the names.
       let s = this._wholeScale(lines);
       let topU = E.top;
       L.crop = s < CROP_BELOW;
       if (L.crop) {
+        lowU = spots[7].u + dotU;
         let sc = s * 1.5;
         for (let k = 0; k < 3; k++) {
           topU = spots[0].u - Math.max(spots[0].r + R.COVER, 0.5 * numPx(sc) / sc) - 3;
@@ -650,10 +670,13 @@
       // the thumb's hole down to the names, or to the lowest dots.
       const glow = 5;
       const thumbOut = (spots[0].r + R.COVER) * s;
-      const nameTop = Y(spots[7].u) + D0 / 2 + nameGapPx(s) - PAD;
+      const nameTop = Y(lowU) + nameGapPx(s) - PAD;
+      L.footEnd = under && L.crop ? nameTop + PAD + FOOT_FADE / 2 : Infinity;
       const top = Math.max(0, Math.floor(Y(spots[0].u) - thumbOut - glow - 1));
       const bottom = Math.min(H, Math.ceil(lines ? nameTop + block : Y(spots[7].u) + D0 / 2 + glow + 1));
-      const cx = Math.max(0, Math.floor(X(E.mid + R.DOUBLE.big.dv - R.DOUBLE.big.r - R.COVER) - glow - 1));
+      // Half of the widest name, which goes as far as the holes' line where the names are under the foot.
+      const nameHalf = under ? Math.max(0, ...L.cls.hw[BOLD]) + 2 : 0;
+      const cx = Math.max(0, Math.floor(Math.min(X(E.mid + R.DOUBLE.big.dv - R.DOUBLE.big.r - R.COVER) - glow - 1, X(E.mid) - nameHalf - PAD)));
       L.cx = cx;
       L.cy = top;
       L.cw = W - cx;
@@ -679,7 +702,7 @@
       this._fitNames(lines, block, nameTop - top);
       let bodyU = 0;
       for (let u = (nameTop - recTop) / s + vb[1]; u <= (nameTop + block - recTop) / s + vb[1] + 1; u += 2) bodyU = Math.max(bodyU, R.halfWidth(u));
-      L.nameMinX = X(E.mid + bodyU) + 4 - cx;
+      L.nameMinX = under ? Math.max(PAD, L.lineX - nameHalf) : X(E.mid + bodyU) + 4 - cx;
       L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + L.dot / 2;
     }
 
@@ -725,10 +748,11 @@
      * pass. Along the song, each takes the first line where it keeps clear of the name before it there, also once
      * that one is the next note's (bold) name; and of the name just before it, which stays by the body while its
      * column goes into the holes, so that the note after the next one keeps its name too. A name that can keep clear
-     * of the first only has a line too (it waits behind the next one's, see _drawNames); one that two lines cannot
-     * hold has none (-1), and is drawn only as the next note's or the one after it, on a line kept here (alt, see
-     * _alts), so that it never changes while drawn. Returns how many lines are used. A loop plays its bars in
-     * another order, and gets its own values when it is drawn (_ring); a new layout makes those anew too.
+     * of the first only, or by no more than a word space, has a line too (it waits behind the next one's, see
+     * _drawNames); one that two lines cannot hold has none (-1), and is drawn only as the next note's or the one after
+     * it, on a line kept here (alt, see _alts), so that it never changes while drawn. Returns how many lines are used.
+     * A loop plays its bars in another order, and gets its own values when it is drawn (_ring); a new layout makes
+     * those anew too.
      */
     _assign(maxLines) {
       const used = this._lineUp(this.bars, maxLines);
@@ -749,6 +773,7 @@
       const hw = L.cls.hw;
       const px = L.px;
       const space = L.nameSpace;
+      const sep = L.nameSep;
       const hold = L.nameMinX - L.lineX;
       const named = this.names;
       const lastX = [-Infinity, -Infinity];
@@ -767,7 +792,7 @@
         for (let tier = 0; tier < 2 && pick < 0; tier++) {
           for (let k = 0; k < maxLines; k++) {
             const d = x - lastX[k];
-            if (d < lastHb[k] + hq + space) continue;
+            if (d < lastHb[k] + hq + (tier ? sep : space)) continue;
             if (!tier && lastI[k] === i - 1 && d < hold + 2 * lastHb[k] + hq + space) continue;
             pick = k;
             break;
@@ -871,7 +896,7 @@
           if ((!named && !f.out) || (f.line >= 0 ? f.line : j === i + 1 ? f.alt : -1) !== line) continue;
           // The name behind on its line, as it stands when b's column reaches the holes.
           const free = Math.max(L.lineX + NEAR_PX + ahead, wall + hw[BOLD][f.lid]) - hw[QUIET][f.lid] - sep;
-          b.give = clamp(wall + 2 * hb - free, 0, 2 * hb + sep);
+          b.give = clamp(Math.max(L.lineX + NEAR_PX, wall + hb) + hb - free, 0, 2 * hb + sep);
           b.exit = Math.max(1, Math.min(way, Math.max(most, SLIDE_PER_GIVE * b.give)));
           break;
         }
@@ -1001,6 +1026,20 @@
       ];
       if (L.band) spots.push([L.cy + L.rowY[L.band[0]] + L.dot / 2 + clear, L.cy + L.rowY[L.band[1]] - L.dot / 2 - clear, 0.5, left]);
       return spots;
+    }
+
+    /**
+     * Where a message of the app may stand over this view, on the screen: beside the recorder's head, above the thumb's
+     * row. Null where that is too small, where the listening chip may be, and on the other instruments.
+     */
+    messageRoom() {
+      const L = this.L;
+      if (!this.visible || !L || !this.rec || !this.chip.hidden) return null;
+      const box = this.box.getBoundingClientRect();
+      const left = L.cx + L.bodyRight + 8;
+      const height = L.cy + L.rowY[0] - L.dot / 2 - 2 * L.m;
+      const width = this.width - L.m - left;
+      return height < MESSAGE_ROOM[1] || width < MESSAGE_ROOM[0] ? null : { x: box.left + left + width / 2, y: box.top + L.m, width };
     }
 
     /**

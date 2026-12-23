@@ -2820,18 +2820,84 @@
       }
       // On a phone on its side the small controls of the one row each take a tap a finger's height high: 44 px.
       if (fw > fh && fh <= 500) {
-        const short = [...tp.querySelectorAll('button')].filter((e) => e.getClientRects().length).filter((e) => {
+        const tooLow = (half) => [...tp.querySelectorAll('button')].filter((e) => e.getClientRects().length).filter((e) => {
           const r = e.getBoundingClientRect();
           const x = (r.left + r.right) / 2;
           const y = (r.top + r.bottom) / 2;
-          return [y - 21.5, y + 21.5].some((yy) => { const hit = d.elementFromPoint(x, yy); return !hit || !e.contains(hit); });
+          return [y - half, y + half].some((yy) => { const hit = d.elementFromPoint(x, yy); return !hit || !e.contains(hit); });
         }).map((e) => e.id + ' ' + Math.round(e.getBoundingClientRect().height));
+        const short = tooLow(21.5);
         check(tag + 'each control in the one row takes a tap 44 px high', short.length === 0, JSON.stringify(short));
+        // A loop's bars take the controls of a narrow one to two rows: no tap goes to the row above or below.
+        const range = d.getElementById('loopRange');
+        range.hidden = false;
+        const rows = tp.getBoundingClientRect().height > 56 ? 2 : 1;
+        const lost = tooLow(rows > 1 ? 18.5 : 21.5);
+        const taken = [...tp.querySelectorAll('button, input')].filter((e) => e.getClientRects().length).filter((e) => {
+          const r = e.getBoundingClientRect();
+          return [r.top + 1, r.bottom - 1].some((yy) => { const hit = d.elementFromPoint((r.left + r.right) / 2, yy); return !hit || !e.contains(hit); });
+        }).map((e) => e.id);
+        range.hidden = true;
+        check(tag + 'with a loop\'s bars each control still takes its own taps', lost.length === 0 && taken.length === 0, JSON.stringify({ rows, lost, taken }));
       }
       // Two lines of names on a small or low stage where one would leave many of İzmir's notes without a name.
       if (['320×520', '640×360'].includes(fw + '×' + fh)) {
         const none = fl.bars.filter((b) => b.line < 0).length / fl.bars.length;
-        check(tag + 'two lines of names, few notes without one', L.lines === 2 && none <= 0.03, JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
+        check(tag + 'few notes without a name' + (fw === 320 ? ', on two lines' : ''), (fw !== 320 || L.lines === 2) && none <= 0.03, JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
+      }
+      // On a small stage the names are under the recorder: the next note's stands in bold, whole and centred under its
+      // own column wherever the music stops, also where that column is already at the holes. On a large one they stop
+      // at the body, beside the foot.
+      const small = fl.width < 800 || fl.height < 480;
+      const footEnd = (E.bottom - R.BOX.vertical[1]) * L.scale + L.recTop - L.cy;
+      const drawn = [];
+      let named = null;
+      const at = [fl.target, fl.off];
+      fl._labelled = function (b) { named = b; return Object.getPrototypeOf(this)._labelled.call(this, b); };
+      fl._blit = function (spr, x, y, a, clip) { drawn.push({ b: named, spr, x, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+      const astray = [];
+      try {
+        for (let i = 0; i + 1 < fl.bars.length; i++) {
+          const next = fl.bars[i + 1];
+          // As after a step to a note that the next one follows at once, and on the last bit of the way.
+          fl.target = next.w0 - (i % 2 ? 0.9 : 0.2) * fl.minStep;
+          fl.off = 0;
+          drawn.length = 0;
+          fl.draw();
+          const x = L.lineX + (next.w0 - fl.target) * L.px;
+          if (x > L.cutX - L.fadeR - 40) continue;
+          const m = drawn.find((q) => q.b === next && q.spr === fl.labels[next.lid].spr[0]);
+          if (!m || m.a < 0.98 || m.clip !== undefined || Math.abs(m.x + m.spr.hw - x) > 1) astray.push(next.index + ' ' + next.name + ' ' + (m ? (m.x + m.spr.hw - x).toFixed(1) : 'none'));
+        }
+      } finally {
+        delete fl._labelled;
+        delete fl._blit;
+        [fl.target, fl.off] = at;
+        fl.draw();
+      }
+      if (small) {
+        check(tag + 'the next note\'s name whole under its own column, however near the holes', astray.length === 0,
+          JSON.stringify({ astray: astray.length, of: fl.bars.length, first: astray.slice(0, 4) }));
+        check(tag + 'the names under the recorder\'s foot, which ends above them', (L.crop ? L.footEnd - L.cy : footEnd) <= L.nameY + 0.35 * L.nameH / L.lines && L.nameMinX < L.lineX - 10,
+          JSON.stringify({ crop: L.crop, foot: +footEnd.toFixed(1), end: L.footEnd, names: +L.nameY.toFixed(1), from: +L.nameMinX.toFixed(1), line: +L.lineX.toFixed(1) }));
+      } else {
+        check(tag + 'the names beside the recorder\'s foot', L.nameMinX > L.lineX && L.footEnd === Infinity && !fl.recBox.style.maskImage, JSON.stringify([L.nameMinX, L.lineX, L.footEnd]));
+      }
+      // A message of the app stands beside the recorder's head where that has room, not on the song's name.
+      if (['390×844', '1400×900', '568×280'].includes(fw + '×' + fh)) {
+        d.getElementById('btnLoop').click();
+        toastEl.style.transition = 'none';
+        toastEl.classList.add('show');
+        const said = toastEl.getBoundingClientRect();
+        const text = toastEl.textContent;
+        d.getElementById('btnLoop').click();
+        toastEl.classList.remove('show');
+        toastEl.hidden = true;
+        for (const k of ['transition', 'left', 'top', 'bottom', 'maxWidth']) toastEl.style[k] = '';
+        const top = d.querySelector('.topbar').getBoundingClientRect();
+        const free = !meets(said, top) && within(said, view) && said.bottom <= cv.top + L.rowY[0] - L.dot / 2 && said.left >= cv.left + L.bodyRight;
+        check(tag + (fh > 500 ? 'a message beside the recorder\'s head' : 'a message over the top bar, where the head has no room beside it'), /Döngü/.test(text) && (fh > 500 ? free : said.top < top.bottom && said.bottom <= cv.top + L.rowY[0]),
+          JSON.stringify({ text, said: [said.left, said.top, said.right, said.bottom].map(Math.round), bar: Math.round(top.bottom), row: Math.round(cv.top + L.rowY[0]) }));
       }
     }
     {
@@ -2903,7 +2969,7 @@
     // 3 px further than its column in a frame (they stood off their columns at the wrap and jumped).
     const namesRun = (fw, fh, frames, loop) => simulate(async ({ P, flow, vsync }) => {
       const id = app.state.song.id;
-      const tag = 'flow names ' + id + ' ' + fw + '×' + fh + (loop ? ' looping two bars' : '');
+      const tag = 'flow names ' + id + ' ' + fw + '×' + fh + (loop === 'into' ? ' playing into a loop' : loop ? ' looping two bars' : '');
       const bars = flow.bars;
       const L = flow.L;
       const looks = L.cls.looks;
@@ -2915,16 +2981,21 @@
         const m = ms.findIndex((x) => x.endW > bars[k].w0 + 1e-9) + 1;
         P.setLoop({ on: true, from: m, to: Math.min(m + 1, ms.length) });
         const r = P.loopRange();
-        P.seek(bars.find((b) => b.w0 >= r[0] - 1e-9).index);
-        frames = Math.ceil(3 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60);
+        // Played into from two bars before it, where a loop is switched on while the music plays.
+        const start = loop === 'into' ? ms[m - 3].startW : r[0];
+        if (loop === 'into') P.setLoop({ on: false });
+        P.seek(bars.find((b) => b.w0 >= start - 1e-9).index);
+        frames = Math.ceil((3 * (r[1] - r[0]) + r[0] - start) * flow.msPerWhole / 1000 / P.speed * 60);
       } else P.seek(bars[Math.max(0, k - 4)].index);
       vsync(30);
       P.play({ countIn: false });
+      if (loop === 'into') { vsync(2); P.setLoop({ on: true }); }
       const bad = [];
       const seen = new Map();
       const blinks = [];
       let hops = 0;
       let jumps = 0;
+      let leastGap = Infinity;
       const jx = [];
       let n = 0;
       // Each drawn name's centre and its column's in the frame before, to see none pushed back (away from the body,
@@ -2974,6 +3045,7 @@
             const row = drawn.filter((m) => m.base === base).sort((p, q) => p.vis - q.vis);
             row.forEach((m, i) => {
               if (i && m.vis < row[i - 1].end - 0.5) problems.push('over ' + m.c.b.name);
+              if (i && m.a > 0.9 && row[i - 1].a > 0.9) leastGap = Math.min(leastGap, m.vis - row[i - 1].end);
               const cut = m.vis > m.x + 0.01;
               const own = Math.abs(m.mid - m.c.x) <= 0.75;
               const wall = Math.abs(m.mid - (L.nameMinX + hb[m.c.b.lid])) <= 0.75 && m.c.x < m.mid;
@@ -3031,7 +3103,7 @@
       }
       check(tag + ': few notes without a name', unnamed <= (L.lines > 1 ? 0.03 : 0.25), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
       // Two names waiting one behind the other read as two words: a word space between them, of 4 px at least.
-      check(tag + ': a word space between two names on a line', L.nameSep >= Math.max(4, 0.25 * L.cls.size), L.nameSep + ' px at ' + L.cls.size + ' px');
+      check(tag + ': a word space between two names on a line', leastGap >= Math.max(4, 0.25 * L.cls.size) - 0.5, leastGap.toFixed(1) + ' px at ' + L.cls.size + ' px');
       // The song's first note has no note one or two before it: its slides are still numbers.
       const nan = bars.filter((b) => ![b.give, b.exit, b.rise].every(Number.isFinite)).map((b) => b.index);
       check(tag + ': every note\'s slides are numbers, the first one\'s too', nan.length === 0, JSON.stringify(nan.slice(0, 4)));
@@ -3042,7 +3114,7 @@
         L.lines === want, L.lines + ' lines, stage ' + flow.height + ' px high, names ' + L.nameH + ' px');
     });
     for (const [song, sizes, frames, loop] of [['izmir-marsi', [[1400, 900], [390, 844], [360, 640], [844, 390], [320, 844], [320, 568]], 300],
-      ['aziziye-marsi', [[390, 844], [360, 640], [320, 568]], 300], ['izmir-marsi', [[390, 844], [360, 640]], 0, true]]) {
+      ['aziziye-marsi', [[390, 844], [360, 640], [320, 568]], 300], ['izmir-marsi', [[390, 844], [360, 640]], 0, true], ['izmir-marsi', [[390, 844], [320, 568]], 0, 'into']]) {
       if (app.state.song.id !== song) app.openSong(song);
       for (const [fw, fh] of sizes) {
         f.width = fw;
@@ -3060,6 +3132,21 @@
     app.setView('score');
     check('app: a short screen keeps the score view\'s heading and switch', shown('.score-head') && shown('#viewSeg') && !shown('.seg-top') &&
       d.querySelector('#viewSeg input[value="score"]').checked, JSON.stringify([shown('.score-head'), shown('#viewSeg'), shown('.seg-top')]));
+    // On the lowest phones the controls lay under the song's heading there: each has its own place, and the score a line.
+    for (const [fw, fh] of [[568, 280], [640, 360]]) {
+      f.width = fw;
+      f.height = fh;
+      await wait(150);
+      const lost = [...d.querySelectorAll('.transport :is(button, input), #viewSeg label')].filter((e) => e.getClientRects().length).filter((e) => {
+        const r = e.getBoundingClientRect();
+        const hit = d.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+        return !hit || !e.contains(hit);
+      }).map((e) => e.id || e.textContent);
+      const high = d.querySelector('.score-scroll').getBoundingClientRect();
+      const bottom = d.querySelector('.transport').getBoundingClientRect().top;
+      check('app: score view ' + fw + '×' + fh + ': every control under its own finger, a line of the score above them', lost.length === 0 && high.bottom <= bottom + 1 && high.height >= 70,
+        JSON.stringify({ lost, score: Math.round(high.height) }));
+    }
     f.width = 1280;
     f.height = 800;
     await wait(300);

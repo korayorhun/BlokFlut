@@ -186,6 +186,12 @@
       b.addEventListener('click', () => { hideToast(); action.run(); });
       t.appendChild(b);
     }
+    // In the flow view beside the recorder's head where there is room, else where app.css puts it, over the top bar.
+    const room = flow && flow.messageRoom();
+    t.style.left = room ? room.x + 'px' : '';
+    t.style.top = room ? room.y + 'px' : '';
+    t.style.bottom = room ? 'auto' : '';
+    t.style.maxWidth = room ? room.width + 'px' : '';
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add('show'));
     clearTimeout(toastTimer);
