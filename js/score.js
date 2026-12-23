@@ -401,9 +401,73 @@
     return tunes;
   }
 
+  /** The voices that share a staff, as lists of their names: (1 2) in %%score or %%staves, or `V:2 merge`. */
+  function sharedStaves(abc) {
+    const groups = [];
+    for (const m of abc.matchAll(/^%%(?:score|staves)\s(.*)$/gm)) {
+      for (const g of m[1].matchAll(/\(([^()]*)\)/g)) groups.push(g[1].split(/[\s|]+/).filter(Boolean));
+    }
+    let last = null;
+    for (const m of abc.matchAll(/^V:\s*(\S+)(.*)$/gm)) {
+      if (last && /\smerge(?:\s|$)/.test(m[2])) {
+        const group = groups.find((g) => g.includes(last));
+        if (!group) groups.push([last, m[1]]); else if (!group.includes(m[1])) group.push(m[1]);
+      }
+      last = m[1];
+    }
+    return groups.filter((g) => g.length > 1);
+  }
+
+  /**
+   * The same music in words that abcjs 6.7.3 can read. It fails on two things that are right in ABC. One is a line of a
+   * staff's second voice that begins with a change of key or clef ([V:2] [K:G] …): the change goes to the end of that
+   * voice's line before, where it means the same; in its first line the staff has it from the voice above. The other is an
+   * invisible rest in a tuplet ((3xce), whose bracket needs something to stand on: the rest is shown.
+   */
+  function mended(abc) {
+    const header = /^K:.*$/m.exec(abc);
+    if (!header) return abc;
+    const at = header.index + header[0].length;
+    const groups = sharedStaves(abc);
+    const lines = abc.slice(at).split('\n');
+    const before = new Map(); // by voice, the number of its last line of music
+    let voice = '';
+    lines.forEach((line, i) => {
+      const field = /^V:\s*(\S+)/.exec(line);
+      if (field) voice = field[1];
+      if (!line.trim() || /^(?:%|[A-Za-z]:)/.test(line)) return;
+      const inside = /^\s*\[V:\s*([^\]\s]+)[^\]]*\]/.exec(line);
+      if (inside) voice = inside[1];
+      const group = groups.find((g) => g.includes(voice));
+      const from = inside ? inside[0].length : 0;
+      // The fields a line begins with, a new meter for one, may stand before the key.
+      const fields = group ? /^\s*(?:\[[A-Za-z]:[^\]]*\]\s*)*/.exec(line.slice(from))[0] : '';
+      const change = fields.match(/\[K:[^\]]*\]/g);
+      const last = before.get(voice);
+      if (change && last !== undefined) {
+        const end = /\s*\\?\s*(?:%.*)?$/.exec(lines[last]).index;
+        lines[last] = lines[last].slice(0, end) + ' ' + change.join('') + lines[last].slice(end);
+      }
+      if (change && (last !== undefined || group[0] !== voice)) line = line.slice(0, from) + fields.replace(/\[K:[^\]]*\]/g, '') + line.slice(from + fields.length);
+      before.set(voice, i);
+      let left = 0;
+      lines[i] = line.replace(/%.*$|![^!]*!|"[^"]*"|\{[^}]*\}|\[[A-Za-z]:[^\]]*\]|\((\d)(?::\d*(?::(\d*))?)?|\[[^\]]*\]|[A-Ga-gxz]/g, (item, tuplet, many) => {
+        if (tuplet) { left = Number(many || tuplet); return item; }
+        if (!left || !/^(?:[A-Ga-gxz]$|\[(?![A-Za-z]:))/.test(item)) return item;
+        left--;
+        return item === 'x' ? 'z' : item;
+      });
+    });
+    return abc.slice(0, at) + lines.join('\n');
+  }
+
   /** Parses ABC without drawing. */
   function parse(abc) {
-    const tunes = parseTunes(abc);
+    let tunes;
+    try { tunes = parseTunes(abc); } catch (err) {
+      abc = mended(abc);
+      tunes = parseTunes(abc);
+    }
     const tl = timeline(tunes[0]);
     tl.info = info(tunes[0], abc);
     return tl;
@@ -636,6 +700,12 @@
     return Array.from(inside.matchAll(new RegExp(PITCH, 'g'))).map((m) => ({ step: stepOf(m[2], m[3]), at: at + m.index, m }));
   }
 
+  /** The same for the note or chord that starts at `startChar`, behind the signs in front of it. */
+  function placesOf(text, startChar) {
+    const at = startChar + LEAD.exec(text.slice(startChar))[0].length;
+    return text[at] === '[' ? chordPlaces(text, at) : chordPlaces(text.slice(0, at + 12), at).slice(0, 1);
+  }
+
   /** Every note that several voices and chords have written, once and in the order of the text: as writtenSounds gives them. */
   function writtenChords(text, tl) {
     const groups = new Map();
@@ -649,32 +719,43 @@
     }
     const out = [];
     for (const [startChar, g] of Array.from(groups).sort((a, b) => a[0] - b[0])) {
-      const at = startChar + LEAD.exec(text.slice(startChar))[0].length;
-      const places = text[at] === '[' ? chordPlaces(text, at) : chordPlaces(text.slice(0, at + 12), at).slice(0, 1);
+      const places = placesOf(text, startChar);
       for (const n of g.notes.slice().sort((a, b) => a.midi - b.midi)) {
         const p = places.find((x) => letterOf(x.step) === n.letter && Math.abs(naturalMidi(x.step) - n.midi) < 3);
-        out.push({ midi: n.midi, measure: g.measure, at: p ? p.at : -1, accidental: p ? p.m[1] : '', step: p ? p.step : 0, startChar });
+        out.push({ midi: n.midi, measure: g.measure, at: p ? p.at : -1, accidental: p ? p.m[1] : '', step: p ? p.step : 0, startChar, startW: g.event.startW });
       }
     }
     return out;
   }
 
+  /** The grace notes in front of the note or chord `el` that starts at `startChar`, as writtenSounds gives them. */
+  function graceSounds(text, startChar, el, measure) {
+    const group = graceGroup(LEAD.exec(text.slice(startChar))[0]);
+    const graces = (group && el && el.midiGraceNotePitches) || [];
+    return !graces.length ? [] : Array.from(group.text.matchAll(new RegExp(PITCH, 'g'))).slice(0, graces.length)
+      .map((m, i) => ({ midi: graces[i].pitch, measure, at: startChar + group.at + m.index, accidental: m[1], step: stepOf(m[2], m[3]) }));
+  }
+
   /**
    * What every written note sounds, in the order of the text and with grace notes before the note they lean on.
-   * `at`, `accidental` and `step` tell where its pitch is written and how; a chord has no such place (`at` is -1).
+   * `at`, `accidental` and `step` tell where its pitch is written and how; a chord that is read as its highest note has no
+   * such place (`at` is -1).
    */
   function writtenSounds(text, tl) {
-    if (tl.events.some((e) => e.notes)) return writtenChords(text, tl);
+    if (tl.events.some((e) => e.notes)) {
+      const elements = new Map(writtenElements(tl.tune).map((el) => [el.startChar, el]));
+      let last = -1;
+      return writtenChords(text, tl).flatMap((s) => {
+        const first = s.startChar !== last;
+        last = s.startChar;
+        return first ? graceSounds(text, s.startChar, elements.get(s.startChar), s.measure).concat(s) : [s];
+      });
+    }
     const out = [];
     const add = (midi, measure, at, m) => out.push({ midi, measure, at, accidental: m ? m[1] : '', step: m ? stepOf(m[2], m[3]) : 0 });
     for (const e of writtenNotes(tl)) {
-      const lead = LEAD.exec(text.slice(e.startChar))[0];
-      const group = graceGroup(lead);
-      const el = tl.tune.getElementFromChar(e.startChar);
-      const graces = (group && el && el.midiGraceNotePitches) || [];
-      const written = graces.length ? Array.from(group.text.matchAll(new RegExp(PITCH, 'g'))) : [];
-      written.slice(0, graces.length).forEach((m, i) => add(graces[i].pitch, e.measure, e.startChar + group.at + m.index, m));
-      const at = e.startChar + lead.length;
+      out.push(...graceSounds(text, e.startChar, tl.tune.getElementFromChar(e.startChar), e.measure));
+      const at = e.startChar + LEAD.exec(text.slice(e.startChar))[0].length;
       const m = PITCH.exec(text.slice(at, at + 12));
       const single = m && m.index === 0;
       add(e.midi, e.measure, single ? at : -1, single ? m : null);
@@ -687,18 +768,18 @@
    * earlier in the same bar: "_b2 … =b c'" in C major, moved up a tone, becomes "=c'2 … c' d'", and the
    * second c' then inherits the natural instead of sounding C♯. The untransposed timeline says what every
    * written note must sound after the shift, so the first wrong note of each bar gets an explicit
-   * accidental; that can put later notes of the bar right or wrong, hence a few rounds.
+   * accidental; that can put later notes of the bar right or wrong, hence a few rounds. `shifted` and what is returned are
+   * a text and its timeline.
    */
-  function repairAccidentals(text, want, shifted) {
-    let tl = shifted;
+  function repairAccidentals(shifted, want) {
+    let { text, tl } = shifted;
     for (let round = 0; round < 8; round++) {
       const have = writtenSounds(text, tl);
-      if (have.length !== want.length) return text;
+      if (have.length !== want.length) break;
       const firstWrong = new Map();
       have.forEach((s, i) => {
         if (s.midi !== want[i] && !firstWrong.has(s.measure)) firstWrong.set(s.measure, { sound: s, midi: want[i] });
       });
-      if (!firstWrong.size) return text;
       let changed = false;
       // Edit from the end so earlier offsets stay valid.
       for (const { sound, midi } of Array.from(firstWrong.values()).sort((a, b) => b.sound.at - a.sound.at)) {
@@ -707,33 +788,92 @@
         text = text.slice(0, sound.at) + accidental + text.slice(sound.at + sound.accidental.length);
         changed = true;
       }
-      if (!changed) return text;
+      if (!changed) break;
       tl = timeline(parseTunes(text)[0], !!tl.events.some((e) => e.notes));
     }
+    return { text, tl };
+  }
+
+  /** Tells on which staff a sound that writtenChords gives is written. */
+  function staffIn(tl) {
+    const at = partsOf(tl.tune).at;
+    return (s) => (at.has(s.startChar) ? at.get(s.startChar).staff : 0);
+  }
+
+  /**
+   * A sign holds for its own voice only when it sounds, but a reader takes it for the whole staff until the bar line. This
+   * gives a sign to every note that would be read as another one because of a different sign in the voice above or below.
+   */
+  function clearSigns(m) {
+    const staffOf = staffIn(m.tl);
+    const shown = new Map(); // by bar, staff and line
+    const missing = [];
+    for (const s of writtenSounds(m.text, m.tl).filter((x) => x.at >= 0 && x.startW !== undefined).sort((a, b) => a.startW - b.startW || a.at - b.at)) {
+      const id = s.measure.split(':')[0] + ':' + staffOf(s) + ':' + s.step;
+      const sign = s.midi - naturalMidi(s.step);
+      if (s.accidental) shown.set(id, sign);
+      else if (shown.has(id) && shown.get(id) !== sign) { missing.push([s.at, ACCIDENTAL_FOR[sign]]); shown.set(id, sign); }
+    }
+    let text = m.text;
+    for (const [place, sign] of missing.sort((a, b) => b[0] - a[0])) text = text.slice(0, place) + sign + text.slice(place);
     return text;
   }
 
   /**
    * Moved to another key, a note that was flat or sharp there can get two signs (a C flat a tone lower is a B double flat).
-   * A song that had no such note does not get one: it is written as the plain note that sounds the same. For a single line
-   * without chords, which is read as one on every instrument: only so its grace notes are among the sounds that are checked.
+   * A note that had one sign or none does not get two: it is written as the plain note that sounds the same. Where another note
+   * of the staff stands on that note's line at the same time, the two would hide each other, and it stays as it is.
    */
-  function plainSpelling(text, abc, shift) {
-    const read = (t) => writtenSounds(t, timeline(parseTunes(t)[0], false));
-    const isDouble = (s) => Math.abs(s.midi - naturalMidi(s.step)) > 1;
-    const original = read(abc);
-    if (original.some((s) => s.at < 0 || isDouble(s))) return text;
-    let plain = text;
-    // From the end, so that earlier places stay valid. Each gets its sign, as a note before it in the bar may have another.
-    for (const s of read(text).filter((x) => x.at >= 0 && isDouble(x)).sort((a, b) => b.at - a.at)) {
-      const step = s.step + Math.sign(s.midi - naturalMidi(s.step));
-      const old = PITCH.exec(plain.slice(s.at))[0];
-      plain = plain.slice(0, s.at) + ACCIDENTAL_FOR[s.midi - naturalMidi(step)] + writeStep(step) + plain.slice(s.at + old.length);
+  function plainSpelling(moved, original, shift, poly) {
+    // All notes of every chord and voice, whatever the instrument: what is not read here could not be checked.
+    const read = (m) => (poly ? m : { text: m.text, tl: timeline(parseTunes(m.text)[0], true) });
+    const sounds = (m) => writtenSounds(m.text, m.tl);
+    const isDouble = (s) => s.at >= 0 && Math.abs(s.midi - naturalMidi(s.step)) > 1;
+    const first = sounds(read(original));
+    const now = read(moved);
+    const written = sounds(now);
+    if (first.length !== written.length) return moved;
+    const plainStep = (s) => s.step + Math.sign(s.midi - naturalMidi(s.step));
+    const staffOf = staffIn(now.tl);
+    const taken = (s) => s.startW !== undefined
+      && written.some((x) => x !== s && x.at >= 0 && x.startW === s.startW && x.step === plainStep(s) && staffOf(x) === staffOf(s));
+    const changes = new Map(written.filter((s, i) => isDouble(s) && !isDouble(first[i]) && !taken(s)).map((s) => [s.at, s]));
+    if (!changes.size) return moved;
+    // The other end of a tie is written too, but not struck again: only where both ends look the same is it a tie.
+    const before = new Map(); // by staff and voice, the changed notes of its last chord: their sounds by their steps
+    for (const line of now.tl.tune.lines) {
+      (line.staff || []).forEach((staff, n) => staff.voices.forEach((voice, v) => {
+        for (const el of voice) {
+          if (el.el_type !== 'note') continue;
+          const last = before.get(n + '.' + v) || new Map();
+          const own = new Map();
+          for (const p of el.pitches ? placesOf(moved.text, el.startChar) : []) {
+            const tied = last.has(p.step) && el.pitches.some((x) => x.pitch === p.step && x.endTie);
+            if (tied && !changes.has(p.at)) changes.set(p.at, { at: p.at, step: p.step, midi: last.get(p.step) });
+            if (changes.has(p.at)) own.set(p.step, changes.get(p.at).midi);
+          }
+          before.set(n + '.' + v, own);
+        }
+      }));
     }
-    const want = original.map((s) => s.midi + shift);
-    plain = repairAccidentals(plain, want, timeline(parseTunes(plain)[0], false));
+    let text = moved.text;
+    // From the end, so that earlier places stay valid. Each gets its sign, as a note before it in the bar may have another.
+    for (const s of Array.from(changes.values()).sort((a, b) => b.at - a.at)) {
+      const step = plainStep(s);
+      const old = PITCH.exec(text.slice(s.at))[0];
+      text = text.slice(0, s.at) + ACCIDENTAL_FOR[s.midi - naturalMidi(step)] + writeStep(step) + text.slice(s.at + old.length);
+    }
+    const want = first.map((s) => s.midi + shift);
+    const right = (m) => sounds(m).map((s) => s.midi).join() === want.join();
+    let plain = repairAccidentals({ text, tl: timeline(parseTunes(text)[0], true) }, want);
     // Two signs are better than a wrong note.
-    return read(plain).map((s) => s.midi).join() === want.join() ? plain : text;
+    if (!right(plain)) return moved;
+    const clear = clearSigns(plain);
+    if (clear !== plain.text) {
+      const signed = { text: clear, tl: timeline(parseTunes(clear)[0], true) };
+      if (right(signed)) plain = signed;
+    }
+    return poly ? plain : { text: plain.text, tl: timeline(parseTunes(plain.text)[0], false) };
   }
 
   // ------------------------------------------------------------------ strings that a guitar piece asks for
@@ -883,9 +1023,14 @@
     const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false }, options);
     const poly = !!(o.instrument && o.instrument.poly);
     const clef = o.instrument && o.instrument.clef;
-    const hinted = takeHints(oneTempo(clef ? dropClefs(abc) : abc));
+    const source = oneTempo(clef ? dropClefs(abc) : abc);
+    let hinted = takeHints(source);
+    let tunes;
+    try { tunes = parseTunes(hinted.text); } catch (err) {
+      hinted = takeHints(mended(source));
+      tunes = parseTunes(hinted.text);
+    }
     abc = hinted.text;
-    const tunes = parseTunes(abc);
     const base = timeline(tunes[0], poly);
     const songInfo = info(tunes[0], abc);
     const user = o.transpose | 0;
@@ -915,12 +1060,10 @@
     let shifted = shift ? timeline(parseTunes(text)[0], poly) : base;
     if (shift) {
       const want = writtenSounds(abc, base).map((s) => s.midi + shift);
-      let fixed = repairAccidentals(text, want, shifted);
-      if (!several && /\^\^|__/.test(fixed)) fixed = plainSpelling(fixed, abc, shift);
-      if (fixed !== text) {
-        text = fixed;
-        shifted = timeline(parseTunes(text)[0], poly);
-      }
+      let fixed = repairAccidentals({ text, tl: shifted }, want);
+      if (/\^\^|__/.test(fixed.text)) fixed = plainSpelling(fixed, { text: abc, tl: base }, shift, poly);
+      text = fixed.text;
+      shifted = fixed.tl;
       // A wrong note is worse than the old key.
       if (several) {
         const have = writtenSounds(text, shifted);

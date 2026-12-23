@@ -501,9 +501,9 @@
       }
     }
     eq('songs: no double sharp or flat comes in by a move, nothing sounds different for it', [checked > 180, doubles], [true, []]);
-    // A song that has one keeps it, and one with chords is left as it was moved.
+    // A note that has two itself keeps them.
     const signs = (key, body) => (BF.score.prepare('X:1\nT:Deneme\nM:4/4\nL:1/4\nK:' + key + '\n' + body + '\n', { instrument: I.get('mandolin'), autoOctave: false, transpose: 2, names: false }).text.match(/[\^_=]+[A-Ga-g]/g) || []).join(' ');
-    eq('songs: plain where the song is, with two signs where it has them itself', [signs('Am', 'A ^E A2 |]'), signs('Em', 'E ^D E ^^F |]'), signs('Am', '[Ac] ^E A2 |]')], ['=G', '^E ^^G', '^^F']);
+    eq('songs: plain where the song is, with two signs where it has them itself', [signs('Am', 'A ^E A2 |]'), signs('Em', 'E ^D E ^^F |]'), signs('Am', '[Ac] ^E A2 |]'), signs('Em', '[EG] ^D E ^^F |]')], ['=G', '^E ^^G', '=G', '^E ^^G']);
     // Moved in the score as it was worked out, in every key: abcjs lands an octave off between some of them.
     const slipped = [];
     for (const s of BF.library.songs.filter((y) => !y.instrument)) {
@@ -1628,6 +1628,112 @@
     eq('writer: minor leading tone', [I.spellInKey(68, 0, true), I.spellInKey(73, -1, true)], [{ letter: 4, alter: 1 }, { letter: 0, alter: 1 }]);
   });
 
+  // ------------------------------------------------------------------ files of the user's, and chords in another key
+  await test('files', async () => {
+    const I = BF.instruments;
+    const HEAD = 'X:1\nT:Deneme\nM:4/4\nL:1/4\n';
+    const paper = document.createElement('div');
+    /** Opens a text as the app does and tells what every event sounds in it, prepared and drawn at two widths. */
+    const open = (abc, id, transpose) => {
+      const q = BF.score.prepare(abc, { instrument: I.get(id), transpose: transpose || 0 });
+      const show = (tl) => tl.events.map((e) => (e.notes ? e.notes.map((n) => n.midi).join('+') : e.midi)).filter(Boolean).join(' ');
+      const seen = [900, 340].map((width) => show(BF.score.render(paper, q.text, { width, poly: q.poly, hints: q.hints })));
+      return seen[0] === seen[1] ? seen[0] : seen.join(' // ');
+    };
+    // abcjs itself fails on these: a second voice's line that begins with a change of key, an invisible rest in a triplet.
+    const two = HEAD + '%%score (1 2)\nV:1\nV:2\nK:C\n[V:1] c4 | d4 |\n[V:2] E4 | F4 |\n';
+    const G = '72+64 74+65 72+64 78+66';
+    for (const [what, abc, piano, trumpet] of [
+      ['the key', two + '[V:1] [K:G] c4 | f4 |]\n[V:2] [K:G] E4 | F4 |]\n', G],
+      ['without blanks', two + '[V:1][K:G]c4|f4|]\n[V:2][K:G]E4|F4|]\n', G],
+      ['behind a new meter', two + '[V:1] [M:3/4][K:G] c3 | f3 |]\n[V:2] [M:3/4][K:G] E3 | F3 |]\n', G],
+      ['behind a comment', two.replace('F4 |\n', 'F4 | % son\n') + '[V:1] [K:G] c4 | f4 |]\n[V:2] [K:G] E4 | F4 |]\n', G],
+      ['with words', two.replace('d4 |\n', 'd4 |\nw: bir iki\n') + '[V:1] [K:G] c4 | f4 |]\nw: üç dört\n[V:2] [K:G] E4 | F4 |]\n', G],
+      ['voices in lines of their own', HEAD + '%%score (1 2)\nV:1\nV:2\nK:C\nV:1\nc4 | d4 |\nV:2\nE4 | F4 |\nV:1\n[K:G] c4 | f4 |]\nV:2\n[K:G] E4 | F4 |]\n', G],
+      ['merged voices', (two + '[V:1] [K:G] c4 | f4 |]\n[V:2] [K:G] E4 | F4 |]\n').replace('%%score (1 2)\n', '').replace('V:2\n', 'V:2 merge\n'), G],
+      ['at the very beginning', HEAD + '%%score (1 2)\nV:1\nV:2\nK:C\n[V:1] [K:G] c4 | f4 |]\n[V:2] [K:G] E4 | F4 |]\n', '72+64 78+66'],
+      ['three voices', HEAD + '%%score {(1 2) 3}\nV:1\nV:2\nV:3 clef=bass\nK:C\n[V:1] e4 |\n[V:2] c4 |\n[V:3] C,4 |\n[V:1] [K:G] f4 |]\n[V:2] [K:G] c4 |]\n[V:3] [K:G] F,4 |]\n', '76+72+48 78+72+54'],
+      ['a triplet that begins with an invisible rest', HEAD + 'K:C\n(3xce c2 z | c4 |]\n', '72 76 72 72'],
+      ['one with it in the middle and at the end', HEAD + 'K:C\n(3cxe (3:2:3 c e x z2 | c4 |]\n', '72 76 72 76 72']
+    ]) {
+      let error = '';
+      let has = [];
+      try { has = ['piano', 'trumpet', 'alto'].map((id) => open(abc, id)); } catch (e) { error = e.message; }
+      eq('files: ' + what, [error, has[0]], ['', piano]);
+      // On the others the melody, whichever key suits them.
+      const top = piano.split(' ').map((x) => Number(x.split('+')[0]));
+      for (const line of has.slice(1)) {
+        const notes = line.split(' ').map(Number);
+        eq('files: ' + what + ', as one line', notes.map((n) => n - notes[0]), top.map((n) => n - top[0]));
+      }
+      check('files: ' + what + ', counted when it is added', BF.score.parse(abc).events.some((e) => e.kind === 'note'), 'no note');
+    }
+    let refused = '';
+    try { BF.score.parse('K:C\n'); } catch (e) { refused = 'error'; }
+    eq('files: a text without music has no note', refused || BF.score.parse('K:C\n').events.filter((e) => e.kind === 'note').length, refused ? 'error' : 0);
+
+    // Chords and voices moved to another key: no note gets two signs that had one, nothing sounds different, ties hold.
+    const inside = (tune) => {
+      const out = { graces: [], ties: 0, misread: 0 };
+      const SIGN = { sharp: 1, dblsharp: 2, flat: -1, dblflat: -2, natural: 0 };
+      const signature = (k) => Object.fromEntries((k.accidentals || []).map((a) => [a.note.toUpperCase(), SIGN[a.acc] || 0]));
+      for (const line of tune.lines) for (const staff of line.staff || []) {
+        const notes = [];
+        staff.voices.forEach((voice, v) => {
+          let key = signature(staff.key), bar = 0, t = 0, own = {};
+          for (const x of voice) {
+            if (/^key/.test(x.el_type)) { key = signature(x); own = {}; } else if (x.el_type === 'bar') { bar++; t = 0; own = {}; }
+            if (x.el_type !== 'note') continue;
+            if (x.gracenotes) out.graces.push((x.midiGraceNotePitches || []).map((g) => g.pitch));
+            for (const q of x.pitches || []) {
+              const letter = 'CDEFGAB'[((q.pitch % 7) + 7) % 7];
+              if (q.accidental) own[q.pitch] = SIGN[q.accidental];
+              if (q.endTie) out.ties++;
+              notes.push({ bar, t, v, step: q.pitch, signed: !!q.accidental, tied: !!q.endTie, key: key[letter] || 0, sign: q.pitch in own ? own[q.pitch] : key[letter] || 0 });
+            }
+            t += x.duration || 0;
+          }
+        });
+        // What a reader takes a note for: the last sign on its line in this bar, whichever voice has it.
+        const seen = new Map();
+        for (const n of notes.sort((a, b) => a.bar - b.bar || a.t - b.t || a.v - b.v)) {
+          const id = n.bar + ':' + n.step;
+          if (!n.signed && !n.tied && (seen.has(id) ? seen.get(id) : n.key) !== n.sign) out.misread++;
+          if (n.signed) seen.set(id, n.sign);
+        }
+      }
+      return out;
+    };
+    const twoSigns = (text) => (text.replace(/"[^"]*"|![^!]*!|%.*/g, '').match(/(\^\^|__)[A-Ga-g]/g) || []).length;
+    const moved = (abc, id, transpose) => {
+      const q = BF.score.prepare(abc, { instrument: I.get(id), written: true, transpose, names: false });
+      const now = BF.score.timeline(ABCJS.renderAbc('*', q.text)[0], true);
+      const notes = (tl, by) => tl.events.map((e) => [e.startW, (e.notes || []).map((n) => [n.midi + by, n.durW, n.part].join(':'))].join()).join(' ');
+      const [a, b] = [inside(q.base.tune), inside(now.tune)];
+      return {
+        warning: q.warning, signs: twoSigns(q.text), misread: b.misread,
+        same: notes(q.base, q.shift) === notes(now, 0) && a.graces.map((g) => g.map((m) => m + q.shift).join()).join(' ') === b.graces.join(' ') && a.ties === b.ties
+      };
+    };
+    // Für Elise; ties and grace notes; two voices on a staff; chords with a double sharp of their own.
+    for (const [id, song, transpose, signs] of [['piano', 'piyano-fur-elise', -1, 0], ['guitar', 'gitar-mars-kacanik', -1, 0], ['piano', 'piyano-chopin-prelud-28-4', -1, 0],
+      ['guitar', 'gitar-mars-neside-i-zafer', -1, 0], ['guitar', 'gitar-bach-bourree-mi-minor', -1, 0], ['guitar', 'gitar-tarrega-gran-vals', -3, 3]]) {
+      const s = BF.library.songsFor(id).find((x) => x.id === song);
+      eq('files: ' + song + ' moved by ' + transpose, moved(s.abc, id, transpose), { warning: null, signs, misread: 0, same: true });
+    }
+    const chord = (key, body) => (BF.score.prepare(HEAD + 'K:' + key + '\n' + body + '\n', { instrument: I.get('piano'), written: true, transpose: -1, names: false }).text.match(/[\^_=]+[A-Ga-g]/g) || []).join(' ');
+    eq('files: both ends of a tie are written alike', chord('Am', '^G4- | ^G4 |]'), '=G =G');
+    eq('files: a grace note is written plainly too', chord('Am', '{^G}[Ac]2 A2 |]'), '=G ^G');
+    // A sharp and the note above it at once would stand on one line: there the two signs are the lesser evil.
+    eq('files: two notes of a chord do not share a line', chord('Am', '^G4 | [^GA]4 |]'), '=G ^^F');
+    eq('files: the same for two voices', moved(HEAD + '%%score (1 2)\nV:1\nV:2\nK:Am\n[V:1] A2 ^G2 | ^G4 |]\n[V:2] ^G2 A2 | E4 |]\n', 'guitar', -1), { warning: null, signs: 2, misread: 0, same: true });
+
+    // Every song has its advice, on every instrument.
+    const silent = [];
+    for (const id of I.list.map((x) => x.id)) for (const s of BF.library.songsFor(id)) if (!s.tip || s.tip.length < 40) silent.push(id + ' ' + s.id + ': ' + s.tip);
+    eq('files: a song without advice', silent, []);
+  });
+
   // ------------------------------------------------------------------ pitch detection
   await test('pitch', async () => {
     const sr = 48000;
@@ -1928,7 +2034,7 @@
     }
     eq('app: İzmir opened', [app.state.song.id, d.getElementById('songTitle').textContent], ['izmir-marsi', 'İzmir Marşı']);
     eq('app: score drawn with names', d.querySelectorAll('#score .abcjs-annotation').length, 455);
-    check('app: no tip for a march', d.getElementById('songTip').hidden, d.getElementById('songTip').textContent);
+    check('app: the advice of the march', !d.getElementById('songTip').hidden && /^Önce Adım 15 ve 16'yı çal/.test(d.getElementById('songTip').textContent), d.getElementById('songTip').textContent);
     check('app: upright recorder on wide screens', !!d.querySelector('#flute svg.recorder-vertical'), 'no vertical recorder');
     eq('app: first note shown before playing', [d.getElementById('nowName').textContent, d.getElementById('nowLabel').textContent], ['Sol', 'İlk nota']);
     eq('app: notes of the song', [...d.querySelectorAll('#songNotes .sn span')].map((x) => x.textContent), ['Fa♯', 'Sol', 'La', 'Si♭', 'Do', 'Do♯', 'Re', 'Mi♭', 'ince Fa♯', 'ince Sol', 'ince La', 'ince Si♭', 'ince Do']);

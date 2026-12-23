@@ -25,7 +25,7 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım
 
 ## Notalar
 
-Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra marşlar ve o enstrümanın kendi parçaları (kolay, orta, zor), en sonda ona yakışan ünlü ezgiler gelir. Çoğu eserin başlığının altında kısa bir çalışma notu durur.
+Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra marşlar ve o enstrümanın kendi parçaları (kolay, orta, zor), en sonda ona yakışan ünlü ezgiler gelir. Her eserin başlığının altında kısa bir çalışma notu durur.
 
 - **Piyano:** Anna Magdalena Defteri'nden üç Menuet, bir Marş ve Musette; Bach'ın Do majör Prelüd'ü; Mozart'ın Alla Turca'sı, K. 545 Sonat'ı ve çocukken yazdığı Menuet; Beethoven'ın Für Elise'si ve Ay Işığı; Chopin'in üç Prelüd'ü ve Mi bemol majör Noktürn'ü; Schumann'ın Gençlik Albümü'nden yedi parça ve Träumerei; Burgmüller'in Op. 100'ünden beş, Çaykovski'nin Çocuk Albümü'nden iki parça; Brahms'ın La bemol majör Vals'i, Satie'nin Gymnopédie'si ve Gnossienne'i, Clementi'nin Sonatin'i, Streabbog'un Vals'i.
 - **Klasik gitar:** Tárrega'nın Recuerdos de la Alhambra'sı, Lágrima'sı, Adelita'sı, Marieta'sı ve Gran Vals'i; İspanyol Romansı; Bach'ın Re minör Prelüd'ü ve Mi minör Bourrée'si; Sor, Giuliani, Carcassi, Carulli, Aguado, Mertz ve Coste'tan etütler, valsler ve kısa parçalar.

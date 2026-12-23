@@ -17,6 +17,8 @@
     id: 'izmir-marsi',
     group: 'Marşlar',
     title: 'İzmir Marşı',
+    tip: 'Önce Adım 15 ve 16\'yı çal: marşın notaları ve 1. bölümü orada, yavaş hızda. Marşı bölüm bölüm çalış; noktalı ikililerde kısa notayı sonrakine yakın çal.',
+    tipOther: 'Marşı bölüm bölüm çalış: giriş, 1. bölüm, 2. bölüm ve trio; her birini ayrı döngüye al. Noktalı ikililerde uzun notayı kısaltma, kısa notayı sonrakine yakın çal.',
     abc: String.raw`X:1
 T:İzmir Marşı
 C:Mehmet Ali Bey (1825–1895)
@@ -123,6 +125,7 @@ c'4 d'4 | b3a g4 | c'4 b4 | a3g f4 | a3g g3f | e3d c4 | f3g a3g | f2f2 f2z2 |]
     group: 'Marşlar',
     title: 'Âmâlimiz Efkârımız',
     tip: 'Hicaz makamında bir marş: Mi♭ ile Fa♯ arasındaki geniş aralığı temiz çal. Hızlı son bölümü önce yavaş çalış.',
+    tipOther: 'Hicaz makamında bir marş: yarım sesin yanındaki geniş aralık ezginin rengidir, onu temiz çal. Hızlı son bölümü önce yavaş çalış.',
     abc: String.raw`X:1
 T:Âmâlimiz Efkârımız
 C:Rıfat Bey (1820–1888)
@@ -183,6 +186,7 @@ d3/2c/2B3/2A/2 G3/2A/2B2 c3/2B/2A3/2G/2 ^F3/2G/2A2 | B2A3/2G/2 ^F3/2A/2E3/2A/2 D
     group: 'Marşlar',
     title: 'Aziziye Marşı',
     tip: 'Temadaki Do–Mi♭–Fa♯–Sol–La♭ çıkışını parmak parmak yavaş çalış: Mi♭\'de 2 açık, La♭\'de başparmak ve 1 açıktır. Girişteki yarım yarım inişi de ayrı çalış; tiz Si, Do ve Re\'yi hafif üfle.',
+    tipOther: '7. ölçüdeki yarım ses yarım ses inen geçidi önce tek başına, yavaş ve eşit çalış. Uzun notaların süresini tam ver; marş ölçüde iki vuruşla yürür.',
     abc: String.raw`X:1
 T:Aziziye Marşı
 C:Callisto Guatelli Paşa (1819–1899) · Sultan Abdülaziz'in marşı
@@ -258,6 +262,7 @@ w: Or-du-la-rın pek * çok za-man * ver-miş-ti-ler * dün-_ya-ya şan
     group: 'Marşlar',
     title: 'Cihad-ı Ekber Marşı (Mehter Marşı)',
     tip: 'Üçlemeleri eşit ve hafif dille çal, acele etme. Girişteki Fa–Do atlayışında 1 ve 3 birlikte kapanır; tiz La ve Si♭\'de başparmak deliği yarım açıktır.',
+    tipOther: 'Üçlemede üç nota bir vuruşa eşit dağılır; onu noktalı ritimle karıştırma. Girişte ikisi art arda gelir: önce yavaş çal ve vuruşu say.',
     abc: String.raw`X:1
 T:Cihad-ı Ekber Marşı (Mehter Marşı)
 C:Muallim İsmail Hakkı Bey (1865–1927) · Acemaşiran, "Artar cihatla şanımız"
@@ -403,6 +408,7 @@ c4 c3c | c3d e3f | g3f e3d | c4 z4 :|
     group: 'Marşlar',
     title: 'Gafil Ne Bilir (Mehter Marşı)',
     tip: 'Vakur ve tok çal. Sol\'de yalnız 2 kapalı, tiz La\'da başparmak yarım açık, 1–5 kapalıdır: girişteki Sol–La geçişini yavaş çalış. Dize sonlarındaki kalın Fa♯\'te 7. ikiz deliğin yalnız büyüğünü kapat, yumuşak üfle.',
+    tipOther: 'Vakur ve tok çal. Noktalı ritimde kısa notayı sonrakine yakın tut; bölüm sonlarındaki uzun notaların süresini tam ver.',
     abc: String.raw`X:1
 T:Gafil Ne Bilir (Mehter Marşı)
 C:Muallim İsmail Hakkı Bey (1865–1927) · mehter marşı, makamı mahur
@@ -443,6 +449,7 @@ d4 d4 edcB A4 | c4 B2A2 G8 | A3G A2c2 B3G A2F2 | G8 z8 :|
     group: 'Marşlar',
     title: 'Genç Osman (Mehter Marşı)',
     tip: 'Ağırbaşlı ve diri çal. Sazdaki Fa–Mi–Fa\'da iki parmak yer değiştirir: Fa\'da başparmak ve 2, Mi\'de başparmak ve 1 kapalıdır. La♭\'de başparmak ve 1 açık, 2–6 kapalıdır; Sol–La♭–Sol\'ü ayrıca yavaş çalış.',
+    tipOther: 'Ağırbaşlı ve diri çal. Baştaki saz bölümünün on altılıklarını önce yavaş ve eşit çalış; uzun notayla söz başlar, orada sesi genişlet.',
     abc: String.raw`X:1
 T:Genç Osman (Mehter Marşı)
 C:Anonim · mehter marşı, sözü Kayıkçı Kul Mustafa'nın 17. yüzyıldaki destanından
@@ -742,6 +749,7 @@ g4 g3g g4 (a3g) | c'4 e3e e4 (f3e) | a4 (d3e) f4 (A3B) | c2de fgab c'4 :|
     group: 'Marşlar',
     title: 'Neşide-i Zafer Marşı',
     tip: 'Hicazkâr makamında bir marş: çatal parmaklı Re♭ çok sık geçer. Re♭–Mi ve Sol♭–La arasındaki geniş aralıkları önce yavaş çalış.',
+    tipOther: 'Hicazkâr makamında bir marş: yarım sesin hemen ardından gelen geniş aralık ezginin rengidir. Bu geçişleri önce yavaş çalış, uzun notaların süresini tam ver.',
     abc: String.raw`X:1
 T:Neşide-i Zafer Marşı
 C:Leyla Saz (1850–1936)
@@ -852,6 +860,7 @@ w: Â- _ _ min _ â- _ _ min _ _ Al- la- hü ek- ber
     group: 'Marşlar',
     title: 'Osman Paşa Marşı (Plevne Marşı)',
     tip: 'Acele etmeden, hüzünlü ve bağlı çal. Cümle sonlarındaki Do–Si♭–La inişinde Si♭ çatal parmaklıdır (5 açık, 6 ve 7 kapalı); tiz La ve Si♭\'de başparmak deliği yarım açık kalsın.',
+    tipOther: 'Acele etmeden, hüzünlü ve bağlı çal. Cümle sonlarında ezgi basamak basamak iner: sesi inişle birlikte azalt, son uzun notanın süresini tam ver.',
     abc: String.raw`X:1
 T:Osman Paşa Marşı (Plevne Marşı)
 C:Miralay Mehmet Ali Bey (1825–1895) · sözler anonim · Plevne savunması, 1877
@@ -923,6 +932,7 @@ d2 g2 | =f>e d2 | d2 d>c | B>A GA | B>A AG |1 G/A/B/c/ d2 :|2 G2- !fermata!G2 |]
     group: 'Marşlar',
     title: 'Sivastopol Marşı',
     tip: 'Girişi önce yavaş çalış: Mi (başparmak ve 1) ile Fa (başparmak ve 2) arasında iki parmak yer değiştirir, ikisini aynı anda oynat. Tekrarlanan Do\'ları dille ayır; sondaki Si çatal parmaklıdır (4 açık, 5 ve 6 kapalı).',
+    tipOther: 'İlk sekiz ölçü hızlı on altılıklarla akar: önce hızı düşür, dört notalık grupları eşit çal. Tekrarlanan notaları birbirinden ayır, her biri sözün bir hecesidir.',
     abc: String.raw`X:1
 T:Sivastopol Marşı
 C:Rıfat Bey (1820–1888) · sözler anonim · Kırım Savaşı, 1854-55
@@ -966,6 +976,7 @@ w: A-tar ni-zam to-_pu-_nu yer gök * i-_ni-_ler
     group: 'Marşlar',
     title: 'Şehzade Sultan Süleyman Marşı',
     tip: 'Baştaki Si–La♯–Si adımını yavaş çalış: La♯\'te 4 ve 7 kapanır, 5 kalkar. Noktalı ritmi diri tut, uzun notaların ardındaki suslarda rahatça nefes al.',
+    tipOther: 'Baştaki yarım ses inip geri çıkan üç notayı yavaş çalış. Noktalı ritmi diri tut, uzun notaların süresini ve ardındaki susu tam ver.',
     abc: String.raw`X:1
 T:Şehzade Sultan Süleyman Marşı
 C:Muallim Kâzım Uz (1873–1943) · Segâh, "Düştü vaktâ ki rahm-ı mâderden Osman âşikâr"
@@ -1407,6 +1418,7 @@ K:C
     group: 'Klasik · kolay',
     title: 'Brahms · Ninni (Wiegenlied)',
     tip: 'Ninni gibi yumuşak ve bağlı çal: az nefes ver, dili "du" diye hafif kullan; en pes Fa\'da bütün delikleri sıkıca kapat.',
+    tipOther: 'Ninni gibi yumuşak ve bağlı çal; üç vuruşun ilkine hafifçe yaslan, sallanma oradan gelir. Baştaki iki kısa notayı acele ettirme, uzun notaya doğru taşı.',
     abc: String.raw`X:1
 T:Brahms · Ninni (Wiegenlied)
 C:Johannes Brahms (1833–1897) · Op. 49 No. 4
@@ -1454,6 +1466,7 @@ K:C
     group: 'Klasik · kolay',
     title: 'Çaykovski · Kuğu Gölü Teması (Op. 20 No. 10)',
     tip: 'Baştaki uzun Mi\'yi düz ve sakin tut, arkasından gelen dört notayı tek nefeste bağla. En pes Fa\'da bütün delikleri sıkıca kapat ve çok yumuşak üfle.',
+    tipOther: 'Baştaki uzun notayı düz ve sakin tut, arkasından gelen dört kısa notayı birbirine bağla. 9. ölçüden başlayarak ses dalga dalga büyüyüp söner; her dalga bir öncekinden biraz daha güçlü olsun.',
     abc: String.raw`X:1
 T:Çaykovski · Kuğu Gölü Teması (Op. 20 No. 10)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Kuğu Gölü, 2. perde başındaki Sahne (Scène)
@@ -1605,6 +1618,7 @@ K:G
     group: 'Klasik · kolay',
     title: 'Elgar · Pomp and Circumstance No. 1',
     tip: 'Ağır ve geniş çal, uzun notaları sonuna kadar tut; nefesi suslarda ve cümle sonlarında al. 15. ölçüde tiz Do\'dan tiz Si\'ye inerken yalnız 5\'i, tiz La\'ya inerken 4\'ü de kapat; başparmak deliği hep yarım açık kalsın.',
+    tipOther: 'Ağır ve geniş çal, uzun notaların süresini tam ver. Doruk 15. ölçüdeki tiz notalardır; sesi oraya doğru yavaş yavaş büyüt.',
     abc: String.raw`X:1
 T:Elgar · Pomp and Circumstance No. 1
 C:Edward Elgar (1857–1934) · Pomp and Circumstance, Marş No. 1, Op. 39, 1901; triyo ezgisi
@@ -1660,6 +1674,7 @@ K:G
     group: 'Klasik · kolay',
     title: 'Greensleeves',
     tip: 'Do♯ ile Si♮ çatal parmaklı notalar; Do♯–Si–Do♯ geçişini önce tek başına yavaş çalış. Nakaratın başındaki tiz Do, Si ve La notalarında başparmak deliği yarım açık kalsın.',
+    tipOther: 'Üç vuruşun ilkine yaslan, ötekileri hafif bırak. Nakarat en tiz notayla başlar: oraya güçlü gir, sonra sesi ezgiyle birlikte azalt.',
     abc: String.raw`X:1
 T:Greensleeves
 C:Geleneksel İngiliz ezgisi (16. yüzyıl)
@@ -1716,6 +1731,7 @@ c12 | z4 a4 g2c2 | f2A2 =B6 c2 | c12 |]
     group: 'Klasik · kolay',
     title: 'Händel · Largo: Ombra mai fu (Serse)',
     tip: 'Baştaki uzun Fa\'yı yumuşak başlat, sesi yavaşça büyütüp yine küçült; Largo\'nun güzelliği bu tek nefestedir. Pes Fa\'da bütün delikleri sıkıca kapat ve çok hafif üfle.',
+    tipOther: 'Largo ağır ve geniş demektir: acele etme, uzun notaları sonuna kadar tut. Noktalı notalardan sonraki kısa notaları yumuşakça bir sonraki vuruşa bağla.',
     abc: String.raw`X:1
 T:Händel · Largo: Ombra mai fu (Serse)
 C:Georg Friedrich Händel (1685–1759) · Serse (Xerxes), HWV 40, 1738, "Ombra mai fù"
@@ -2173,6 +2189,7 @@ e2fc d2eB | c2dA B2AG | ^F2GA B2AG | G6 :|
     group: 'Klasik · orta',
     title: 'Bach · Jesu, Joy of Man\'s Desiring (BWV 147)',
     tip: 'Her üçlemeyi dilinle başlat, üç notayı eşit ve bağlı çal; nefesi uzun notalardan hemen önce al. Sol\'den tiz Do\'ya çıkarken başparmak tam açıktan yarım açığa geçer.',
+    tipOther: 'Üçlemeleri eşit ve bağlı çal, ezgi su gibi aksın. Aralarda gelen uzun notalar koralin ezgisidir: onları daha dolgun çal, süresini tam ver.',
     abc: String.raw`X:1
 T:Bach · Jesu, Joy of Man's Desiring (BWV 147)
 C:Johann Sebastian Bach (1685–1750) · "Jesus bleibet meine Freude", Kantat BWV 147'nin koralı
@@ -2558,6 +2575,7 @@ K:Bb
     group: 'Klasik · orta',
     title: 'Bizet · Habanera (Carmen)',
     tip: 'Baştaki yarım seslerle inişi önce yavaş çalış: Mi♭\'de 2 açık, 3 ve 4 kapalıdır. Nakaratta Carmen\'in cümlelerini hafif, koronun yanıtlarını (f) güçlü üfle.',
+    tipOther: 'Baştaki yarım ses yarım ses inişi önce yavaş ve eşit çalış; üçlemede üç nota bir vuruşa eşit dağılır. Carmen\'in cümlelerini hafif, koronun yanıtlarını (f) güçlü çal.',
     abc: String.raw`X:1
 T:Bizet · Habanera (Carmen)
 C:Georges Bizet (1838–1875) · Carmen, 1. perde, Carmen'in şarkısı
@@ -2658,6 +2676,7 @@ g2- (3g!>!e!>!d (3!>!c!>!B!>!G | F z (!>!a3 g) | (!>!b3 a) (ef) | d2 (g3 a) |
     group: 'Klasik · orta',
     title: 'Çaykovski · Eski Fransız Şarkısı (Op. 39 No. 16)',
     tip: 'Sakin ve bağlı çal, nefesi her dört ölçünün sonunda al. Baştaki La–Re adımında 3, 4 ve 5. parmaklar birlikte kalkar; tiz La ve Si♭\'de başparmak deliği yarım açıktır.',
+    tipOther: 'Sakin ve bağlı çal, her cümlenin sonunda sesi hafifçe azalt. Ortada ezgi değişip büyür, sonra baştaki ezgi geri gelir: onu yine sakin çal.',
     abc: String.raw`X:1
 T:Çaykovski · Eski Fransız Şarkısı (Op. 39 No. 16)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Çocuk Albümü, Op. 39, no. 16, "Старинная французская песенка"
@@ -2719,6 +2738,7 @@ z2!>(!(^c2d2 | f2)(A2!>)!B2) | !p!d6- | d6 | !fermata!c6 |]
     group: 'Klasik · orta',
     title: 'Çaykovski · Küçük Kuğuların Dansı',
     tip: 'Sekizlikleri çok kısa ve eşit çal, notaları dilinle ayır ama nefesi kesme. La–Re–Do♯ atlamalarında başparmak yarım açık, 1 ve 2 kapalı kalır; yalnız 3, 4 ve 5 oynar.',
+    tipOther: 'Sekizlikleri çok kısa ve eşit çal: dört kuğu el ele, aynı anda adım atar. Vurgulu uzun notalara yaslan, ardından yine hafifle.',
     abc: String.raw`X:1
 T:Çaykovski · Küçük Kuğuların Dansı
 C:Pyotr İlyiç Çaykovski (1840–1893) · Kuğu Gölü, op. 20, 2. perde, no. 13/IV
@@ -2754,6 +2774,7 @@ d'2) a4 g4 f4 e2 | d2 (d'2^c'2) (a2d'2) (d'2^c'2) (a2 | d'2) a4 g4 f4 e2 | d2 !f
     group: 'Klasik · orta',
     title: 'Çaykovski · Napoli Dansı (Kuğu Gölü)',
     tip: 'İlk yarıda dilini kısa ve hafif vur, vurgulu uzun notaları sonuna kadar taşı; ikinci yarıda onaltılıklar eşit aksın. Sık gelen Sol–Fa♯–Mi inişinde önce 1 kapanır, sonra başparmak kapanırken 2 kalkar; bunu yavaş çalış.',
+    tipOther: 'İlk yarıda kısa notaları hafif ve ayrı ayrı çal, vurgulu uzun notaların süresini tam ver. İkinci yarıda on altılıklar eşit aksın; orayı önce yavaş çalış.',
     abc: String.raw`X:1
 T:Çaykovski · Napoli Dansı (Kuğu Gölü)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Kuğu Gölü balesi, Op. 20, 3. perde, "Danse napolitaine"; piyano için Çocuk Albümü, Op. 39, no. 18
@@ -2936,6 +2957,7 @@ d'2 c'>^g | (ba) .=g .b | {FA}Td2 {cd}f e/>f/ |1 (e2 d) z :|2 (e2 d) z |]
     group: 'Klasik · orta',
     title: 'Mozart · Papageno\'nun Şarkısı (Sihirli Flüt)',
     tip: 'Neşeli ve kısa dille çal; hızlı Fa–Sol–La–Si♭–Do çıkışı kuşçu Papageno\'nun pan flütüdür. Sol\'den tiz La\'ya geçerken 1, 3, 4 ve 5 birlikte kapanır, başparmak deliği yarıya kadar örtülür; bunu önce yavaş çalış.',
+    tipOther: 'Neşeli, hafif ve kısa kısa çal. Hızla çıkan beş nota kuşçu Papageno\'nun pan flütüdür: önce tek başına yavaş çalış, sonra parçanın hızına getir.',
     abc: String.raw`X:1
 T:Mozart · Papageno'nun Şarkısı (Sihirli Flüt)
 C:Wolfgang Amadeus Mozart (1756–1791) · "Der Vogelfänger bin ich ja", Sihirli Flüt operası, K. 620, 1. perde, no. 2
@@ -2966,6 +2988,7 @@ a3a (baga) | .b2.c'2 .d'2(bg) | e3e (fede) | (fa)(ge) .f2(f/g/a/b/ |
     group: 'Klasik · orta',
     title: 'Mozart · Voi che sapete (Figaro\'nun Düğünü)',
     tip: 'Âşık bir delikanlının utangaç sorusu gibi yumuşak ve konuşur gibi çal; sus işaretlerinde nefes al. Fa\'dan Do\'ya inerken 2. parmak yerinde kalır, 1 ve 3 birlikte kapanır.',
+    tipOther: 'Âşık bir gencin utangaç sorusu gibi yumuşak, konuşur gibi çal; cümle aralarındaki suslarda acele etme. Sonda baştaki ezgi geri gelir, onu biraz daha hafif çal.',
     abc: String.raw`X:1
 T:Mozart · Voi che sapete (Figaro'nun Düğünü)
 C:Wolfgang Amadeus Mozart (1756–1791) · Figaro'nun Düğünü, K. 492, 2. perde, Cherubino'nun ariettası
@@ -3004,6 +3027,7 @@ a4b2=b2 | (c'3a)f2z2 | g4_a2=a2 | b4z4 |
     group: 'Klasik · orta',
     title: 'Offenbach · Can-can (Orfe Cehennemde)',
     tip: 'Dilini kısa ve hafif tut, her ölçünün ilk notasına küçük bir vurgu ver. Tiz Si\'den Do♯\'e atlayışı ayrıca çalış: Do♯\'te 3 açık, 4 ve 5 kapalı, 6. ikiz deliğin yalnız büyüğü kapalıdır.',
+    tipOther: 'Notaları kısa ve hafif çal, her ölçünün ilk notasına küçük bir vurgu ver. Geniş atlamaları ayrıca ve yavaş çalış; hızı en son artır.',
     abc: String.raw`X:1
 T:Offenbach · Can-can (Orfe Cehennemde)
 C:Jacques Offenbach (1819–1880) · Orphée aux enfers operetinden "Galop infernal", 1858
@@ -3036,6 +3060,7 @@ GdAB |1 G2d2 :|2 G4 |]
     group: 'Klasik · orta',
     title: 'Petzold · Menuet (BWV Anh. 114)',
     tip: 'Sekizlikleri dille eşit "tu-tu" diye ayır. İkinci bölümün başındaki tiz Mi, Do ve Re notalarında başparmak deliği hep yarım açık kalsın, nefesi biraz artır.',
+    tipOther: 'Sekizlikleri eşit çal, her ölçünün ilk vuruşuna hafifçe yaslan: menuet bir danstır. İkinci bölüm tiz notalarla başlar; onun ilk dört ölçüsünü ayrıca çalış.',
     abc: String.raw`X:1
 T:Petzold · Menuet (BWV Anh. 114)
 C:Christian Petzold (1677–1733) · Anna Magdalena Bach'ın defteri, BWV Anh. 114
@@ -3060,6 +3085,7 @@ g2 cB c2 | a2 cB c2 | g2 f2 e2 | dcBc d2 | GABcde | f2 !pralltriller!e2 d2 | eg 
     group: 'Klasik · orta',
     title: 'Rossini · Guillaume Tell: Uvertür finali',
     tip: 'Dörtnal ritmindeki onaltılıkları tu-ku diye çift dille çal, yoksa dil çabuk yorulur. Tiz La ile tiz Re arasında gidip gelirken başparmak deliği hep yarım açık kalır; yalnız 3, 4 ve 5 birlikte kalkıp iner.',
+    tipOther: 'Dörtnal ritmi bir sekizlik ile iki on altılıktan oluşur; hepsini kısa ve eşit çal. Önce yavaş hızda oturt, sonra azar azar hızlan.',
     abc: String.raw`X:1
 T:Rossini · Guillaume Tell: Uvertür finali
 C:Gioachino Rossini (1792–1868) · Guillaume Tell, Uvertür, 1829
@@ -3160,6 +3186,7 @@ d z G2 A2 B2 | d z d2 e2 B2 | A8 | G2 z2 z4 |]
     group: 'Klasik · orta',
     title: 'Strauss (baba) · Radetzky Marşı (Op. 228)',
     tip: 'Marşın imzası Re–Do♯–Re dönüşüdür: sol el yerinde kalır, Do♯ için yalnız sağ el 4 ve 5\'i, 6. ikiz deliğin de büyüğünü kapatır. Dilini kısa ve hafif vur, çarpmaları çok kısa tut.',
+    tipOther: 'Notaları kısa ve diri çal, çarpma notaları çok kısa tut. Marş ölçüde iki vuruşla yürür; hızı ancak ritim oturunca artır.',
     abc: String.raw`X:1
 T:Strauss (baba) · Radetzky Marşı (Op. 228)
 C:Johann Strauss (baba) (1804–1849) · Radetzky-Marsch, Op. 228, 1848
@@ -3195,6 +3222,7 @@ K:Bb
     group: 'Klasik · orta',
     title: 'Verdi · Aida: Zafer Marşı',
     tip: 'Tekrarlanan La\'ları dille kısa kısa ayır, borazan gibi parlak çal. Sol–Do–Sol üçlemelerinde 2. parmak yerinde kalır; Do\'da başparmak, 1 ve 3 birlikte kapanır, Sol\'de birlikte kalkar.',
+    tipOther: 'Tekrarlanan notaları kısa kısa ayır, borazan gibi parlak çal. Üçlemede üç nota bir vuruşa eşit dağılır; onu noktalı ritimle karıştırma.',
     abc: String.raw`X:1
 T:Verdi · Aida: Zafer Marşı
 C:Giuseppe Verdi (1813–1901) · Aida, 2. perde 2. sahne, Zafer Marşı (Mısır borazanları)
@@ -3222,6 +3250,7 @@ a (g/>a/ a) (3!>!g/!>!a/!>!g/ | f z2 |]
     group: 'Klasik · orta',
     title: 'Vivaldi · İlkbahar (Dört Mevsim)',
     tip: 'Kısa notaları neşeyle, dilinle ayırarak çal; aynı cümle geri gelince daha hafif üfle, yankı gibi olsun. Notaların çoğu tiz: tiz La ve üstünde başparmak deliği yarım açık kalsın.',
+    tipOther: 'Kısa notaları neşeyle ve birbirinden ayırarak çal; aynı cümle hafif (p) geri gelince yankı gibi olsun.',
     abc: String.raw`X:1
 T:Vivaldi · İlkbahar (Dört Mevsim)
 C:Antonio Vivaldi (1678–1741) · Keman Konçertosu Op. 8 No. 1, RV 269, 1. bölüm
@@ -3247,6 +3276,7 @@ a2gf Tg4 f4 z4 |]
     group: 'Klasik · orta',
     title: 'Vivaldi · Kış, Largo (Dört Mevsim)',
     tip: 'Uzun cümleleri acele etmeden, şarkı söyler gibi çal; nefesi uzun notaların sonunda al. Bir kez geçen tiz Mi\'de başparmak deliği yarım açık kalsın, biraz daha hızlı üfle.',
+    tipOther: 'Dışarıda yağmur yağarken ocak başında geçen sakin günleri anlatır: uzun cümleleri acele etmeden, şarkı söyler gibi çal. Uzun notaların süresini tam ver.',
     abc: String.raw`X:1
 T:Vivaldi · Kış, Largo (Dört Mevsim)
 C:Antonio Vivaldi (1678–1741) · Keman Konçertosu Op. 8 No. 4, RV 297, 2. bölüm
@@ -3375,6 +3405,7 @@ K:Gm
     group: 'Klasik · zor',
     title: 'Çaykovski · Çiçeklerin Valsi (Fındıkkıran)',
     tip: 'Kornoların çağrısında (Sol–Do–Mi) önce 4, 5 ve 6, sonra 2 ve 3 birlikte kalkar; ölçünün ilk vuruşuna yaslan, öbür ikisini hafif bırak. Tiz Si–Do–Si üçlemesinde yalnız 5. parmak kalkıp iner.',
+    tipOther: 'Valsin her ölçüsü tek vuruş gibi sallanır: ilk notaya yaslan, ötekileri hafif bırak. Baştaki üç nota kornoların çağrısıdır; ardından gelen uzun notanın süresini tam ver.',
     abc: String.raw`X:1
 T:Çaykovski · Çiçeklerin Valsi (Fındıkkıran)
 C:Pyotr İlyiç Çaykovski (1840–1893) · Fındıkkıran balesi, Op. 71, no. 13, "Valse des fleurs"
@@ -3687,6 +3718,7 @@ F12 |]
     group: 'Klasik · zor',
     title: 'Mozart · 40. Senfoni (K. 550)',
     tip: 'Baştaki Mi♭–Re iç çekişi parçanın özüdür: ilk notaya yaslan, ikincisini hafif bırak. Mi♭\'den Re\'ye geçerken 2. parmak kapanır, 3 ve 4 aynı anda kalkar; hızlanmadan önce bunu tek başına çalış.',
+    tipOther: 'Baştaki iki notalık iç çekiş parçanın özüdür: ilk notaya yaslan, ikincisini hafif bırak. Hızlanmadan önce bu ikilileri yavaş ve eşit çalış.',
     abc: String.raw`X:1
 T:Mozart · 40. Senfoni (K. 550)
 C:Wolfgang Amadeus Mozart (1756–1791) · Senfoni no. 40, sol minör, K. 550, 1. bölüm, Molto allegro
@@ -3716,6 +3748,7 @@ b2c'b a2g2 | ^f2) z2 !f!(^c'4 | d'2) z2 (^c'4 | d'2) z2 (^c'4 | d'2).^c'2.d'2.^c
     group: 'Klasik · zor',
     title: 'Mozart · Alla Turca (Türk Marşı, K. 331)',
     tip: 'Önce yarı hızda çal: onaltılıkları tek nefeste bağla, noktalı kısa notaları dilinle ayır. Tiz La ile Sol♯ arasında başparmak yarım açıktan tam açığa geçer; bu iki sesi ayrıca çalış.',
+    tipOther: 'Önce yarı hızda çal: on altılıklar bağlı ve eşit, kısa notalar birbirinden ayrı olsun. Ton değişen bölümü (f) parlak ve diri çal ama hızlanma.',
     abc: String.raw`X:1
 T:Mozart · Alla Turca (Türk Marşı, K. 331)
 C:Wolfgang Amadeus Mozart (1756–1791) · La majör Sonat K. 331, 3. bölüm
@@ -3808,6 +3841,7 @@ af/g/ag/f/ g/e/f/g/a/g/f/e/ fd/e/fF/G/ A/B/A/G/A/f/e/f/ | df/e/dc/B/ c/B/A/B/c/d
     id: 'nese-ye-ovgu',
     group: 'Melodiler',
     title: 'Neşeye Övgü',
+    tip: 'Ezgi neredeyse hep komşu notalarla yürür; dörtlükleri eşit ve sakin çal. 4., 8. ve 16. ölçülerde noktalı notayı tam say, ardından gelen kısa notayı aceleye getirme.',
     abc: String.raw`X:1
 T:Neşeye Övgü
 C:L. van Beethoven · 9. Senfoni
@@ -3826,6 +3860,7 @@ e e f g | g f e d | c c d e | d3/2 c/2 c2 |]
     id: 'frere-jacques',
     group: 'Melodiler',
     title: 'Frère Jacques',
+    tip: 'Her ölçü iki kez gelir: ilkini güçlü, ikincisini yankı gibi hafif çal. 5. ve 6. ölçülerdeki sekizlikleri eşit tut; hızı onlara göre seç.',
     abc: String.raw`X:1
 T:Frère Jacques
 C:Geleneksel · Fransız çocuk şarkısı
@@ -3851,11 +3886,15 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   const RECORDER = /delik|deliğ|parma[kğ]|kapalı|kapan|kapat|çatal|üfle|(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])(?:Do|Re|Mi|Fa|Sol|La|Si)(?![a-zçğıöşü])/;
   // And those that only a wind player can follow.
   const BREATH = /nefes|(?:^|\s)dil|"tu/i;
-  /** What the advice of a song of the recorder says to a player of another instrument: its other sentences. */
-  function adviceFor(instrument, tip) {
+  /**
+   * What the advice of a song of the recorder says to a player of another instrument: its other sentences. Where they are
+   * too few to help, the song has an advice of its own for all of them (tipOther), without breath, tongue and fingers.
+   */
+  function adviceFor(instrument, song) {
     const plucked = instrument === 'mandolin' || instrument === 'guitar';
-    return (tip || '').replace(/([.!?])\s+(?=[A-ZÇĞİÖŞÜ"])/g, '$1\n').split('\n')
+    const rest = (song.tip || '').replace(/([.!?])\s+(?=[A-ZÇĞİÖŞÜ"])/g, '$1\n').split('\n')
       .filter((sentence) => !RECORDER.test(sentence) && !(plucked && BREATH.test(sentence))).join(' ');
+    return rest.length < 40 && song.tipOther ? song.tipOther : rest;
   }
 
   /**
@@ -3869,7 +3908,7 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
     if (instrument === 'alto') return songs.filter((s) => !s.instrument || s.instrument === instrument);
     if (!shared[instrument]) return mine.concat(common);
     const taken = shared[instrument].map((id) => common.find((s) => s.id === id)).filter(Boolean)
-      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler', tip: adviceFor(instrument, s.tip) }));
+      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler', tip: adviceFor(instrument, s) }));
     const all = mine.concat(taken);
     return OWN_GROUPS.flatMap((g) => all.filter((s) => s.group === g));
   }
