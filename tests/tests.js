@@ -41,7 +41,8 @@
    * Awaits work done off the main thread (offline audio rendering). The headless runner uses virtual
    * time, which jumps to its end when no timer is pending; short timers plus a little real work per
    * round keep the page alive and give the other thread real time to finish. A second of the recorder's sound takes 50
-   * to 60 rounds, and near 200 with eight browsers at work; a busy computer once took more than 400.
+   * to 60 rounds, and near 200 with eight browsers at work; a busy computer once took more than 400. What is not done after
+   * 3000 waits for the network: the clock of the page must not run ahead of it, so each round then takes longer.
    */
   async function settle(promise, rounds = 3000) {
     let done = false;
@@ -51,7 +52,7 @@
     for (let i = 0; !done; i++) {
       if (i >= rounds) throw new Error('settle: gave up waiting after ' + rounds + ' rounds');
       let x = 0;
-      for (let k = 0; k < 3e5; k++) x += Math.sqrt(k);
+      for (let k = 0; k < (i < 3000 ? 3e5 : 3e6); k++) x += Math.sqrt(k);
       await wait(x < 0 ? 1 : 5);
     }
     if (error) throw error;
@@ -2003,16 +2004,15 @@
     eq('video: a passing squeak is ignored', [].concat(feed(90, 0.2, 2), feed(null, 0.001, 6)), []);
   });
 
-  function loadFrame(src, width, height) {
-    return new Promise((resolve, reject) => {
-      const f = document.createElement('iframe');
-      f.width = width;
-      f.height = height;
-      f.src = src;
-      const timer = setTimeout(() => reject(new Error('frame timeout: ' + src)), 15000);
-      f.onload = () => { clearTimeout(timer); resolve(f); };
-      document.getElementById('frames').appendChild(f);
-    });
+  /** Opens a page in a frame. Waits as settle() does: the page's clock would leap over any one long timer on a busy computer. */
+  async function loadFrame(src, width, height) {
+    const f = document.createElement('iframe');
+    f.width = width;
+    f.height = height;
+    f.src = src;
+    const loaded = new Promise((resolve) => { f.onload = () => resolve(f); });
+    document.getElementById('frames').appendChild(f);
+    try { return await settle(loaded, 9000); } catch (e) { throw new Error('frame timeout: ' + src); }
   }
 
   await test('app', async () => {
