@@ -306,6 +306,8 @@
       this.target = 0;
       this.off = 0;
       this.loops = 0;
+      // The rounds of loops so far, over stops and starts: names that take turns on their lines go by it (_ring).
+      this.turn = 0;
       this.wasPlaying = false;
       this.fresh = false;
       this.heard = null;
@@ -683,6 +685,7 @@
      * Where names go with their columns all the way (not L.nameStop) and some have no line, they would be missing until
      * their notes are the next ones: gives them room with smaller names and further lines, in the order of ROOM_STEPS and
      * from `font` down, as soon as none is left out, along the song and in the loop that is on, or else as few as can be.
+     * In a loop of a note or two, where a name would run into itself a round later, names take turns if nothing else helps.
      */
     _makeRoom(font) {
       const L = this.L;
@@ -711,14 +714,25 @@
         }
         return t;
       };
-      for (const [share, most, tight = false] of ROOM_STEPS) {
-        for (let f = font; f >= Math.min(font, LEAST_NAME) && best.left; f--) {
-          for (let n = tight ? 2 : 1; n <= most && best.left; n++) {
-            const t = attempt(f, n, tight);
-            if (t.scale < share * whole - EPS) break;
-            if (t.left < best.left) best = t;
+      const search = () => {
+        for (const [share, most, tight = false] of ROOM_STEPS) {
+          for (let f = font; f >= Math.min(font, LEAST_NAME) && best.left; f--) {
+            for (let n = tight ? 2 : 1; n <= most && best.left; n++) {
+              const t = attempt(f, n, tight);
+              if (t.scale < share * whole - EPS) break;
+              if (t.left < best.left) best = t;
+            }
           }
         }
+      };
+      const own = best;
+      search();
+      // Up to 1 it is the loop's names that are left (see left).
+      if (best.left && best.left <= 1) {
+        L.turns = true;
+        tried.clear();
+        best = attempt(own.font, own.lines, false);
+        search();
       }
       L.cls = this._fontClass(best.font);
       L.tight = best.tight;
@@ -927,7 +941,8 @@
       let used = 0;
       for (let i = 0; i < seq.length; i++) {
         const b = seq[i];
-        b.line = -1;
+        b.line = b.word = -1;
+        b.joins = false;
         if (!named && !b.out) continue;
         const x = b.w0 * px;
         b.alt = roomiest(x, lastX, lastHb);
@@ -1148,6 +1163,8 @@
      * place). The loop's copies draw with them (_columns, _drawNames); the copy that holds a lead-in, which plays the
      * bars before the loop into it, keeps the song's. Made on the first frame that draws a new range or layout.
      * Returns the share of the loop's names that have to wait for their turn all the same (none where names stop).
+     * Where the layout lets them (L.turns), a bar's names have one line in every other round and another in those
+     * between (b.ring.odd).
      */
     _ring(range) {
       const L = this.L;
@@ -1188,10 +1205,16 @@
         labelled++;
         if (seq[settled * n + j].line < 0) waiting++;
       }
-      if (L.nameStop || (waiting && this._closeRing(seq.slice(settled * n, (settled + 1) * n), len * L.px))) waiting = 0;
-      // Every round takes those lines.
+      const closes = (rounds) => this._closeRing(seq.slice(settled * n, (settled + rounds) * n), rounds * len * L.px);
+      let turns = 1;
+      if (L.nameStop || (waiting && closes(1))) waiting = 0;
+      else if (waiting && L.turns && closes(2)) {
+        waiting = 0;
+        turns = 2;
+      }
+      // Every round takes those lines, or every other one.
       for (let k = 0; k < seq.length; k++) {
-        const like = seq[settled * n + (k % n)];
+        const like = seq[(settled + (turns > 1 ? Math.abs(Math.floor(k / n) - settled) % 2 : 0)) * n + (k % n)];
         seq[k].line = like.line;
         seq[k].alt = like.alt;
       }
@@ -1200,9 +1223,12 @@
       this._sizeDots(seq);
       for (let j = 0; j < n; j++) {
         const s = seq[settled * n + j];
-        bars[i0 + j].ring = { line: s.line, alt: s.alt, word: s.word, joins: s.joins, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len };
+        bars[i0 + j].ring = { line: s.line, alt: s.alt, word: s.word, joins: s.joins, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len, odd: null };
+        if (turns < 2) continue;
+        const { line, alt, word, joins } = seq[(settled + 1) * n + j];
+        bars[i0 + j].ring.odd = { ...bars[i0 + j].ring, line, alt, word, joins };
       }
-      return labelled ? waiting / labelled : 0;
+      return labelled ? Math.min(1, waiting / labelled) : 0;
     }
 
     /**
@@ -1558,6 +1584,7 @@
       const w = lead ? Math.max(heard.w, heard.startW) : heard.w;
       const before = this.target + this.off;
       const wrapped = p.loopCount !== this.loops;
+      if (p.loopCount > this.loops) this.turn += p.loopCount - this.loops;
       this.loops = p.loopCount;
       const steady = p.playing && this.wasPlaying && !lead;
       this.wasPlaying = p.playing;
@@ -1792,7 +1819,8 @@
         const shift = strips[s][0];
         const from = strips[s][1];
         const to = strips[s][2];
-        const ring = strips !== WHOLE && from !== -Infinity ? 1 : 0;
+        // 1 or 2: the loop's values for even or for odd rounds (_laid).
+        const ring = strips !== WHOLE && from !== -Infinity ? 1 + ((this.turn + strips.k0 + s) & 1) : 0;
         for (let i = firstFrom(bars, Math.max(from, left - shift) - EPS); i < bars.length; i++) {
           const b = bars[i];
           if (b.w0 < from - EPS) continue;
@@ -1828,7 +1856,7 @@
     /** What a layout has worked out for the k-th column in view: its bar's own values, or those of the loop that plays it. */
     _laid(k) {
       const b = this.pBar[k];
-      return this.pRing[k] && b.ring ? b.ring : b;
+      return this.pRing[k] && b.ring ? (this.pRing[k] > 1 && b.ring.odd) || b.ring : b;
     }
 
     _grow() {

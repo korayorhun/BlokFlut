@@ -4193,12 +4193,13 @@
     baritone: ['caykovski-findikkiran-mars', 'izmir-marsi']
   };
   // Bars whose last notes and first ones, neighbours only in a loop, left a name without a place: whether the loop needs
-  // smaller names or further lines than the song (or only other lines for some of its names).
+  // smaller names or further lines than the song (or only other lines for some of its names). Those with 'turns' are so
+  // short that a name would run into itself a round later: there names take one line and another in turn.
   const WRAP_LOOPS = {
     alto: [['mozart-alla-turca', 34, 390, 844, true], ['rossini-william-tell', 20, 320, 568, false]],
     guitar: [['gitar-tarrega-adelita', 22, 568, 280, true], ['gitar-anonim-ispanyol-romansi', 1, 390, 844, false]],
-    mandolin: [['kacanik-marsi', 25, 320, 568, true], ['izmir-marsi', 20, 390, 844, false]],
-    trumpet: [['trompet-clarke-danimarka-prensi', 1, 390, 844, true], ['izmir-marsi', 20, 390, 844, false]],
+    mandolin: [['kacanik-marsi', 25, 320, 568, true], ['izmir-marsi', 20, 390, 844, false], ['beethoven-marmotte', 1, 320, 568, false, 'turns'], ['radetzky-marsi', 21, 320, 568, true, 'turns']],
+    trumpet: [['trompet-reveille', 1, 320, 568, false, 'turns'], ['beethoven-turk-marsi', 29, 390, 844, true], ['trompet-clarke-danimarka-prensi', 1, 390, 844, true], ['izmir-marsi', 20, 390, 844, false]],
     baritone: [['bizet-habanera', 48, 568, 280, true], ['kacanik-marsi', 28, 320, 568, false]]
   };
   for (const id of Object.keys(CLOSE_SONGS)) {
@@ -4351,7 +4352,7 @@
             }
           }
         }
-        for (const [song, bar, fw, fh, room] of WRAP_LOOPS[id] || []) {
+        for (const [song, bar, fw, fh, room, turns] of WRAP_LOOPS[id] || []) {
           // A layout as far as names go: the song's own one comes back whenever no loop needs another.
           const laid = () => JSON.stringify([flow.L.scale, flow.L.cls.size, flow.L.lines, !!flow.L.tight, flow.bars.map((b) => [b.line, b.word, b.size])]);
           const tag = id + ' flow, ' + song + ' ' + fw + '×' + fh + ', bar ' + bar + ' round and round: ';
@@ -4367,8 +4368,17 @@
             const r = P.loopRange();
             P.seek(flow.bars.find((b) => b.w0 >= r[0] - 1e-9).index);
             vsync(40);
-            return Math.ceil(2.5 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60);
+            return Math.max(150, Math.ceil(2.5 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60));
           };
+          // The line of each name in view, by its bar and where that is in the music as it is played, round after round.
+          const rows = () => {
+            const [a, z] = P.loopRange();
+            const at = new Map();
+            for (const r of blits) if (r.a > 0.02) at.set(flow.pBar[r.k].index + ':' + Math.round(((flow.pX[r.k] - flow.L.lineX) / flow.L.px + flow.target + flow.off + P.loopCount * (z - a)) * 500), r.y + flow.L.cls.looks[r.spr === flow.labels[flow.pBar[r.k].lid].spr[0] ? 0 : 1].head);
+            return at;
+          };
+          const moved = [];
+          const still = (was, now) => { for (const [k, y] of now) if (was.has(k) && Math.abs(was.get(k) - y) > 2) moved.push(k + ' ' + (y - was.get(k)).toFixed(0)); };
           watch();
           over.length = off.length = waits.length = 0;
           let made = 0;
@@ -4381,6 +4391,31 @@
               waits.length + ' wait: ' + waits.slice(0, 4).join(', ') + '; ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off');
             check(tag + (room ? 'with room made for them' : 'in the song\'s own layout'), looped !== own === room && flow.L.cls.size >= 12, looped.slice(0, 60) + ' / ' + own.slice(0, 60));
             eq(tag + 'laid out once, not again as it plays', made, 0);
+            eq(tag + 'names take turns on their lines only where nothing else helps', flow.bars.some((b) => b.ring && b.ring.odd), !!turns);
+            if (turns) {
+              // On through some wraps, and stopped and started again after an odd number of them, when the player counts anew.
+              turn(bar);
+              P.play({ countIn: false });
+              let was = new Map();
+              let kept = 0;
+              const frame = () => { blits = []; vsync(1); const now = rows(); for (const k of now.keys()) kept += was.has(k) ? 1 : 0; still(was, now); was = now; };
+              for (let i = 0; i < 200 || P.loopCount % 2 === 0; i++) frame();
+              const loops = P.loopCount;
+              P.pause();
+              blits = [];
+              vsync(1);
+              const [a, z] = P.loopRange();
+              was = rows();
+              P.play({ countIn: false });
+              blits = [];
+              vsync(1);
+              // Its rounds are counted from the new start: those before it go on top.
+              const now = new Map([...rows()].map(([k, y]) => { const [i, at] = k.split(':'); return [i + ':' + Math.round(+at + loops * (z - a) * 500), y]; }));
+              const same = [...now.keys()].filter((k) => was.has(k)).length;
+              still(was, now);
+              P.pause();
+              check(tag + 'no name changes its line in view, at a wrap or after a stop', !moved.length && kept > 200 && loops > 2 && same > 1, loops + ' wraps, ' + kept + ' kept, ' + same + ' after the stop, moved ' + moved.length + ': ' + moved.slice(0, 4).join(', '));
+            }
             flow._resize();
             vsync(2);
             check(tag + 'the same after the stage is measured again', laid() === looped, laid().slice(0, 60));
