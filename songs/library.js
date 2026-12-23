@@ -1414,6 +1414,31 @@ K:C
   });
 
   add({
+    id: 'borodin-polovec-dansi',
+    group: 'Klasik · kolay',
+    title: 'Borodin · Poloveç Dansları (Prens İgor)',
+    tip: 'Uzun notayı düz tut, arkasından gelen ikili onaltılıkları telaşsız ona bağla. Ezgi 9. ölçüden başlayarak büyür, 11. ölçüde en tiz yerine varır ve yeniden sakinleşir.',
+    abc: String.raw`X:1
+T:Borodin · Poloveç Dansları (Prens İgor)
+C:Aleksandr Borodin (1833–1887) · Prens İgor, 2. perde: genç kızların dansı
+M:4/4
+L:1/8
+Q:1/4=76
+K:C
+% Kaynak: MuseScore 5838084, "Polovtsian Dance", lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083. Son bölüm (17-20. ölçü) Felix Blumenfeld'in
+% (1863–1931) eski piyano düzenindeki biçimiyle: MuseScore 5276550, CC0. Yalnız ezgi alındı.
+% Asıl ton la majör; burada do majör. İlk kaynakta süreler iki kat uzun yazılmış, burada asıldaki gibi sekizlik ve onaltılık.
+% Notalar Blumenfeld'in düzeniyle ve üçüncü bir dizgiyle (MuseScore 5912041) ölçü ölçü karşılaştırıldı; onlardaki çarpma notalar yazılmadı.
+!p!(dd a2- ag/a/ fe/d/ | e/f/g- g2-) (ga ed/c/ | AA d2- de dc/B/ | c/B/A- A2-) (AB ce |
+dd a2- ag/a/ fe/d/ | e/f/g- g2-) (ga ed/c/ | AA d2- de dc/B/ | c/B/A- A2-) (AB ce |
+!mf!dd f2- fg fe/d/ | e/f/g- g2-) (g^g =ge | !<(!^gg c'2-!<)! !f!c'd' c'_b/^g/ | =g/f/e- e2-) (ef gf/e/ |
+dd f2- fg fe/d/ | c/d/e- e2-) (ef ec | dd a2- ag/a/ fe/d/ | e6- e) z |
+!p!(dd a2- ag/a/ fe/d/ | e/f/g- g2-) (gg/a/ gf/e/ | AA d2- dd/e/ dc/B/ | c/B/A- A2-) (Ag/a/ gf/e/ |
+!<(!dd!<)! !>(!f2- fg fe/d/!>)! | e/d/c- c2- c3) z |]
+`
+  });
+
+  add({
     id: 'brahms-ninni',
     group: 'Klasik · kolay',
     title: 'Brahms · Ninni (Wiegenlied)',
@@ -1694,6 +1719,33 @@ c'6 | c'3 =b a2 | g4 e2 | c3 d e2 | f3 e d2 | ^c3 =B ^c2 | d6 | d6 |]
   });
 
   add({
+    id: 'grieg-solveig',
+    group: 'Klasik · kolay',
+    title: 'Grieg · Solveig\'in Şarkısı (Peer Gynt)',
+    tip: 'Kıta hüzünlü ve yalın anlatılır; nakaratta ezgi majöre döner, ölçü üç vuruş olur ve ses hafifler. Sondaki uzun tiz Re\'yi yumuşak başlat, söndürürken nefesi kesme ki ses pesleşmesin.',
+    abc: String.raw`X:1
+T:Grieg · Solveig'in Şarkısı (Peer Gynt)
+C:Edvard Grieg (1843–1907) · Peer Gynt, Op. 23, 1875
+M:4/4
+L:1/8
+Q:1/4=72
+K:Dm
+% Kaynak: MuseScore 5222772, "Grieg Edvard Solvejgs Song", şan ve piyano, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Şan partisinin bir kıtası ve nakaratı; ikinci kıta aynı ezgidir. Piyanonun giriş ve kapanış ölçüleri yok.
+% Asıl ton la minör ve la majör; burada re minör ve re majör.
+% Notalar ikinci bir dizgiyle (MuseScore 5829062, la minör) nota nota karşılaştırıldı: çarpma notalar ve nakaratın son sıçrayışındaki
+% kırık akor dışında aynı.
+!p!A2 | d2 ef g2 !<(!ab!<)! | !>(!(ba) !>)!af d2 !<(!(df)!<)! | (fe) e^c (!>!c/A3/2-) A2- | A2 z2 z2 A2 |
+dd ef g2 !<(!ab!<)! | !>(!(ba) !>)!(af) d2 !<(!(df)!<)! | !>(!(fe) !>)!(ec) (c/A3/2-) A2- | A2 z2 z2 z A |
+A^c !<(!ef d2 a^g!<)! | (e2 !>(!g)^f !>)!d3 d | (fe) (ed) !fermata!a2 z A | !<(!(A^c) ef da a^g!<)! |
+!f!ee !>(!g^f !>)!d3 d | !>(!f3 !>)!e {ef}e3 d | {de}d4- d2 z2 | !fermata!a8 |
+[M:3/4][K:D]!p!a3/2b/ a3/2g/ f3/2g/ | a2 a4 | a3/2b/ a3/2g/ f3/2g/ | a6- | a z (b4 | b)a {b}af d z |
+(!>!fe {f}ec) Ac | df !<(!a4- | a !<)!z (c'3 b) | (!>!ba {b}af d) z | (!>!fe {e}ec) Ac | eA ce (3Ace |
+[M:4/4]!pp!(d4 d'4- | d'4- !fermata!d'2) |]
+`
+  });
+
+  add({
     id: 'handel-hwv369-larghetto',
     group: 'Klasik · kolay',
     title: 'Händel · Larghetto (HWV 369)',
@@ -1837,6 +1889,55 @@ K:Dm
 d3ed2 a4d2 d4^c2 z4 z2 | f3gf2 c'4f2 f4e2 z2 z2 a2 | d4^c2 d3fe2 c6 d4e2 | f2e2g2 f3ed2 d6 z2 z2 g2 |
 a2g2b2 a3gf2 f6 z4 z2 | g3ag2 A4g2 g4f2 z2 z2 a2 | b6- b4e2 a6- a4d2 | g6- g3ba2 Tf3ed2 z2 z2 a2 |
 e2f2g2 f3ed2 d4g2 g2^f2c'2 | c'2b2d2 d2^c2a2 d'4f2 Tg6 | a24 |]
+`
+  });
+
+  add({
+    id: 'londonderry-air',
+    group: 'Klasik · kolay',
+    title: 'İrlanda halk ezgisi · Londonderry Air (Danny Boy)',
+    tip: 'Cümlelerin çoğu üç kısa notayla yukarı tırmanarak başlar; onları acele etmeden uzun notaya bağla. En tiz nota yalnız bir kez, 14. ölçünün başında gelir: sesi oraya doğru büyüt.',
+    abc: String.raw`X:1
+T:İrlanda halk ezgisi · Londonderry Air (Danny Boy)
+C:İrlanda halk ezgisi
+M:4/4
+L:1/8
+Q:1/4=66
+K:Bb
+% Kaynak: MuseScore 5840194, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083. İlk kez G. Petrie'nin
+% "The Ancient Music of Ireland" kitabında (Dublin 1855) yayımlanan halk ezgisi; sözleri (Danny Boy) alınmadı.
+% Kaynağın do majörü burada si bemol majör. İki ayrı dizgiyle karşılaştırıldı: MuseScore 118124 ve 620216; 9. ölçünün son notası
+% kaynakta Sol, öbür ikisinde ve aynı ezginin 11. ölçüsünde Re: Re yazıldı.
+!p!A Bc | (d3 c dg) fd | (cB) G3 B de | (f3 g fd) Bd | c4 z A Bc |
+(d3 c dg) fd | (cB) G3 A Bc | (d3 e dc) Bc | B4 z !<(!f ga!<)! |
+!mf!(b3 a ag) fd | (fd) B2 z !<(!f ga!<)! | !f!(b3 a ag) fd | c4 z !<(!f ff!<)! |
+!f!(d'3 c' c'b) gb | !>(!(fd) B3!>)! !p!A Bc | (dg) fd (cB) GA | B4- B |]
+`
+  });
+
+  add({
+    id: 'martini-plaisir-damour',
+    group: 'Klasik · kolay',
+    title: 'Martini · Plaisir d\'amour (Aşkın Sevinci)',
+    tip: 'Ezgi baştan sona bağlı ve sakindir; nefesi suslara sakla, cümlenin ortasında bölme. Ortadaki minör kıtada sesi biraz karart, baştaki ezgi dönünce yeniden aydınlat.',
+    abc: String.raw`X:1
+T:Martini · Plaisir d'amour (Aşkın Sevinci)
+C:Jean-Paul-Égide Martini (1741–1816) · Plaisir d'amour, romans, 1784
+M:6/8
+L:1/8
+Q:3/8=44
+K:C
+% Kaynak: MuseScore 5904111, iki viyolonsel için, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083. Üst parti (şarkının ezgisi), nakarat, iki kıta;
+% ara ölçüler ve ikinci kez aynen gelen nakarat çalgısal bölümleri yok.
+% Kaynağın sol majörü burada do majör, minör kıta do minör.
+% Notalar iki ayrı dizgiyle karşılaştırıldı: MuseScore 696241 (flüt ve piyano) ve 5983933 (üç ses). Minör kıtada 7. ölçüden sonra
+% kaynaktaki boş ölçü, öbür ikisinde olmadığı için yazılmadı.
+!mp!G | (c3 d3 | e3-) e z e | f2 f (ed)e | d3- d z G | (A3 B3) | cde Adf | (e3 d3) | c3 z2 c |
+(g3 a3) | gab {d'}c'ba | (g3 f3) | e3- e z2 | ^f3 g2 ^g | a2 b (c'b)a | (g3 ^f3) | g3- g z G |
+(c3 d3 | e3-) e z e | f2 f (ed)e | d3- d z G | (A3 B3) | cde Adf | (e3 d2 e) | c3 z3 |
+[K:Cm]!p!e3 e2 e | d3 d2 d | e3 e2 e | d3 z2 d | e2 e f2 f | (gf)g (ab)c' | !mf!(g3 f2) z |
+f3 (fg)a | b3- b3 | fff (fg)a | (b2 g) e3 | d3 (dc)=B | c3- c2 g | f2 f (ec)e | (e3 d2) !mf!G |
+[K:C](c3 d3 | e3-) e z e | f2 f (ed)e | d3- d z G | (A3 B3) | cde Adf | !>(!(e3 d2 e)!>)! | c3- c2 |]
 `
   });
 
@@ -2068,6 +2169,30 @@ g2 z2 g2 | e6 | d6 | =B6 |]
   });
 
   add({
+    id: 'smetana-moldau',
+    group: 'Klasik · kolay',
+    title: 'Smetana · Moldau (Vltava): ana tema',
+    tip: 'Ezgi ırmak gibi basamak basamak yükselir, sonra ağır ağır iner: çıkarken sesi büyüt, inerken azalt. Ölçüde iki geniş vuruş say, her vuruşa üç sekizlik düşer.',
+    abc: String.raw`X:1
+T:Smetana · Moldau (Vltava): ana tema
+C:Bedřich Smetana (1824–1884) · Vltava, "Vatanım" dizisinden, 1874
+M:6/8
+L:1/8
+Q:3/8=60
+K:Em
+% Kaynak: eski baskı, Hans Trneček'in (1858–1914) transkripsiyonu, J. H. Zimmermann, Berlin, plaka 10040, s. 3-4
+% (https://archive.org/details/moldausymphonisc00smet; telif süresi dolmuş). Baskıdan BlokFlüt için yazıldı; yalnız ezginin en üst sesi.
+% Baskının mi bemol minörü burada mi minör, orkestradaki asıl ton. İkinci tema da baskıdaki gibi iki kez;
+% baskıda ardından gelen onaltılık geçit yerine ilk tema bir kez daha.
+% Notalar ikinci bir dizgiyle (MuseScore 5911315, piyano, mi minör) karşılaştırıldı: ezgi aynı, yalnız yinelenen sesler başka bölünür.
+!p!B |:!<(!(e2 f g2 a | b2) b b3!<)! | !f!c'3 c'3 | b3- b2 b | !>(!a3 a2 a | (g2 a g2) g | f3- f2 f!>)! |1 !p!e3- e2 B :|2 e3- e2 z |:
+!p!(c2 d e2 f | !<(!g2 a b2 c'!<)! | !f!d'3) (a2 c' | b3- b2) z | !p!(A2 B c2 d | !<(!e2 f g2 a!<)! | !f!b3) (f2 a | g3- g2) g |
+!mf!!<(!(g3 e2) g!<)! | !f!(b3- b2) f | !mf!!<(!(g3 e2) g!<)! | !f!(b3- b2) f | b3- b3 | b3- b2 !p!B ||
+!<(!(e2 f g2 a | b2) b b3!<)! | !f!c'3 c'3 | b3- b2 b | !>(!a3 a2 a | (g2 a g2) g | f3- f2 f!>)! | !p!e3- e2 |]
+`
+  });
+
+  add({
     id: 'strauss-mavi-tuna',
     group: 'Klasik · kolay',
     title: 'Strauss · Mavi Tuna Valsi',
@@ -2093,6 +2218,29 @@ G2(B2d2) | !f!g2z2.g2 | .g2z2.d2 | .d2z2G2 | G2(B2d2) | g2z2.g2 | .g2z2.e2 | .e2
 !p!z2.gz.fz | .fz.ez.ez | z2.ez.fz | .az.gz.gz | !f!z2.cz.ez | (e4d2) | (c'3bge) | bbb2a2 |1
 d2!p!.gz.fz :|2 d2z2!mf!d2 |: [K:G]c2z2d2 | c2z2d2 | b6- | b2(a2d2) | B2z2d2 | B2z2d2 | a6- | a2(g2d2) |
 c2z2d2 | c2z2d2 | b6- | b2(a2d2) | g2a2b2 | (d'4c'2) | !f!bbb2(a/d/)z |1 g2z2d2 :|2 g2z4 |]
+`
+  });
+
+  add({
+    id: 'katibim',
+    group: 'Klasik · kolay',
+    title: 'Türk halk ezgisi · Kâtibim (Üsküdar\'a Gider İken)',
+    tip: 'Ezgi ara nağmeyle başlar, sonra kıta iki kez ve nakarat gelir. Sekizlikleri eşit ve hafif çal, satır sonlarındaki uzun notaların süresini tam ver.',
+    abc: String.raw`X:1
+T:Türk halk ezgisi · Kâtibim (Üsküdar'a Gider İken)
+C:Türk halk ezgisi
+M:4/4
+L:1/8
+Q:1/4=112
+K:Am
+% Kaynak: PDMX derlemesi (MuseScore), "Katibim" (5885169), CC0 1.0; kullanıcı dizgisi. Üstteki ezgi alındı, bas eşliği alınmadı.
+% Sıra: ara nağme, kıta (iki kez), nakarat.
+% TRT repertuvarındaki nihavent biçimle (SymbTr derlemesi, yalnız karşılaştırma için) nota nota karşılaştırıldı.
+efed cBcd | efed cBA2 | efed cBcd | e8 |
+efed cBcd | efed cBA2 | BdcB BAA^G | A8 |:
+A3 e e2 e2 | fefg e2 e2 | d2 dd c2 d2 | e8 :|
+A3 B c2 d2 | efed cBA2 | BdcB BA^GA | B8 |
+A3 B c2 d2 | efed cBA2 | BdcB BAA^G | A8 |]
 `
   });
 
@@ -2124,6 +2272,33 @@ K:C
 (g>a.g2.g2 | !f!a4 g2) | !pp!(3(fgf) .ez.dz | c4 (G>g) |
 g4 (G>g) | g4 (G>g) | (3(fgf) .ez.dz | c4 z2 |
 g6- | g6- | g6- | (g4^g2) | !f!(b>a) (g>f) (e>d) | c4 z2 :|
+`
+  });
+
+  add({
+    id: 'verdi-va-pensiero',
+    group: 'Klasik · kolay',
+    title: 'Verdi · Va, pensiero (Nabucco)',
+    tip: 'Üçleme ile noktalı ritim art arda gelir: üçlemede üç nota vuruşa eşit dağılır, noktalıda kısa nota sonrakine yaklaşır. Koro alçak sesle başlar, 18. ölçüde birden güçlenir.',
+    abc: String.raw`X:1
+T:Verdi · Va, pensiero (Nabucco)
+C:Giuseppe Verdi (1813–1901) · Nabucco, 3. perde: Tutsakların Korosu, 1842
+M:4/4
+L:1/8
+Q:1/4=60
+K:C
+% Kaynak: MuseScore 1140631, "Va pensiero (Verdi) - SATB", lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Koronun ezgisi (soprano); koronun ikiye bölündüğü yerlerde üst ses. Orkestra girişi yok, ezgi eksiksiz.
+% Asıl ton fa diyez majör; burada do majör. Notalar iki ayrı dizgiyle nota nota karşılaştırıldı: MuseScore 5754765 ve 5180903 (aynı).
+!p!e3/2d/ | c2 G z/ g/ g2 e3/2c/ | (3(cBd) f2 z2 G3/2G/ | G2 c3/2e/ (e3/2d/) e3/2d/ | c2 B2 z2 e3/2d/ |
+c2 G3/2g/ g2 e3/2c/ | (3(cBd) f2 z2 G3/2G/ | (3(Gce) (3(gf)d c2 (3(Be)d | c4 z2 e3/2e/ |
+d2 (3(^fe)d c2 (3(ed)c | (B3/2c/) d2 z2 e3/2^f/ | !>!g2 ^f3/2e/ (3(ed^c) (3ed=c | (B3/2A/) !<(!(G4 e3/2)!<)!d/ |
+c2 G3/2g/ !>!g2 e3/2c/ | (3(cBd) f2 z2 G3/2G/ | (3(Gce) (3(gf)d c2 (3(Be)d | c4 z2 g3/2g/ |
+!ff!!>!b2 !>!b3/2!>!b/ !>!b2 (3(!>!b!>!a)!>!g | (!>!^f2 (3!>!e!>!f!>!g) d2 (3z !pp!dd | c z c z/ c/ c z c z/ c/ | !>!e2 d2 z2 d3/2d/ |
+!ff!!>!b2 !>!b3/2!>!b/ !>!b2 (3(!>!b!>!a)!>!g | (!>!^f2 (3!>!e!>!f!>!g) d2 (3z !p!dd | c z c z/ c/ c z (3(ce)d | B4 z2 G3/2G/ |
+f2 f3/2f/ _e2 e3/2e/ | d4 G z G3/2G/ | f2 f3/2f/ _e2 e3/2e/ | d2 G4 !>!=e3/2d/ |
+!f!c2 G3/2g/ g2 e3/2c/ | (3(cBd) f2 z2 G3/2G/ | (3(Gce) (3(gf)d c2 (3(Be)d | c z e3/2e/ e2 e3/2e/ |
+(a4- (3agf) (3(ef)d | c z e3/2e/ e2 e3/2e/ | (a4- (3agf) (3(ef)d | c z !pp!e3/2e/ e2 e3/2e/ | (e8- | e6) |]
 `
   });
 
@@ -2836,6 +3011,87 @@ z2 .g.=e .g2.^f2 | z2 .f.d .f2.=e2 | z2 .e.c .e2.d2 | z2 !f!(d/^f/a/d'/ g2) z2 |
   });
 
   add({
+    id: 'delibes-cicek-dueti',
+    group: 'Klasik · orta',
+    title: 'Delibes · Çiçek Düeti (Lakmé)',
+    tip: 'Her cümle kısa bir susla açılır: susu duy, sonra yumuşakça gir. Onaltılık dalgaları ölçünün iki geniş vuruşuna eşit dağıt, hiçbirini sıkıştırma.',
+    abc: String.raw`X:1
+T:Delibes · Çiçek Düeti (Lakmé)
+C:Léo Delibes (1836–1891) · Lakmé, 1. perde: "Sous le dôme épais", 1883
+M:6/8
+L:1/8
+Q:3/8=50
+K:C
+% Kaynak: MuseScore 5642661, "Viens Mallika... Sous le dôme épais", partisyon, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Düetin üst sesi (Lakmé), ilk bölüm; ikinci kadın sesi ve ortadaki konuşur gibi söylenen bölüm yok.
+% Asıl ton si majör; burada do majör.
+% Notalar yaylı çalgılar için ikinci bir dizgiyle (MuseScore 4232701) ve başı eski piyano-şan baskısıyla (O. Ditson, Boston 1883, s. 35;
+% https://archive.org/details/lakmoperainthree00deli_1) karşılaştırıldı: aynı.
+z !p!(e2 e)(d/e/.f) | z (e2 e)(d/e/.f) | z !<(!(e/f/e/f/!<)! !>(!g/a/g/f/e/d/!>)! | c/d/c/d/c/d/ B3) |
+z (e2 e)(d/e/.f) | z (e2 e)(d/e/.f) | z !<(!(e/f/e/f/!<)! g/a/g/f/e/d/ | c/d/c/d/c/d/ e3) |
+z !mf!(d2 d)(d/g/) (g/d/) | z !p!(e2 e)(e/B/) (B/e/) | z !mf!(d2 d)(d/g/) (g/d/) | z (d/g/) (g/d/) z !<(!g2!<)! |
+!f!(a3 a/)f/(c/A/c/f/ | a c'2 a2 f/) z/ | !p!(f3 f/c/_A/F/A/c/ | f _a2 f2 c) |
+e3 (eae | g3) (gae | g)(fA) z (fA) | z (fA fA!fermata!f) |
+z !pp!(e2 e)(d/e/.f) | z (e2 e)(d/e/.f) | z !<(!(e/f/e/f/!<)! !>(!g/a/g/f/e/d/!>)! | c/d/c/d/c/d/ c{e}d)c | (g6 | !fermata!g3) z3 |]
+`
+  });
+
+  add({
+    id: 'dvorak-humoresk',
+    group: 'Klasik · orta',
+    title: 'Dvořák · Humoresk (Op. 101 No. 7)',
+    tip: 'Baştaki noktalı ritimde uzun notayı kısa kes, minik notayı hemen sonrakine yaklaştır; parça böyle yürür. Orta bölüm bunun tersidir: orada sesleri bağla ve uzat.',
+    abc: String.raw`X:1
+T:Dvořák · Humoresk (Op. 101 No. 7)
+C:Antonín Dvořák (1841–1904) · Humoresk, Op. 101 No. 7, 1894; ana bölüm
+M:2/4
+L:1/16
+Q:1/4=66
+K:F
+% Kaynak: eski baskı, B. F. Wood, Boston, plaka 3958, piyano, sol majöre aktarılmış baskı, s. 2-3
+% (https://archive.org/details/humoreskeforpian00dvok, 1900; telif süresi dolmuş). Baskıdan BlokFlüt için yazıldı.
+% İlk bölümün üst sesi; minör orta bölüm ve ardından gelen tekrar yok. Baskının sol majörü burada fa majör (asıl ton sol bemol majör).
+% Baskıdaki kısa sus (onaltılık, otuzikilik sus, otuzikilik) noktalı yazıldı: noktalı notayı kısa çal.
+% Notalar iki dizgiyle karşılaştırıldı: MuseScore 5936751 (keman) ve 6413640 (gitar); ayrıldıkları iki yerde baskı izlendi.
+|:!p!F3/2(G/F3/2)(G/ A3/2)(c/d3/2)(c/ | {d}f3/2)(e/g3/2)(f/ e3/2)(g/f3/2)(d/ | {A}c3/2)(c/d3/2)(c/ f3/2)(d/c3/2)(A/ | G6) z2 |
+F3/2(G/F3/2)(G/ A3/2)(c/d3/2)(c/ | f3/2)(e/g3/2)(f/ e3/2)(g/f3/2)(d/ | c3/2)(c/f3/2)(F/ G2c2 | F6) z2 :|
+!mf!A2(a3/2.g/) (!>!g2f2) | (f2e3/2).d/ (!>!d2.c2) | (c2Bd c2B2 | AG F4) (FG) |
+!mf!A2(a3/2.g/) (!>!g2.f2) | (f2e3/2).d/ (!>!d2.c2) | (cBcd AGA{c}B | A2 !>!_A4 G2) |
+!pp!F3/2(G/F3/2)(G/ A3/2)(c/d3/2)(c/ | {d}f3/2)(e/g3/2)(f/ e3/2)(g/f3/2)(d/ | {A}c3/2)(c/d3/2)(c/ f3/2)(d/c3/2)(A/ | G6) z2 |
+F3/2(G/F3/2)(G/ A3/2)(c/d3/2)(c/ | {d}f3/2)(e/g3/2)(f/ e3/2)(g/f3/2)(d/ | c3/2)(c/_a3/2)(c/ =B3/2)(a/g3/2)(d/ | {c}f6) z2 |]
+`
+  });
+
+  add({
+    id: 'faure-pavane',
+    group: 'Klasik · orta',
+    title: 'Fauré · Pavane (Op. 50)',
+    tip: 'Pavane ağır ve onurlu bir danstır: noktalı ritmi yumuşat, hiçbir vuruşu vurgulama. Ezgi 17. ölçüde aydınlanır, 23. ölçüde en güçlü yerine varır, sonra uzun bir notada söner.',
+    abc: String.raw`X:1
+T:Fauré · Pavane (Op. 50)
+C:Gabriel Fauré (1845–1924) · Pavane, Op. 50, 1887
+M:4/4
+L:1/8
+Q:1/4=84
+K:Bm
+% Kaynak: Mutopia Project, Gabriel Hondet 2017, CC BY-SA 4.0 (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2196),
+% kullandığı baskı: Paris, J. Hamelle, 1901. Flüt partisi; flüt ve gitar için bu düzende fırtınalı orta bölüm yoktur.
+% Asıl ton fa diyez minör; burada si minör. Son bölümü flüt bir oktav tizden çalar; burada baştaki yerinde yazıldı.
+% Notalar dizginin MIDI dosyasıyla nota nota, ezgi ayrıca koro ve piyano için başka bir dizgiyle (MuseScore 5785675) karşılaştırıldı.
+!p!(B2- B3/2c/ d2- d3/2e/ | dc dB c2- c3/2d/ | cB cA B3 ^A | F8) |
+(f2- f3/2g/ a2- a3/2b/ | ag af g2- g3/2a/ | gf ge f3 ^e | f6) z2 |
+(B2- B3/2c/ d2- d3/2e/ | dc dB c2- c3/2d/ | cB cA B3 ^A | F8) |
+(d2- d3/2e/ f2- f3/2g/ | fe fd e2- e3/2f/ | dc dB B2 ^A2 | B6) z2 |
+!mf!(f2- f3/2^g/ ^a2 (3^gab | c'b d'c' ^a3 ^g) | (f2- f3/2^g/ a2 (3^gab | c'b d'c' a3 ^g) |
+!<(!(f2 (3^ef^g a3 g | f2 (3^ef^g a3 g)!<)! | !f!c'6 (3(bc'b) | !>(!T^a8- | ^a8!>)! |
+!p!(B2- B3/2c/ d2- d3/2e/ | dc dB c2- c3/2d/ | cB cA B2- B3/2^A/ | F8) |
+(f2- f3/2g/ a2- a3/2b/ | ag af g2- g3/2a/ | gf ge f3 ^e | f6) z2 |
+(B2- B3/2c/ d2- d3/2e/ | dc dB c2- c3/2d/ | cB cA B2- B3/2^A/ | F8) |
+(d2- d3/2e/ f2- f3/2g/ | fe fd e2- e3/2f/ | !>(!dc dB B2 ^A2 | B6)!>)! z2 |]
+`
+  });
+
+  add({
     id: 'grieg-sabah',
     group: 'Klasik · orta',
     title: 'Grieg · Sabah (Peer Gynt)',
@@ -2919,6 +3175,33 @@ g2^fa c'2c'2 c'ab2 z2 b2- | b2ab/c'/ a3g ^f3/2e/d2 d4- | d2ed c3B B2A2 d'4- | d'
 g2ab/c'/ ^f3g g2d2 b4- | b3/2^g/a3/2b/ d2d2 Td2c2 c'4- | c'3/2^d/e3/2^f/ B2a2 Ta2g2 _b4- | _b3/2^c/d3/2e/ A2g2 Tg2f2 _a4- |
 _a2g2 g2f2 e2dc f4 | _b3/2e/f3/2d/ e3f f4 f4- | f2ed e2g^f g2G2 d4- | dGce f2e3/2d/ e2c2 c'4- |
 c'3/2c/f3/2a/ _b2a3/2g/ a2c'=b c'2ba | g2f/e/d/c/ e2d3/2c/ c3/2c'/b3/2a/ g4 | z cB3/2A/ G4 z gf3/2e/ d2g2 | c2c'a ^f3g g8 |]
+`
+  });
+
+  add({
+    id: 'mascagni-intermezzo',
+    group: 'Klasik · orta',
+    title: 'Mascagni · Intermezzo (Cavalleria rusticana)',
+    tip: 'Uzun cümlelerde nefes yerini önceden seç, notaları birbirinden koparma. Ezgi 21. ölçüde genişler, 33. ölçüde en tiz yerine çıkar; sesi oraya kadar azar azar büyüt.',
+    abc: String.raw`X:1
+T:Mascagni · Intermezzo (Cavalleria rusticana)
+C:Pietro Mascagni (1863–1945) · Cavalleria rusticana, 1890
+M:3/4
+L:1/8
+Q:1/4=60
+K:D
+% Kaynak: MuseScore 5500933, "Intermezzo", keman ve piyano, düzenleyen Sam Franko (1857–1937), lisans: CC0;
+% dosya PDMX arşivinden: https://zenodo.org/records/15571083. Keman partisi, asıldaki bütün ölçülerle.
+% Asıl ton fa majör; burada kaynaktaki gibi re majör. Son üç ölçünün Fa diyezi burada bir oktav pes: orada en tiz ses zor çıkar.
+% Notalar iki ayrı dizgiyle (MuseScore 5174503 piyano, 5375854 bando; ikisi de asıl tonun ölçüleriyle) karşılaştırıldı.
+!p!(d2 f2 a2 | a3 g fe) | (bd f4 | e2) (!>!f4 | f)(d cB) (b3/2^g/) | (a4 g3/2B/) |
+(f2 e2) (5:4:5(!>!g/a/g/B/d/) | !<(!f3 (e d)!<)!(!>!b | b)!tenuto!a !tenuto!^g!tenuto!f !tenuto!e!tenuto!d | !>(!(d/c/e/F/!>)! c3 B | A4-) A z |
+!pp!(B2 c2 {e}d2 | c6) | (B2 c2 {e}d2 | !<(!c6!<)! | c2 a2 c2 | cB) (^gf eA) |
+!>(!(dF!>)! c3 B | A4-) A z | !mf!(f4 a2 | d4 f2 | B2 ba gd | f4 e2) |
+(g4 B2 | f2 a2 d2 | f4 e2 | !<(!d6)!<)! | (b2 ba gd | f4 e2 |
+g2 gf eB | !>(!d4 c2)!>)! | !p!d2 !<(!ef (g/a/b/c'/)!<)! | !f!d'3 (d' c'b | !>(!f2 a2 c2!>)! | d3) !>!d' !>!d'!>!d' |
+!f!!>!d'3 !>!d' !>!d'!>!d' | !>!d'3 (d' c'b | !>(!f2 a2 c2!>)! | d3) !>!d' !>!d'!>!d' | !f!!>!d'3 !>!d' !>!d'!>!d' | !>!d'3 (d' c'b |
+!>(!f2 a2 c2!>)! | d3) (c de | f3) (d fb | !>(!b3)!>)! (g bd') | !pp!f6- | f6- | f2 z4 |]
 `
   });
 
@@ -3081,6 +3364,62 @@ g2 cB c2 | a2 cB c2 | g2 f2 e2 | dcBc d2 | GABcde | f2 !pralltriller!e2 d2 | eg 
   });
 
   add({
+    id: 'puccini-nessun-dorma',
+    group: 'Klasik · orta',
+    title: 'Puccini · Nessun dorma (Turandot)',
+    tip: 'Baştaki yinelenen notaları konuşur gibi, acele etmeden söyle. Sondaki “Vincerò” için derin bir nefes al: uzun notadan en tize, oradan son uzun notaya kesintisiz geç.',
+    abc: String.raw`X:1
+T:Puccini · Nessun dorma (Turandot)
+C:Giacomo Puccini (1858–1924) · Turandot, 3. perde, 1926
+M:4/4
+L:1/8
+Q:1/4=58
+K:Bb
+% Kaynak: MuseScore 6322749, "Nessun dorma (from Turandot)", orkestra partisyonu, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Calàf'ın (tenor) ezgisi; 22-25. ölçülerde onun sustuğu yerde kadınlar korosunun ezgisi. Orkestranın kapanışı yok.
+% Asıl ton sol majör ve re majör; burada si bemol majör ve fa majör. Sözün son hecelerine göre bölünen notalar kaynaktaki gibi.
+% Notalar iki ayrı dizgiyle ölçü ölçü karşılaştırıldı: MuseScore 1153101 ve 5974472. 6. ölçünün 3. vuruşu 5974472'de başkadır (Si bemol);
+% öbür iki dizgi La verir. 19. ölçünün son iki notasının süresi kaynakta bozuk, öbür iki dizgiye göre yazıldı.
+z4 z2 !p!f3/2f/ | f2 f2 z2 F3/2F/ | F2 F2 z4 | z2 z f ff f3/2e/ |
+d2 d2 (3ddd _d3/2A/ | B2 B2 a2 a3/2g/ | f2 (ff) ff f3/2e/ | d2 (d3 d) _d3/2A/ |
+B2 B2 z4 | [K:F]z !mf!f ga gf g3/2e/ | [M:2/4]d4 | [M:4/4]z g ab ag a3/2f/ |
+e2 f2 g !<(!(g ab)!<)! | !f!c'4 c'2 c'3/2a/ | (a4- aa) a3/2f/ | c4 c2 g3/2e/ |
+f4 z4 | [K:Bb]z4 z !p!f f3/2_e/ | dd df (a3 g) | f2 (f3 d) _d3/2A/ |
+B2 B2 z4 | [K:F]z !pp!f ga gf g3/2e/ | [M:2/4]d4- | [M:4/4]dg ab ag a3/2f/ |
+e2 f2 g !<(!(g ab)!<)! | !ff!c'2 c'2 c'c' c'3/2a/ | a2 a2 aa a3/2f/ | c2 cc cc g3/2e/ |
+f6 !<(!d3/2f/!<)! | !ff!b6 f3/2d'/ | c'8 |]
+`
+  });
+
+  add({
+    id: 'ravel-bolero',
+    group: 'Klasik · orta',
+    title: 'Ravel · Boléro',
+    tip: 'Hız baştan sona hiç değişmez, yalnız ses her tekrarda biraz büyür. Uzun notaların ardından gelen onaltılıklara tam zamanında gir: içinden hep üç vuruş say.',
+    abc: String.raw`X:1
+T:Ravel · Boléro
+C:Maurice Ravel (1875–1937) · Boléro, 1928; iki tema
+M:3/4
+L:1/8
+Q:1/4=72
+K:C
+% Kaynak: MuseScore 5955503, "Bolero de Ravel", keman için iki tema, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Eserin iki teması, her biri asıldaki gibi iki kez; bütün eser bu iki temanın çalgı çalgı tekrarıdır.
+% Ton asıldaki gibi do majör. İkinci tema fagotta iki oktavdan geniştir; 31. ölçüde sondaki iniş bir oktav yukarıdan sürer.
+% Notalar partisyonla (Durand, Paris 1929; https://archive.org/details/imslp-104723-pmlp-03667-ravel-bolero-cropped, s. 3 ve 5-6) ve ikinci
+% bir dizgiyle (MuseScore 5173477) karşılaştırıldı; 26. ölçünün ritmi kaynakta yanlış, partisyondaki gibi yazıldı.
+|:!p!(c'2- c'b/c'/ d'/c'/b/a/ | c')(c'/a/ c'2- c'b/c'/ | a/g/e/f/ g4- | g/)(f/e/d/ e/f/g/a/ g2- |
+g2- g/a/b/a/ g/f/e/d/ | e/d/c- c)(c/d/ ef | d2 g4- | g4- g) z |
+(d'2- d'3/2c'/ b/a/b/c'/ | d'/c'/b- b/)(c'/b/a/ c'/b/a/f/- | f)f/f/ .f.a (c'/a/b/g/ | f)f/f/ .f.a (b/g/a/f/ |
+d)(d/c/ d2- d)d/d/ | .d.f (a/f/g/e/ d)(d/c/ | d2- d)(d/c/ de/f/ | g4- g/f/e/d/ | c) z z4 :|
+|:!mp!(_b2- b/a/g/f/ b/c'/a/g/ | _ba/g/ !>!b2 a/b/a/g/- | g2- g/f/e/d/ e2- | e2) z !tenuto!_b (!tenuto!c'_d'- |
+_d' !tenuto!d'2) (!tenuto!d' !tenuto!d'!tenuto!d' | (3!tenuto!_d'!tenuto!d'!tenuto!d') (!>!d'c'/_b/) (!>!d'c'/b/) | (_d'/c'/_b/_a/) (!>!g/f/e- e2- | e4- e) z |
+(d3 e) (d/e/f- | f2) (g_a (3fge) | (d/e/d/c/- c)(!>!_B- B2- | _B/c/B/c/ d/e/d/c/ d/c/B/_A/) |
+(!>!_B/_A/G- G)(f- f2- | f2- f/g/f/_e/- e2- | _e2) (f/e/f/_d/- d2- | _d2- d/)(d/_e/d/ f/e/d/c/- | c2) z4 :|
+`
+  });
+
+  add({
     id: 'rossini-william-tell',
     group: 'Klasik · orta',
     title: 'Rossini · Guillaume Tell: Uvertür finali',
@@ -3112,6 +3451,33 @@ GG/G/ GA | B G2 B | A F2 A | GGG g/g/ |
 gg/g/ ga | b g2 b | a f2 a | gc/c/ c !p!c/c/ |
 |: cc/c/ cc/c/ | .f.g.a c/c/ | cc/c/ fa/a/ | .g.e.c c/c/ |
 cc/c/ cc/c/ | fga !f!.f/.a/ | c'2- c'/.b/.a/.g/ |1 faf !p!c/c/ :|2 faf z |]
+`
+  });
+
+  add({
+    id: 'saint-saens-kugu',
+    group: 'Klasik · orta',
+    title: 'Saint-Saëns · Kuğu (Hayvanlar Karnavalı)',
+    tip: 'Her cümle iki ölçülük uzun bir çizgidir; nefesi çizginin sonundaki susta al. 7. ölçüdeki merdiven en tiz Fa\'ya çıkar: ses büyür ama sertleşmez, başparmak deliği yarım açık kalır.',
+    abc: String.raw`X:1
+T:Saint-Saëns · Kuğu (Hayvanlar Karnavalı)
+C:Camille Saint-Saëns (1835–1921) · Hayvanlar Karnavalı, 1886
+M:6/4
+L:1/8
+Q:1/4=60
+K:Bb
+% Kaynak: MuseScore 1752116, "The Swan", lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083.
+% Viyolonsel ezgisinin bütünü; piyanonun bir ölçülük girişi ve son ölçüsü yok. Asıl ton sol majör; burada si bemol majör.
+% Bağlar ve nüanslar için eski Durand baskısının ezgi satırına bakıldı: Durand & Cie, Paris, D. & F. 3891
+% (https://archive.org/details/lecygneextraitdu1980sain; telif süresi dolmuş). Notalar bu baskıyla ölçü ölçü, kaynak dizgiyle
+% nota nota karşılaştırıldı: aynı.
+!p!(b2 a2 d2) (g2 f2 B2) | (c4- cd) e4 z2 | G4 AB cdef ga | (d'6- d') z z4 |
+(b2 a2 d2) (g2 f2 B2) | (^c4- cd) =e6 | (A3 =B)^cd =efga =b^c' | (f'6- f') z z4 |
+(f'2 d'2 b2) (g2 a2 b2) | (f4- fg) a4 z2 | (e'2 c'2 _a2) (f2 g2 a2) | (e4- ef) g4 z2 |
+!<(!(g2 c2 d2) e4 fg!<)! | !>(!(a6 g4) z2!>)! | !<(!(g2 c2 d2) =e4 fg!<)! | !>(!(_a6 =a6)!>)! |
+!p!(b2 a2 d2) (g2 f2 B2) | (c4- cd) e4 z2 | G4 AB cdef ga | !<(!d'12!<)! |
+!mf!(d'2 c'2 g2) (b2 a2 e2) | !<(!(g2 f2 B2) (c2 d2 B2)!<)! | !^!d6 (e2 f2 d2) | g6 (g2 a2 f2) |
+!pp!b12- | b6- b z z4 |]
 `
   });
 
@@ -3242,6 +3608,30 @@ a (g/>a/) a (f/>g/) | g3 c | f3 (3g/c/g/ | !<(!(.a .a .a (3a/b/f/)!<)! |
 g/>c/ c2 (3f/c/f/ | g/>c/ c2 (3f/c/f/ | g/>c'/ c'- c'/>g/ g- | g/>c/ !<(!c/>c/ c/>c/ !>!c/>c/!<)! |
 f3 (3g/c/g/ | !<(!(.a .a .a (3a/b/f/)!<)! | !>(!(a>g f)!>)! z | (g/a/) (a/>g/ f/) z/ (g/>a/) |
 a (g/>a/ a) (3!>!g/!>!a/!>!g/ | f z2 |]
+`
+  });
+
+  add({
+    id: 'verdi-brindisi',
+    group: 'Klasik · orta',
+    title: 'Verdi · Brindisi: Libiamo (La traviata)',
+    tip: 'Kadeh şarkısı vals gibi sallanır: ölçünün üç sekizliğini tek geniş vuruş say. Küçük süs notalarını ana notaya çabucak bağla, ölçü onları beklemesin.',
+    abc: String.raw`X:1
+T:Verdi · Brindisi: Libiamo (La traviata)
+C:Giuseppe Verdi (1813–1901) · La traviata, 1. perde: Kadeh Şarkısı, 1853
+M:3/8
+L:1/16
+Q:3/8=69
+K:Bb
+% Kaynak: Mutopia Project, "La Traviata - N2 Brindisi", piyano için dizgi, lisans: CC0 1.0
+% (https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=VerdiG). Orkestra girişi ve Alfredo'nun kıtası; koronun cevabı yok.
+% Ton asıldaki gibi (si bemol majör). Kıta, eski bir piyano-şan baskısıyla ölçü ölçü karşılaştırıldı: L. Escudier, Paris, s. 21-22
+% (https://archive.org/details/latraviataopera00verd): aynı. Hız (noktalı dörtlük 69) baskıdaki gibi.
+F2 | (d6 | d2).F2.d2 | .d2.F2.d2 | (d2{ed}^c2d2) | (f6 | f2e2d2) | !pp!c2({d}c=Bcd) | c2({d}c=Bcd) |
+(c4 B2) | F2 z2 F2 | (d6 | d2).F2.d2 | .d2.F2.d2 | (d2{ed}^c2d2) | (f6 | f2e2d2) | !pp!c2({d}c=Bcd) | c2({d}c=Bcd) |
+B4 z2 | z4 B2 | (e4 e2) | e2({f}edef) | (e4 d2) | (d4 F2) | !p!c4 c2 | c2({d}c=Bcd) |
+(c6 | B2) z2 B2 | e4 e2 | e2({f}edef) | (e6 | d4) f2 | A4 A2 | A2({B}A^GAB) |
+!<(!(A6 | A2c2F2)!<)! | (d6 | d2).F2.d2 | .d2.F2.d2 | (d2{ed}^c2d2) | (!>!g6 | g2f2e2) | !pp!d2({e}d^cde) | c2({d}c=Bcd) | B4 |]
 `
   });
 
@@ -3507,6 +3897,34 @@ K:Bb
   });
 
   add({
+    id: 'gossec-gavot',
+    group: 'Klasik · zor',
+    title: 'Gossec · Gavot',
+    tip: 'İkili bağlarda ilk notaya hafifçe yaslan, ikinciyi kısa bırak. Uzağa sıçrayan küçük süs notalarını önce yavaş çalış: süs ve ana nota tek bir harekettir.',
+    abc: String.raw`X:1
+T:Gossec · Gavot
+C:François-Joseph Gossec (1734–1829) · Gavot (Rosine operasından), 1786
+M:2/2
+L:1/8
+Q:1/2=76
+K:D
+% Kaynak: MuseScore 6122046, "Gavotte", flüt ve gitar, lisans: CC0; dosya PDMX arşivinden: https://zenodo.org/records/15571083. Flüt partisi; eşliğin iki giriş ölçüsü yok.
+% Ton kaynaktaki gibi re majör, sesler flütteki yerinde.
+% Notalar iki ayrı kaynakla karşılaştırıldı: eski baskı (piyano; "Piano Pieces the Whole World Plays", D. Appleton, New York 1918, s. 42-43;
+% https://archive.org/details/uclamusic_9945756993606533) ve MuseScore 3746331 (piyano). 20. ölçünün sondan ikinci notası dizgide Si,
+% baskıda ve öbür dizgide Do diyez: Do diyez yazıldı. 7. ölçüdeki süs yalnız flüt partisinde var.
+|:!mf!(ab)af (ga)ge | .d2 {c'}.d'2 .d2 z2 | (ga)ge (fg)fd | .e2 {^g}.a2 .A2 z2 |
+(ab)af (ga)ge | .d2 {c'}.d'2 .d2 z2 | (f/g/)fdB (d/e/)dB^G | .A2 {^g}.a2 .A2 z2 :|
+|:(eg)fa (gf)ed | .c2 .e2 .g2 z2 | (fa)gb (ag)fe | .d2 .f2 .a2 z2 |
+!<(!(ba)(ag) (gf)(fe)!<)! | !f!.e2 .g2 .b2 z2 | (af)cd (ge)Bc | .d2 {c'}.d'2 .d2 z2 :|
+|:!mp!f2 f2 g2 g2 | ad'(c'd') a2 z2 | d2 d2 e2 e2 | (f/a/^g/a/ b/a/=g/f/ e)!tenuto!A!tenuto!c!tenuto!A |
+B2 (dB) b2 B2 | A2 (dA) a2 A2 | g2 A2 f2 A2 | e2 (e/f/g/f/) e2 z2 :|
+|:!p!g2 (g/f/e/d/) .c z !f!.c' z | .d' z .A z d2 z2 | !p!g2 (g/f/e/d/) .c z !f!.c' z | .d' z .d z f2 z2 |
+!p!B2 (d/c/B/A/) .G z .b z | A2 (A/B/A/G/) .F z .a z | !f!g2 (b/a/g/f/) .e z .c z | .d2 {c'}.d'2 .d2 z2 :|
+`
+  });
+
+  add({
     id: 'grieg-dag-krali',
     group: 'Klasik · zor',
     title: 'Grieg · Dağ Kralının Sarayında (Peer Gynt)',
@@ -3539,6 +3957,36 @@ K:Dm
 z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | .d.e.f.g .a.f.a.d' | .^c'.a.^c'.e' !>!d'4 |
 z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | .d.e.f.g .a.f.a.d' | .^c'.a.^c'.e' !>!d'4 |
 z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!sfz!.d'2 z4 | z2 {=bc'^c'}!ff!.d'2 z4 |]
+`
+  });
+
+  add({
+    id: 'handel-hwv369-allegro',
+    group: 'Klasik · zor',
+    title: 'Händel · Allegro (HWV 369)',
+    tip: 'Alto blok flüt için yazılmış bir sonattan. Baştaki yinelenen Do\'ları dille kısa ve hafif ayır; onaltılık zincirlerini önce yarı hızda, dörder nota sayarak çalış.',
+    abc: String.raw`X:1
+T:Händel · Allegro (HWV 369)
+C:G. F. Händel (1685–1759)
+M:4/4
+L:1/16
+Q:1/4=96
+K:F
+% Alto blok flüt ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Fa majör Sonat (HWV 369), 2. bölüm, Allegro.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1397); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Triller T ile gösterildi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|:c2 | f2c2 c2c2 Td2c2 z2c2 | g2c2 c2c2 Ta2g2 z2g2 | a2e2 f2g2 Te3/d/c2 z2g2 |
+a2e2 f2g2 e2fg c2b2 | a2gf c2e2 f4 z2a2 | gc'bc' gc'bc' fd'c'd' =bc'ab | c'gc'=b agfe d4 z2d2 |
+ecde fdef gefg cgfg | afef daga =bgfg egab | c'a=bg afge f6d'2 | e2c'2 dc'=bc' f6g2 |
+e2dc =B2c2 F6f2 | e2dc =B2=b2 c'2ba g2f2 | e2dc G2=B2 c6 :|: g2 | c'2g2 g2g2 a2g2 z2a2 |
+b2^f2 g2a2 f2d2 z2a2 | b2^f2 g2d2 _e2c'2 d2a2 | b2ag ^f3g g4 zgab | c'efg cgab acde fefc |
+dfga bagf edc2 zfef | dBAB Ggfg ecBc Aaga | fdcd Bbab gede cc'bc' | agaf d'c'd'f gfge c'bc'e |
+fefc d2b2 b6Tag | a2gf Te2f2 B6g2 | A2f2 G2e2 b6ag | a2gf e2dc f2ed c2B2 |
+A2f2 G2e2 f6 :|
 `
   });
 
@@ -3577,6 +4025,34 @@ A3c' c'ba2 ag^f2 | ^f=ed2 dcB2 cBA2 | B3d A3d G3g | ^f3d g3d a3d |
 b3d a3d g3a | ^f4 d'6 d'2 | g4 c'6 c'2 | d6 c'2 b2a2 |
 bag2 ^f6 g2 | g4 d6 d2 | G4 c6 c2 | a6 g^f g3A |
 B3c B4 A3G | G12 :|
+`
+  });
+
+  add({
+    id: 'handel-hwv369-final',
+    group: 'Klasik · zor',
+    title: 'Händel · Final, Allegro (HWV 369)',
+    tip: 'On iki sekizlik dört geniş vuruşa bölünür: her üçlünün ilk notasına hafifçe yaslan. Baştaki zıplayan akorları (Fa–La–Fa, Do–La–Do) önce yavaş ve eşit çalış.',
+    abc: String.raw`X:1
+T:Händel · Final, Allegro (HWV 369)
+C:G. F. Händel (1685–1759)
+M:12/8
+L:1/8
+Q:3/8=100
+K:F
+% Alto blok flüt ve sürekli bas için yazıldı: Händel'in Op. 1 sonatlarından Fa majör Sonat (HWV 369), 4. bölüm, Allegro.
+% Kaynak: G. F. Händels Werke, Deutsche Händelgesellschaft, yay. F. Chrysander, cilt 27 (1879; kamu malı).
+% Dizgi: Mutopia Project, Björn Sothmann 2008, CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1397); buradan yalnız kamu malı eserin notaları alındı.
+% Burada yalnız blok flüt partisi var, sürekli bas yazılmadı. Blok flüt yazıldığı seste çalar: ton kaynaktaki gibi.
+% Notalar kaynağın MIDI'siyle nota nota karşılaştırıldı.
+|:faf cAc faf cAc | gbg ece agf zza | gab c'bc' f3 zzf | efg aga d3 zzg |
+cde fga bag agf | gfe fed edc gfe | agf edc =bag c'ba | gfe fed c6 :|:
+ceg ecG ceg c'ge | afd =Bdg edc z2z | faf cAc faf cAc | gbg ece agf zza |
+bag fed ^c2b a3 | zzb a3 zzb a2g | fed Ad^c d3 zzd' | e2d' d'2d' d'c'=b c'2c' |
+d2c' c'2c' c'ba b2b | c2b b2b bag abc' | d'c'b agf e3 zzc | def gab cde fga |
+bc'd' c'd'b a3 zza | gab c'bc' f3 zzf | efg aga d3 zzg | cde fga bag agf |
+gfe fed edc fga | def cfe f3- fge | f3- fga bag agf | gef cfe f6 :|
 `
   });
 

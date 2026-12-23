@@ -2481,6 +2481,48 @@ K:E
   });
 
   add({
+    id: 'gitar-milan-pavana-6',
+    group: 'Orta parçalar',
+    title: 'Milán · Pavana No. 6',
+    tip: 'Her ölçüde üç ikilik vuruş say; 8. ölçüdeki gibi tek başına duran akor üç vuruş tutulur. 4. ölçüde üst ses, 18. ölçüde bas dörtlüklerle yürür: yürüyen sesi önce tek başına çal, sonra öteki sesleri parmakların altında tutarak ekle.',
+    abc: String.raw`X:1
+T:Milán · Pavana No. 6
+C:Luis de Milán (y. 1500 – y. 1561)
+M:3/2
+L:1/4
+Q:1/2=84
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:D
+% Kaynak: L. de Milán, Libro de música de vihuela de mano intitulado El Maestro, Valencia 1536, birinci kitabın altıncı ve son pavanası (archive.org imslp-de-msica-de-vihuela-de-mano-miln-luis, sayfa n81). Tabulaturdan kendimiz yazdık.
+% Vihuelanın 3. teli gitarınkinden yarım ses pestir (Fa diyez); notalar gitarın olağan akorduna göre yazıldı, hiçbir ses değişmedi. Baskının birliği burada ikilik yazıldı.
+% Baskının notu: her ölçü üç birliktir, tek başına duran çift birlik bütün ölçüyü doldurur. Bu yüzden 8, 16 ve 24. ölçüler tek akordur.
+% Baskının pavanalar için notu: biraz hızlıca çalınır ve iki ya da üç kez tekrarlanır. Tekrar işareti bunun içindir.
+% Tabulatur yalnız teli, perdeyi ve vuruş anını verir; notaların ne kadar tutulduğu ve seslere bölünmesi bizim okumamızdır.
+[V:M] |: f2 f2 g2 | f4 g2 | f2 e2 d2 | cd cB A^G |
+[V:A] |: [Ad]2 [Ad]2 [Bd]2 | [Ad]4 [Bd]2 | [Ad]2 A2 ^G2 | [EA]4 x2 |
+[V:B] |: D2 D2 G,2 | D4 G,2 | D2 C2 B,2 | A,6 |
+[V:M] e2 e2 dc | B4 A2 | d4 c2 | d6 |
+[V:A] Ad cB F2 | [DG]4 F2 | D2 [EA]4 | A6 |
+[V:B] A,4 D2 | G,A, B,=C D2 | B,2 A,4 | D6 |
+[V:M] fg af g2 | fg af g2 | f2 e2 d2 | c6 |
+[V:A] d4 Bc | d4 Bc | [Ad]2 G2 x2 | AE F^G A^G |
+[V:B] D4 E2 | D4 E2 | D4 F2 | A,6 |
+[V:M] e2 e2 dc | BA Bc d2 | a2 a4 | d6 |
+[V:A] A2 A2 D2 | Gx x2 AG | d4 c2 | x6 |
+[V:B] A,B, CA, B,2 | [G,D]4 D2 | F2 [A,E]4 | D6 |
+[V:M] f4 g2 | f4 g2 | f2 e2 d2 | c6 |
+[V:A] dc BA Bc | d4 d2 | xd cA- A^G | A^G FE F^G |
+[V:B] x6 | D=C B,A, B,=C | D2 A,2 B,2 | A,6 |
+[V:M] e2 e2 dc | B4 e2 | d4 c2 | d6 :|
+[V:A] AB cA F2 | x4 AG | F2 [EA]4 | A6 :|
+[V:B] x6 | GF ED C2 | D2 A,4 | D6 :|
+`
+  });
+
+  add({
     id: 'gitar-tarrega-adelita',
     group: 'Orta parçalar',
     title: 'Tárrega · Adelita (mazurka)',
@@ -2600,6 +2642,70 @@ K:Am
   });
 
   add({
+    id: 'gitar-giuliani-etut-op100-13',
+    group: 'Orta parçalar',
+    title: 'Giuliani · Kapris, Mi minör (Op. 100 No. 13)',
+    tip: 'Bası ölçü boyunca tut, üstündeki sekizlikleri eşit çal. Bağlı iki notadan ikincisini sağ elle değil sol elle çıkar ve daha hafif bırak. 65. ölçüde el yedinci, 76. ölçüde on ikinci perdeye çıkar; bu yer değiştirmeleri önce ayrı çalış.',
+    abc: String.raw`X:1
+T:Giuliani · Kapris, Mi minör (Op. 100 No. 13)
+C:Mauro Giuliani (1781–1829)
+M:3/4
+L:1/8
+Q:1/4=108
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:Em
+% Kaynak: Mutopia Project (Mutopia-2011/12/12-1809), dizgi Glen Larsen, CC BY-SA 4.0;
+% dayandığı baskı: M. Giuliani, Études instructives, Op. 100, Ant. Diabelli et Comp., Viyana (D. et C. No. 4650); Boije 146. Baskıda "Affettuoso". Tamamı.
+% 3 ve 4. ölçülerin bağları baskıdan eklendi. Baskıda her bağın altında küçük bir sönme çatalı vardır (ikinci nota daha hafif); burada çizilmedi.
+% Baskıda parmak ve tel numarası yoktur, yalnız konum yazıları (I, II, III, VII, XII) vardır; tel işaretleri onlara göre bizim seçimimizdir.
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] zEGB(cB) | zEGB(cB) | z^DAB(cB) | z^DAB(cB) |
+[V:B] E,6 | E,6 | F,6 | F,6 |
+[V:M] zEGB(cB) | zAcf(gf) | zGBe(fe) | ^dcBAGF |
+[V:B] G,6 | A,6 | B,6 | B,2 z2 z2 |
+[V:M] zEGB(cB) | zEGB(cB) | zDAc(dc) | zDAc(dc) |
+[V:B] E,6 | E,6 | F,6 | F,6 |
+[V:M] zDGB(cB) | ABcdef | zgd!s3!Bdg | x6 |
+[V:B] G,6 | D6 | !s4!G6 | G4 z2 |
+[V:M] zBdd(ed) | zBdd(ed) | ^GE,B,E=GB | (e=f)edcB |
+[V:B] G6 | =F6 | x6 | x6 |
+[V:M] zcee(=fe) | z^cee(^fe) | ^AF,^CFAc | (fg)fed^c |
+[V:B] A6 | G6 | x6 | x6 |
+[V:M] z[!s3!Bd][!s3!Bd][!s3!Bd]z[!s3!Bd] | z[!s3!Bd][!s3!Bd][!s3!Bd]z[!s3!Bd] | z[!s3!Bd][!s3!Bd][!s3!Bd]z[!s3!Bd] | z[!s3!B^c][!s3!Bc][!s3!Bc]z[^Ac] |
+[V:B] B,4 D2 | E4 F2 | !s4!G4 D2 | E4 F2 |
+[V:M] zB^AB=cB | zBzBzB | zBzBzB | zBzBzB |
+[V:B] B,6 | A2 F2 A2 | G2 ^D2 E2 | G2 F2 E2 |
+[V:M] zB^ABcB | zBzBzB | zBzBzB | zBzBzB |
+[V:B] B,6 | A2 F2 A2 | G2 F2 E2 | G2 F2 E2 |
+[V:M] z^DFB^AB | zEGB^AB | z^DFB^AB | zEGB^AB |
+[V:B] B,2 z2 z2 | B,2 z2 z2 | B,2 z2 z2 | B,2 z2 z2 |
+[V:M] z^DFB^AB | z^DFB^AB | zEGB(cB) | zEGB(cB) |
+[V:B] B,2 z2 z2 | B,2 z2 z2 | E,6 | E,6 |
+[V:M] z^D=AB(cB) | z^DAB(cB) | zEGB(cB) | zAcf(gf) |
+[V:B] F,6 | F,6 | G,6 | A,6 |
+[V:M] zGBe(fe) | ^dcBAGF | zEGB(cB) | z^GBe(fe) |
+[V:B] B,6 | B,2 z2 z2 | E,6 | D6 |
+[V:M] zAce(=fe) | z=G^ce(^fe) | zGBe(ge) | zFA^dfd |
+[V:B] C6 | ^A,6 | B,6 | B,6 |
+[V:M] zEGB(cB) | z^DAB(cB) | zEGB(cB) | z^DAB(cB) |
+[V:B] E,6 | F,6 | E,6 | F,6 |
+[V:M] zEGB(cB) | zBde(=fe) | zAce(^fe) | zGBez^d |
+[V:B] E,6 | ^G,6 | A,6 | B,4 F2 |
+[V:M] z!s3!e!s2!gb(c'b) | z!s3!^d!s2!fb(c'b) | z!s3!e!s2!gb(c'b) | z!s3!^d!s2!fb(c'b) |
+[V:B] E,6 | !s6!B,6 | E,6 | !s6!B,6 |
+[V:M] z!s3!e!s2!gb(c'b) | zBde(=fe) | zAce(^fe) | zGBez^d |
+[V:B] E,6 | ^G,6 | A,6 | B,4 F2 |
+[V:M] zGBe(fe) | z!s3!B!s2!eg(ag) | z!s3!e!s2!gb(c'b) | z!s3!g!s2!be'(f'e') |
+[V:B] E,6 | E,6 | E,6 | E,6 |
+[V:M] z!s3!g!s2!be'(g'e') | x6 | [GBe]2 [GBe]2 [GBe]2 | [GBe]6 |]
+[V:B] E,6 | E,4 z2 | !f!E2 B,2 G,2 | E,6 |]
+`
+  });
+
+  add({
     id: 'gitar-bach-prelud-bwv-999',
     group: 'Orta parçalar',
     title: 'Bach · Prelüd, Re minör (BWV 999)',
@@ -2641,6 +2747,60 @@ K:Dm
 [V:B] A,4 z4 A2E2 | A,4 z4 B2G2 | A,4 z4 F2D2 | A,4 z4 F2D2 |
 [V:M] z^Gdf dGdG zGzG | zA^ce cAce fd=B^g | !fermata![A^ca]4 z4 z4 |]
 [V:B] A,4 z4 F2D2 | A,4 z4 z4 | [A,E]4 z4 z4 |]
+`
+  });
+
+  add({
+    id: 'gitar-sanz-canarios',
+    group: 'Zor parçalar',
+    title: 'Sanz · Canarios',
+    tip: 'Vuruş yer değiştirir: çoğu ölçü iki büyük vuruştur, 9. ölçü gibi duraklar ise üç dörtlük gibi sayılır. 37. ölçüden 49. ölçüye kadar başparmak yalnız boş telleri çalar, sol el üstteki tellerde kayar; o ölçüleri önce sol el olmadan dene.',
+    abc: String.raw`X:1
+T:Sanz · Canarios
+C:Gaspar Sanz (1640–1710)
+M:6/8
+L:1/8
+Q:3/8=92
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:D
+% Kaynak: G. Sanz, Instrucción de música sobre la guitarra española, Zaragoza 1674, Libro I, levha 8; 1697 baskısının taraması (archive.org instrucciondemus0000sanz). Tabulaturdan kendimiz yazdık.
+% Tabulatur yalnız teli, perdeyi ve vuruş anını verir; notaların ne kadar tutulduğu ve seslere bölünmesi bizim okumamızdır. Beş çift telli gitar için yazılmıştır, 6. tel hiç çalınmaz.
+% O gitarda 4. ve 5. teller ince de takılırdı: ezginin bu tellere geçtiği 21, 22, 23, 25 ve 27. ölçülerde (baştaki eksik ölçü sayılmadan) o notalar bir oktav yukarıda, ezginin yanında yazıldı; öteki yerlerde bas olarak bugünkü sesinde.
+% Baskıda 54. ölçünün ritim işaretleri ölçüyü doldurmaz: iki akor baskıdaki gibi dörtlük ve sekizlik, son nota noktalı dörtlük yazıldı. 16, 18, 26 ve 52. ölçülerin son notası, 24 ve 28. ölçülerdeki gibi dörtlüktür.
+% Ezginin büyük bölümü dört gitar için başka bir düzenlemeyle (MuseScore 5843043, PDMX arşivi, CC0) karşılaştırıldı: ortak cümleler aynı.
+% T işareti tril olarak yazıldı. Titretme işaretleri (yıldız), parmak noktaları ve bölümleri ayıran çift çizgiler alınmadı.
+[V:M] d e | fef gfg | [df]3 edc | Bcd !trill!edc | d3 fgf |
+[V:B] x2 | D3 B3 | x2D x3 | G3 A,3 | x2D D3 |
+[V:M] efe ded | cdc AGA | Bcd efg | f2 d2 a2 |
+[V:B] C3 B,3 | A,3 F3 | G3 A,3 | D4 xD |
+[V:M] b2b c'2c' | d'2 d'2 f2 | g2g a2a | f2 d2 A2 |
+[V:B] xGx xA,x | !s5!F4 xA, | xB,x xCx | D4 xF |
+[V:M] !s3!B2!s3!B !s3!c2!s3!c | [!s3!d!s2!f]4 a2 | g2g e2e | d2 d2 a2 |
+[V:B] x!s4!Gx x!s4!Ax | x2 D2 xA, | xB,x xCx | D4 x2 |
+[V:M] (fga) (efg) | d4 d'2 | (bc'd') e3 | d2d dcB |
+[V:B] D3 A,3 | x2 D2 x2 | [GB]3 (!s5!A,B,C) | D3 D3 |
+[V:M] ABA GAG | fed agf | xfe ABc | d2 d2 a2 |
+[V:B] x6 | x6 | G2x x3 | D4 x2 |
+[V:M] dcd efe | f2 d2 e2 | f2f edc | d2 d2 d'2 |
+[V:B] x6 | D4 A,2 | xGx x3 | D4 x2 |
+[V:M] b2b c'2c' | d'2 d'2 A2 | G2G A2A | F3 fgf |
+[V:B] xGx xA,x | !s5!F4 x2 | xB,x xCx | !s5!D2D D3 |
+[V:M] efe ^gfg | aga aga | bab c'bc' | d'2d' z3 |
+[V:B] C3 E3 | A,3 D3 | G3 A,3 | D3 A,DA, |
+[V:M] [!s2!fd']2[!s2!fd'] [!s2!gd']2[!s2!gd'] | [!s2!fd']3 z3 | [!s2!fd']2[!s2!fd'] [!s2!ac']2[!s2!ac'] | [!s2!fd']3 z3 |
+[V:B] xDx xGx | x2D A,DA, | xDx xA,x | x2D A,DA, |
+[V:M] [!s2!fd']2[!s2!fd'] [!s2!ac']2[!s2!ac'] | [!s2!gb]2[!s2!gb] [!s2!fa]2[!s2!fa] | [!s2!eg]2[!s2!eg] [ca]2[ca] | [df]3 z3 |
+[V:B] xDx xA,x | xGx xDx | xDx xA,x | x2D A,DA, |
+[V:M] [!s3!d!s2!f]2[!s3!d!s2!f] [!s3!c!s2!e]2[!s3!c!s2!e] | [!s3!Bd]2[!s3!Bd] [Ac]2[Ac] | [GB]2[GB] [!s4!A!s3!c]2[!s4!A!s3!c] | [!s3!d!s2!f]3 z3 |
+[V:B] xDx xA,x | xDx xA,x | xDx xA,x | x2D A,DA, |
+[V:M] d'b=c' b!s2!a!s2!g | !s2!f2 !s3!d2 e2 | fgf edc | d4 a2 |
+[V:B] x6 | x4 A,2 | D3 A,3 | x2 D2 x2 |
+[V:M] dcd efg | [A,DAdf]2[A,DAdf] d'3 | bc'd' c'd'c' | d'3 z3 |
+[V:B] D6 | x6 | G3 A,3 | x2D A,DA, |
+[V:M] d'c'd' c'd'c' | bc'b aba | bab aga | f2d z3 |]
+[V:B] D3 A,3 | G3 A,3 | G3 A,3 | D3 x3 |]
 `
   });
 
@@ -2917,6 +3077,62 @@ K:Em
 [V:M] x2 B2 e4 | x2 B2 e2 B2 | e4 x4 |]
 [V:A] (3zEG (3zEG (3zEG (3zEG | (3zEG (3zEG (3zEG (3zEG | x8 |]
 [V:B] E,6 B,2 | E,4 E,4 | E,4 x4 |]
+`
+  });
+
+  add({
+    id: 'gitar-albeniz-asturias',
+    group: 'Zor parçalar',
+    title: 'Albéniz · Asturias (Leyenda), ana tema',
+    tip: 'Ezgi başparmağın çaldığı kalın notalardadır; araya giren boş si teli hep aynı hafiflikte kalsın. 17. ölçüde el yedinci konuma çıkar ve boş siye 1. telin 7. perdesindeki si eklenir. Önce yalnız ezgiyi çal, sonra siyi araya kat.',
+    abc: String.raw`X:1
+T:Albéniz · Asturias (Leyenda), ana tema
+C:Isaac Albéniz (1860–1909)
+M:3/4
+L:1/8
+Q:1/4=108
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:Em
+% Kaynak: I. Albéniz, Cantos de España, Op. 232 No. 1, Prélude (Suite española, Op. 47 içindeki Asturias ile aynı parça), piyano için; Unión Musical Española, Madrid (archive.org 31761034227918).
+% Gitara bizim uyarlamamız: baş bölümü (62 ölçü) piyano baskısından yazıldı, sol minörden mi minöre aktarıldı; hiçbir gitar yayını kullanılmadı.
+% Piyanodan ayrılan yerler: 25-49. ölçülerdeki oktavlı büyük akorlar dört sese indi; 37-40, 42 ve 44. ölçülerde yinelenen oktavdan yalnız üst nota kaldı; 53-58. ölçüler
+% ile 59. ölçünün ilk notası bir oktav yukarıda, 60. ölçü bir oktav aşağıda ve son notasız; son akor altı tele dağıtıldı. "sf" burada sfz.
+% Baskı 62. ölçüde durur ve orta bölüme geçer. Tel işaretleri bizim seçimimizdir; baskıdaki piyano parmakları, "cresc." yazıları ve çatallar alınmadı.
+% Kontrol: ezgi ve yinelenen nota, baskıdan okunduktan sonra bağımsız bir piyano dizgisiyle (MuseScore 6098445, PDMX, CC0) nota nota karşılaştırıldı.
+[V:M] !pp!!>!E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | !>!E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | !>!E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | A/B/F/B/ G/B/A/B/ F/B/G/B/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !>!E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | !>!E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | E/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/G/B/ | A/B/F/B/ G/B/E/B/ D/B/C/B/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !pp!!>!B,/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/F/B/ | !>!B,/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/F/B/ | !>!B,/B/F/B/ A/B/!s3!B/B/ !s3!c/B/!s3!d/!s2!B/ | !s3!B/B/!s3!c/B/ A/B/!s3!B/B/ G/B/F/B/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !pp!!>!B,/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/F/B/ | !>!B,/B/!s3!B/B/ !s3!c/B/A/B/ !s3!B/B/F/B/ | !>!B,/B/A/B/ !s3!B/B/!s3!c/B/ !s3!d/!s2!B/!s3!B/!s2!B/ | !s3!c/B/A/B/ !s3!B/B/G/B/ A/B/F/B/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !s4!A/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s4!A/[Bb]/ !s5!F/[Bb]/G/[Bb]/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !>!!s5!E/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !s4!A/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s5!E/[Bb]/ D/[Bb]/!s6!C/[Bb]/ |
+[V:B] x6 | x6 | x6 | x6 |
+[V:M] !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s5!F/[Bb]/ !s4!A/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s3!=d/[Bb]/ | !s4!B/[Bb]/!s4!c/[Bb]/ !s4!A/[Bb]/!s4!B/[Bb]/ G/[Bb]/!s5!F/[Bb]/ |
+[V:B] !s6!B,x x4 | !s6!B,x x4 | !s6!B,x x4 | x6 |
+[V:M] !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !sfz!!>![!s3!^d!s2!fb]/[Bb]/!s5!F/[Bb]/ !s4!A/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s3!=d/[Bb]/ | !s4!B/[Bb]/!s4!c/[Bb]/ !s4!A/[Bb]/!s4!B/[Bb]/ G/[Bb]/!s4!B/[Bb]/ |
+[V:B] !s6!B,x x4 | !s6!B,x x4 | !s6!B,x x4 | x6 |
+[V:M] !fff!!>![!s3!e!s2!gb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !>![!s3!e!s2!gb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !fff!!>![!s3!e!s2!gb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !s4!A/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s4!A/[Bb]/ !s5!F/[Bb]/G/[Bb]/ |
+[V:B] E,x x4 | E,x x4 | E,x x4 | x6 |
+[V:M] !fff!!>![!s3!e!s2!gc']/c'/!s4!c/c'/ !s3!d/c'/!s4!B/c'/ !s4!c/c'/G/c'/ | !>![!s3!e!s2!gc']/c'/!s4!c/c'/ !s3!d/c'/!s4!B/c'/ !s4!c/c'/G/c'/ | !fff!!>![!s3!e!s2!gc']/c'/!s4!c/c'/ !s3!d/c'/!s4!B/c'/ !s4!c/c'/G/c'/ | !s4!A/c'/!s5!F/c'/ G/c'/!s4!A/c'/ !s5!E/c'/!s5!F/c'/ |
+[V:B] ^A,x x4 | ^A,x x4 | ^A,x x4 | x6 |
+[V:M] !fff!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!^A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !ff!!>![!s3!e!s2!gc']/c'/!s4!c/c'/ !s3!d/c'/!s4!B/c'/ !s4!c/c'/G/c'/ | !>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!^A/[Bb]/ !s4!B/[Bb]/!s5!F/[Bb]/ | !>![!s3!e!s2!gc']/c'/!s4!c/c'/ !s3!d/c'/!s4!B/c'/ !s4!c/c'/G/c'/ |
+[V:B] !s6!B,x x4 | ^A,x x4 | !s6!B,x x4 | ^A,x x4 |
+[V:M] !ff!!>![!s3!^d!s2!fb]/[Bb]/!s4!B/[Bb]/ !s4!c/[Bb]/!s4!A/[Bb]/ !s4!B/[Bb]/G/[Bb]/ | !s4!A/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s4!A/[Bb]/ !s5!F/[Bb]/G/[Bb]/ | !s5!E/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s4!A/[Bb]/ !s5!F/[Bb]/G/[Bb]/ | !s5!E/[Bb]/!s5!F/[Bb]/ G/[Bb]/!s5!E/[Bb]/ D/[Bb]/!s6!C/[Bb]/ |
+[V:B] !s6!B,x x4 | x6 | x6 | x6 |
+[V:M] !mf!!>![Bb]/B/!s4!B/B/ !s4!c/B/!s4!A/B/ !s4!B/!s2!B/G/B/ | !pp!A/B/F/B/ G/B/A/B/ F/B/G/B/ | E/B/F/B/ G/B/A/B/ F/B/G/B/ | E/B/F/B/ G/B/E/B/ D/B/C/B/ |
+[V:B] !s6!B,x x4 | x6 | x6 | x6 |
+[V:M] x/[!s3!^d!s2!f]/!s5!F/[!s3!d!s2!f]/ !s4!B/[!s3!d!s2!f]/!s4!c/[!s3!d!s2!f]/ !s4!^A/[!s3!d!s2!f]/!s4!B/[!s3!d!s2!f]/ | x/[!s3!e!s2!g]/!s5!F/[!s3!e!s2!g]/ !s4!c/[!s3!e!s2!g]/!s4!d/[!s3!e!s2!g]/ !s4!B/[!s3!e!s2!g]/!s4!c/[!s3!e!s2!g]/ | x/[!s3!^d!s2!f]/!s5!F/[!s3!d!s2!f]/ !s4!B/[!s3!d!s2!f]/!s4!c/[!s3!d!s2!f]/ !s4!^A/[!s3!d!s2!f]/!s4!B/[!s3!d!s2!f]/ | x/[!s3!e!s2!g]/!s5!F/[!s3!e!s2!g]/ !s4!c/[!s3!e!s2!g]/!s4!d/[!s3!e!s2!g]/ !s4!B/[!s3!e!s2!g]/!s4!c/[!s3!e!s2!g]/ |
+[V:B] !s6!B,6 | !s6!B,6 | !pp!!s6!B,6 | !s6!B,6 |
+[V:M] x/[!s3!^d!s2!f]/!s5!F/[!s3!d!s2!f]/ !s4!B/[!s3!d!s2!f]/!s4!c/[!s3!d!s2!f]/ !s4!^A/[!s3!d!s2!f]/!s4!c/[!s3!d!s2!f]/ | !s4!B/[!s3!^d!s2!f]/!s4!c/[!s3!d!s2!f]/ !s4!^A/[!s3!d!s2!f]/!s4!c/[!s3!d!s2!f]/ !s4!B/[!s3!d!s2!f]/!s5!F/[!s3!d!s2!f]/ | !s6!B,/!s5!^D/!s5!D/!s5!F/ !s5!F/!s4!B/!s4!B/!s3!^d/ !s3!d/!s2!f/!s2!f/b/ | !s4!B/!s3!^d/!s3!d/!s2!f/ !s2!f/b/b/^d'/ d'/f'/f'/z/ |
+[V:B] !s6!B,6- | B,6 | x6 | x6 |
+[V:M] !arpeggio!!fermata![!s6!B,!s5!F!s4!B!s3!^d!s2!fb]6- | [B,FB^dfb]2 z4 |]
+[V:B] x6 | x6 |]
 `
   });
 

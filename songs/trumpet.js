@@ -549,6 +549,29 @@ K:C
   });
 
   add({
+    id: 'trompet-clarke-trumpet-tune',
+    group: 'Kolay parçalar',
+    title: 'Clarke · Trumpet Tune (eskiden Purcell\'in sanılırdı)',
+    tip: 'Noktalı sekizlikleri dolu tut, ardındaki onaltılık kısa ve hafif kalsın. 3. ölçüde kalın La\'ya (1-2) inerken dudağını gevşet, havanı kesme. 7 ve 8, tekrarda 15 ve 16. ölçülerde Si natürel (2), öbür yerlerde Si♭ (1) çal. İki bölüm de ikişer kez çalınır.',
+    abc: String.raw`X:1
+T:Clarke · Trumpet Tune (eskiden Purcell'in sanılırdı)
+C:Jeremiah Clarke (yaklaşık 1674–1707) · The Island Princess, 1699
+M:4/4
+L:1/8
+Q:1/4=116
+K:F
+% Kaynak: PDMX derlemesi (MuseScore), "Purcell's Trumpet Tune" (40908), kamu malı; si bemol trompet için fa majör yazılmış.
+% Asıl ton re majör, bir yedili yukarıda; bu yazım pes ve rahat bölgededir. İki bölümün ayrı ayrı tekrarı eklendi.
+% P. Gouin'in klavye dizgisi (Les Éditions Outremontaises, 2006, re majör) gözle ölçü ölçü, flutetunes.com MIDI'si nota nota
+% karşılaştırıldı: ezgi aynı; onlardaki kısa süslemeler yazılmadı, yalnız 8. ölçünün trili var.
+|: !f!c2 c2 c3 B | A>G F>A G2 C2 | A,2 C2 F2 C2 | F>G A>B G4 |
+c2 c2 c3 B | A>G F>A G2 C2 | F>G F>G A>=B A>=B | !trill!=B4 c4 :|
+|: G2 G2 G3 A | G>F E>F G2 C2 | c2 c2 c3 d | c>B A>B c2 F2 |
+c>B A>c B>A G>B | A>G F>A G2 C2 | F>A G>B A>c B>A | G3 F F4 :|
+`
+  });
+
+  add({
     id: 'trompet-taps',
     group: 'Kolay parçalar',
     title: 'Butterfield · Taps (Amerikan yat borusu)',
@@ -625,6 +648,31 @@ G6 D3 G3 | ABG A2A d3- d z d!<)! | !ff!def g z B (d3- dc)A | G3- G z z z6 |]
   });
 
   add({
+    id: 'trompet-hummel-rondo',
+    group: 'Orta parçalar',
+    title: 'Hummel · Trompet Konçertosu, 3. bölüm: Rondo teması',
+    tip: 'Tema fısıldar gibi hafif başlar: sekizlikleri kısa, onaltılıkları net bir dille çal, hızlanma. 6. ve 7. ölçülerde Do\'dan Fa\'ya (0, 1) sıçrarken havanı kesme. 14 ve 15. ölçülerde ezgi tiz La\'ya (1-2) tırmanır: orayı önce yavaş ve bağlı çalış.',
+    abc: String.raw`X:1
+T:Hummel · Trompet Konçertosu, 3. bölüm: Rondo teması
+C:Johann Nepomuk Hummel (1778–1837) · Trompet Konçertosu, 1803
+M:2/4
+L:1/16
+Q:1/4=126
+K:F
+% Kaynak: "Hummel Trompetenkonzert, 3. Satz", dizgi Thepriest75, Wikimedia Commons, 2020, CC BY-SA 4.0 (mi majör, on dokuz tam ölçü)
+% (https://commons.wikimedia.org/wiki/File:Hummel_Trompetenkonzert,_3._Satz.png).
+% Konçerto mi majördür; bugün çoğu trompetçinin çaldığı mi bemol tona alındı, si bemol trompette fa majör okunur.
+% Yalnız solonun rondo teması. trumpetstudio.com MIDI'sinin solo iziyle (mi bemol majör) nota nota karşılaştırıldı.
+!p!cc |
+c2cc c2cc | c2cc cdcB | A2A2 G2G2 | F4 z2cc |
+c2cf c2cc | c2cf c2dc | B2B2 A2A2 | G4 z2GA |
+B2B2 B2B2 | A2c2 z2GA | B2B2 B2B2 | A2c2 z2FG |
+A2AB c2de | f2fg a2fc | A2A2 G2c2 | A4 z2FG |
+A2AB c2de | f2fg afcA | F2F2 G2G2 | F4 z2 |]
+`
+  });
+
+  add({
     id: 'trompet-last-post',
     group: 'Orta parçalar',
     title: 'İngiliz borusu · Last Post (gün sonu çağrısı)',
@@ -671,6 +719,40 @@ eeee | (g2 e)c | ecec | (e2 c)e |
 eeee | (g2 e)c | ecGG | c3 G |
 c(e/c/) Ge | c(e/c/) Ge | c(e/c/) Gc | (e2 c)G |
 c(e/c/) Ge | c(e/c/) Ge | c(e/c/) GG | c3 |]
+`
+  });
+
+  add({
+    id: 'trompet-suppe-hafif-suvari',
+    group: 'Orta parçalar',
+    title: 'Suppé · Hafif Süvari Alayı, Uvertür',
+    tip: 'İlk 16 ölçü çağrıdır: uzun notaları dolu tut, üçlemeleri eşit çal. 7. ve 8. ölçülerde Mi natürel (0), ondan önce Mi♭ (2) gelir. 17. ölçüde galop başlar: ölçüde iki vuruş say, dilin hafif olsun. 22 ve 23. ölçülerde kalın Fa\'ya inip dönen yeri ayrıca çalış.',
+    abc: String.raw`X:1
+T:Suppé · Hafif Süvari Alayı, Uvertür
+C:Franz von Suppé (1819–1895) · Leichte Kavallerie, 1866
+M:2/2
+L:1/8
+Q:1/4=168
+K:Bb
+% Kaynak: 1. klarnet partisi (si bemol), dizgi Pkx166h, IMSLP üzerinden archive.org, CC BY 3.0
+% (https://archive.org/details/imslp-kavallerie-supp-franz-von). Asıl ton la majör; okunması kolay olsun diye yarım ton pes alındı.
+% Uvertürün 13–20. ölçüleri (son çağrı ve orkestranın cevabı) ile 78–101. ölçüleri (galop). En baştaki iki trompet çağrısı bu
+% partide sustur ve telifsiz bir kaynağı bulunamadı; bu yüzden alınmadı. Ortadaki Allegro ve galoptan sonrası da yok.
+% Uygulama parçada tek tempo çaldığı için baştaki Maestoso iki kat uzun nota değerleriyle yazıldı: asıldaki bir ölçü burada iki ölçüdür.
+% Galop ezgisi 1885 piyano baskısıyla (Light Cavalry, John F. Ellis & Co., Washington) gözle, flutetunes.com MIDI'siyle nota nota,
+% çağrı (1–2. ve 5–6. ölçüler) J. Kola'nın akordeon düzenlemesiyle (Budapeşte 1960) gözle karşılaştırıldı. 3–4. ve 7–15. ölçüler
+% orkestra uyumunun iç sesidir, yalnız klarnet partisine dayanır.
+!p!e8 | c2 (3eee g2 eg | !ff!e8 | e3 e e4 |
+!p!e8 | c2 (3eee g2 eg | !ff!=e8 | =e3 e e4 |
+f8 | f3 f f4 | a3 a a4 | a3 a a4 |
+a2 a4 a2- | a2 a4 a2- | a2 z2 z4 | z8 ||
+[M:6/8]z3 z2 !ff!(B/c/) |: d z d/d/ d z (B/c/) | d z d/d/ d z (B/c/) |
+d z d/d/ .d.c.d | (g3 f3) | e z F/F/ F z e | d z F/F/ F z d |
+(cd).c (BA).G | (c3 F) z (B/c/) | d z d/d/ d z (B/c/) | d z d/d/ d z (B/c/) |
+d z d/d/ .d.c.d | (g3 f3) | e z F/F/ F z e | d z F/F/ F z d |
+(cd).c (G2 A) |1 B z2 z2 (B/c/) :|2 B z .D .F.B.d || f3 g3 | f z2 .f=e(f |
+g) z c ({d}c=Bc | d2) .c .A2 .F | f3 g3 | f z2 .f=e(f |
+g).c.d (f.e).c | B z2 z3 |]
 `
   });
 
@@ -890,6 +972,40 @@ e3cd3B c2BA d2c2 | B3AA3G G6 :|
   });
 
   add({
+    id: 'trompet-wagner-tannhauser-marsi',
+    group: 'Zor parçalar',
+    title: 'Wagner · Tannhäuser, Konukların Girişi',
+    tip: 'Baştaki çağrıda tekrarlanan Fa\'lar kısa ve eşit olsun; 5. ölçüdeki geniş ezgide uzun notaları sonuna kadar dolu tut. 23. ölçüdeki Fa-Mi-Mi♭-Re inişini (1, 0, 2, 1) önce yavaş çal. 35. ölçüde tiz La\'ya (1-2) çıkarken havanı hızlandır.',
+    abc: String.raw`X:1
+T:Wagner · Tannhäuser, Konukların Girişi
+C:Richard Wagner (1813–1883) · Tannhäuser, 1845
+M:2/2
+L:1/8
+Q:1/4=138
+K:Bb
+% Kaynak: "Tannhäuser", şan-piyano partisyonu, düz. Gustav F. Kogel (1849–1921), Adolph Fürstner, Berlin 1909, plaka A. 5645 F, s. 150–154
+% (https://archive.org/details/tannhuserundders00wagn_1; telif süresi dolmuş). Sahne trompetlerinin çağrısının üst sesi (s. 150),
+% korodaki birinci tenorun ezgisi (s. 153–154), kemanların ikinci ezgisi (s. 151) ve yeniden koro ezgisi. Aradaki orkestra bölümleri alınmadı.
+% Asıl ton si majör; okunması kolay olsun diye bir küçük üçlü pes alındı: si bemol majör okunur, la bemol majör duyulur. İkinci ezginin tekrarı bir oktav aşağıda yazıldı.
+% 1874 tarihli iki piyano baskısıyla (H. Maylath, Wm. A. Pond, New York, re majör; M. Mateo, D. P. Faulds, sol majör)
+% gözle ölçü ölçü karşılaştırıldı. Baskıdaki iki ile dört ölçülük cümle bağları nota adlarının içinden geçtiği için ölçü içinde bölündü.
+!f!z F/F/ FF FFFF | .F.D.F.B d2 f>f | f2 d>d d2 B2 | c2 z2 z4 |
+!mf!(f4 d7/2B/) | !turn!B4 (f2 e2) | (d3 B) (d>c B>A) | B4 F2 z2 |
+(g4 e7/2c/) | !turn!c4 (g2 f2) | (d3 B) (fe G>c) | B4 A2 z2 |
+d4 B3 F | F6 F2 | f4 d3 B | B4 B4 |
+!<(!g4 e3 c!<)! | (g2 f2) e2 d2 | (f2 e2 d2) c2 | B4 z4 ||
+!p!(F4 =E>F G>A | B4) ({c}B>A B>d) | (f3 =e) (_ed c>B) | (A4 G)(=Bce |
+g4) (=Bcde) | (e3 c) (Ace=e) | (gfdA) ({c}!<(!BA B>!<)!d) | (!>(!f=e_e=B) (dc A>!>)!F) |
+!p!(F4 =E>F G>A | !<(!B4) ({c}B>A B>d) | (f3 =e) (_ed c>B) | (A4 G)(=Bce |
+g4) (=Bcde) | (f3 d) (Bc^cd) | (caf=B) (dc _B>!<)!G) | !f!F2 z2 z4 ||
+!f!(f4 d7/2B/) | !turn!B4 (f2 e2) | (d3 B) (d>c B>A) | B4 F2 z2 |
+(g4 e7/2c/) | !turn!c4 (g2 f2) | (d3 B) (fe G>c) | B4 A2 z2 |
+d4 B3 F | F6 F2 | f4 d3 B | B4 B4 |
+!<(!g4 e3 c!<)! | (g2 f2) e2 d2 | (f2 e2 d2) c2 | B4 z4 |]
+`
+  });
+
+  add({
     id: 'trompet-musorgski-promenad',
     group: 'Zor parçalar',
     title: 'Musorgski · Promenad (Bir Sergiden Tablolar)',
@@ -1027,11 +1143,13 @@ gg ff | g/a/b/g/ e/f/g/e/ | f2 z2 |]
     'genc-osman', 'sancak-marsi', 'istiklal-marsi-ilk-beste', 'ordunun-duasi', 'neside-i-zafer', 'kacanik-marsi',
     'gafil-ne-bilir', 'amalimiz-efkarimiz', 'cihadi-ekber-marsi', 'sehzade-suleyman-marsi', 'nese-ye-ovgu',
     'frere-jacques', 'brahms-ninni', 'dvorak-largo', 'elgar-pomp', 'marseillaise', 'schubert-ave-maria',
-    'handel-largo', 'handel-lascia', 'verdi-la-donna-e-mobile', 'mozart-nachtmusik', 'beethoven-7-senfoni',
-    'caykovski-kugu-golu', 'caykovski-uyuyan-guzel-valsi', 'strauss-mavi-tuna', 'greensleeves',
+    'handel-largo', 'handel-lascia', 'londonderry-air', 'verdi-va-pensiero', 'verdi-la-donna-e-mobile', 'katibim',
+    'puccini-nessun-dorma', 'mozart-nachtmusik', 'beethoven-7-senfoni', 'caykovski-kugu-golu',
+    'caykovski-uyuyan-guzel-valsi', 'strauss-mavi-tuna', 'smetana-moldau', 'borodin-polovec-dansi', 'greensleeves',
     'offenbach-barcarolle', 'schubert-serenat', 'verdi-aida-zafer-marsi', 'caykovski-napoli-dansi',
-    'rossini-william-tell', 'bizet-toreador', 'offenbach-cancan', 'mendelssohn-dugun-marsi', 'radetzky-marsi',
-    'sousa-yildizlar', 'bach-jesu-joy', 'bach-wachet-auf', 'beethoven-turk-marsi', 'vivaldi-ilkbahar',
-    'caykovski-findikkiran-mars', 'brahms-macar-dansi-5', 'joplin-entertainer', 'grieg-dag-krali'
+    'verdi-brindisi', 'rossini-william-tell', 'bizet-toreador', 'offenbach-cancan', 'mendelssohn-dugun-marsi',
+    'radetzky-marsi', 'sousa-yildizlar', 'bach-jesu-joy', 'bach-wachet-auf', 'ravel-bolero', 'beethoven-turk-marsi',
+    'vivaldi-ilkbahar', 'caykovski-findikkiran-mars', 'brahms-macar-dansi-5', 'joplin-entertainer',
+    'grieg-dag-krali'
   ]);
 })(typeof window !== 'undefined' ? window : globalThis);

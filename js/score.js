@@ -647,7 +647,8 @@
   /**
    * The same for music in several voices, which strTranspose does not get right: every pitch is written anew, as many
    * letters further as the key it stands in moves, with an accidental exactly where the old text has one. What stands in
-   * the text without one then follows the signature, or the accidental before it in the bar, as it did.
+   * the text without one then follows the signature, or the accidental before it in the bar, as it did. Where that would
+   * take three sharps or flats, which no sign gives, the letter next to it takes the note, and those after it in the bar.
    */
   function transposeVoices(abc, shift) {
     const { fifthsOf, movedFifths, movedKey } = BF.instruments;
@@ -661,6 +662,7 @@
     const KEY = /^\s*[A-G][#b]?\s*(?:maj|min|mix|dor|phr|lyd|loc|ion|aeo|m(?![a-z]))?[a-z]*(?=\s|$)/i;
     const moveKey = (value) => value.replace(KEY, (k) => movedKey(k.trim(), shift));
     const steps = new Map(); // by voice, as each one's line carries its key on
+    const bent = new Map(); // the notes of a bar that went to another letter: old step -> new one
     let voice = '';
     let first = 0;
     let inMusic = false;
@@ -676,7 +678,9 @@
       }
       if (!inMusic) return line;
       // Signs, words and other fields may hold letters too: they pass as they are.
-      return line.replace(/![^!]*!|"[^"]*"|%.*$|\[([A-Za-z]):([^\]]*)\]|([\^=_]*)([A-Ga-g])([,']*)/g, (all, name, value, accidental, letter, marks) => {
+      bent.clear();
+      return line.replace(/![^!]*!|"[^"]*"|%.*$|\[([A-Za-z]):([^\]]*)\]|\||([\^=_]*)([A-Ga-g])([,']*)/g, (all, name, value, accidental, letter, marks) => {
+        if (all === '|') bent.clear();
         if (name === 'V') voice = value.trim().split(/\s/)[0];
         if (name === 'K' && KEY.test(value)) {
           steps.set(voice, lettersFor(value.trim()));
@@ -685,9 +689,12 @@
         if (!letter) return all;
         const was = stepOf(letter, marks);
         const step = was + (steps.has(voice) ? steps.get(voice) : first);
-        if (!accidental) return writeStep(step);
+        if (!accidental) return writeStep(bent.has(was) ? bent.get(was) : step);
         const midi = naturalMidi(was) + count(accidental, '^') - count(accidental, '_') + shift;
-        return (ACCIDENTAL_FOR[midi - naturalMidi(step)] || '') + writeStep(step);
+        const by = midi - naturalMidi(step);
+        const to = by in ACCIDENTAL_FOR ? step : step + Math.sign(by);
+        if (to === step) bent.delete(was); else bent.set(was, to);
+        return (ACCIDENTAL_FOR[midi - naturalMidi(to)] || '') + writeStep(to);
       });
     }).join('\n');
   }
@@ -822,7 +829,7 @@
   /**
    * Moved to another key, a note that was flat or sharp there can get two signs (a C flat a tone lower is a B double flat).
    * A note that had one sign or none does not get two: it is written as the plain note that sounds the same. Where another note
-   * of the staff stands on that note's line at the same time, the two would hide each other, and it stays as it is.
+   * of the staff stands on that note's line at the same time, and stays there, the two would hide each other: it stays as it is.
    */
   function plainSpelling(moved, original, shift, poly) {
     // All notes of every chord and voice, whatever the instrument: what is not read here could not be checked.
@@ -835,9 +842,15 @@
     if (first.length !== written.length) return moved;
     const plainStep = (s) => s.step + Math.sign(s.midi - naturalMidi(s.step));
     const staffOf = staffIn(now.tl);
-    const taken = (s) => s.startW !== undefined
-      && written.some((x) => x !== s && x.at >= 0 && x.startW === s.startW && x.step === plainStep(s) && staffOf(x) === staffOf(s));
-    const changes = new Map(written.filter((s, i) => isDouble(s) && !isDouble(first[i]) && !taken(s)).map((s) => [s.at, s]));
+    const taken = (s, going) => s.startW !== undefined
+      && written.some((x) => x !== s && x.at >= 0 && x.startW === s.startW && x.step === plainStep(s) && staffOf(x) === staffOf(s) && !going.has(x));
+    let going = new Set(written.filter((s, i) => isDouble(s) && !isDouble(first[i])));
+    // One that has to stay may keep the next from going.
+    for (let before = -1; before !== going.size;) {
+      before = going.size;
+      going = new Set(Array.from(going).filter((s) => !taken(s, going)));
+    }
+    const changes = new Map(Array.from(going, (s) => [s.at, s]));
     if (!changes.size) return moved;
     // The other end of a tie is written too, but not struck again: only where both ends look the same is it a tie.
     const before = new Map(); // by staff and voice, the changed notes of its last chord: their sounds by their steps

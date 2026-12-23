@@ -1112,12 +1112,12 @@
 
   await test('together: an accidental beside a grace note, an ornament and a dot', () => {
     const one = (notes) => `X:1\nM:3/4\nL:1/8\nK:C\n${notes} |]\n`;
-    const two = (upper, lower) => `X:1\nM:3/4\nL:1/8\n%%score (M A)\nV:M clef=treble stem=up\nV:A clef=treble stem=down\nK:C\n[V:M] ${upper} |]\n[V:A] ${lower} |]\n`;
+    const two = (upper, lower, key = 'C') => `X:1\nM:3/4\nL:1/8\n%%score (M A)\nV:M clef=treble stem=up\nV:A clef=treble stem=down\nK:${key}\n[V:M] ${upper} |]\n[V:A] ${lower} |]\n`;
     /** The least room between an accidental and the signs of a kind at its height, in the units of the page. */
     const room = (kind) => (tl, box) => {
       const svg = box.querySelector('svg');
       const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-      const signs = [...box.querySelectorAll('.abcjs-note [data-name]')].map((x) => ({ x, name: x.getAttribute('data-name'), b: x.getBoundingClientRect() }));
+      const signs = [...box.querySelectorAll('.abcjs-note [data-name], .abcjs-staff-extra [data-name]')].map((x) => ({ x, name: (x.closest('.abcjs-note') ? '' : 'opening ') + x.getAttribute('data-name'), b: x.getBoundingClientRect() }));
       const beside = signs.filter((a) => /^accidentals/.test(a.name)).flatMap((a) => signs.filter((o) => o.x !== a.x && kind.test(o.name) && Math.min(a.b.bottom, o.b.bottom) - Math.max(a.b.top, o.b.top) > -k)
         .map((o) => (Math.max(a.b.left, o.b.left) - Math.min(a.b.right, o.b.right)) / k));
       return beside.length ? Math.min(...beside) : NaN;
@@ -1128,7 +1128,8 @@
       'a trill': [one('c2 !trill!_b2 c2'), /^scripts/],
       'an accent': [one('c2 !>!^F2 c2'), /^scripts/],
       'the dot of another voice': [two('f3 f3 | f3 f3', 'B^dBdBd | B^dBdBd'), /^dots/],
-      'the sign of a voice with a grace note': [two('^e2 e2 e2', '{/B}^c2 c2 c2'), /^accidentals/]
+      'the sign of a voice with a grace note': [two('^e2 e2 e2', '{/B}^c2 c2 c2'), /^accidentals/],
+      'the signatures, in the second voice': [two('=e6', '[=A=B=d]6', 'Ab'), /^opening /]
     };
     for (const [name, [abc, kind]] of Object.entries(pieces)) {
       const found = [340, 1000].map((w) => drawnAt(BF.score.prepare(abc, { instrument: I.get('piano'), written: true, names: true }), w, room(kind)));
@@ -1734,7 +1735,9 @@
     };
     // Für Elise; ties and grace notes; two voices on a staff; chords with a double sharp of their own.
     for (const [id, song, transpose, signs] of [['piano', 'piyano-fur-elise', -1, 0], ['guitar', 'gitar-mars-kacanik', -1, 0], ['piano', 'piyano-chopin-prelud-28-4', -1, 0],
-      ['guitar', 'gitar-mars-neside-i-zafer', -1, 0], ['guitar', 'gitar-bach-bourree-mi-minor', -1, 0], ['guitar', 'gitar-tarrega-gran-vals', -3, 3]]) {
+      ['guitar', 'gitar-mars-neside-i-zafer', -1, 0], ['guitar', 'gitar-bach-bourree-mi-minor', -1, 0], ['guitar', 'gitar-tarrega-gran-vals', -3, 3],
+      // Four flats, and in the middle four sharps written one by one: a sharp of three, and two doubles side by side in a chord.
+      ['piano', 'piyano-beethoven-patetik-2', -2, 0], ['piano', 'piyano-beethoven-patetik-2', 3, 0]]) {
       const s = BF.library.songsFor(id).find((x) => x.id === song);
       eq('files: ' + song + ' moved by ' + transpose, moved(s.abc, id, transpose), { warning: null, signs, misread: 0, same: true });
     }
@@ -1743,6 +1746,8 @@
     eq('files: a grace note is written plainly too', chord('Am', '{^G}[Ac]2 A2 |]'), '=G ^G');
     // A sharp and the note above it at once would stand on one line: there the two signs are the lesser evil.
     eq('files: two notes of a chord do not share a line', chord('Am', '^G4 | [^GA]4 |]'), '=G ^^F');
+    eq('files: but where that one makes way too, both are plain', chord('F', '[^G^A]4 |]'), '=G =A');
+    eq('files: a note that would need three sharps, and those after it in its bar', moved(HEAD + '%%score (1 2)\nV:1\nV:2\nK:Ab\n[V:1] ^A2 A2 | A4 |]\n[V:2] E2 E2 | E4 |]\n', 'piano', -2), { warning: null, signs: 0, misread: 0, same: true });
     eq('files: the same for two voices', moved(HEAD + '%%score (1 2)\nV:1\nV:2\nK:Am\n[V:1] A2 ^G2 | ^G4 |]\n[V:2] ^G2 A2 | E4 |]\n', 'guitar', -1), { warning: null, signs: 2, misread: 0, same: true });
 
     // Every song has its advice, on every instrument.
@@ -4316,7 +4321,8 @@
 
     // Every song of the baritone, both ways.
     const NAME = /(^|[^A-Za-zÇĞİÖŞÜçğıöşü])(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]?)(?![a-zçğıöşü])/g;
-    const namesIn = (text) => [...text.matchAll(NAME)].map((m) => m[2] + m[3]);
+    // The article in the name of an opera is no note.
+    const namesIn = (text) => [...text.replace(/La traviata/g, '').matchAll(NAME)].map((m) => m[2] + m[3]);
     const SOL = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
     const HALF = [0, 2, 4, 5, 7, 9, 11];
     /** The name of the note a tone lower, on the letter before. */
@@ -4343,7 +4349,7 @@
         if (text[0].map(toneDown).join() !== text[1].join()) say('speaks of ' + text[0] + ', in the bass clef of ' + text[1]);
       }
     }
-    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [104, []]);
+    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [118, []]);
 
     // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
     app.setClef('bass');

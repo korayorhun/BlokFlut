@@ -213,6 +213,34 @@ B,>G, B,G, | B,/B,/B,/G,/ B,G, | C2 !fermata!z2 |]
   });
 
   add({
+    id: 'mandolin-kara-gozler',
+    group: 'Orta parçalar',
+    title: 'Hermann · Kara Gözler (Oçi Çornıye)',
+    tip: 'İlk 17 ölçü yalın ezgidir; 18. ölçüden başlayarak aynı ezgi hiç durmayan sekizliklerle gelir. Sol♯, Re telinin 6. perdesidir ve ardından hep boş La çalınır: parmağını erkenden hazırla. 31. ölçüde uzatma işaretli Fa\'da (Mi teli, 1. perde) bekle, sonra bitir.',
+    abc: String.raw`X:1
+T:Hermann · Kara Gözler (Oçi Çornıye)
+C:Florian Hermann (19. yüzyıl) · Rus romansı, 1884
+M:3/4
+L:1/8
+Q:1/4=126
+K:Dm
+% Kaynak: PDMX derlemesi (MuseScore). İlk 16 ölçü: "Russian Folk Song / Ochi chorniya" (1724406), kamu malı, dizgi Jake Russell;
+% yalnız ezgi alındı, la minörden re minöre aktarıldı, uzayan notaların bağları 1926 baskısındandır. Sekizlik çeşitleme: "Schwarze Augen"
+% (4839377), kamu malı; dizgide unutulan bekar işaretleri aynı kalıbın öbür ölçülerine göre tamamlandı (22, 23, 26 ve 27. ölçüler).
+% Ezgi, Black Eyes adlı 1926 baskısıyla (Horlick ve Stone, Carl Fischer, New York; yalnız karşılaştırma için) ölçü ölçü karşılaştırıldı.
+^G2A2 |
+B3A A2- | A2 ^G2A2 | B3A A2- | A2 A2d2 |
+d3^c c2- | c2 e2f2 | e3d d2- | d2 f2g2 |
+f3e e2- | e2 e2f2 | e3d d2- | d2 ^G2A2 |
+B3A A2- | A2 E2F2 | E3D D2- | D2 ^G2A2 ||
+BA^GA BA | ^GABA GA | BA^GA BA | ^GABA de |
+d^c=c^c dc | =c^cdc ef | ed^cd ed | ^cded fg |
+fe^de fe | ^defe gf | ed^cd ed | ed^cd ^GA |
+BA^GA BA | ^GA !fermata!f2e2 | d6- | d2 |]
+`
+  });
+
+  add({
     id: 'mandolin-pestalozza-ciribiribin',
     group: 'Orta parçalar',
     title: 'Pestalozza · Ciribiribin (vals)',
@@ -342,6 +370,33 @@ cBc e^de | a2 g g^fg | bab =fed | (e3 c)GG |
 cBc e^de | a2 g g^fg | bag =fed | c3 [ce]GG |
 cBc e^de | a2 g g^fg | bag =fed | (e3 c)GG |
 cBc e^de | a2 g g^fg | bag =fed | c3 [ce]2 z |]
+`
+  });
+
+  add({
+    id: 'mandolin-korobeyniki',
+    group: 'Orta parçalar',
+    title: 'Rus halk ezgisi · Korobeyniki',
+    tip: 'Dörtlükleri sıkı say, noktalı notayı tam tut. 25. ölçüden başlayarak iki tele birden vurulur: Re telinin 6. perdesindeki Sol♯ yerinde kalır, La telinde Si, Do ve Re değişir. 27. ölçüde Mi (Re teli, 2. perde) ile Do (La teli, 3. perde) birlikte çalınır. Önce iki sesi ayrı ayrı çalış.',
+    abc: String.raw`X:1
+T:Rus halk ezgisi · Korobeyniki
+C:Rus halk ezgisi, 19. yüzyıl (sözler: N. A. Nekrasov, 1861)
+M:2/4
+L:1/8
+Q:1/4=126
+K:Am
+% Kaynak: PDMX derlemesi (MuseScore). İlk 16 ölçü: "Korobeiniki, Russian Folk Song, 19th Century" (585906), kamu malı; 4/4 yazımı 2/4'e
+% bölündü. Çift sesli bölüm: prima balalayka partisi "Коробейники" (4378076), CC0 1.0. Bu bölümün 4. ölçüsünde balalaykanın üç notalık
+% çift sesleri mandolinde yan yana iki tele düşmediği için yalnız ezgi yazıldı; öbür ölçüler aynen.
+% Bilgisayar oyunundaki düzenlemeden hiçbir şey alınmadı; yalnız halk ezgisi.
+E3^G | B2 ^GE | A3c | e2 dc |
+B3c | d2 e2 | c2 A2 | A4 |:
+f3g | a2 gf | e3f | e2 dc |
+B3c | d2 e2 | c2 A2 | A4 :|
+[^GB]3[Gc] | [^Gd]2 [!s3!G!s2!e]2 | [Ec]2 [EA]2 | e2 dc |
+[^GB]3[Gc] | [^Gd]2 [!s3!G!s2!e]2 | [Ec]2 [EA]2 | A[GA] [FA][EA] |:
+[df]3[dg] | [da]2 [dg][df] | [ce]3[df] | [ce]2 [Bd][Ac] |
+[^GB]3[Gc] | [^Gd]2 [!s3!G!s2!e]2 | [Ec]2 [EA]2 |1 A[GA] [FA][EA] :|2 [EA]4 |]
 `
   });
 
@@ -509,6 +564,32 @@ D3G/A/ A4 | G2D2 G,4 |]
   });
 
   add({
+    id: 'mandolin-vivaldi-largo',
+    group: 'Orta parçalar',
+    title: 'Vivaldi · Largo (Re majör konçerto, RV 93, 2. bölüm)',
+    tip: 'Çok ağır çal ve dörtlük vuruşu içinden sekizliklere böl: noktalı onaltılıklar ancak öyle yerine oturur. Her bölüm iki kez çalınır; ikincisini daha hafif dene. En tiz nota 23. ölçüdeki Do♯\'tir (Mi teli, 9. perde): elini oraya erkenden kaydır.',
+    abc: String.raw`X:1
+T:Vivaldi · Largo (Re majör konçerto, RV 93, 2. bölüm)
+C:Antonio Vivaldi (1678–1741)
+M:4/4
+L:1/16
+Q:1/4=40
+K:D
+% Kaynak: Lavta konçertosu, re majör, RV 93; dizgi Shane S. Ellis (2010), lisans: CC BY 3.0; dosya Internet Archive'dan:
+% https://archive.org/details/imslp-concerto-in-d-major-rv-93-vivaldi-antonio. Solo partinin üst sesi alındı; dizgicinin gitar için eklediği
+% bas ve akor notaları alınmadı. Lavta bu notayı bir oktav kalın duyurur, mandolinde yazıldığı yerde çalınır.
+% Fabio Rizza'nın el yazmasından hazırladığı partisyonla (yalnız karşılaştırma için) ölçü ölçü karşılaştırıldı ve ona göre düzeltildi:
+% 5. ölçünün ikinci vuruşu La (dizgide Sol), 8. ölçünün dördüncü notası Mi (dizgide Do diyez), 13. ölçünün ilk vuruşu eşit onaltılık
+% (dizgide noktalı), 14. ölçünün ikinci vuruşunun son notası Do bekar (dizgide Do diyez); son ölçüdeki tril ve uzatma işareti de oradandır.
+|:!mf!d>fg>a d>fa>f e>cd>e A>ba>g | f>ad>f a>fe>d e2A2 z2a2 | a>fe>d a>fe>d babb babb | befe befe agaa agaa |
+aded aded ^gaba gfed | ccBA ecBA acBA ecBA | abab abab a2^gf edcB | ceae B2^g2 a8 :|
+|:g>eB>e g>bg>e ^A>cF>c e>gf>e | dcB2 z2f2 f/B/c/B/c/B/c/B/ f/B/c/B/c/B/c/B/ | b/f/g/f/g/f/g/f/ b/f/g/f/g/f/g/f/ bfed c3B | B4 z2d2 d>fg>a d>fa>f |
+ecde Agbg fed2 z2a2 | abag fed=c BAG2 z2b2 | b^c'ba gfed cBA2 zceg | f/A/B/A/B/A/B/A/ f/A/B/A/B/A/B/A/ e/A/B/A/B/A/B/A/ g/A/B/A/B/A/B/A/ |
+f>ga>d !trill!e3d !fermata!d8 :|
+`
+  });
+
+  add({
     id: 'mandolin-soldiers-joy',
     group: 'Orta parçalar',
     title: 'Geleneksel · Soldier\'s Joy',
@@ -633,6 +714,41 @@ Gdbdbd Adfdgc | dAFDfd cdefge | defgaf efgabc' | d'2z2z2 z4 z2 |]
   });
 
   add({
+    id: 'mandolin-villoldo-choclo',
+    group: 'Zor parçalar',
+    title: 'Villoldo · El Choclo (tango)',
+    tip: 'Ağır bir tangodur: ölçüde iki vuruş say, onaltılıklarda pena sırayla aşağı, yukarı gitsin. Vuruş başındaki hızlı üçlemeleri önce yavaş çalış. 18. ölçüde iki tele birden vurulur: Mi♭ La telinin 6., La ise Re telinin 7. perdesindedir.',
+    abc: String.raw`X:1
+T:Villoldo · El Choclo (tango)
+C:Ángel Villoldo (1861–1919) · tango, 1905
+M:2/4
+L:1/16
+Q:1/4=66
+K:Gm
+% Kaynak: "El Choclo, le vrai tango argentin", piyano için, E. Wende & Co., Varşova 1910, plaka E 978 W
+% (https://archive.org/details/jbc.bj.uj.edu.pl.NDIGMUZ035222; telif süresi dolmuş). Sağ elin ezgisi alındı, sol el alınmadı.
+% Asıl ton re minör / re majör; mandolinde ilk konuma gelsin diye bir beşli aşağı, sol minöre / sol majöre aktarıldı.
+% Piyano bağları yazılmadı; baştan alınan ilk bölüm (D.C.) açık yazıldı.
+% PDMX 5985408 (CC0) ile üç bölümün 300 notası karşılaştırıldı: perde ve süreler aynı.
+!f!DDE |
+EDDG GBBe | (3efed2 zddg | gddB BccB | (3BcBA2 zDDE |
+EDD^F FAAe | (3efed2 zd^cd | a^ffd dccB | (3ABAG2 zDDE |
+EDDG GBBe | (3efed2 zddg | gdd=B Bddf | (3fgfe2 zEEe |
+eddc cBBA | (3ABAGG GBAG | (3GAG^FA AcBA | [B,G]2z2 zF=EF |:
+!ff!!>![Ae][Ae]2[Ae] [Af]ed^c | !>![Be]d2A cBAG | !>!BA2E AGF=E | !>!G2!>!F2 z!p!D^CD |
+[^Fc][Fc]2[Fc] [Fd]cBA | [Gc]2B4(3BcB | AG^FG ABc^c |1 !f!d2z2 zF=EF :|2 d2z2 zDd=B ||
+[K:G]GDzB GDGB | (3cdcA2 zDcA | FDzF DFAc | (3BcBG2 zDBA |
+^GE^DE FGAB | (3dedc2 zA^GA | (3B^cBA2 zGAG | (3GAGF2 zDdB |
+GDzd GDGB | (3cdcA2 zDcA | FDzF DFAc | (3BcBG2 zDBA |
+^GE^DE FGAB | (3dedc2 zEcB | {Bc}BA^GA E=GFA | G2z2 zDD_E ||
+[K:Gm]EDDG GBBe | (3efed2 zddg | gddB BccB | (3BcBA2 zDDE |
+EDD^F FAAe | (3efed2 zd^cd | a^ffd dccB | (3ABAG2 zDDE |
+EDDG GBBe | (3efed2 zddg | gdd=B Bddf | (3fgfe2 zEEe |
+eddc cBBA | (3ABAGG GBAG | (3GAG^FA AcBA | [B,G]4 z4 |]
+`
+  });
+
+  add({
     id: 'mandolin-devils-dream',
     group: 'Zor parçalar',
     title: 'Geleneksel · Devil\'s Dream',
@@ -728,10 +844,12 @@ K:Dm
     'gafil-ne-bilir', 'amalimiz-efkarimiz', 'cihadi-ekber-marsi', 'sehzade-suleyman-marsi', 'frere-jacques',
     'nese-ye-ovgu', 'brahms-ninni', 'greensleeves', 'verdi-la-donna-e-mobile', 'offenbach-barcarolle',
     'caykovski-italyan-sarkisi', 'boccherini-menuet', 'mozart-nachtmusik', 'dede-efendi-gulnihal',
-    'strauss-mavi-tuna', 'schubert-serenat', 'beethoven-marmotte', 'petzold-menuet', 'bach-bourree',
-    'bach-jesu-joy', 'caykovski-napoli-dansi', 'caykovski-eski-fransiz-sarkisi', 'caykovski-kucuk-kugular',
-    'bizet-habanera', 'offenbach-cancan', 'rossini-william-tell', 'vivaldi-ilkbahar', 'vivaldi-kis-largo',
-    'beethoven-turk-marsi', 'mozart-papageno', 'radetzky-marsi', 'mozart-alla-turca', 'brahms-macar-dansi-5',
+    'londonderry-air', 'verdi-va-pensiero', 'grieg-solveig', 'strauss-mavi-tuna', 'smetana-moldau',
+    'borodin-polovec-dansi', 'martini-plaisir-damour', 'schubert-serenat', 'verdi-brindisi', 'beethoven-marmotte',
+    'petzold-menuet', 'bach-bourree', 'bach-jesu-joy', 'caykovski-napoli-dansi', 'delibes-cicek-dueti',
+    'dvorak-humoresk', 'caykovski-eski-fransiz-sarkisi', 'caykovski-kucuk-kugular', 'bizet-habanera',
+    'offenbach-cancan', 'rossini-william-tell', 'vivaldi-ilkbahar', 'vivaldi-kis-largo', 'beethoven-turk-marsi',
+    'mozart-papageno', 'gossec-gavot', 'radetzky-marsi', 'mozart-alla-turca', 'brahms-macar-dansi-5',
     'bach-badinerie', 'joplin-entertainer', 'grieg-dag-krali', 'mozart-40-senfoni', 'pachelbel-kanon',
     'caykovski-ciceklerin-valsi'
   ]);

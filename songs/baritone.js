@@ -732,6 +732,42 @@ F4 !fermata!G4 | F8- | F6 z2 |]
   });
 
   add({
+    id: 'bariton-holst-1-suit-mars',
+    group: 'Orta parçalar',
+    title: 'Holst · 1. Süit, Marş (geniş ezgi ve final)',
+    tip: 'Geniş ezgide ikilikleri sonuna kadar tut, nefesi cümle sonlarında al. 2. ölçüde Sol\'den Re\'ye (0, 1) sıçrarken havanı hızlandır, dudağını sıkma. 47. ölçüde uzatma işaretli Sol\'de bekle; 49. ölçüden sonra kısa ve vurgulu final gelir.',
+    bass: { tip: 'Geniş ezgide ikilikleri sonuna kadar tut, nefesi cümle sonlarında al. 2. ölçüde Fa\'dan Do\'ya (0, 1) sıçrarken havanı hızlandır, dudağını sıkma. 47. ölçüde uzatma işaretli Fa\'da bekle; 49. ölçüden sonra kısa ve vurgulu final gelir.' },
+    abc: String.raw`X:1
+T:Holst · 1. Süit, Marş (geniş ezgi ve final)
+C:Gustav Holst (1874–1934) · Askerî bando için 1. Süit, Op. 28 No. 1, 1909
+M:2/2
+L:1/8
+Q:1/2=120
+K:F
+% Kaynak: PDMX derlemesi (MuseScore), "First Suite for Military Band Op.28 No.1", piyano yazımı (6103030), CC0 1.0; eser 1921'de basıldı.
+% Marşın sonu (süitin 395–453. ölçüleri): geniş ezgi sol elden, 32–48. ölçülerde sağ elden iki oktav aşağıda alındı.
+% Asıl ton mi bemol majör; bariton için dokuzlu yukarıda, fa majör yazıldı. Uygulama tek tempo çaldığı için sondaki yavaşlama yazılmadı.
+% 9. ölçünün ilk notası o dosyada Do'dur; bando yazımında (euphonium ve 1. trompet) ve aynı ezginin trio'sunda olduğu gibi Mi yazıldı.
+% C. Fannin'in bando dizgisiyle (PDMX 5882567, yalnız karşılaştırma) nota nota karşılaştırıldı: 1–31. ve 49–58. ölçüler euphonium partisiyle aynı.
+!ff!F4 |
+G4 d4 | c4 B2 A2 | G2 F2 D4 | C4 F4 |
+G4 A4 | c4 A4 | d8- | d4 e4 |
+f6 e2 | d4 c4 | A4 B4 | c4 c4 |
+f4 e4 | d4 c4 | A8- | A4 G4 |
+F4 D4 | D2 E2 F4 | G4 E2 D2 | C4 C4 |
+A4 F4 | F2 G2 A2 B2 | c8- | c2 z2 F4 |
+G4 d4 | c4 B2 A2 | G2 F2 D4 | C4 F4 |
+G4 d4 | c2 A2 G4 | A2 z2 (A4- | A4 G4 |
+F4 D4) | (D2 E2 F4) | (G4 E2 D2 | C4) (C4 |
+A4 F4) | (F2 G2 A2 B2 | c8- | c4) !fff!F4 |
+G4 d4 | c4 B2 A2 | G2 F2 D4 | C4 F4 |
+G4 d4 | c2 A2 !fermata!G4 | F2 z2 z4 | z4 z2 !>!F2 |
+!>!G2 !>!d6- | d8 | F2 z2 z4 | z4 !>!e4- |
+e4 !>!d4 | !>!A4 !>!B4 | c8- | c8 | !>!F2 z2 z4 |]
+`
+  });
+
+  add({
     id: 'bariton-schubert-ihlamur-agaci',
     group: 'Orta parçalar',
     title: 'Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)',
@@ -764,6 +800,39 @@ c3 A AA | A2 F2 z F | G3 A (3BAG | F4 z F |
 G3 G GG | A3/2B/ c z z c | d3 c AF | G4 z G |
 G3 G GG | A3/2B/ c2 z c | (f2 c)A BG | c4 z c |
 (f2 c)A (3cBG | F4 z |]
+`
+  });
+
+  add({
+    id: 'bariton-handel-whereer-you-walk',
+    group: 'Orta parçalar',
+    title: 'Handel · Where\'er You Walk (Semele)',
+    tip: 'Ağır ve sakin çal, sekizlikler eşit aksın. 5. ölçüde üçüncü vuruştaki Fa♯\'ten sonra kısa bir nefes al ki 6. ölçünün sonuna rahat varasın. 10, 21 ve 32. ölçülerde Fa natürel (1), öbür yerlerde Fa♯ (2) gelir. 17. ölçüde Mi\'den Re♯\'e (2) çıkan sıçrayışı ayrıca çalış.',
+    bass: { tip: 'Ağır ve sakin çal, sekizlikler eşit aksın. 5. ölçüde üçüncü vuruştaki Mi\'den sonra kısa bir nefes al ki 6. ölçünün sonuna rahat varasın. 10, 21 ve 32. ölçülerde Mi♭ (1), öbür yerlerde Mi (2) gelir. 17. ölçüde Re\'den Do♯\'e (2) çıkan sıçrayışı ayrıca çalış.' },
+    abc: String.raw`X:1
+T:Handel · Where'er You Walk (Semele)
+C:George Frideric Handel (1685–1759) · Semele, 1744
+M:4/4
+L:1/8
+Q:1/4=56
+K:G
+% Kaynak: Carl Fischer, New York 1914, plaka 16647, pes ses için baskı (yay. Max Heinrich, 1853–1916), s. 3–5; ses partisi.
+% (https://archive.org/details/whereeryouwalkar00hand; telif süresi dolmuş).
+% Baskının notaları olduğu gibi yazıldı; bariton bunları bir dokuzlu aşağıda, fa majör duyurur (aryanın asıl tonu si bemol majör).
+% Piyanonun girişi ile sonundaki üç ölçü alınmadı; aradaki tek ölçü es olarak kaldı. D.C. açık yazıldı.
+% Söz için bölünen notalar baskının 1. sayfasındaki asıl okunuşa göre bağlandı; gürlük işaretleri baskıdan (cresc. yazıları çizgiyle), p'ler eklendi.
+% PDMX 5616169 ile (si bemol majör, CC0, yalnız karşılaştırma) nota nota karşılaştırıldı: 22. ölçü dışında aynı; o dosyada
+% bu ölçünün ikinci notası noktalıdır ve son notadan önce onaltılık bir La daha vardır.
+!p!G2 !<(!A3/2(B/4!<)!c/4) B2 z d | cBAG F2 z2 | !<(!A2 !<)!B!>(!(A/G/) !>)!A2 z d | BAGF E2 z2 |
+G2 G(F/E/) FBAd | !>(!(F2 E3/2)D/ !>)!D4 | z8 | d2 c3/2B/ c2 z A |
+FDc(B/A/) B2 z2 | d2 G3/2=F/ E2 z !f!c | cBB(A/G/) (F/E/D) z/(G/F/G/) | (A/G/F) z/(B/A/B/) (c/B/A) z2 |
+!mf!d2 (c/B/)(A/G/) F2 z2 | z3 !f!e (dGE)c | (B2 A3/2G/) G4 | !p!B2 c3/2(B/4A/4) B2 z B |
+!<(!AGFE !accent!!<)!^d2 z F | B3F (G/F/)E z B | !<(!e3B (c/B/)!<)!A z d | cBA^G A2 z d |
+cBA^G A=FED | !p!c2 B2 A2 z2 | !p!G2 !<(!A3/2(B/4!<)!c/4) B2 z d | cBAG F2 z2 |
+!<(!A2 !<)!B!>(!(A/G/) !>)!A2 z d | BAGF E2 z2 | G2 G(F/E/) FBAd | !>(!(F2 E3/2)D/ !>)!D4 |
+z8 | d2 c3/2B/ c2 z A | FDc(B/A/) B2 z2 | d2 G3/2=F/ E2 z !f!c |
+cBB(A/G/) (F/E/D) z/(G/F/G/) | (A/G/F) z/(B/A/B/) (c/B/A) z2 | !mf!d2 (c/B/)(A/G/) F2 z2 | z3 !f!e (dGE)c |
+(B2 A3/2G/) G4 |]
 `
   });
 
@@ -826,6 +895,53 @@ FB, CC | F2 A,2 | (G,2 B,)D | (DC2)(D/E/) |1 F2 z c :|2 F2 z2 |]
   });
 
   add({
+    id: 'bariton-mozart-non-piu-andrai',
+    group: 'Orta parçalar',
+    title: 'Mozart · Non più andrai (Figaro\'nun Düğünü)',
+    tip: 'Noktalı sekizliği dolu tut, ardındaki onaltılık kısa ve hafif kalsın; ikisini eşitleme. En tiz nota 7. ölçüdeki Fa♯\'tir (2): Re\'den ona aynı havayla çık. 65–68. ölçülerde aynı notada kalan sekizlikleri konuşur gibi, hızlanmadan çal.',
+    bass: { tip: 'Noktalı sekizliği dolu tut, ardındaki onaltılık kısa ve hafif kalsın; ikisini eşitleme. En tiz nota 7. ölçüdeki Mi\'dir (2): Do\'dan ona aynı havayla çık. 65–68. ölçülerde aynı notada kalan sekizlikleri konuşur gibi, hızlanmadan çal.' },
+    abc: String.raw`X:1
+T:Mozart · Non più andrai (Figaro'nun Düğünü)
+C:Wolfgang Amadeus Mozart (1756–1791) · Figaro'nun Düğünü, K. 492, 1786
+M:4/4
+L:1/8
+Q:1/4=126
+K:D
+% Kaynak: Peters şan-piyano partisyonu, "Die Hochzeit des Figaro", C. F. Peters, Leipzig, 1910, No. 8087, s. 54–59; Figaro'nun ses partisi
+% (https://archive.org/details/diehochzeitdesfi1910moza; telif süresi dolmuş). Kapanıştaki on dört ölçülük orkestra bölümü alınmadı.
+% Asıl ton do majör; burada re majör okunur, çalgıdan asıl tonda duyulur.
+% 1882 baskısıyla (John Church & Co., Cincinnati, ölçü ölçü) ve PDMX dizgisiyle (2070441, kamu malı, nota nota) karşılaştırıldı. 84. ölçünün son notası (Sol)
+% bu iki kaynağa göredir; Peters baskısında o nota La'dır.
+!mf!A>A |
+F2 A>A F2 A>A | G2 E2 z2 G>G | E2 G>G E2 G>G | F2 D2 z2 D>F |
+A2 F>A d2 A>d | f2 d4 A>d | A2 F>A G2 E>A | F2 z2 z2 D>F |
+A2 F>A d2 A>d | f2 d4 A>d | A2 F>A G2 E>A | D2 z2 z4 |
+z8 | z4 c2 d2 | e2 dd c2 BB | A2 A2 z4 |
+z4 c2 d2 | e2 dd c2 BB | A2 A2 z2 AA | ^G2 GG A2 AF |
+E2 E2 z2 AA | ^G2 GG A2 AF | E2 z2 B3 d | c2 BA e2 EE |
+A2 z2 z2 dB | A2 z2 zB dB | AA z2 z2 dB | AA z2 z2 dB |
+AA zA B2 dB | A2 !fermata!A4 A>A | F2 A>A F2 A>A | G2 E2 z2 G>G |
+E2 G>G E2 G>G | F2 D2 z2 D>F | A2 F>A d2 A>d | f2 d4 A>d |
+A2 F>A G2 E>A | F2 z2 z2 D>F | A2 F>A d2 A>d | f2 d4 A>d |
+A2 F>A G2 E>A | D2 z2 z4 | z2 dA dA dA | dd z2 z4 |
+z2 dA dA dA | dd z2 z2 dd | d2 B2 z2 dd | d2 A2 z2 dd |
+d2 B2 z2 ee | c2 A2 z2 Ac | B2 B2 z2 BB | ^G2 G2 z2 GG |
+c2 z2 zc cc | A2 F2 c2 cc | A2 F2 c2 cc | A2 !fermata!F4 F^G |
+A3 A A3 B | c2 c2 z2 cc | c3 c c3 c | d2 d2 z4 |
+z2 dd dd fd | AA z2 z4 | z2 AA AA AA | dd dd dd dd |
+GG GG GG GG | dd dd dd dd | AA AA AA AA | d2 z2 z2 dB |
+A2 z2 zB dB | AA z2 z2 dB | A2 z2 z2 dB | AA z2 z2 dB |
+A2 z2 z2 dB | AA z2 z2 dB | A2 zA B2 dB | A2 !fermata!A4 A>A |
+F2 A>A F2 A>A | G2 E2 z2 G>G | E2 G>G E2 G>G | F2 D2 z2 D>F |
+A2 F>A d2 A>d | f2 d4 A>d | A2 F>A G2 E>G | F2 z2 z2 D>F |
+A2 F>A d2 A>d | f2 d4 A>d | A2 F>A G2 E>A | D2 z2 z4 |
+z2 dd dd fd | A2 A2 z4 | z2 AA AA AA | d2 z2 z2 d>d |
+d3 d d3 d | f2 d2 z2 d>d | A3 A A3 A | d2 z2 z2 d>d |
+A3 A A3 A | d2 z2 z2 d>d | A3 A A3 A | D2 z2 z4 |]
+`
+  });
+
+  add({
     id: 'bariton-brahms-sapphische-ode',
     group: 'Orta parçalar',
     title: 'Brahms · Sapphische Ode (Op. 94 No. 4)',
@@ -882,6 +998,39 @@ E4 F2) | (D4- DE | A4 D2-) | !p!!<(!D2 D2 E2 |
 A2 B,2 (CE) | !ff!(FA) e2 F2 | d2 E2 (FA) | !>!(cE D2) (FA) |
 !>!(cE D2) (FA) | (3!>!cG>_E !tenuto!D3 !tenuto!D | !<(!D6!<)! | !ff!BG !^!c2 A2 |
 !pp!D2 (A,3 C) | !fermata!B,6- | B,2 z2 !fermata!z2 |]
+`
+  });
+
+  add({
+    id: 'bariton-verdi-di-provenza',
+    group: 'Orta parçalar',
+    title: 'Verdi · Di Provenza il mar, il suol (La traviata)',
+    tip: 'İkişer bağlı notaların ilkine hafifçe yaslan, ikincisini yumuşak bırak. 10. ölçüde La♭ (2-3) ve Si♭ (1) gelir, 12. ölçüde yeniden La (1-2) ve Si (2) çal. 36. ölçünün sonundaki tiz Fa\'da (1) bekle; 37. ölçüdeki iniş serbesttir, acele etme.',
+    bass: { tip: 'İkişer bağlı notaların ilkine hafifçe yaslan, ikincisini yumuşak bırak. 10. ölçüde Sol♭ (2-3) ve La♭ (1) gelir, 12. ölçüde yeniden Sol (1-2) ve La (2) çal. 36. ölçünün sonundaki tiz Mi♭\'de (1) bekle; 37. ölçüdeki iniş serbesttir, acele etme.' },
+    abc: String.raw`X:1
+T:Verdi · Di Provenza il mar, il suol (La traviata)
+C:Giuseppe Verdi (1813–1901) · La traviata, 1853
+M:4/4
+L:1/8
+Q:1/4=60
+K:C
+% Kaynak: Ricordi şan-piyano partisyonu, "La traviata", Milano 1868, plaka 25100, s. 130–133; Germont'un ses partisi
+% (https://archive.org/details/latraviata1868verd; telif süresi dolmuş).
+% Asıl ton re bemol majör; perde rahat olsun diye duyulan ton bir küçük üçlü aşağı alındı, burada do majör okunur.
+% Piyanonun girişi ile iki kıta arasındaki üç ölçülük bölümü alınmadı; bağ altındaki noktalar yazılmadı, pp'lerden sonraki p'ler eklendi.
+% Sondaki serbest ölçü (kadans) 11/8 ve 4/4 olarak ikiye bölündü.
+% Mutopia'nın N. Toledo piyano düzenlemesiyle (Traviata_09, CC0) nota nota karşılaştırıldı: ezginin perdeleri aynı.
+!p!(Gc) |
+({d}cBBA) A2 (AB) | ({c}BAAG) G2 (EA) | ({B}AGGF) F2 !pp!(DF) | (FEEE) Cz !p!(Gc) |
+({d}cBBA) A2 (AB) | ({c}BAAG) G2 (EA) | ({B}AGGF) F2 !pp!DF | (FEEE) Cz CC |
+!<(!(C_AA!<)!A) !>(!(c2_B!>)!A) | !pp!(GEGE) G2 CC | !<(!(CAA!<)!A) !>(!(c2B!>)!A) | (GEGE) G2 !f!(Ge) |
+(ed)dd d2 (de) | (dc)cc A4 | z!<(!(Gcd e4-) | e!<)!efe c/z/!ppp!(GA!fermata!B) |
+c4 z2 !p!(Gc) | ({d}cBBA) A2 AB | ({c}BAAG) G2 (EA) | ({B}AGGF) F2 !pp!(DF) |
+(FEEE) Cz !p!(Gc) | ({d}cBBA) A2 (AB) | ({c}BAAG) G2 (EA) | ({B}AGGF) F2 !pp!(DF) |
+(FEEE) Cz CC | !<(!(C_AA!<)!A) !>(!(c2_B!>)!A) | !pp!(GEGE) Gz CC | !<(!(CAA!<)!A) !>(!(c2B!>)!A) |
+!pp!(GEGE) G2 !f!(Ge) | (ed)dd d2 (de) | (dc)cc A4 | z!<(!(Gcd e4-) |
+e!<)!efe c/z/!ppp!(GA!fermata!B) | c4 z(GdG) | c4 z2 !fermata!f2 | [M:11/8]!f!f2-f/e/d/e/ c/d/B/d/ A/d/G2 z/(G/^F/G/ |
+[M:4/4]e3d A3B) | c4 z4 |]
 `
   });
 
@@ -1132,11 +1281,13 @@ c2E2B2A2 (GA/G/FG) !<(!ABcd!<)! | !f!c2B2g2^d2 e2B2 (cEBA) | !turn!G3A !turn!B3c
     'genc-osman', 'sancak-marsi', 'istiklal-marsi-ilk-beste', 'ordunun-duasi', 'neside-i-zafer', 'kacanik-marsi',
     'gafil-ne-bilir', 'amalimiz-efkarimiz', 'cihadi-ekber-marsi', 'sehzade-suleyman-marsi', 'nese-ye-ovgu',
     'frere-jacques', 'brahms-ninni', 'dvorak-largo', 'elgar-pomp', 'marseillaise', 'handel-largo', 'handel-lascia',
-    'schubert-ave-maria', 'schubert-serenat', 'offenbach-barcarolle', 'bach-air', 'gluck-kutsal-ruhlar',
-    'dede-efendi-gulnihal', 'verdi-la-donna-e-mobile', 'caykovski-kugu-golu', 'strauss-mavi-tuna', 'greensleeves',
-    'bach-arioso', 'bach-wachet-auf', 'bach-jesu-joy', 'bizet-toreador', 'bizet-habanera', 'mozart-papageno',
-    'mozart-voi-che-sapete', 'schumann-traumerei', 'vivaldi-kis-largo', 'caykovski-italyan-sarkisi', 'grieg-sabah',
-    'mendelssohn-dugun-marsi', 'radetzky-marsi', 'sousa-yildizlar', 'verdi-aida-zafer-marsi', 'joplin-entertainer',
-    'grieg-dag-krali', 'caykovski-findikkiran-mars', 'brahms-macar-dansi-5'
+    'schubert-ave-maria', 'martini-plaisir-damour', 'londonderry-air', 'verdi-va-pensiero', 'schubert-serenat',
+    'offenbach-barcarolle', 'bach-air', 'gluck-kutsal-ruhlar', 'katibim', 'puccini-nessun-dorma', 'grieg-solveig',
+    'dede-efendi-gulnihal', 'verdi-la-donna-e-mobile', 'caykovski-kugu-golu', 'strauss-mavi-tuna', 'smetana-moldau',
+    'borodin-polovec-dansi', 'greensleeves', 'bach-arioso', 'bach-wachet-auf', 'bach-jesu-joy', 'bizet-toreador',
+    'bizet-habanera', 'mozart-papageno', 'mozart-voi-che-sapete', 'schumann-traumerei', 'mascagni-intermezzo',
+    'verdi-brindisi', 'vivaldi-kis-largo', 'caykovski-italyan-sarkisi', 'grieg-sabah', 'mendelssohn-dugun-marsi',
+    'radetzky-marsi', 'sousa-yildizlar', 'verdi-aida-zafer-marsi', 'joplin-entertainer', 'grieg-dag-krali',
+    'caykovski-findikkiran-mars', 'brahms-macar-dansi-5'
   ]);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -248,7 +248,8 @@
 
   /**
    * How far to the left the next note of a voice may come so that its accidentals and grace notes stay clear of what the
-   * other voices of its staff have before it, as abcjs counts it: without the room that the note itself asks for.
+   * other voices of its staff have before it, as abcjs counts it: without the room that the note itself asks for. Clef and
+   * signature belong to the first voice of the staff; the others would come as far as the edge of the line.
    */
   function clearOf(voice, voices) {
     const next = voice.children[voice.i];
@@ -257,11 +258,12 @@
     for (const other of signs.length ? voices : []) {
       // Those right before it are enough: what comes earlier stands further to the left.
       for (const { abcelem, children, beam } of other === voice ? [] : other.children.slice(Math.max(0, other.i - 3), other.i)) {
-        if (abcelem.el_type !== 'note' || abcelem.rest) continue;
+        const opening = /^(clef|keySignature|timeSignature)$/.test(abcelem.el_type);
+        if (!opening && (abcelem.el_type !== 'note' || abcelem.rest)) continue;
         for (const x of children.filter(isPart)) {
           // The stems of a beam are made when the line is spaced.
           const whole = beam && beam.stemsUp && !x.dx ? Object.assign({}, x, { top: Infinity }) : x;
-          for (const sign of signs) if (sameHeight(sign, whole)) from = Math.max(from, x.x + x.w + BESIDE - sign.dx + next.extraw);
+          for (const sign of signs) if (opening || sameHeight(sign, whole)) from = Math.max(from, x.x + x.w + BESIDE - sign.dx + next.extraw);
         }
       }
     }
