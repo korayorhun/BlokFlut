@@ -1021,6 +1021,46 @@
     eq('joined lines: a staff without lines is drawn', drawnAt(bare, 340, (tl) => tl.events.length), 3);
   });
 
+  await test('together: the accidentals and the fingers of a tremolo', () => {
+    const music = (upper, lower) => 'X:1\nM:3/4\nL:1/32\n%%score (M A)\nV:M clef=treble stem=up\nV:A clef=treble stem=down\nK:Am\n' + `[V:M] ${upper} |]\n[V:A] ${lower} |]\n`;
+    const drawing = (abc, width, look) => drawnAt(BF.score.prepare(abc, { instrument: I.get('guitar'), written: true, names: true }), width, look);
+    /** How many accidentals are seen, one sign that two voices have for the same note counting once, and what they lie on. */
+    const covered = (tl, box) => {
+      const boxOf = (x) => x.getBoundingClientRect();
+      const signs = [...box.querySelectorAll('.abcjs-note path:not(.abcjs-ledger)')].map((x) => ({ name: x.getAttribute('data-name') || 'stem', b: boxOf(x), note: x.closest('.abcjs-note') }));
+      const accidentals = signs.filter((x) => /^accidentals/.test(x.name));
+      const same = (a, o) => o.name === a.name && Math.hypot(o.b.left - a.b.left, o.b.top - a.b.top) < 1;
+      const found = accidentals.flatMap((a) => signs.filter((o) => o.note !== a.note && Math.min(a.b.right, o.b.right) - Math.max(a.b.left, o.b.left) > 0.5 && Math.min(a.b.bottom, o.b.bottom) - Math.max(a.b.top, o.b.top) > 0.5
+        && !same(a, o)).map((o) => a.name + ' on ' + o.name));
+      return [accidentals.filter((a, i) => !accidentals.slice(0, i).some((o) => same(a, o))).length, found.join()];
+    };
+    const pieces = {
+      'a sharp after the notes of the upper voice': [music('xBBB xBBB xBBB xBBB xBBB xBBB', 'x4 E4 ^G4 E4 G4 E4'), 1],
+      'a sharp after a note of the lower voice': [music('xaaa xaaa x^ggg xggg xggg xggg', 'x4 B4 e4 B4 e4 B4'), 1],
+      'a natural in each voice': [music('xBBB xBBB x=ccc xccc xddd xddd', 'x4 =F4 A4 F4 A4 F4'), 2],
+      'signs of both voices at one moment': [music('_e8 ^g8 _b8', '^c8 _e8 ^f8'), 6],
+      'one sharp for a note of both voices': [music('^c8 d8 ^c8', '^c4 B4 d8 ^c8'), 2]
+    };
+    for (const [name, [abc, count]] of Object.entries(pieces)) {
+      eq('tremolo: ' + name, [340, 700, 1000].map((w) => drawing(abc, w, covered)), Array(3).fill([count, '']));
+    }
+    const alhambra = BF.library.songs.find((x) => x.id === 'gitar-tarrega-alhambra').abc;
+    eq('tremolo: all the accidentals of the Alhambra', drawing(alhambra, 1000, covered)[1], '');
+    // The finger of a tuplet with three beams stands over them, then come the tuplet's slur and number, then the names.
+    const order = drawing(music('xaaa xa(3(a!4!ba) xggg xggg xggg xggg', 'x4 B4 e4 B4 e4 B4'), 1000, (tl, box) => {
+      const middle = (x) => { const b = x.getBoundingClientRect(); return (b.left + b.right) / 2; };
+      const finger = box.querySelector('.bf-finger');
+      const at = middle(finger);
+      const over = (x) => { const b = x.getBoundingClientRect(); return b.left < at + 3 && b.right > at - 3; };
+      const digits = (x) => { const b = x.getBoundingClientRect(); return [b.top + b.height * 0.25, b.bottom - b.height * 0.25]; };
+      const whole = (x) => { const b = x.getBoundingClientRect(); return [b.top, b.bottom]; };
+      const from = (q, size) => { const all = [...box.querySelectorAll(q)].filter(over).map(size); return [Math.min(...all.map((x) => x[0])), Math.max(...all.map((x) => x[1]))]; };
+      const rows = [from('.abcjs-annotation', digits), from('.abcjs-triplet text', digits), from('.abcjs-slur', whole), digits(finger), from('.abcjs-beam-elem', whole)];
+      return rows.slice(1).map(([top], i) => top > rows[i][1] - 1.5);
+    });
+    eq('tremolo: names, number, slur, finger and beams from the top down', order, [true, true, true, true]);
+  });
+
   await test('together: room between the lines', () => {
     /** The names, the lowest signs and the uprights of the endings of every line, in the units of the page. */
     const measure = (id, width) => {

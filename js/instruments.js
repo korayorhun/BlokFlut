@@ -200,6 +200,32 @@
     return best;
   }
 
+  /** A spot on the neck as its share of one number for several of them, one to a string: a string has 15 frets. */
+  const spotOf = (p) => (p.fret + 1) * 32 ** p.string;
+
+  /** Whether a string is not needed for a grip: what sounds there may sound on. */
+  const isFree = (grip) => (p) => !(grip.strings & 1 << p.string);
+
+  /** What has to be pressed for a grip and for what sounds on under it; of these two only the grip's spots have a note (n). */
+  const pressed = (grip, ringing) => grip.g.map(({ string, fret, n }) => ({ string, fret, printed: n.finger, n, endW: n.endW })).concat(ringing.filter(isFree(grip))).filter((p) => p.fret);
+
+  /** The fingers for these spots at `place`. What one hand cannot hold: the notes from before are let go where that helps, at a price. */
+  function handAt(S, down, place) {
+    const whole = holdDown(S, down, place);
+    if (whole) return { fingers: whole.fingers, cost: whole.cost, loose: 0 };
+    const news = down.filter((p) => p.n);
+    const { fingers, cost } = holdDown(S, news, Math.min(place, ...news.map((p) => p.fret))) || { fingers: [], cost: 12 };
+    return { fingers, cost, loose: 5 };
+  }
+
+  /** The end of a way from chord to chord: `spots` for the notes that are struck, and all that is `held` from there on. */
+  function takeHold({ cost, place, hand, grip, ringing, from }) {
+    const fingered = pressed(grip, ringing).map((p, i) => ({ string: p.string, fret: p.fret, finger: hand.fingers[i] || p.printed || p.lies || 0, printed: p.printed, endW: p.endW, n: p.n }));
+    const open = grip.g.filter((p) => !p.fret).map((p) => ({ string: p.string, fret: 0, finger: 0, endW: p.n.endW, n: p.n }));
+    const all = fingered.concat(open, ringing.filter(isFree(grip)).filter((p) => !p.fret));
+    return { cost, place, from, spots: all.filter((p) => p.n), held: all.map((p) => ({ string: p.string, fret: p.fret, printed: p.printed, lies: p.finger || p.lies, endW: p.endW })) };
+  }
+
   /**
    * Where the notes of a piece are played in which several sound at once: every note a string of its own, all of them
    * within one hand's reach together with those that are still held, open strings and low places first, and the hand as
@@ -238,57 +264,57 @@
       }
       const rated = grips.map((g) => {
         const frets = g.filter((p) => p.fret).map((p) => p.fret);
-        const span = frets.length ? Math.max(...frets) - Math.min(...frets) : 0;
+        const [low, high] = [Math.min(...frets), Math.max(0, ...frets)]; // no fret at all: Infinity and 0
         const wrong = g.filter((p) => p.n.string != null && p.n.string !== p.string).length;
         // A printed finger has a fret to press.
         const bare = g.filter((p) => p.n.finger && !p.fret).length;
-        return { g, cost: 60 * wrong + 14 * bare + 4 * Math.max(0, span - reach + 1) + 0.12 * frets.reduce((a, b) => a + b, 0) };
-      }).sort((a, b) => a.cost - b.cost).slice(0, GRIPS);
+        return {
+          g, low, high,
+          strings: g.reduce((set, p) => set | 1 << p.string, 0),
+          spots: g.reduce((sum, p) => sum + spotOf(p), 0),
+          extra: 60 * wrong + 14 * bare + 4 * Math.max(0, high - low - reach + 1) + 0.12 * frets.reduce((a, b) => a + b, 0)
+        };
+      }).sort((a, b) => a.extra - b.extra).slice(0, GRIPS);
       const found = new Map();
+      // What the hand does, by what sounds on from before: many ways differ only in where they came from.
+      const hands = new Map();
       for (const w of ways) {
         const ringing = w.held.filter((p) => p.endW > e.startW + 1e-6);
-        for (const { g, cost: extra } of rated) {
-          const cut = ringing.filter((p) => g.some((x) => x.string === p.string));
-          const kept = ringing.filter((p) => !cut.includes(p));
-          const down = g.map((p) => ({ string: p.string, fret: p.fret, printed: p.n.finger, n: p.n, endW: p.n.endW })).concat(kept).filter((p) => p.fret);
+        const before = ringing.map((p) => (((p.string * 16 + p.fret) * 8 + (p.lies || 0)) * 8 + (p.printed || 0))).join();
+        if (!hands.has(before)) hands.set(before, rated.map(() => []));
+        const known = hands.get(before); // by grip and place
+        rated.forEach((grip, i) => {
+          const { strings, extra } = grip;
+          let { low, high, spots } = grip;
           let base = w.cost + extra * (extra >= 60 ? 1 : 0.5);
-          // A note cut short before its time, the worse the more of it is lost.
-          for (const p of cut) base += 1.5 + 6 * Math.min(1, p.endW - e.startW);
-          const places = [];
-          if (!down.length) places.push(w.place);
-          else {
-            const low = Math.min(...down.map((p) => p.fret));
-            const high = Math.max(...down.map((p) => p.fret));
-            for (let p = clamp(high - reach + 1, 1, Math.min(low, maxPlace)); p <= Math.min(low, maxPlace); p++) places.push(p);
-            if (!places.length) places.push(Math.min(low, maxPlace));
+          for (const p of ringing) {
+            // A note cut short before its time, the worse the more of it is lost.
+            if (strings & 1 << p.string) { base += 1.5 + 6 * Math.min(1, p.endW - e.startW); continue; }
+            spots += spotOf(p);
+            if (p.fret) { low = Math.min(low, p.fret); high = Math.max(high, p.fret); }
           }
-          for (const place of places) {
-            const h = holdDown(S, down, place);
-            // What one hand cannot hold: the notes from before are let go where that helps, at a price.
-            const news = down.filter((p) => p.n);
-            const loose = h ? null : holdDown(S, news, Math.min(place, ...news.map((p) => p.fret)));
-            const hand = h || loose || { fingers: [], cost: 12 };
+          const top = high ? Math.min(low, maxPlace) : w.place;
+          for (let place = high ? clamp(high - reach + 1, 1, top) : top; place <= top; place++) {
             const move = Math.abs(place - w.place);
-            let cost = base + hand.cost + (h ? 0 : 5) + (move ? 0.8 + 0.5 * move : 0) + 0.35 * (place - 1);
-            const fingered = down.map((p, i) => ({ string: p.string, fret: p.fret, finger: hand.fingers[i] || p.printed || p.lies || 0, printed: p.printed, place, endW: p.endW, n: p.n || null }));
-            const open = g.filter((p) => !p.fret).map((p) => ({ string: p.string, fret: 0, finger: 0, place, endW: p.n.endW, n: p.n }));
-            const still = kept.filter((p) => !p.fret);
-            const held = fingered.concat(open, still);
-            const key = place + ':' + held.map((p) => p.string * 32 + p.fret).sort((a, b) => a - b).join(',');
-            const known = found.get(key);
-            if (known && known.cost <= cost) continue;
-            found.set(key, { cost, place, held: held.map((p) => ({ string: p.string, fret: p.fret, printed: p.printed, lies: p.finger || p.lies, endW: p.endW })), from: w, spots: held.filter((p) => p.n) });
+            const key = spots * 16 + place;
+            const best = found.get(key);
+            const total = (fingers, loose) => base + fingers + loose + (move ? 0.8 + 0.5 * move : 0) + 0.35 * (place - 1);
+            // Most ways lead to what has been reached for less already: those need no look at the fingers, which only add to the cost.
+            if (best && best.cost <= total(0, 0)) continue;
+            const hand = known[i][place] || (known[i][place] = handAt(S, pressed(grip, ringing), place));
+            const cost = total(hand.cost, hand.loose);
+            if (!best || cost < best.cost) found.set(key, { cost, place, hand, grip, ringing, from: w });
           }
-        }
+        });
       }
-      if (found.size) ways = Array.from(found.values()).sort((a, b) => a.cost - b.cost).slice(0, BEAM);
+      if (found.size) ways = Array.from(found.values()).sort((a, b) => a.cost - b.cost).slice(0, BEAM).map(takeHold);
       trail.push(e);
     }
     let at = ways.reduce((a, b) => (b.cost < a.cost ? b : a));
     for (let i = trail.length - 1; i >= 0 && at; i--) {
       for (const n of trail[i].notes) {
         const p = at.spots && at.spots.find((x) => x.n && x.n.midi === n.midi);
-        n.pos = p ? { string: p.string, fret: p.fret, finger: p.finger, place: p.place } : null;
+        n.pos = p ? { string: p.string, fret: p.fret, finger: p.finger, place: at.place } : null;
       }
       at = at.from;
     }

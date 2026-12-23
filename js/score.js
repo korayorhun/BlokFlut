@@ -305,6 +305,17 @@
     }
   }
 
+  /** tune.getElementFromChar for the places where something starts; abcjs looks through the whole tune for each one. */
+  function startingAt(tune) {
+    const at = new Map();
+    for (const line of tune.lines) {
+      for (const staff of line.staff || []) {
+        for (const voice of staff.voices) for (const x of voice) if (x.startChar > 0 && x.endChar > x.startChar && !at.has(x.startChar)) at.set(x.startChar, x);
+      }
+    }
+    return (char) => at.get(char) || tune.getElementFromChar(char);
+  }
+
   /**
    * Builds the timeline of a parsed or rendered tune. An event is a moment at which something starts. Usually it has one
    * note, the highest where more are written; with `poly` (an instrument that plays several at once) it has them all in
@@ -320,13 +331,14 @@
     let endW = 0;
     let measure = 0;
     const same = goingOn(tune);
+    const elementAt = startingAt(tune);
     for (const ev of tc.noteTimings) {
       if (ev.type === 'end') { endW = snap(ev.milliseconds / abcMsPerWhole); continue; }
       if (ev.type !== 'event') continue;
       if (measure === 0 || (ev.measureStart && !(ev.startCharArray || []).some((c) => same.has(c)))) measure++;
       let top = null;
       for (const p of ev.midiPitches || []) if (!top || p.pitch > top.pitch) top = p;
-      const abcEl = ev.startChar != null ? tune.getElementFromChar(ev.startChar) : null;
+      const abcEl = ev.startChar != null ? elementAt(ev.startChar) : null;
       let letter = null;
       if (top && abcEl && abcEl.pitches && abcEl.pitches.length) letter = letterOf(abcEl.pitches.reduce((m, p) => Math.max(m, p.pitch), -Infinity));
       events.push({
@@ -628,11 +640,11 @@
   function writtenChords(text, tl) {
     const groups = new Map();
     for (const e of tl.events) {
-      const seen = new Set(groups.keys());
       for (const n of e.notes) {
-        if (n.startChar < 0 || seen.has(n.startChar)) continue;
-        if (!groups.has(n.startChar)) groups.set(n.startChar, { measure: e.measure + ':' + n.part, notes: [] });
-        groups.get(n.startChar).notes.push(n);
+        if (n.startChar < 0) continue;
+        if (!groups.has(n.startChar)) groups.set(n.startChar, { event: e, measure: e.measure + ':' + n.part, notes: [] });
+        // A repeat plays them again.
+        if (groups.get(n.startChar).event === e) groups.get(n.startChar).notes.push(n);
       }
     }
     const out = [];
@@ -854,7 +866,8 @@
         asWritten();
       }
     }
-    let shifted = timeline(parseTunes(text)[0], poly);
+    // Reading it once more takes as long as the first time.
+    let shifted = shift ? timeline(parseTunes(text)[0], poly) : base;
     if (shift) {
       const want = writtenSounds(abc, base).map((s) => s.midi + shift);
       const fixed = repairAccidentals(text, want, shifted);
@@ -867,7 +880,7 @@
         const have = writtenSounds(text, shifted);
         if (have.length !== want.length || have.some((x, i) => x.midi !== want[i])) {
           asWritten();
-          shifted = timeline(parseTunes(text)[0], poly);
+          shifted = base;
         }
       }
     }

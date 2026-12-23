@@ -3,8 +3,9 @@
  *
  * abcjs 6.7.3 sets one voice well. It does not look from one voice to another, nor at the note names and finger numbers
  * that this app adds, and it breaks lines without carrying on what has begun. What the parsed tune tells wrongly is put
- * right before the drawing (abcjs's afterParsing), everything else in the finished drawing, where all places are known.
- * Of the drawing only the places of signs change, never the notes: the timeline (score.js) knows nothing of it.
+ * right before the drawing (abcjs's afterParsing), the room that accidentals and names need while the lines are laid out,
+ * everything else in the finished drawing, where all places are known. Neither the notes nor their order change: the
+ * timeline (score.js) knows nothing of it.
  */
 (function (root) {
   'use strict';
@@ -191,6 +192,89 @@
     }
   }
 
+  /** Runs something while a property that abcjs gives its own objects is caught: they are made inside the library. */
+  function catching(name, get, set, run) {
+    Object.defineProperty(Object.prototype, name, { configurable: true, get, set });
+    try { return run(); } finally { delete Object.prototype[name]; }
+  }
+
+  // ------------------------------------------------------------------ the spacing of a line
+
+  const BESIDE = 2; // between a note and the accidental of the next one
+  const isSign = (x) => /^accidentals/.test(x.name);
+  const isPart = (x) => x.type === 'symbol' || x.type === 'stem';
+  // abcjs reckons with a flat as if its bowl hung as far under the line as its stem rises over it. In steps of the staff, going up.
+  const rise = (x) => (/^accidentals\.(dbl)?flat/.test(x.name) ? 1.2 : 0);
+  const sameHeight = (p, q) => p.bottom + rise(p) < q.top + rise(q) && p.top + rise(p) > q.bottom + rise(q);
+  /** What the other voices of a staff have at the moment of this one's next note. */
+  const beside = (voice, voices) => voices.filter((o) => o !== voice && Math.abs(o.durationindex - voice.durationindex) < 1e-6).map((o) => ({ upper: voices.indexOf(o) < voices.indexOf(voice), next: o.children[o.i] }))
+    .filter((x) => x.next && x.next.abcelem.el_type === 'note' && !x.next.abcelem.rest);
+
+  /**
+   * abcjs puts the accidentals that two voices have at one moment at the same distance from their notes. Where one would lie
+   * on the other, those of the lower voice go to the left. One sign that both have for the same note stays one.
+   */
+  function partSigns(voice, voices) {
+    const next = voice.children[voice.i];
+    const signs = next.children.filter(isSign);
+    const there = beside(voice, voices).flatMap((o) => o.next.children.filter((x) => isPart(x) && (o.upper || !isSign(x))));
+    let by = 0;
+    const shared = (p, q) => !by && p.name === q.name && p.pitch === q.pitch && Math.abs(p.dx - q.dx) < 0.1;
+    for (let more = 1; more > 0;) {
+      more = Math.max(0, ...signs.flatMap((x) => there.filter((o) => sameHeight(x, o) && !shared(x, o) && o.dx < x.dx - by + x.w && o.dx + o.w > x.dx - by).map((o) => x.dx - by + x.w + BESIDE / 2 - o.dx)));
+      by += more;
+    }
+    for (const x of signs) x.dx -= by;
+    next.extraw -= by;
+  }
+
+  /**
+   * How far to the left the next note of a voice may come so that its accidentals and grace notes stay clear of what the
+   * other voices of its staff have before it, as abcjs counts it: without the room that the note itself asks for.
+   */
+  function clearOf(voice, voices) {
+    const next = voice.children[voice.i];
+    const signs = next.children.filter((x) => x.type === 'symbol' && x.dx < 0);
+    let from = -Infinity;
+    for (const other of signs.length ? voices : []) {
+      // Those right before it are enough: what comes earlier stands further to the left.
+      for (const { abcelem, children, beam } of other === voice ? [] : other.children.slice(Math.max(0, other.i - 3), other.i)) {
+        if (abcelem.el_type !== 'note' || abcelem.rest) continue;
+        for (const x of children.filter(isPart)) {
+          // The stems of a beam are made when the line is spaced.
+          const whole = beam && beam.stemsUp && !x.dx ? Object.assign({}, x, { top: Infinity }) : x;
+          for (const sign of signs) if (sameHeight(sign, whole)) from = Math.max(from, x.x + x.w + BESIDE - sign.dx + next.extraw);
+        }
+      }
+    }
+    return from;
+  }
+
+  /**
+   * Runs a drawing in which accidentals have room among several voices. abcjs 6.7.3 keeps in `minx` where a voice has room
+   * for its next note, and looks at this voice only: a sharp came to lie on the note that another one has there.
+   */
+  function withRoom(run) {
+    const ends = new WeakMap();
+    const voicesOf = new WeakMap();
+    const parted = new WeakSet();
+    return catching('minx', function () {
+      const voices = voicesOf.get(this.staff);
+      const next = voices && voices.length > 1 && this.children[this.i];
+      // Only what has something before its head asks for more room.
+      if (!next || !(next.extraw < 0) || next.abcelem.el_type !== 'note') return ends.get(this);
+      if (!parted.has(next) && !next.abcelem.gracenotes) partSigns(this, voices);
+      parted.add(next);
+      return Math.max(ends.get(this), clearOf(this, voices));
+    }, function (v) {
+      ends.set(this, v);
+      if (!this.staff) return;
+      // At the start of a line all of them are set, before the first note is placed.
+      const voices = voicesOf.get(this.staff) || [];
+      if (!voices.includes(this)) voicesOf.set(this.staff, voices.concat(this));
+    }, run);
+  }
+
   // ------------------------------------------------------------------ the names of the notes
 
   const GAP = 4; // between two names, where there is room for it
@@ -326,11 +410,24 @@
     return above ? rows : rows + UNDER;
   }
 
+  // What a finger number over the beams of a tuplet takes: the tuplet's own number, and a slur, go up by as much at most.
+  const FINGER_ROOM = 11;
+  // The staves that have it.
+  const roomy = new WeakSet();
+
+  /** Whether a note has a finger number, and three beams or more, under which there is no room for it. */
+  const crowded = ({ abcelem, beam }) => !!beam && beam.stemsUp && abcelem.duration < 1 / 16 && (abcelem.decoration || []).some((x) => /^[1-5]$/.test(x));
+
+  /** Whether the upper voice of a staff has such a note in a tuplet. */
+  function needsFingerRoom(voice) {
+    return voice.otherchildren.some((x) => x.type === 'TripletElem' && x.anchor1 && x.anchor2 &&
+      voice.children.slice(voice.children.indexOf(x.anchor1.parent), voice.children.indexOf(x.anchor2.parent) + 1).some(crowded));
+  }
+
   /**
    * Runs a drawing with the names arranged by arrangeSide, every staff having room for all their rows. abcjs 6.7.3 counts
    * these rows per voice and keeps the last voice's count (specialY.chordLines), which it reads when all voices of the
-   * staff are laid out and nothing is drawn: the moment to arrange them. The objects are made inside the library, so for
-   * the time of the call the property is caught on Object.prototype. `tuneNow` tells the tune that is being drawn.
+   * staff are laid out and nothing is drawn: the moment to arrange them. `tuneNow` tells the tune that is being drawn.
    */
   function withNames(tuneNow, run) {
     const counted = new WeakMap();
@@ -339,24 +436,24 @@
       const tune = tuneNow();
       for (const { staffGroup } of tune ? tune.lines : []) {
         const staff = staffGroup && staffGroup.staffs.find((x) => x.specialY === specialY);
-        if (staff) return { above: arrangeSide(staffGroup, staff, 'chordHeightAbove', lanes.above), below: arrangeSide(staffGroup, staff, 'chordHeightBelow', lanes.below) };
+        if (!staff) continue;
+        const above = arrangeSide(staffGroup, staff, 'chordHeightAbove', lanes.above);
+        // Under the names, whose rows abcjs counts from the top.
+        const room = specialY.chordHeightAbove && needsFingerRoom(staffGroup.voices[staff.voices[0]]) ? FINGER_ROOM / STEP / specialY.chordHeightAbove : 0;
+        if (room) roomy.add(staff);
+        return { above: above + room, below: arrangeSide(staffGroup, staff, 'chordHeightBelow', lanes.below) };
       }
       return lanes;
     };
-    Object.defineProperty(Object.prototype, 'chordLines', {
-      configurable: true,
-      get() {
-        const lanes = counted.get(this);
-        if (!lanes) return lanes;
-        if (!arranged.has(this)) arranged.set(this, arrange(this, lanes));
-        return arranged.get(this);
-      },
-      set(v) {
-        const old = counted.get(this);
-        counted.set(this, old && v ? { above: Math.max(old.above, v.above), below: Math.max(old.below, v.below) } : v);
-      }
-    });
-    try { return run(); } finally { delete Object.prototype.chordLines; }
+    return catching('chordLines', function () {
+      const lanes = counted.get(this);
+      if (!lanes) return lanes;
+      if (!arranged.has(this)) arranged.set(this, arrange(this, lanes));
+      return arranged.get(this);
+    }, function (v) {
+      const old = counted.get(this);
+      counted.set(this, old && v ? { above: Math.max(old.above, v.above), below: Math.max(old.below, v.below) } : v);
+    }, run);
   }
 
   // ------------------------------------------------------------------ the finished drawing: its signs and their places
@@ -419,9 +516,10 @@
 
   /**
    * The lines of music of a drawing: each with its group, the box of its staves and, per staff, the bar line that it
-   * begins with, if any, and the voices from the top down with their notes, rests and beams; the names of its notes, y
-   * being that of their feet; and the x of its first note or rest. A line in which a staff is drawn without lines gives
-   * nothing to go by and is left out: it stays as abcjs has it.
+   * begins with, if any, and the voices from the top down with their notes, rests and beams, `crowded` being those of the
+   * notes that have no room for their finger number; the names of its notes, y being that of their feet; and the x of its
+   * first note or rest. A line in which a staff is drawn without lines gives nothing to go by and is left out: it stays
+   * as abcjs has it.
    */
   function linesOf(el, tune) {
     const groups = [...el.querySelectorAll('.abcjs-staff-wrapper')];
@@ -434,12 +532,14 @@
       const firstOf = (v) => l.staffGroup.voices[v].children.find((x) => !/^staff-extra/.test(x.type));
       const staves = l.staffGroup.staffs.map((staff, s) => ({
         frame: frames[s] || frames[0],
+        roomy: roomy.has(staff),
         start: [firstOf(staff.voices[0])].filter((x) => x && x.type === 'bar' && x.elemset).map((x) => x.elemset[0])[0],
         voices: staff.voices.map((v) => {
           const items = l.staffGroup.voices[v].children.filter((x) => x.abcelem.el_type === 'note' && x.elemset && x.elemset[0]);
           return {
             name: 'abcjs-v' + v,
             notes: items.filter((x) => !x.abcelem.rest).map((x) => x.elemset[0]),
+            crowded: items.filter(crowded).map((x) => x.elemset[0]),
             rests: items.filter((x) => x.abcelem.rest),
             beams: [...group.querySelectorAll('.abcjs-beam-elem.abcjs-v' + v)]
           };
@@ -517,33 +617,6 @@
           }
         }
       });
-    }
-  }
-
-  /**
-   * An accidental that lies on the notes of another voice comes out from behind them: its note goes a little to the right
-   * with it, or, where that one hangs on a beam or has no room, the sign alone to the left.
-   */
-  function settleAccidentals(line) {
-    for (const { voices } of line.staves) {
-      if (voices.length < 2) continue;
-      for (const voice of voices) {
-        let others = null;
-        for (const g of voice.notes) {
-          const signs = [...g.querySelectorAll('[data-name^="accidentals."]')];
-          if (!signs.length) continue;
-          others = others || voices.filter((x) => x !== voice).flatMap((x) => [...x.notes.flatMap(signsOf), ...x.beams]).map(boxOf);
-          const boxes = signs.map(boxOf);
-          const hiding = others.filter((o) => boxes.some((b) => meet(o, b, 1)));
-          if (!hiding.length) continue;
-          const free = (list, by) => list.map((b) => Object.assign({}, b, { x: b.x + by })).every((b) => !others.some((o) => meet(o, b, 0.5)));
-          const right = Math.max(...hiding.map((o) => o.x + o.width)) + 1 - Math.min(...boxes.map((b) => b.x));
-          const left = Math.min(...hiding.map((o) => o.x)) - 1 - Math.max(...boxes.map((b) => b.x + b.width));
-          const beamed = Number((/abcjs-d(\d+(?:-\d+)?)/.exec(g.getAttribute('class')) || ['', '1'])[1].replace('-', '.')) < 0.25 && !g.querySelector('[data-name^="flags."]');
-          if (!beamed && right < 8 && free(signsOf(g).map(boxOf), right)) for (const x of g.querySelectorAll('path')) move(x, right, 0);
-          else if (left > -10 && free(boxes, left)) for (const x of signs) move(x, left, 0);
-        }
-      }
     }
   }
 
@@ -626,13 +699,18 @@
 
   // ------------------------------------------------------------------ the numbers of tuplets, dynamics
 
+  const beamEnds = new WeakMap();
+
   /** The upper and the lower edge of a beam at some x: its path has four corners. */
   function beamAt(path, x) {
-    const c = numbersIn(path);
-    if (c.length < 8) return null;
-    const points = [0, 2, 4, 6].map((i) => [c[i], c[i + 1]]).sort((p, q) => p[0] - q[0]);
-    const [left, right] = [points.slice(0, 2), points.slice(2)].map((p) => ({ x: p[0][0], top: Math.min(p[0][1], p[1][1]), bottom: Math.max(p[0][1], p[1][1]) }));
-    if (x < left.x || x > right.x) return null;
+    let ends = beamEnds.get(path);
+    if (!ends) {
+      const c = numbersIn(path);
+      const points = c.length < 8 ? [] : [0, 2, 4, 6].map((i) => [c[i], c[i + 1]]).sort((p, q) => p[0] - q[0]);
+      beamEnds.set(path, ends = !points.length ? [] : [points.slice(0, 2), points.slice(2)].map((p) => ({ x: p[0][0], top: Math.min(p[0][1], p[1][1]), bottom: Math.max(p[0][1], p[1][1]) })));
+    }
+    const [left, right] = ends;
+    if (!left || x < left.x || x > right.x) return null;
     const k = (x - left.x) / ((right.x - left.x) || 1);
     return { top: left.top + (right.top - left.top) * k, bottom: left.bottom + (right.bottom - left.bottom) * k };
   }
@@ -768,6 +846,28 @@
   // ------------------------------------------------------------------ finger numbers
 
   /**
+   * A finger number that has no room under the beams of a tuplet goes over them, next to its note as all others: what the
+   * tuplet has there, its number and a slur, goes up. Returns the place, x and the y of the feet, or null where the number
+   * needs no such room.
+   */
+  function overBeams(line, voice, x, wide, high) {
+    const top = Math.min(...voice.beams.map((b) => beamAt(b, x)).filter(Boolean).map((b) => b.top));
+    const y = top - 3;
+    const box = { x: x - wide / 2 - 1, width: wide + 2 };
+    const numbers = [...line.group.querySelectorAll('.abcjs-triplet.' + voice.name)].filter((g) => g.querySelector('text')).map((g) => ({ g, b: digitsOf(g.querySelector('text')) })).filter(({ b }) => across(b, box) > 0);
+    const slurs = [...line.group.querySelectorAll('.abcjs-slur')].map((arc) => ({ arc, ys: pointsOf(arc).filter((p) => p[0] > box.x && p[0] < box.x + box.width && p[1] < top).map((p) => p[1]) })).filter(({ ys }) => ys.length);
+    const by = Math.max(...numbers.map(({ g, b }) => b.y + movedBy(g)[1] + b.height), ...slurs.flatMap(({ ys }) => ys)) + 1.5 - (y - high);
+    if (!(by > 0 && by <= FINGER_ROOM)) return null;
+    for (const { g } of numbers) move(g, 0, -by);
+    for (const { arc } of slurs) {
+      arc.setAttribute('d', arc.getAttribute('d').replace(/(-?[\d.]+)([\s,]+)(-?[\d.]+)/g, (pair, px, between, py) => px + between + (py - by).toFixed(2)));
+      outlines.delete(arc);
+      arcs.delete(arc);
+    }
+    return [x, y];
+  }
+
+  /**
    * abcjs draws a finger number as it draws a name, and always over the staff. Here it gets a class of its own (bf-finger),
    * so that it can look like one. Where voices share a staff, the numbers of a lower one would lie on those of the voice
    * above it: they go under their note, beside its stem, or, where that place is taken, to one of the note's sides. All
@@ -794,7 +894,11 @@
     // Moved only when all places are known: each box that is asked for after a change has the browser lay out everything anew.
     const moves = [];
     lines.forEach((line, i) => {
-      const mine = line.staves.flatMap(({ voices }) => voices.flatMap((voice, order) => voice.notes.filter((g) => notes.has(g)).map((g) => ({ g, above: !order, digits: notes.get(g) }))));
+      const mine = line.staves.flatMap(({ voices, roomy }) => voices.flatMap((voice, order) => voice.notes.filter((g) => notes.has(g)).map((g) => {
+        const digits = notes.get(g);
+        const own = roomy && !order && digits.length === 1 && voice.crowded.includes(g);
+        return { g, above: !order, digits, over: own ? overBeams(line, voice, Number(digits[0].getAttribute('x')), wide, high) : null };
+      })));
       if (!mine.length) return;
       const taken = signs(line).concat(line.names.map(boxOfName));
       const beams = [...line.group.querySelectorAll('.abcjs-beam-elem')];
@@ -806,7 +910,7 @@
       // The notes of the next line, and the end of the page, which cuts off what goes beyond it.
       if (lines[i + 1]) taken.push(...lines[i + 1].staves[0].voices.flatMap((voice) => voice.notes.flatMap(signsOf)).map(boxOf));
       else taken.push({ x: page.x, y: page.y + page.height - 1, width: page.width, height: 1000 });
-      for (const { g, above, digits } of mine.sort((p, q) => q.above - p.above)) {
+      for (const { g, above, digits, over: free } of mine.sort((p, q) => q.above - p.above)) {
         const heads = [...g.querySelectorAll('.abcjs-notehead')].map(boxOf);
         if (!heads.length) continue;
         const low = heads.reduce((p, q) => (q.y > p.y ? q : p));
@@ -819,7 +923,7 @@
         // The y of a stack is that of its topmost digit's feet.
         const middle = (top.y + low.y + low.height) / 2 - ((n - 1) * step) / 2 + high / 2;
         const over = (y) => y - 3 - (n - 1) * step;
-        const places = above
+        const places = free ? [free] : above
           ? [[Number(digits[0].getAttribute('x')), Math.min(...digits.map((t) => Number(t.getAttribute('y'))))], [center, over(Math.min(...body.map((b) => b.y)))], [center - 1.5, over(top.y)], [left, middle], [right, middle]]
           : [[center + (body.length > heads.length ? 1.5 : 0), low.y + low.height + 2 + high], [left, middle], [right, middle], [center, Math.max(...body.map((b) => b.y + b.height)) + 3 + high]];
         let best = null;
@@ -830,7 +934,7 @@
           // A slanted beam is where it passes the digit, its box is far higher.
           const crossed = beams.map((b) => beamAt(b, x)).filter(Boolean).map((b) => ({ x: seen.x, y: b.top, width: seen.width, height: b.bottom - b.top }));
           const cost = taken.concat(crossed).reduce((sum, t) => sum + overlap(seen, t), 0) + k;
-          if (!best || cost < best.cost) best = { x, y, box, cost, stays: above && !k };
+          if (!best || cost < best.cost) best = { x, y, box, cost, stays: above && !k && !free };
         });
         taken.push(best.box);
         // The first number belongs to the lowest note.
@@ -956,12 +1060,12 @@
       settleBars(tune);
       parsed = tune;
     };
-    const tunes = withNames(() => parsed, () => ABCJS.renderAbc(el, text, Object.assign({ add_classes: true, responsive: 'resize', afterParsing }, params)));
+    const options = Object.assign({ add_classes: true, responsive: 'resize', afterParsing }, params);
+    const tunes = withRoom(() => withNames(() => parsed, () => ABCJS.renderAbc(el, text, options)));
     hideOldSignatures(el);
     const lines = tunes.flatMap((tune) => linesOf(el, tune));
     for (const line of lines) {
       settleStart(line);
-      settleAccidentals(line);
       settleAccents(line);
       settleRests(line);
       settleTuplets(line);
