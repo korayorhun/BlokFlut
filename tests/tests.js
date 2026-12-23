@@ -40,15 +40,16 @@
   /**
    * Awaits work done off the main thread (offline audio rendering). The headless runner uses virtual
    * time, which jumps to its end when no timer is pending; short timers plus a little real work per
-   * round keep the page alive and give the other thread real time to finish.
+   * round keep the page alive and give the other thread real time to finish. A second of the recorder's sound takes 50
+   * to 60 rounds, and near 200 with eight browsers at work; a busy computer once took more than 400.
    */
-  async function settle(promise, rounds = 400) {
+  async function settle(promise, rounds = 3000) {
     let done = false;
     let value;
     let error;
     promise.then((v) => { done = true; value = v; }, (e) => { done = true; error = e; });
     for (let i = 0; !done; i++) {
-      if (i >= rounds) throw new Error('settle: gave up waiting');
+      if (i >= rounds) throw new Error('settle: gave up waiting after ' + rounds + ' rounds');
       let x = 0;
       for (let k = 0; k < 3e5; k++) x += Math.sqrt(k);
       await wait(x < 0 ? 1 : 5);
@@ -518,9 +519,12 @@
     eq('voices: a sound for every instrument but the recorder', I.list.filter((x) => (x.sound === 'recorder') === V.has(x.sound)).map((x) => x.id), []);
     const gone = [];
     await settle(Promise.all(V.ids.flatMap((id) => V.files(id)).map(async (f) => {
-      const res = await fetch('../audio/' + f + '?e=' + BF.SOUND_EDITION, { method: 'HEAD' });
+      const ask = () => fetch('../audio/' + f + '?e=' + BF.SOUND_EDITION, { method: 'HEAD' });
+      let res = await ask();
+      // The published site's server is out of breath now and then (503): that says nothing about the file.
+      for (let i = 0; i < 2 && res.status >= 500; i++) { await wait(500); res = await ask(); }
       if (!res.ok) gone.push(f + ' ' + res.status);
-    })), 3000);
+    })));
     eq('voices: every recording is there', gone, []);
     const sr = 44100;
     /** The pitch at a moment, in cents from a note: the best repetition near its period. */
@@ -541,15 +545,17 @@
       if (!V.ready(x.sound)) {
         const quick = new OfflineAudioContext(1, sr, sr);
         const v = V.play(quick, quick.destination, x.sound, 60, 0.05, 0.5, 1);
-        const heard = (await settle(quick.startRendering(), 3000)).getChannelData(0);
+        const heard = (await settle(quick.startRendering())).getChannelData(0);
         check('voices: the ' + x.id + ' speaks before its recordings have arrived', !!v && loud(heard, 0.1, 0.4) > -45 && Math.abs(centsAt(heard, 0.15, 60)) < 3, loud(heard, 0.1, 0.4).toFixed(1) + ' dB, ' + centsAt(heard, 0.15, 60).toFixed(1) + ' cents');
       }
-      check('voices: the ' + x.id + '\'s recordings load', await settle(V.load(x.sound), 3000), 'failed');
+      // Where one did not come, the app asks for them again with the next note.
+      const load = () => settle(V.load(x.sound));
+      check('voices: the ' + x.id + '\'s recordings load', (await load()) || (await load()), 'failed');
       // A note between two recordings in the middle of the range, then a long one.
       const mid = Math.round((x.comfortMin + x.comfortMax) / 2) + x.concert;
       V.play(ctx, ctx.destination, x.sound, mid, 0.05, 0.6, 1);
       V.play(ctx, ctx.destination, x.sound, mid + 1, 1.5, 6, 1);
-      const d = (await settle(ctx.startRendering(), 3000)).getChannelData(0);
+      const d = (await settle(ctx.startRendering())).getChannelData(0);
       const off = [centsAt(d, 0.25, mid), centsAt(d, 1.7, mid + 1)];
       check('voices: the ' + x.id + ' is in tune', off.every((c) => Math.abs(c) < 15), off.map((c) => c.toFixed(1)).join(' ') + ' cents');
       // The microphone's ear on the same sound: a frame as Listener takes it, searched in a song's range.
