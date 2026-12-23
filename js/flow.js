@@ -12,7 +12,8 @@
  * each other for it. Under every column goes its note's name, centred, with its register word ("ince") on a small line
  * above it; where names would run into each other they take turns on a second line. On a small stage the names' lines
  * are under the recorder's foot, so that each stays with its column as far as the holes, and a song that needs it has
- * smaller names on more lines there. The next column is drawn at full strength with its name in bold, the later ones
+ * smaller names on more lines there, on the lowest stages with one register word for a run of close notes and a line
+ * from it over the others' names. The next column is drawn at full strength with its name in bold, the later ones
  * softer.
  *
  * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the movement
@@ -76,13 +77,13 @@
   const NAMES_SHARE_DENSE = 1 / 3;
   const DENSE_DROPPED = 0.03;
   // What a song may do on a small stage so that no name of it has to wait for its turn (see _makeRoom), the cheapest
-  // first: how much of the instrument's size has to be left, and on how many lines the names may go. They get smaller
-  // for it down to LEAST_NAME pixels. The recorder keeps LEAST_SCALE at least, at which the numbers of its holes just
-  // have room above each other.
+  // first: how much of the instrument's size has to be left, on how many lines the names may go, and whether these are
+  // tight (L.tight). They get smaller for it down to LEAST_NAME pixels. The recorder keeps LEAST_SCALE at least, at which
+  // the numbers of its holes just have room above each other.
   const MOST_LINES = 5;
-  const ROOM_STEPS = [[1, 4], [1, MOST_LINES], [0.92, MOST_LINES], [0.83, MOST_LINES]];
+  const ROOM_STEPS = [[1, 4], [1, MOST_LINES], [0.92, MOST_LINES], [0.83, MOST_LINES], [1, MOST_LINES, true], [0.92, MOST_LINES, true], [0.83, MOST_LINES, true]];
   const LEAST_NAME = 12;
-  const LEAST_SCALE = 0.28;
+  const LEAST_SCALE = 0.255;
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
@@ -91,6 +92,8 @@
   // behind the name before it over at most SLIDE_DOTS dots' width (see _gives).
   const SEP_SHARE = 0.3;
   const SEP_LEAST = 5;
+  // On tight lines a name may come this near the next note's bold one: a space of its small letters.
+  const SEP_TIGHT = 3;
   const SLIDE_DOTS = 2.5;
   const SLIDE_PER_GIVE = 1.5;
   // A loop's names are laid out over this many rounds at most before their lines must repeat (see _ring).
@@ -148,6 +151,8 @@
       // `exit` pixels to the holes, and on how many it comes out where it has no line (see _gives, _drawNames).
       line: -1,
       alt: 0,
+      word: -1,
+      joins: false,
       give: 0,
       exit: 1,
       rise: 1,
@@ -614,10 +619,14 @@
       r.webkitMaskImage = r.maskImage = L.footEnd < Infinity ? `linear-gradient(#000 ${(end - FOOT_FADE).toFixed(1)}px, transparent ${end.toFixed(1)}px)` : '';
     }
 
-    /** The names' block: its lines, each with room for a register word, and the sprites' margins; 0 for none. */
+    /**
+     * The names' block: its lines and the sprites' margins; 0 for none. Each line has room for a register word above it,
+     * unless the lines are tight (L.tight): then the words stand between the names of the line above (see _lineUpTight).
+     */
     _block(lines) {
       const c = this.L.cls;
-      return lines ? c.looks[BOLD].h + (lines - 1) * c.pitch + 2 * PAD : 0;
+      if (!lines) return 0;
+      return (this.L.tight ? c.bare + (lines - 1) * c.row : c.looks[BOLD].h + (lines - 1) * c.pitch) + 2 * PAD;
     }
 
     /**
@@ -659,31 +668,33 @@
     _makeRoom(font) {
       const L = this.L;
       const whole = L.scale;
-      let best = { left: this._dropped(), font: L.cls.size, lines: L.lines };
+      let best = { left: this._dropped(), font: L.cls.size, lines: L.lines, tight: false };
       if (!best.left) return;
       const tried = new Map();
-      const attempt = (f, n) => {
-        const key = f * 10 + n;
+      const attempt = (f, n, tight) => {
+        const key = (f * 10 + n) * (tight ? -1 : 1);
         let t = tried.get(key);
         if (!t) {
           L.cls = this._fontClass(f);
+          L.tight = tight;
           this._fit(n);
-          t = { left: 1, font: f, lines: n, scale: L.scale };
+          t = { left: 1, font: f, lines: n, tight, scale: L.scale };
           if (this._largeEnough(whole)) { this._assign(n); t.left = this._dropped(); }
           tried.set(key, t);
         }
         return t;
       };
-      for (const [share, most] of ROOM_STEPS) {
+      for (const [share, most, tight = false] of ROOM_STEPS) {
         for (let f = font; f >= Math.min(font, LEAST_NAME) && best.left; f--) {
-          for (let n = 1; n <= most && best.left; n++) {
-            const t = attempt(f, n);
+          for (let n = tight ? 2 : 1; n <= most && best.left; n++) {
+            const t = attempt(f, n, tight);
             if (t.scale < share * whole - EPS) break;
             if (t.left < best.left) best = t;
           }
         }
       }
       L.cls = this._fontClass(best.font);
+      L.tight = best.tight;
       this._fit(best.lines);
       this._assign(best.lines);
     }
@@ -839,7 +850,8 @@
       L.lines = lines;
       L.nameH = block;
       L.nameY = y;
-      L.nameBase = L.nameY + PAD + c.looks[BOLD].head;
+      L.nameBase = L.nameY + PAD + (L.tight ? c.rise : c.looks[BOLD].head);
+      L.pitch = L.tight ? c.row : c.pitch;
       L.nameSpace = Math.round(c.size * 0.6);
       L.nameSep = Math.max(SEP_LEAST, Math.round(c.size * SEP_SHARE));
     }
@@ -875,6 +887,7 @@
      */
     _lineUp(seq, maxLines) {
       const L = this.L;
+      if (L.tight) return this._lineUpTight(seq, maxLines);
       const hw = L.cls.hw;
       const px = L.px;
       const space = L.nameSpace;
@@ -911,6 +924,84 @@
         lastX[line] = x;
         lastHb[line] = hw[BOLD][b.lid];
         lastI[line] = i;
+      }
+      return used;
+    }
+
+    /**
+     * _lineUp for tight lines (L.tight; only where names go with their columns all the way). They leave no room for the
+     * register words between them: a word stands on the line above its name's (b.word), among the names there. Of notes
+     * with one word that are too near each other for each to have its own, the first has it and a line goes on from it
+     * over the others' names (b.joins), as an octave's line does over the notes of a score; so these need room for their
+     * names only. The next note always has its word: the ones before it are gone by then. Names without a word keep off
+     * the first line as long as they can, for the words; and where a name finds no room, the one before it moves to
+     * another line if that helps.
+     */
+    _lineUpTight(seq, maxLines) {
+      const L = this.L;
+      const c = L.cls;
+      const gaps = [L.nameSpace, L.nameSep, SEP_TIGHT];
+      const wordOf = (b) => this.labels[b.lid].reg;
+      const left = (b, w) => b.w0 * L.px - w[QUIET][b.lid];
+      const right = (b, w) => b.w0 * L.px + w[BOLD][b.lid];
+      // The places b can take where the names and words so far end at `end` (once they are bold), the best first; `mate`
+      // is the name just before it if that has a word.
+      const places = (b, end, mate) => {
+        const out = [];
+        const reg = wordOf(b);
+        for (const gap of gaps) {
+          const joins = !!mate && !!reg && wordOf(mate) === reg && left(b, c.word) - end[mate.word] < gap;
+          for (let k = joins ? mate.word + 1 : 1; k < maxLines; k++) {
+            if (left(b, c.name) - end[k] < gap || (reg && !joins && left(b, c.word) - end[k - 1] < gap)) continue;
+            out.push({ line: k, word: joins ? mate.word : reg ? k - 1 : -1, joins });
+          }
+          if (!reg && left(b, c.name) - end[0] >= gap) out.push({ line: 0, word: -1, joins: false });
+        }
+        return out;
+      };
+      const put = (b, at, end) => {
+        b.line = at.line;
+        b.word = at.word;
+        b.joins = at.joins;
+        end[at.line] = right(b, c.name);
+        if (at.word >= 0) end[at.word] = right(b, c.word);
+      };
+      const mateOf = (b) => (b && b.line >= 0 && wordOf(b) ? b : null);
+      let end = Array(maxLines).fill(-Infinity);
+      let before = end;
+      let last = null;
+      let first = null;
+      let used = 0;
+      for (const b of seq) {
+        b.line = b.word = -1;
+        b.joins = false;
+        if (!this.names && !b.out) continue;
+        let at = places(b, end, mateOf(last))[0];
+        if (!at && last && last.line >= 0) {
+          const was = { line: last.line, word: last.word, joins: last.joins };
+          for (const other of places(last, before, mateOf(first))) {
+            const moved = before.slice();
+            put(last, other, moved);
+            at = places(b, moved, mateOf(last))[0];
+            if (at) { end = moved; used = Math.max(used, last.line + 1); break; }
+          }
+          if (!at) put(last, was, end);
+        }
+        before = end.slice();
+        if (at) {
+          put(b, at, end);
+          used = Math.max(used, b.line + 1);
+        } else {
+          // Its place while it is the next note's or the one after it: where it has the most room.
+          const low = wordOf(b) ? 1 : 0;
+          const room = (k) => (low ? Math.min(left(b, c.name) - end[k], left(b, c.word) - end[k - 1]) : left(b, c.name) - end[k]);
+          b.alt = low;
+          for (let k = low + 1; k < maxLines; k++) if (room(k) > room(b.alt)) b.alt = k;
+          end[b.alt] = right(b, c.name);
+          if (low) end[b.alt - 1] = right(b, c.word);
+        }
+        first = last;
+        last = b;
       }
       return used;
     }
@@ -1034,7 +1125,7 @@
       for (let r = 0, k = 0; r < rounds; r++) {
         for (let j = 0; j < n; j++, k++) {
           const b = bars[i0 + j];
-          seq[k] = { of: b, lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1, size: 0 };
+          seq[k] = { of: b, lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, word: -1, joins: false, give: 0, exit: 1, rise: 1, size: 0 };
         }
       }
       for (let k = 1; k < seq.length; k++) {
@@ -1062,7 +1153,7 @@
       this._sizeDots(seq);
       for (let j = 0; j < n; j++) {
         const s = seq[settled * n + j];
-        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len };
+        bars[i0 + j].ring = { line: s.line, alt: s.alt, word: s.word, joins: s.joins, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len };
       }
     }
 
@@ -1077,7 +1168,7 @@
       if (c) return c;
       const g = this.ctx;
       const hasReg = this.labels.some((lab) => lab.reg && (this.names || lab.out));
-      c = { size: sz, looks: [], hw: [[], []] };
+      c = { size: sz, looks: [], hw: [[], []], name: [[], []], word: [[], []] };
       for (const v of [BOLD, QUIET]) {
         const wordPx = v === BOLD ? Math.round(sz * NEXT_GROW) : sz;
         const regPx = Math.round(wordPx * REG_SHARE);
@@ -1095,13 +1186,16 @@
           // Drawn from x, the ink runs from x - left to x + right: drawn from -(right - left) / 2, it is centred on 0.
           look.wx.push(-(mw.actualBoundingBoxRight - mw.actualBoundingBoxLeft) / 2);
           let half = (mw.actualBoundingBoxLeft + mw.actualBoundingBoxRight) / 2;
+          c.name[v].push(half);
+          c.word[v].push(0);
           if (lab.reg) {
             g.font = look.reg;
             const mr = g.measureText(lab.reg);
             ra = Math.max(ra, mr.actualBoundingBoxAscent);
             rd = Math.max(rd, mr.actualBoundingBoxDescent);
             look.rx.push(-(mr.actualBoundingBoxRight - mr.actualBoundingBoxLeft) / 2);
-            half = Math.max(half, (mr.actualBoundingBoxLeft + mr.actualBoundingBoxRight) / 2);
+            c.word[v][c.word[v].length - 1] = (mr.actualBoundingBoxLeft + mr.actualBoundingBoxRight) / 2;
+            half = Math.max(half, c.word[v][c.word[v].length - 1]);
           } else {
             look.rx.push(0);
           }
@@ -1111,12 +1205,18 @@
         // song keeps the register word's room, so that the names of a line share one baseline.
         const regH = hasReg ? Math.ceil(ra) + Math.ceil(rd) + Math.max(1, Math.round(regPx * 0.15)) : 0;
         look.regBase = Math.ceil(ra);
+        look.regH = regH;
         look.head = regH + Math.ceil(wa);
         look.h = look.head + Math.ceil(wd);
         c.looks.push(look);
       }
-      // From one line of names to the next.
-      c.pitch = c.looks[BOLD].h + Math.max(2, Math.round(sz * 0.2));
+      // From one line of names to the next, and the same for tight ones: how far the first one's letters rise, how tall
+      // they are, and from line to line.
+      const lead = Math.max(2, Math.round(sz * 0.2));
+      c.pitch = c.looks[BOLD].h + lead;
+      c.rise = c.looks[BOLD].head - c.looks[BOLD].regH;
+      c.bare = c.looks[BOLD].h - c.looks[BOLD].regH;
+      c.row = c.bare + lead;
       this.fontCache.set(sz, c);
       return c;
     }
@@ -1729,6 +1829,7 @@
      */
     _drawNames() {
       const L = this.L;
+      if (L.tight) { this._drawTight(); return; }
       const c = L.cls;
       const n = this.nCols;
       const ends = this.nameEnds;
@@ -1770,8 +1871,79 @@
         // shows, as a part of a glyph would read as another letter.
         if (x - hw < from) a *= clamp((x - from) / hw, 0, 1);
         if (a <= 0) continue;
-        this._blit(this.labels[b.lid].spr[v], x - hw, L.nameBase + line * c.pitch - c.looks[v].head, a * this.fadeIn, x - hw < from ? from : undefined);
+        this._blit(this.labels[b.lid].spr[v], x - hw, L.nameBase + line * L.pitch - c.looks[v].head, a * this.fadeIn, x - hw < from ? from : undefined);
       }
+    }
+
+    /**
+     * _drawNames for tight lines (see _lineUpTight): each name on its line, its register word on the line above or, over
+     * a name that shares the word of the one before it, the line that goes on from there.
+     */
+    _drawTight() {
+      const { L, labels, color: C } = this;
+      const c = L.cls;
+      const ends = this.nameEnds;
+      ends.fill(-Infinity);
+      const moving = this.player.playing || this.off !== 0 || !!(this.drag && this.drag.moved);
+      // Where the word before this name, or its line, ends; NaN where the name before it has none to share.
+      let shared = NaN;
+      for (let k = 0; k < this.nCols; k++) {
+        const b = this.pBar[k];
+        if (!this._labelled(b)) continue;
+        const o = this._laid(k);
+        const rank = this.iNext >= 0 && k >= this.iNext ? k - this.iNext : 2;
+        const lab = labels[b.lid];
+        const x = this.pX[k];
+        const from = shared;
+        shared = NaN;
+        const line = o.line >= 0 ? o.line : rank < 2 ? o.alt : -1;
+        if (line < 0) continue;
+        const v = rank ? QUIET : BOLD;
+        const name = c.name[v][b.lid];
+        const word = c.word[v][b.lid];
+        const row = o.line >= 0 ? o.word : line - 1;
+        const joins = o.joins && rank > 0 && from === from;
+        // One without a line of its own waits until there is room.
+        if (x - name < ends[line] + SEP_TIGHT - 0.01 || (lab.reg && !joins && x - word < ends[row] + SEP_TIGHT - 0.01)) continue;
+        ends[line] = x + c.name[BOLD][b.lid];
+        if (lab.reg) {
+          ends[row] = x + c.word[BOLD][b.lid];
+          shared = joins ? x + name : x + word + 2;
+        }
+        let a = this._enter(x + (joins ? name : Math.max(name, word)));
+        if (moving && rank === 1 && o.line < 0) a *= clamp(((b.w0 - o.from) * L.px - (x - L.lineX - NEAR_PX)) / o.rise, 0, 1);
+        a *= this.fadeIn;
+        if (a <= 0) continue;
+        const look = c.looks[v];
+        const left = x - c.hw[v][b.lid];
+        this._blitPart(lab.spr[v], left, L.nameBase + line * L.pitch - look.head, a, look.regH, 0);
+        if (!lab.reg) continue;
+        const top = L.nameBase + (row + 1) * L.pitch - look.head;
+        if (!joins) this._blitPart(lab.spr[v], left, top, a, 0, look.regH);
+        // At half the height of the word's small letters.
+        else if (x + name > from) this._goOn(from, x + name, top + look.regBase - c.size * REG_SHARE * 0.27, a, lab.out ? C.warn : lab.bass ? C.left : C.muted);
+      }
+    }
+
+    /** The line that goes on from a register word over the next name that shares it. */
+    _goOn(from, to, y, alpha, color) {
+      const { ctx, dpr } = this;
+      const thick = Math.max(1, Math.round(1.2 * dpr)) / dpr;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(from, Math.round((y - thick / 2) * dpr) / dpr, to - from, thick);
+      ctx.globalAlpha = 1;
+    }
+
+    /** Copies the part of a name's sprite from `from` pixels below its label's top on, or down to `to`, as _blit does. */
+    _blitPart(sp, x, y, alpha, from, to) {
+      const dpr = this.dpr;
+      const ctx = this.ctx;
+      const cut = from ? Math.round((PAD + from) * dpr) : 0;
+      const sh = (to ? Math.round((PAD + to) * dpr) : sp.sh) - cut;
+      if (alpha !== 1) ctx.globalAlpha = alpha;
+      ctx.drawImage(this.atlas, sp.sx, sp.sy + cut, sp.sw, sh, Math.round((x - PAD) * dpr) / dpr, (Math.round((y - PAD) * dpr) + cut) / dpr, sp.sw / dpr, sh / dpr);
+      if (alpha !== 1) ctx.globalAlpha = 1;
     }
 
     /** A name comes in whole at the right edge (or before the listening chip), fading in. */

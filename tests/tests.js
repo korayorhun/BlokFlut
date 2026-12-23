@@ -2871,6 +2871,8 @@
       const at = [fl.target, fl.off];
       fl._labelled = function (b) { named = b; return Object.getPrototypeOf(this)._labelled.call(this, b); };
       fl._blit = function (spr, x, y, a, clip) { drawn.push({ b: named, spr, x, y, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+      // On tight lines a name and its register word are drawn apart, the word on the line above.
+      fl._blitPart = function (spr, x, y, a, from, to) { drawn.push({ b: named, spr, x, y, a, word: to > 0 }); return Object.getPrototypeOf(this)._blitPart.apply(this, arguments); };
       const astray = [];
       // What is wrong with any of the names in view: one off its column, or one over another on its line.
       const moved = [];
@@ -2888,20 +2890,23 @@
           const ends = [];
           for (const q of drawn) {
             const col = L.lineX + (q.b.w0 - fl.target) * L.px;
-            const look = L.cls.looks[q.spr === fl.labels[q.b.lid].spr[0] ? 0 : 1];
-            const line = Math.round((q.y + look.head - L.nameBase) / L.cls.pitch);
-            count++;
+            const v = q.spr === fl.labels[q.b.lid].spr[0] ? 0 : 1;
+            const look = L.cls.looks[v];
+            const line = Math.round((q.y + look.head - L.nameBase) / L.pitch) - (q.word ? 1 : 0);
+            const half = L.tight ? L.cls[q.word ? 'word' : 'name'][v][q.b.lid] : q.spr.hw;
+            if (!q.word) count++;
             if (Math.abs(q.x + q.spr.hw - col) > 1) moved.push(q.b.index + ' ' + q.b.name + ' ' + (q.x + q.spr.hw - col).toFixed(1));
-            if (q.x < ends[line] + 3) over.push(q.b.index + ' ' + q.b.name + ' by ' + (ends[line] - q.x).toFixed(1));
-            ends[line] = q.x + 2 * q.spr.hw;
+            if (q.x + q.spr.hw - half < ends[line] + 2.9) over.push(q.b.index + ' ' + q.b.name + ' by ' + (ends[line] - q.x - q.spr.hw + half).toFixed(1));
+            ends[line] = q.x + q.spr.hw + half;
           }
           if (x > L.cutX - L.fadeR - 40) continue;
-          const m = drawn.find((q) => q.b === next && q.spr === fl.labels[next.lid].spr[0]);
+          const m = drawn.find((q) => q.b === next && !q.word && q.spr === fl.labels[next.lid].spr[0]);
           if (!m || m.a < 0.98 || m.clip !== undefined || Math.abs(m.x + m.spr.hw - x) > 1) astray.push(next.index + ' ' + next.name + ' ' + (m ? (m.x + m.spr.hw - x).toFixed(1) : 'none'));
         }
       } finally {
         delete fl._labelled;
         delete fl._blit;
+        delete fl._blitPart;
         [fl.target, fl.off] = at;
         fl.draw();
       }
@@ -2910,7 +2915,7 @@
           JSON.stringify({ astray: astray.length, of: fl.bars.length, first: astray.slice(0, 4) }));
         check(tag + 'no name anywhere in the song off its column or over another', count > fl.bars.length && moved.length === 0 && over.length === 0,
           JSON.stringify({ names: count, moved: moved.length, over: over.length, first: [...moved.slice(0, 3), ...over.slice(0, 3)] }));
-        check(tag + 'the names under the recorder\'s foot, which ends above them', (L.crop ? L.footEnd - L.cy : footEnd) <= L.nameY + 0.35 * L.nameH / L.lines && L.nameMinX < L.lineX - 10,
+        check(tag + 'the names under the recorder\'s foot, which ends above them', (L.crop ? L.footEnd - L.cy : footEnd) <= L.nameY + 0.35 * (L.tight ? L.cls.looks[0].h : L.nameH / L.lines) && L.nameMinX < L.lineX - 10,
           JSON.stringify({ crop: L.crop, foot: +footEnd.toFixed(1), end: L.footEnd, names: +L.nameY.toFixed(1), from: +L.nameMinX.toFixed(1), line: +L.lineX.toFixed(1) }));
       } else {
         check(tag + 'the names beside the recorder\'s foot', L.nameMinX > L.lineX && L.footEnd === Infinity && !fl.recBox.style.maskImage, JSON.stringify([L.nameMinX, L.lineX, L.footEnd]));
@@ -3149,7 +3154,7 @@
               const own = Math.abs(m.mid - m.c.x) <= 0.75;
               const wall = Math.abs(m.mid - (L.nameMinX + hb[m.c.b.lid])) <= 0.75 && m.c.x < m.mid;
               const queued = i > 0 && Math.abs(m.x - (row[i - 1].mid + hb[row[i - 1].c.b.lid] + L.nameSep)) <= 0.75 && m.c.x < m.mid;
-              const behind = !i && ghost && Math.round((base - L.nameBase) / L.cls.pitch) === ghost.line && Math.abs(m.x - (ghost.end + L.nameSep)) <= 0.75 && m.c.x < m.mid;
+              const behind = !i && ghost && Math.round((base - L.nameBase) / L.pitch) === ghost.line && Math.abs(m.x - (ghost.end + L.nameSep)) <= 0.75 && m.c.x < m.mid;
               const moves = going(m.c) || coming(m.c);
               if (!moves && !own && !wall && !queued && !behind) problems.push('off ' + m.c.b.name + ' ' + Math.round(m.mid) + ' col ' + Math.round(m.c.x));
               if (cut && !moves) problems.push('cut ' + m.c.b.name);
@@ -4228,6 +4233,7 @@
                 }));
                 return;
               }
+              if (flow.L.tight) { lookTight(); return; }
               const lines = new Map();
               for (const r of blits) {
                 if (r.a <= 0.02) continue;
@@ -4239,12 +4245,40 @@
                 lines.set(line, r.x + 2 * r.spr.hw);
               }
             };
+            // On tight lines: no name, register word or line that goes on from one over another, and every name with its
+            // word above it, or under such a line; the next note's always with its own.
+            const lookTight = () => {
+              const c = flow.L.cls;
+              const boxes = blits.filter((r) => r.a > 0.02).map((r) => {
+                if (r.to !== undefined) return { k: r.k, line: true, x0: r.x, x1: r.to, y0: r.y - 0.6, y1: r.y + 0.6, n: 'line' };
+                const b = flow.pBar[r.k];
+                const v = r.spr === flow.labels[b.lid].spr[0] ? 0 : 1;
+                const half = c[r.word ? 'word' : 'name'][v][b.lid];
+                const px = (v ? 1 : 1.28) * c.size * (r.word ? 0.75 : 1);
+                const foot = r.y + (r.word ? c.looks[v].regBase : c.looks[v].head);
+                const mid = r.x + r.spr.hw;
+                if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(b.name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
+                return { k: r.k, word: r.word, x0: mid - half, x1: mid + half, y0: foot - 0.7 * px, y1: foot, n: (r.word ? 'word of ' : '') + b.name, reg: flow.labels[b.lid].reg };
+              });
+              boxes.forEach((p, i) => boxes.slice(i + 1).forEach((q) => {
+                if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 0.5 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 0.5) over.push(p.n + '/' + q.n);
+              }));
+              for (const p of boxes) {
+                if (p.line || p.word || !p.reg) continue;
+                const own = boxes.some((q) => q.word && q.k === p.k);
+                shared += own ? 0 : 1;
+                if (!own && (p.k === flow.iNext || !boxes.some((q) => q.line && q.k === p.k) && !boxes.some((q) => q.word && q.k === p.k - 1 && q.x1 > p.x0))) off.push(p.n + ' without its word');
+              }
+            };
+            let shared = 0;
             let blits = [];
             let col = -1;
             const proto = Object.getPrototypeOf(flow);
             if (!keys) {
               flow._labelled = function (b) { col++; return proto._labelled.call(this, b); };
               flow._blit = function (spr, x, y, a) { blits.push({ k: col, spr, x, y, a }); return proto._blit.apply(this, arguments); };
+              flow._blitPart = function (spr, x, y, a, from, to) { blits.push({ k: col, spr, x, y, a, word: to > 0 }); return proto._blitPart.apply(this, arguments); };
+              flow._goOn = function (from, to, y, a) { blits.push({ k: col, x: from, to, y, a }); return proto._goOn.apply(this, arguments); };
             }
             const play = (n) => {
               P.play({ countIn: false });
@@ -4256,13 +4290,23 @@
               P.seek(flow.bars[Math.max(0, k - 6)].index);
               vsync(40);
               play(150);
+              const joined = keys ? -1 : flow.bars.findIndex((b) => b.joins);
+              if (joined > 0) {
+                P.seek(flow.bars[Math.max(0, joined - 5)].index);
+                vsync(40);
+                play(120);
+              }
               check(tag + 'no name over another, each at its note', !over.length && !off.length, over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off: ' + off.slice(0, 4).join(', '));
               if (!keys) {
                 const kept = closeDiscs(flow);
                 check(tag + 'the discs keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75, kept.say);
-                if (id === 'alto') check(tag + 'the holes far enough apart for their numbers', L.rowY[1] - L.rowY[0] >= 11.9, (L.rowY[1] - L.rowY[0]).toFixed(1));
+                if (id === 'alto') {
+                  check(tag + 'the holes far enough apart for their numbers', L.rowY[1] - L.rowY[0] >= 11, (L.rowY[1] - L.rowY[0]).toFixed(1));
+                  // Lying down these need tight lines; the march's five close high notes share one word.
+                  check(tag + (fw > fh ? 'tight lines' : 'lines with room for the register words'), !!L.tight === fw > fh && (fw < fh || shared > 0 === (song === 'caykovski-findikkiran-mars')), L.tight + ' ' + shared);
+                }
                 const named = flow.bars.filter((b) => b.line >= 0).length / flow.bars.length;
-                check(tag + (fw < fh ? 'no note without a name' : 'few notes without a name') + ', of 12 px or more, in the stage', (fw < fh ? named === 1 : named > 0.85) && L.cls.size >= 12 && L.cy + L.nameY + L.nameH <= flow.height + 5,
+                check(tag + 'no note without a name, of 12 px or more, in the stage', named === 1 && L.cls.size >= 12 && L.cy + L.nameY + L.nameH <= flow.height + 5,
                   [L.lines, L.cls.size, named.toFixed(3), L.cy + L.nameY + L.nameH, flow.height].join(' '));
               }
               over.length = off.length = 0;
@@ -4278,14 +4322,67 @@
                 const kept = closeDiscs(flow, r);
                 check(tag + 'and its discs keep apart where it starts again', !kept.bad.length, kept.say);
                 const waiting = flow.bars.filter((b) => b.ring && b.ring.line < 0).length;
-                check(tag + 'and no name waits in it', fw > fh || !waiting, waiting + ' wait');
+                check(tag + 'and no name waits in it', !waiting || (fw > fh && id !== 'alto'), waiting + ' wait');
               }
             } finally {
               P.setLoop({ on: false });
               delete flow._labelled;
               delete flow._blit;
+              delete flow._blitPart;
+              delete flow._goOn;
             }
           }
+        }
+        if (id === 'alto') {
+          // Every song that needs tight lines on a phone lying down, and each of its bars as a loop: every note has its
+          // name, clear of the names and words before it even once those are bold, and a word of its own or that of the
+          // name before it to share.
+          const clash = (run) => {
+            const c = flow.L.cls;
+            const ends = Array(flow.L.lines).fill(-Infinity);
+            const bad = [];
+            let last = null;
+            for (const { b, o, x } of run) {
+              const reg = flow.labels[b.lid].reg;
+              if (o.line < 0) { bad.push(b.name + ' waits'); last = null; continue; }
+              if (x - c.name[1][b.lid] - ends[o.line] < 2.99) bad.push(b.name + ' over a name');
+              if (reg && o.joins && !(last && last.reg === reg && last.word === o.word && o.line > o.word)) bad.push(b.name + ' shares no word');
+              if (reg && !o.joins && (o.word !== o.line - 1 || x - c.word[1][b.lid] - ends[o.word] < 2.99)) bad.push('the word of ' + b.name);
+              ends[o.line] = x + c.name[0][b.lid];
+              if (reg) ends[o.word] = x + c.word[0][b.lid];
+              last = reg ? { reg, word: o.word } : null;
+            }
+            return bad;
+          };
+          f.width = 568;
+          f.height = 280;
+          await wait(120);
+          const wrong = [];
+          let tight = 0;
+          let loops = 0;
+          const songs = ['mozart-nachtmusik', 'caykovski-findikkiran-mars', 'caykovski-kucuk-kugular', 'handel-hwv365-gavot', 'bach-sheep', 'bach-badinerie', 'izmir-marsi',
+            'kacanik-marsi', 'mozart-sonat-k545', 'amalimiz-efkarimiz', 'bizet-habanera', 'bizet-toreador'];
+          for (const song of songs) {
+            app.openSong(song);
+            flow._resize();
+            const px = flow.L.px;
+            if (!flow.L.tight) continue;
+            tight++;
+            const along = clash(flow.bars.map((b) => ({ b, o: b, x: b.w0 * px })));
+            if (along.length) wrong.push(song + ': ' + along.slice(0, 3).join(', '));
+            for (const m of app.state.tl.measures) {
+              flow._ring([m.startW, m.endW]);
+              const bars = flow.bars.filter((b) => b.ring);
+              // The first round has the last one before it, as every other.
+              const round = (r) => bars.map((b) => ({ b, o: b.ring, x: (b.w0 + r * (m.endW - m.startW)) * px }));
+              const looped = bars.length ? clash([...round(0), ...round(1)].slice(bars[0].ring.joins ? 1 : 0)).filter((x) => x) : [];
+              const first = bars.length && bars[0].ring.joins ? 1 : 0;
+              if (looped.length > first) wrong.push(song + ', bar ' + (loops + 1) + ' as a loop: ' + looped.slice(0, 3).join(', '));
+              loops++;
+            }
+            flow.ringL = null;
+          }
+          check('alto flow, close notes: lying down, every note of ' + tight + ' dense songs named on tight lines, and in ' + loops + ' loops of a bar', tight >= 10 && !wrong.length, tight + ' tight; ' + wrong.length + ' wrong: ' + wrong.slice(0, 5).join('; '));
         }
         if (!keys) {
           // Only a song that needs it has smaller names and further lines; the instrument keeps its size but for a sixth.
