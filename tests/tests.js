@@ -2713,13 +2713,14 @@
       const numPx = (i) => +(parseFloat(w.getComputedStyle(fl.recBox.querySelector('.rec-hole[data-hole="' + i + '"] .rec-num')).fontSize) * unit).toFixed(2);
       check(tag + 'the recorder\'s numbers 10 px or more', numPx(0) >= 9.95 && numPx(1) >= 9.95, JSON.stringify([numPx(0), numPx(1)]));
       // The names: 11 px and 5 more per unit of the recorder's scale, from 14 to 20 px (a pixel smaller where the
-      // names' room would have made the recorder smaller); the next one's 1.28 times as large and bold; a register
-      // word three quarters of its name's size.
+      // names' room would have made the recorder smaller, and on a small stage down to 12 px where names would have
+      // to wait for their turn); the next one's 1.28 times as large and bold; a register word three quarters of its
+      // name's size.
       const fontPx = (font) => Number(/(\d+(?:\.\d+)?)px/.exec(font)[1]);
       const [boldLook, quietLook] = L.cls.looks;
       const namePx = Math.min(20, Math.max(14, Math.round(11 + 5 * L.scale)));
       check(tag + 'names of 14 to 20 px by the recorder\'s size, the next one\'s 1.28 times as large and bold, a register word three quarters of its name',
-        fontPx(quietLook.word) === L.cls.size && L.cls.size >= 14 && L.cls.size <= namePx && L.cls.size >= namePx - 1 &&
+        fontPx(quietLook.word) === L.cls.size && L.cls.size <= namePx && L.cls.size >= (L.nameStop ? Math.max(14, namePx - 1) : 12) &&
         fontPx(boldLook.word) === Math.round(1.28 * L.cls.size) && parseInt(boldLook.word, 10) > parseInt(quietLook.word, 10) &&
         fontPx(boldLook.reg) === Math.round(0.75 * fontPx(boldLook.word)) && fontPx(quietLook.reg) === Math.round(0.75 * fontPx(quietLook.word)),
         JSON.stringify({ scale: +L.scale.toFixed(3), size: L.cls.size, want: namePx, bold: [boldLook.word, boldLook.reg], quiet: [quietLook.word, quietLook.reg] }));
@@ -2858,7 +2859,7 @@
       // Two lines of names on a small or low stage where one would leave many of İzmir's notes without a name.
       if (['320×520', '640×360'].includes(fw + '×' + fh)) {
         const none = fl.bars.filter((b) => b.line < 0).length / fl.bars.length;
-        check(tag + 'few notes without a name' + (fw === 320 ? ', on two lines' : ''), (fw !== 320 || L.lines === 2) && none <= (fw === 320 ? 0.05 : 0.03), JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
+        check(tag + (fw < fh ? 'no note without a name' : 'few notes without a name'), none <= (fw < fh ? 0 : 0.03), JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
       }
       // On a small stage the names are under the recorder: the next note's stands in bold, whole and centred under its
       // own column wherever the music stops, also where that column is already at the holes. On a large one they stop
@@ -3200,17 +3201,14 @@
           n + ' frames, ' + P.loopCount + ' wraps; jumps ' + jumps + (jx.length ? ' (' + jx.join(', ') + ')' : ''));
         return;
       }
-      check(tag + ': few notes without a name', unnamed <= (L.lines < 2 ? 0.25 : fw === 320 ? 0.05 : 0.03), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
+      check(tag + ': few notes without a name', unnamed <= (fw < 480 ? 0 : L.lines < 2 ? 0.25 : 0.03), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
       // Two names waiting one behind the other read as two words: a word space between them, of 4 px at least.
       check(tag + ': a word space between two names on a line', leastGap >= Math.max(4, 0.25 * L.cls.size) - 0.5, leastGap.toFixed(1) + ' px at ' + L.cls.size + ' px');
       // The song's first note has no note one or two before it: its slides are still numbers.
       const nan = bars.filter((b) => ![b.give, b.exit, b.rise].every(Number.isFinite)).map((b) => b.index);
       check(tag + ': every note\'s slides are numbers, the first one\'s too', nan.length === 0, JSON.stringify(nan.slice(0, 4)));
-      // A second line where one would leave many of İzmir's notes without a name: on a small phone, though the
-      // names then take more than a fifth of its stage; but not on a phone lying down, where one line names them.
-      const want = id === 'izmir-marsi' && { '320×568': 2, '844×390': 1 }[fw + '×' + fh];
-      if (want) check(tag + ': ' + want + (want > 1 ? ' lines, as one would leave many notes without a name' : ' line, as it names nearly every note'),
-        L.lines === want, L.lines + ' lines, stage ' + flow.height + ' px high, names ' + L.nameH + ' px');
+      // On a phone lying down one line has to do where it names nearly every note.
+      if (id === 'izmir-marsi' && fw === 844) check(tag + ': one line, as it names nearly every note', L.lines === 1, L.lines + ' lines, stage ' + flow.height + ' px high, names ' + L.nameH + ' px');
     });
     for (const [song, sizes, frames, loop] of [['izmir-marsi', [[1400, 900], [390, 844], [360, 640], [844, 390], [320, 844], [320, 568]], 300],
       ['aziziye-marsi', [[390, 844], [360, 640], [320, 568]], 300], ['izmir-marsi', [[390, 844], [360, 640]], 0, true], ['izmir-marsi', [[390, 844], [320, 568]], 0, 'into']]) {
@@ -4180,6 +4178,7 @@
   // The songs with the closest notes of each instrument, on phones: three seconds ahead in them too, which their discs and
   // names have to make do with.
   const CLOSE_SONGS = {
+    alto: ['mozart-nachtmusik', 'caykovski-findikkiran-mars'],
     piano: ['piyano-mozart-sonat-k545-1', 'piyano-mozart-alla-turca'],
     guitar: ['gitar-tarrega-alhambra', 'gitar-mars-izmir'],
     mandolin: ['mozart-nachtmusik', 'mozart-alla-turca'],
@@ -4261,8 +4260,10 @@
               if (!keys) {
                 const kept = closeDiscs(flow);
                 check(tag + 'the discs keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75, kept.say);
+                if (id === 'alto') check(tag + 'the holes far enough apart for their numbers', L.rowY[1] - L.rowY[0] >= 11.9, (L.rowY[1] - L.rowY[0]).toFixed(1));
                 const named = flow.bars.filter((b) => b.line >= 0).length / flow.bars.length;
-                check(tag + 'names on three lines at most, few notes without one', L.lines <= 3 && named > (song === 'gitar-tarrega-alhambra' ? 0.5 : 0.75) && L.cy + L.nameY + L.nameH <= flow.height + 5, [L.lines, named.toFixed(2), L.cy + L.nameY + L.nameH, flow.height].join(' '));
+                check(tag + (fw < fh ? 'no note without a name' : 'few notes without a name') + ', of 12 px or more, in the stage', (fw < fh ? named === 1 : named > 0.85) && L.cls.size >= 12 && L.cy + L.nameY + L.nameH <= flow.height + 5,
+                  [L.lines, L.cls.size, named.toFixed(3), L.cy + L.nameY + L.nameH, flow.height].join(' '));
               }
               over.length = off.length = 0;
               const ms = app.state.tl.measures;
@@ -4276,6 +4277,8 @@
               if (!keys) {
                 const kept = closeDiscs(flow, r);
                 check(tag + 'and its discs keep apart where it starts again', !kept.bad.length, kept.say);
+                const waiting = flow.bars.filter((b) => b.ring && b.ring.line < 0).length;
+                check(tag + 'and no name waits in it', fw > fh || !waiting, waiting + ' wait');
               }
             } finally {
               P.setLoop({ on: false });
@@ -4285,6 +4288,21 @@
           }
         }
         if (!keys) {
+          // Only a song that needs it has smaller names and further lines; the instrument keeps its size but for a sixth.
+          const roomy = { alto: 'aziziye-marsi', guitar: 'gitar-05', mandolin: 'mandolin-06' }[id] || 'alay-marsi';
+          f.width = 320;
+          f.height = 568;
+          await wait(120);
+          app.openSong(roomy);
+          flow._resize();
+          vsync(40);
+          const easy = { size: flow.L.cls.size, lines: flow.L.lines, scale: flow.L.scale, left: flow._dropped() };
+          app.openSong(CLOSE_SONGS[id][0]);
+          vsync(40);
+          check(id + ' flow, close notes: a song with room for its names keeps them large, on ' + easy.lines + ' lines; one without room gives up a little of the instrument', easy.size >= 14 && easy.lines <= 3 && easy.left === 0 &&
+            flow.L.cls.size < 14 && flow.L.scale >= 0.8 * easy.scale, JSON.stringify([easy, flow.L.cls.size, flow.L.lines, flow.L.scale]));
+        }
+        if (!keys && id !== 'alto') {
           // The size the discs are really drawn with: their own on the way, the full one where a neck is reached.
           app.openSong(CLOSE_SONGS[id][0]);
           f.width = 390;

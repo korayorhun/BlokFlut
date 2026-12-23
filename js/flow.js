@@ -11,8 +11,9 @@
  * stay so while the note sounds. The song's dots are all of one size, but for the smaller ones of notes too close to
  * each other for it. Under every column goes its note's name, centred, with its register word ("ince") on a small line
  * above it; where names would run into each other they take turns on a second line. On a small stage the names' lines
- * are under the recorder's foot, so that each stays with its column as far as the holes. The next column is drawn at
- * full strength with its name in bold, the later ones softer.
+ * are under the recorder's foot, so that each stays with its column as far as the holes, and a song that needs it has
+ * smaller names on more lines there. The next column is drawn at full strength with its name in bold, the later ones
+ * softer.
  *
  * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the movement
  * and leaves the picture unchanged. The position comes from the audio clock (Player.heard), which advances in
@@ -74,7 +75,14 @@
   const NAMES_SHARE = 0.2;
   const NAMES_SHARE_DENSE = 1 / 3;
   const DENSE_DROPPED = 0.03;
-  const MOST_LINES = 3;
+  // What a song may do on a small stage so that no name of it has to wait for its turn (see _makeRoom), the cheapest
+  // first: how much of the instrument's size has to be left, and on how many lines the names may go. They get smaller
+  // for it down to LEAST_NAME pixels. The recorder keeps LEAST_SCALE at least, at which the numbers of its holes just
+  // have room above each other.
+  const MOST_LINES = 5;
+  const ROOM_STEPS = [[1, 4], [1, MOST_LINES], [0.92, MOST_LINES], [0.83, MOST_LINES]];
+  const LEAST_NAME = 12;
+  const LEAST_SCALE = 0.28;
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
@@ -549,7 +557,7 @@
         L.cls = this._fontClass(font);
         this._fit(lines);
         used = named ? this._assign(1) : 0;
-        for (let n = 2; n <= MOST_LINES && used && this._mayHave(n); n++) used = this._assign(n);
+        for (let n = 2; n <= 3 && used && this._mayHave(n); n++) used = this._assign(n);
         const f = Math.min(font, namePx(L.scale));
         const n = Math.max(lines, used);
         if (f === font && n === lines) break;
@@ -562,6 +570,7 @@
         this._fit(lines);
         this._assign(lines);
       }
+      if (named && !L.nameStop) this._makeRoom(font);
       this._sizeDots(this.bars);
       this._placeStand();
       const c = this.canvas;
@@ -641,6 +650,46 @@
       }
       return labelled ? dropped / labelled : 0;
     }
+
+    /**
+     * Where names go with their columns all the way (not L.nameStop) and some have no line, they would be missing until
+     * their notes are the next ones: gives them room with smaller names and further lines, in the order of ROOM_STEPS and
+     * from `font` down, as soon as none is left out, or else as few as can be.
+     */
+    _makeRoom(font) {
+      const L = this.L;
+      const whole = L.scale;
+      let best = { left: this._dropped(), font: L.cls.size, lines: L.lines };
+      if (!best.left) return;
+      const tried = new Map();
+      const attempt = (f, n) => {
+        const key = f * 10 + n;
+        let t = tried.get(key);
+        if (!t) {
+          L.cls = this._fontClass(f);
+          this._fit(n);
+          t = { left: 1, font: f, lines: n, scale: L.scale };
+          if (this._largeEnough(whole)) { this._assign(n); t.left = this._dropped(); }
+          tried.set(key, t);
+        }
+        return t;
+      };
+      for (const [share, most] of ROOM_STEPS) {
+        for (let f = font; f >= Math.min(font, LEAST_NAME) && best.left; f--) {
+          for (let n = 1; n <= most && best.left; n++) {
+            const t = attempt(f, n);
+            if (t.scale < share * whole - EPS) break;
+            if (t.left < best.left) best = t;
+          }
+        }
+      }
+      L.cls = this._fontClass(best.font);
+      this._fit(best.lines);
+      this._assign(best.lines);
+    }
+
+    /** Whether the instrument may be as small as _fit has just made it, for more room for the names. */
+    _largeEnough(whole) { return this.L.scale >= Math.min(whole, LEAST_SCALE) - EPS; }
 
     /**
      * Whether this many lines of names may be had: a second one in a fifth of the stage (a third where one line, as
@@ -1965,13 +2014,15 @@
     _closeDot(step) { return Math.max(step / APART, Math.min(LAP_BELOW, step / LAP)); }
 
     /**
-     * The names stand under the instrument: where the stage has room there, as many lines as they need. Elsewhere a
-     * further one makes the instrument smaller, for a song that needs it.
+     * The names stand under the instrument: where the stage has room there, on up to three lines. Elsewhere a further
+     * one makes the instrument smaller, for a song that needs it.
      */
     _mayHave(lines) {
       if (this._wholeScale(lines) > this._wholeScale(1) - 1e-6) return this._dropped() > 0;
       return this._dropped() > DENSE_DROPPED && this._block(lines) <= (lines === 2 ? NAMES_LOW : NAMES_SHARE_DENSE) * this.height;
     }
+
+    _largeEnough() { return true; }
 
     _restyle() {
       super._restyle();
