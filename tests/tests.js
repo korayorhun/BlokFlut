@@ -2635,7 +2635,7 @@
     // stage its holes, from the thumb's hole to the names), its holes and the names under the rows inside the view;
     // each row at its hole's height and each dot arriving at its hole's centre, within a pixel; dots no larger than a
     // hole's cover that never touch, smaller ones at the song's closest notes; three seconds of music ahead at the
-    // starting speed, less only on a phone on its side where the names have no room; the thumb's row nine tenths of a hole spacing
+    // starting speed, on every stage; the thumb's row nine tenths of a hole spacing
     // above hole 1's, every row's dots on one line (the holes are on the body's axis); numbers of 10 px or more; the
     // song heading hidden, its switch in the top bar, which keeps room for the song's name; and the listening chip
     // clear of the rows, the names and the recorder, on phones without cutting the rows, and taps on the columns
@@ -2705,8 +2705,7 @@
       check(tag + 'dots of a cover\'s size or less, of one size but for the few closest notes\', none touching', L.dot <= cover + 1e-6 && (L.dot >= least - 1e-6 || dots.tight > 0.15) && dots.close <= 0.35 &&
         dots.least >= Math.min(4, L.dot) - 1e-6 && dots.gap >= 0.2, JSON.stringify({ dot: +L.dot.toFixed(2), cover: +cover.toFixed(2), ...dots }));
       const secs = secsOf(fl);
-      check(tag + 'three seconds ahead, less only on a phone on its side where the names have no room', Math.abs(secs * L.spread - 3) < 1e-3 && (L.spread === 1 || (fl.width >= 500 && fl.height < 480 && secs >= 2.2 - 1e-3)),
-        secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2) + ', moved apart by ' + L.spread);
+      check(tag + 'three seconds ahead', Math.abs(secs - 3) < 1e-3, secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2));
       const step = L.rowY[2] - L.rowY[1];
       check(tag + 'the thumb\'s row 0.9 of a hole spacing above hole 1\'s, every row\'s dots on one line', Math.abs(L.rowY[1] - L.rowY[0] - 0.9 * step) < 0.01 &&
         [1, 2, 3, 4, 5, 6, 7].every((i) => Math.abs(L.holeX[0] - L.holeX[i]) < 0.01) && L.holeX[0] === L.lineX && L.holeX[0] < L.bodyRight,
@@ -2932,10 +2931,10 @@
           JSON.stringify({ text, said: [said.left, said.top, said.right, said.bottom].map(Math.round), bar: Math.round(top.bottom), row: Math.round(cv.top + L.rowY[0]) }));
       }
     }
-    // A phone held upright shows three seconds ahead in the songs with the closest notes too: those few notes get smaller
-    // dots, as they are drawn as well, and the rest of the song keeps its own. In a loop of one bar the last note
-    // may be nearer to the first one's next round than to any note of the song (bar 34 of Alla Turca, bar 52 of the
-    // Badinerie): their dots do not touch there either.
+    // A phone, held upright or on its side, shows three seconds ahead in the songs with the closest notes too: those few
+    // notes get smaller dots, as they are drawn as well, and the rest of the song keeps its own. In a loop of one bar the
+    // last note may be nearer to the first one's next round than to any note of the song (bar 34 of Alla Turca, bar 52
+    // of the Badinerie): their dots do not touch there either.
     {
       const fl = app.flow;
       const home = app.state.song.id;
@@ -2957,7 +2956,7 @@
         return { room, r: Math.min(...arcs.map((a) => a.r)) };
       };
       try {
-        for (const [fw, fh] of [[390, 844], [320, 568], [320, 460]]) {
+        for (const [fw, fh] of [[390, 844], [320, 568], [320, 460], [568, 280], [844, 390]]) {
           f.width = fw;
           f.height = fh;
           await wait(60);
@@ -2965,11 +2964,11 @@
             app.openSong(id);
             fl._resize();
             const L = fl.L;
-            const tag = 'flow upright ' + fw + '×' + fh + ' ' + id + ': ';
+            const tag = 'flow close notes ' + fw + '×' + fh + ' ' + id + ': ';
             const dots = dotsOf(fl);
             check(tag + 'three seconds ahead', Math.abs(secsOf(fl) - 3) < 1e-3, secsOf(fl).toFixed(2));
-            // (On the lowest stage the whole song's are as small.)
-            check(tag + 'smaller dots only for the few closest notes, none touching', (dots.close > 0 || L.dot < 7) && dots.close < 0.2 && dots.least >= 4 && dots.gap >= 0.2, JSON.stringify({ dot: L.dot, ...dots }));
+            // (On its side a phone has the room for the song's own dots.)
+            check(tag + 'smaller dots only for the few closest notes, none touching', (dots.close > 0 || L.dot < 7 || fw > fh) && dots.close < 0.2 && dots.least >= 4 && dots.gap >= 0.2, JSON.stringify({ dot: L.dot, ...dots }));
             const k = fl.bars.findIndex((b) => b.w0 - b.prev <= fl.minStep + 1e-9);
             const run = drawnAt(fl.bars[Math.max(0, k - 2)].w0);
             check(tag + 'drawn so', run.room > 0.8 && 2 * run.r <= dots.least + 1e-6 && 2 * run.r >= dots.least - L.ringW - 1e-6, JSON.stringify({ ...run, least: dots.least }));

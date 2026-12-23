@@ -45,9 +45,6 @@
   // The app's starting speed, and the seconds of music in view ahead of the holes at it.
   const REF_SPEED = 0.7;
   const AHEAD_SEC = 3;
-  // And how many at least where close notes need more room: for the numbered discs of the instruments that lie on their
-  // side (see SideFlow), and for the names (see _spread).
-  const LEAST_AHEAD = 2.2;
   // The least room between two dots in a row, against a dot's size: close notes stay apart at a glance.
   const GAP_SHARE = 0.3;
   // The share of a song's steps between two notes that may be too close for its dots (see _fitTime), and the least size
@@ -63,8 +60,6 @@
   // _namesUnder); where the stage's edges cut the head off, the foot fades out over FOOT_FADE pixels above the names.
   const UNDER_WIDTH = 800;
   const UNDER_HEIGHT = 480;
-  // A phone held upright has a stage narrower than this: its short way always holds AHEAD_SEC (see _leastAhead).
-  const UPRIGHT_WIDTH = 500;
   const FOOT_FADE = 8;
   // The least width and height for a message beside the recorder's head (messageRoom): two lines of a short one.
   const MESSAGE_ROOM = [220, 70];
@@ -79,10 +74,6 @@
   const NAMES_SHARE = 0.2;
   const NAMES_SHARE_DENSE = 1 / 3;
   const DENSE_DROPPED = 0.03;
-  // Where names are never moved (see _lineUp), the share of them without a place of their own that close notes move apart
-  // for, by SPREAD_STEP at a time (see _spread).
-  const SPREAD_DROPPED = 0.01;
-  const SPREAD_STEP = 1.07;
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
@@ -561,7 +552,7 @@
         font = f;
         lines = n;
       }
-      if (used && !L.nameStop) this._spread(lines);
+      if (used) this._spread(lines);
       this._sizeDots(this.bars);
       this._placeStand();
       const c = this.canvas;
@@ -776,29 +767,8 @@
       }
     }
 
-    /** How many seconds of music stay in view at least where _spread moves the columns apart. */
-    _leastAhead(lines) { return lines > 1 || this.width < UPRIGHT_WIDTH ? AHEAD_SEC : LEAST_AHEAD; }
-
-    /**
-     * Moves the columns apart, with less music in view, where close notes leave many names without a line: as little as
-     * gives them one, never to less than _leastAhead seconds in view, and only as far as it helps. On the recorder that is
-     * for a phone on its side, with its one line of names; two lines hold nearly all of them with AHEAD_SEC in view.
-     */
-    _spread(lines) {
-      const L = this.L;
-      const most = this._way() / (this._leastAhead(lines) * REF_SPEED * 1000 / this.msPerWhole);
-      const from = L.px;
-      let best = from;
-      let least = this._dropped();
-      for (let px = from * SPREAD_STEP; px <= most && least > SPREAD_DROPPED; px *= SPREAD_STEP) {
-        L.px = px;
-        this._assign(lines);
-        const dropped = this._dropped();
-        if (dropped < least * 0.8) { least = dropped; best = px; }
-      }
-      if (L.px !== best) { L.px = best; this._assign(lines); }
-      L.spread = best / from;
-    }
+    /** What gives way to names without a line: on the recorder nothing, AHEAD_SEC stay in view (but see SideFlow). */
+    _spread() {}
 
     /** Where the names' lines go, from y down, and the room names keep from each other. */
     _fitNames(lines, block, y) {
@@ -1914,6 +1884,13 @@
 
   // How long a landing's ring is seen to run out (seconds).
   const LAND_SEC = 0.36;
+  // The seconds of music in view at least (at the starting speed) where close notes need more room for their discs or
+  // their names, on a small stage.
+  const LEAST_AHEAD = 2.2;
+  // The share of the names without a line of their own that close notes move apart for, by SPREAD_STEP at a time (see
+  // _spread).
+  const SPREAD_DROPPED = 0.01;
+  const SPREAD_STEP = 1.07;
   // A phone's stage is so short that in the fastest runs the discs lie a little over each other for LEAST_AHEAD, by a
   // fifth at most: the numbers in them stay whole.
   const OVERLAP = 0.8;
@@ -1995,7 +1972,25 @@
       for (const b of seq) b.size = this.L.dot;
     }
 
-    _leastAhead() { return LEAST_AHEAD; }
+    /**
+     * Moves the columns apart, with less music in view, where close notes leave many names without a line: as little as
+     * gives them one, never to less than LEAST_AHEAD seconds in view, and only as far as it helps.
+     */
+    _spread(lines) {
+      const L = this.L;
+      const most = this._way() / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
+      const from = L.px;
+      let best = from;
+      let least = this._dropped();
+      for (let px = from * SPREAD_STEP; px <= most && least > SPREAD_DROPPED; px *= SPREAD_STEP) {
+        L.px = px;
+        this._assign(lines);
+        const dropped = this._dropped();
+        if (dropped < least * 0.8) { least = dropped; best = px; }
+      }
+      if (L.px !== best) { L.px = best; this._assign(lines); }
+      L.spread = best / from;
+    }
 
     _restyle() {
       super._restyle();
