@@ -783,6 +783,89 @@ d4 g2d2 e4 c2BA | d2cB A2G2 A6 B2 | G2AB c2B2 A2Bc d2e2 | d2cB A3G G8 |]
   });
 
   add({
+    id: 'trompet-kopprasch-etut-6',
+    group: 'Orta parçalar',
+    title: 'Kopprasch · Etüt, Do majör (Op. 6 No. 6)',
+    tip: 'Her bağda iki nota vardır: birincisine "tu" de, ikincisini yalnız havayla geçir. Önce çok ağır çal ve sekizlik notalarda nefes al; hızı, bütün çiftler eşit çıkınca artır.',
+    abc: String.raw`X:1
+T:Kopprasch · Etüt, Do majör (Op. 6 No. 6)
+C:Georg Kopprasch (yaklaşık 1800–1833) · 60 etüt, 1832/33
+M:2/4
+L:1/16
+Q:1/4=80
+K:C
+% Kaynak: Mutopia, "60 Studies for Low Horn", dizgi: Jay Anderson, lisans: CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186). Kalın korno için yazılmış etüt; burada trompet için
+% yazıldığı gibi okunur. İlk baskıyla (Breitkopf & Härtel, Leipzig, 1. defter, s. 5) ölçü ölçü karşılaştırıldı; ona göre iki nota
+% düzeltildi: ikinci bölümün ilk iki ölçüsünde baskıda do vardır, dizgide do diyez. Baskının sonundaki altı değişik bağlama
+% örneği (yalnız birer ölçü) alınmadı. Baskıda yalnız "Allegro vivace" yazar, metronom sayısı yoktur; buradaki hız bizim.
+|: G,2 | (CE)(DF) (EG)(FA) | (GB)(Ac) (Bd)(ce) | (fd)(ec) (dB)(cA) | (Bd)(ce) d2G,2 |
+(CE)(DF) (EG)(FA) | (GB)(Ac) (Bd)(ce) | (dB)(cA) (BG)(A^F) | G2(Ac) (Bd)(^FA) |
+(GB)(Ac) (Bd)(^FA) | G2(GB) (Ac)(Bd) | (ce)(d^f) (eg)(fa) | g4 z2 :|
+|: G2 | (ge)(=fd) (ec)(df) | (ec)(de) (fd)(ec) | (dB)(ce) (dB)(cd) | (ec)(dB) (cA)(Bc) |
+(dB)(cA) (BG)(A^F) | (GB)(A^F) G2G,2 | (CE)(DF) (EG)(FA) | (GB)(Ac) (Bd)(ce) |
+(fd)(ec) (dB)(cA) | (BG)(AF) (GE)(FD) | C2(DF) (EG)(B,D) | (CE)(DF) (EG)(B,D) |
+C2(CE) (DF)(EG) | (FA)(GB) (Ac)(Bd) | c4 z2 :|
+`
+  });
+
+  add({
+    id: 'trompet-kopprasch-etut-8',
+    group: 'Orta parçalar',
+    title: 'Kopprasch · Etüt, Do majör (Op. 6 No. 8)',
+    tip: 'Notalar ikişer ikişer bağlıdır ve çoğu bağın son notası bir sonrakinin ilk notasıdır: aynı sesi hafif bir "tu" ile yeniden başlat, arada havanı durdurma. 28. ölçüde kalın Sol\'e inerken dudağını gevşet.',
+    abc: String.raw`X:1
+T:Kopprasch · Etüt, Do majör (Op. 6 No. 8)
+C:Georg Kopprasch (yaklaşık 1800–1833) · 60 etüt, 1832/33
+M:2/4
+L:1/16
+Q:1/4=72
+K:C
+% Kaynak: Mutopia, "60 Studies for Low Horn", dizgi: Jay Anderson, lisans: CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186). Kalın korno için yazılmış etüt; burada trompet için
+% yazıldığı gibi okunur. İlk baskıyla (Breitkopf & Härtel, Leipzig, 1. defter, s. 6) ölçü ölçü karşılaştırıldı: aynı. Baskının sonundaki
+% dört değişik bağlama örneği (yalnız ikişer ölçü) alınmadı. Baskıda yalnız "Allegro" yazar, metronom sayısı yoktur; buradaki hız bizim.
+|: !p!(CE)(EG) !<(!(Gc)(cB)!<)! | !>(!(BA)(A!>)!G) G2z2 | (GB)(Bd) !<(!(df)(fe)!<)! | !>(!(ed)(d!>)!c) c2z2 |
+!f!(CE)(EA) (Ac)(ce) | (eA)(Ad) (dG)(GB) | (BA)(Ac) (c^F)(FA) | (GA)(AB) G2z2 :|
+|: !p!(GB)(Bd) !<(!(df)(fe)!<)! | !>(!(ed)(d!>)!c) (cB)(Bc) | (Gc)(ce) !<(!(eg)(gf)!<)! | !>(!(fe)(e!>)!d) (d^c)(cd) |
+!>(!(fd)(dB) (BG)(G_A)!>)! | (_AG)(G^F) G2z2 | !p!(GA)(AB) (Bc)(cd) | !<(!(Bc)(cd) (de)(ef)!<)! |
+!f!(eE)(E^G) (GB)(Be) | (eE)(EA) (Ac)(ce) | !>(!(ef)(fd) (dB)(BG)!>)! | !p!(GF)(FD) (DB,)(B,G,) |
+(CE)(EG) (Gc)(cB) | (BA)(AG) G2z2 | (GB)(Bd) (df)(fe) | (ed)(dc) c2z2 |
+!f!!<(!(CE)(EG) (G_B)(BG)!<)! | (GF)(FA) (Ac)(cA) | (AG)(GB) (Bd)(dB) | (cd)(de) c2z2 :|
+`
+  });
+
+  add({
+    id: 'trompet-kopprasch-etut-25',
+    group: 'Orta parçalar',
+    title: 'Kopprasch · Etüt, Sol majör (Op. 6 No. 25)',
+    tip: 'Kalın Sol\'den başlayan kırık akorları (1, 3, 9, 11. ölçüler) aynı havayla yukarı taşı, kalın notaları bastırma. 7. ve 23. ölçülerde biraz ağırlaş, 9. ve 25. ölçülerde ilk hızına dön.',
+    abc: String.raw`X:1
+T:Kopprasch · Etüt, Sol majör (Op. 6 No. 25)
+C:Georg Kopprasch (yaklaşık 1800–1833) · 60 etüt, 1832/33
+M:6/8
+L:1/8
+Q:3/8=60
+K:G
+% Kaynak: Mutopia, "60 Studies for Low Horn", dizgi: Jay Anderson, lisans: CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186). Kalın korno için yazılmış etüt; burada trompet için
+% yazıldığı gibi okunur. İlk baskıyla (Breitkopf & Härtel, Leipzig, 1. defter, s. 14) ölçü ölçü karşılaştırıldı: aynı. Baskıda 7. ve 23.
+% ölçülerde "ritard.", 9. ve 25. ölçülerde "a tempo" yazar. Hız "Andantino" diye verilir, metronom sayısı yoktur; buradaki hız bizim.
+!p!G,B,D !<(!GBc!<)! | !>(!(^cd!>)!=c) {c}BAG | G,CE !<(!Gcd!<)! | !>(!(^de!>)!=d) cBA |
+DFA (cBA) | (ed^c) (dBG) | FGA DEF | GAB !fermata!A2z |
+G,B,D !<(!GBc!<)! | !>(!(^cd!>)!=c) BAG | G,CE !<(!Gcd!<)! | !>(!(^de!>)!=d) cBA |
+FAd (fed) | B^de (gfe) | dAF (AGE) | DAF D2z |
+dB^G (E=FD) | CE^G Ace | cAF (D_EC) | B,DF GAB |
+^DFB (^d^cB) | eBG FAc | (Bge) ^d^cd | eBG E2z |
+G,B,D !<(!GBc!<)! | !>(!(^cd!>)!=c) BAG | G,CE !<(!Gcd!<)! | !>(!(^de!>)!=d) cBA |
+DFA !<(!def!<)! | gzf (edc) | Bg^d e^c=d | !>(!Bc^A BFG!>)! |
+!p!E=F^F G^GA | !<(!^ABc ^cd^d!<)! | !f!efg ^de^c | d^c=c BAG |
+!trill!A6{GA} | G2z !p!G,A,B, | CD_E =E=F^F | GdB GdB |
+G2z z3 | !pp!G,DB, G,DB, | G,2z z3 |]
+`
+  });
+
+  add({
     id: 'trompet-handel-rejouissance',
     group: 'Zor parçalar',
     title: 'Händel · La Réjouissance (Havai Fişek Müziği, HWV 351)',

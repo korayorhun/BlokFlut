@@ -693,6 +693,45 @@ d3 e | d c A F) | G4- | G2 |]
   });
 
   add({
+    id: 'bariton-sullivan-lost-chord',
+    group: 'Orta parçalar',
+    title: 'Sullivan · The Lost Chord (Kayıp Akor)',
+    tip: 'Ezgi uzun süre aynı Fa\'da kalır: her notaya ayrı ama yumuşak bir "tu" de, notaları birbirine bitiştir. 9. ölçüde Re\'den Re♯\'e geçerken pistonlar 1-3\'ten 2-3\'e değişir. 65. ölçünün uzun Do\'sundan sonra derin nefes al: gücünü 67. ölçüdeki tiz Fa\'ya sakla.',
+    bass: { tip: 'Ezgi uzun süre aynı Mi♭\'de kalır: her notaya ayrı ama yumuşak bir "tu" de, notaları birbirine bitiştir. 9. ölçüde Do\'dan Do♯\'e geçerken pistonlar 1-3\'ten 2-3\'e değişir. 65. ölçünün uzun Si♭\'sinden sonra derin nefes al: gücünü 67. ölçüdeki tiz Mi♭\'ye sakla.' },
+    abc: String.raw`X:1
+T:Sullivan · The Lost Chord (Kayıp Akor)
+C:Arthur Sullivan (1842–1900) · İngiliz şarkısı, 1877
+M:4/4
+L:1/8
+Q:1/4=76
+K:F
+% Kaynak: OpenScore Lieder Corpus, "The Lost Chord" (MuseScore 6205441), CC0. Ses partisinin tamamı; piyanonun dokuz ölçülük
+% girişi, iki kıta arasındaki dört ölçüsü ve kapanışı yok. Şarkının özgün tonundaki notalar (fa majör) baritonda mi bemol majör duyulur.
+% Eski şarkı baskısıyla (Anglo-Canadian Music Publishers' Association, Toronto 1885, https://archive.org/details/CSM_001987) ölçü ölçü
+% karşılaştırıldı ve ona göre bir nota düzeltildi: 17. ölçünün son notası baskıda fa, OpenScore dizgisinde sol.
+% William Spark'ın org baskısı da (Wm. A. Pond & Co., New York) bu ölçüde fa verir.
+!p!F2 FF F2 FF | F2 F2 z2 FF | F2 FF G3 G | A4 z2 FF |
+B3 B B2 B2 | A4 G4 | F2 GA G2 F2 | E4 z2 C2 |
+D2 ^D2 E2 FF | A2 G2 z2 E2 | ^F2 ^GG A2 =B2 | c4 z2 CC |
+A2 B2 c2 A2 | F2 G2 A2 B2 | A2 GF G2 E2 | F4 !f!G2 G2 |
+B4 A2 F2 | (FEFD) G4 | F6 z2 | z4 z2 !p!C2 |
+F2 FF F2 F2 | F2 F2 z2 FF | F2 FF G3 G | A4 z2 FF |
+B2 BB B2 B2 | A4 G2 GG | F2 (GA) G3/2G/ F2 | E4 z2 C2 |
+DD ^D2 E2 F2 | A2 G2 z2 E2 | ^F2 ^GG A2 =B2 | c6 C2 |
+AA B2 c2 A2 | (F2 G2) A2 B2 | A2 (GF) G2 E2 | F4 z2 F2 |
+F2 EE E2 F2 | E2 D2 z2 CC | B4 B3 B | A4 z2 F2 |
+F2 EE E2 FF | E2 D2 z2 D2 | D2 ^CD E3 D | ^C4 z2 !f!AA |
+B2 BB B3 B | B2 A2 z2 A2 | ^G2 G2 G3 G | =G4 z2 G2 |
+^F2 AA d2 A=F | F2 E2 z2 E2 | D3 D D2 D2 | E6 z2 |
+z4 z2 !f!C2 | F2 FF F2 F2 | F2 F4 F2 | F2 FF G3 G |
+A4 z2 F2 | B2 BB B2 BB | A4 G2 G2 | F2 (GA) G2 F2 |
+E4 z2 C2 | c2 cc A2 A2 | F4 D2 D2 | B2 BB G2 G2 |
+C6 !ff!F2 | F2 GG A2 cc | f4 F2 B2 | A6 A2 |
+F4 !fermata!G4 | F8- | F6 z2 |]
+`
+  });
+
+  add({
     id: 'bariton-schubert-ihlamur-agaci',
     group: 'Orta parçalar',
     title: 'Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)',
@@ -814,6 +853,39 @@ E2 FC (^G2 A)F | d4 c2 z2 | z4 f2 _e2 | [M:3/2] _d2 c2 =B2 c_A (G2 A)F |
   });
 
   add({
+    id: 'bariton-elgar-nimrod',
+    group: 'Orta parçalar',
+    title: 'Elgar · Nimrod (Enigma Çeşitlemeleri, Op. 36)',
+    tip: 'Birçok ölçüde ince bir notadan kalın bir notaya büyük bir atlama vardır (3. ölçü: Sol\'den kalın La\'ya): havanı kesme, yalnız dudağını gevşet. Çok hafif başla; gücünü 34. ölçüdeki tiz Mi\'ye sakla.',
+    bass: { tip: 'Birçok ölçüde ince bir notadan kalın bir notaya büyük bir atlama vardır (3. ölçü: Fa\'dan kalın Sol\'e): havanı kesme, yalnız dudağını gevşet. Çok hafif başla; gücünü 34. ölçüdeki tiz Re\'ye sakla.' },
+    abc: String.raw`X:1
+T:Elgar · Nimrod (Enigma Çeşitlemeleri, Op. 36)
+C:Edward Elgar (1857–1934) · 9. çeşitleme, 1899
+M:3/4
+L:1/8
+Q:1/4=52
+K:G
+% Kaynak: eski cep partisyonu, "Variations on an original theme for orchestra, Op. 36" (Novello, Londra; H. W. Gray, New York), s. 52-56,
+% https://archive.org/details/variationsonorig0000unse; baskıdan BlokFlüt için yazıldı, kamu malı (Elgar 1934'te öldü).
+% Bariton uyarlaması bizim: yalnız ezgi. Ezgi birinci kemanlardadır; 20-24. ölçülerde obua ve klarnette, 32-33. ölçülerde ikinci
+% kemanlardadır. Asıl ton mi bemol majör; burada sol majör okunur, fa majör duyulur. 27-31 ve 41-43. ölçüler, partisyonda da ezgiyi
+% birlikte çalan alt oktavdan alındı; 24. ölçünün ilk vuruşunda obuanın uzayan sesi tutuldu (kemanlar orada bir oktav aşağıdan başlar).
+% İki ayrı piyano dizgisiyle (MuseScore, PDMX, CC0) nota nota karşılaştırıldı: ezgi aynı.
+!ppp!(B,G,) (C2 A,2 | D2 A,2) (A,C | B,D G2 A,2) | (F2 G,2) !<(!(A,C) |
+(B,D) (B2!<)! ^C2) | (A2 B,2) !>(!(^CE) | (GE ^C3 D)!>)! | !pp!(DB, A,3 C) |
+(B,G,) (C2 A,2 | D2 A,2) (A,C) | (B,D) (G2 A,2) | (F2 G,2) !<(!(A,C) |
+(B,D) B2 C2 | A2 B,2 (CE)!<)! | !mf!(FA) e2 F2 | d2 E2 (FA) |
+(cE) D2 (EG) | !>(!(BD) C2 (DF) | (AC) (B,3 A,)!>)! | !pp!(D4- DE |
+E4 F2) | (D4- DE | A4 D2-) | !p!!<(!D2 D2 E2 |
+(G3 F E2) | D2 (E3 F) | (E3 D C2)!<)! | !f!(B,G, C2 A,2) |
+(D2 A,2) (A,C) | (B,D) G2 A,2 | F2 G,2 (A,C) | (B,D) B2 C2 |
+A2 B,2 (CE) | !ff!(FA) e2 F2 | d2 E2 (FA) | !>!(cE D2) (FA) |
+!>!(cE D2) (FA) | (3!>!cG>_E !tenuto!D3 !tenuto!D | !<(!D6!<)! | !ff!BG !^!c2 A2 |
+!pp!D2 (A,3 C) | !fermata!B,6- | B,2 z2 !fermata!z2 |]
+`
+  });
+
+  add({
     id: 'bariton-massenet-elegie',
     group: 'Orta parçalar',
     title: 'Massenet · Élégie (Op. 10 No. 5)',
@@ -838,6 +910,35 @@ B) z !f!(B4 A>B | G2 G>B F2 !p!!>(!!fermata!F>B!>)! | E) z !mf!(e2 d2 ^c2 | !>(!
 !mf!(B2 A>E F4) | !p!(B2 A>B, F2 G>B, | E) z !ff!(e4 =f>B | e2) (=f>B e2 c>B |
 A3/2) z/ !mf!A4 !p!!>(!!fermata!G>F!>)! | !pp!E4- E2 z2 | !p!!<(!(G4 B3)!<)! e | !fermata!e8- |
 e2 z6 |]
+`
+  });
+
+  add({
+    id: 'bariton-kopprasch-etut-17',
+    group: 'Orta parçalar',
+    title: 'Kopprasch · Etüt (Op. 6 No. 17)',
+    tip: 'Baştan sona kırık akordur: önce her ölçünün ilk üç notasını, sonra son üçünü ağır çal, birleştirmeyi en sona bırak. İlk 12 ölçüde sekizlikler kısadır; nefesi dörtlük notalardan sonraki suslarda al.',
+    abc: String.raw`X:1
+T:Kopprasch · Etüt (Op. 6 No. 17)
+C:Georg Kopprasch (yaklaşık 1800–1833) · 60 etüt, 1832/33
+M:6/8
+L:1/8
+Q:3/8=66
+K:C
+% Kaynak: Mutopia, "60 Studies for Low Horn", dizgi: Jay Anderson, lisans: CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186). Kalın korno için yazılmış etüt; burada bariton
+% (si bemol, sol anahtarı) için yazıldığı gibi okunur, dokuz ses aşağıdan (si bemol majör) duyulur. İlk baskıyla (Breitkopf & Härtel,
+% Leipzig, 1. defter, s. 10) ölçü ölçü karşılaştırıldı ve ona göre bir ölçü düzeltildi: 8. ölçü baskıda aşağı iner (sol-re-si-sol),
+% dizgide si ile re yer değiştirmiştir. Baskıda yalnız "Allegro molto" yazar, metronom sayısı yoktur; buradaki hız bizim.
+|: !f!.c.e.g .G.c.e | .E.G.c .C.E.G | .G,.C.E .G.E.C | .G,.B,.D G2z |
+.D.B,.G, .G.D.B, | .B.G.D .d.B.G | .e.c.A .c.A.^F | .G.D.B, G,2z |
+!p!.c.e.g .G.c.e | .E.G.c .C.E.G | .G,.C.E .G.E.C | .F.D.B, G,2z |
+!f!G,CE CEG | EGc Gce | ceg fdB | cGE C2z :|
+|: !f!fdB dBG | !p!FDB, DB,G, | !f!gec ecG | !p!cGE GEC |
+!f!G,2z !p!B,DG | DGB GBd | !f!G,2z !p!CEG | EGc Gce |
+!f!dBG ecA | dBG cA^F | !p!GBd DGB | B,DG G,2z |
+!f!ceg Gce | EGc CEG | G,CE GEC | FDB, G,2z |
+G,CE CEG | EGc Gce | ceg fdB | cGE C2z :|
 `
   });
 
@@ -994,6 +1095,33 @@ f z e c!<)! | !ff!A z (E2- | EG/F/) !tenuto!E!tenuto!F | !tenuto!E!tenuto!A!tenu
 (ce.B) z | !tenuto!A2 (GF | E) z !p!(E2- | EG/F/) !tenuto!E!tenuto!F |
 !tenuto!E!tenuto!A!tenuto!B!tenuto!c | (!tenuto!B2 A) z | (!tenuto!d2 f) z | !tenuto!f2 !tenuto!f2 |
 z2 (!tenuto!a2 | ec B2 | !pp!A) z z2 |]
+`
+  });
+
+  add({
+    id: 'bariton-kopprasch-etut-22',
+    group: 'Zor parçalar',
+    title: 'Kopprasch · Etüt (Op. 6 No. 22)',
+    tip: 'Ölçüyü sekiz sekizlik olarak say. Önce küçük yazılmış süs notalarını ve trilleri atla, yalnız ana notaları çal; ritim oturunca süsleri birer birer ekle. 6. ölçüde Mi\'den tiz Sol\'e sıçrarken havanı hızlandır.',
+    bass: { tip: 'Ölçüyü sekiz sekizlik olarak say. Önce küçük yazılmış süs notalarını ve trilleri atla, yalnız ana notaları çal; ritim oturunca süsleri birer birer ekle. 6. ölçüde Re\'den tiz Fa\'ya sıçrarken havanı hızlandır.' },
+    abc: String.raw`X:1
+T:Kopprasch · Etüt (Op. 6 No. 22)
+C:Georg Kopprasch (yaklaşık 1800–1833) · 60 etüt, 1832/33
+M:C
+L:1/16
+Q:1/4=50
+K:G
+% Kaynak: Mutopia, "60 Studies for Low Horn", dizgi: Jay Anderson, lisans: CC BY-SA 3.0
+% (https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186). Kalın korno için yazılmış etüt; burada bariton
+% (si bemol, sol anahtarı) için yazıldığı gibi okunur, dokuz ses aşağıdan (fa majör) duyulur. İlk baskıyla (Breitkopf & Härtel, Leipzig,
+% 1. defter, s. 13) ölçü ölçü karşılaştırıldı: notalar aynı; dizginin ikinci bölümün 9. ölçüsüne koyduğu açılan ses işareti baskıda yok, alınmadı.
+% Baskı ilk ölçüde "dolce", ikinci bölümün başında "rinf." yazar. Hız "Adagio espressivo" diye verilir, metronom sayısı yoktur; buradaki sayı dizgiden.
+|: !p!G4 (G3{AGFG}A) (B3c/B/) A2G2 | d4 {ed}(^cded) A4 !trill!B4{AB} | c4 {dc}(Bcdc) E4 !trill!F4{EF} | (G3(3A/G/F/) G2AB !<(!(A4 ^A4)!<)! |
+!>(!B6 ({d}c!>)!B) f(e^d)(c B)(AG)F | G4 (GABG) E2g2f2e2 | (d^cBA) (eB)cg (fc)d^A (BFG/B/G/E/) | F2A2 d2^A2 (B2F2) (GFGE) |
+!turn!A3B !<(!!turn!^c3d efg!<)!e dcBc | !>(!d3!>)!A f3e d4 z4 :|
+|: d4- (d3{ed^cd}e) =f2d2B2A2 | ^GEFG ABcd e4 !trill!d4{cd} |
+c4 {dc}(Bcdc) B(Ac)(B d)c (3(ecA) | (G6AG) F4 z4 | {G,}!p!G4- (G3{AGFG}A) (B3c/B/) A2G2 | d4 {ed}(^cded) A4 !trill!B4{AB} |
+c2E2B2A2 (GA/G/FG) !<(!ABcd!<)! | !f!c2B2g2^d2 e2B2 (cEBA) | !turn!G3A !turn!B3c (^cd!>(!ed) =cAEF!>)! | !p!G3D B3A G4 z4 :|
 `
   });
 

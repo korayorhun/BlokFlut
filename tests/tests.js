@@ -4316,7 +4316,7 @@
         if (text[0].map(toneDown).join() !== text[1].join()) say('speaks of ' + text[0] + ', in the bass clef of ' + text[1]);
       }
     }
-    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [100, []]);
+    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [104, []]);
 
     // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
     app.setClef('bass');

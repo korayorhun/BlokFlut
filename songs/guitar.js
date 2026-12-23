@@ -2128,6 +2128,103 @@ K:Em
   });
 
   add({
+    id: 'gitar-carcassi-etut-op60-1',
+    group: 'Orta parçalar',
+    title: 'Carcassi · Etüt, Do majör (Op. 60 No. 1)',
+    tip: 'Gamlarda sağ elinin işaret ve orta parmağını sırayla değiştir, aynı parmağı üst üste kullanma. 29. ölçüde kırık akorlar başlar: her yarım ölçüde sol elini akoru birden basacakmış gibi yerleştir, sonra notaları tek tek çal.',
+    abc: String.raw`X:1
+T:Carcassi · Etüt, Do majör (Op. 60 No. 1)
+C:Matteo Carcassi (1792–1853)
+M:4/4
+L:1/8
+Q:1/4=126
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:C
+% Kaynak: Mutopia Project (Mutopia-2015/08/18-13), dizgi Jeff Covey, CC0;
+% karşılaştırılan eski baskı: M. Carcassi, 25 Études, Op. 60, B. Schott’s Söhne, Mainz (Boije 94). Baskıda "Allegro, Staccato". Tamamı.
+% Dizginin baskıya göre düzeltilen yeri: 26. ölçünün bası re (dizgide mi).
+% Parmak numaraları, gürlükler ve pozisyonlardan gelen tel işaretleri baskıdan eklendi. Yazılmayanlar: sağ el parmaklarının nokta işaretleri ve 17. ile 29. ölçüdeki "pf".
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] zc BA GF ED | ze !4!dc BA GF | z!4!g !>(!fe dc BA | G^F ED CB, A,!>)!D |
+[V:B] !mf!C2 x6 | C2 x6 | E2 x6 | x8 |
+[V:M] zG ^FE DC B,A, | zB AG ^FE DC | z!4!d cB AG FE | DC B,A, G,!4!F ED |
+[V:B] !mf!G,2 x6 | G,2 x6 | !f!B,2 x6 | x8 |
+[V:M] zc !4!de fg !1!ab | c'b a!4!!s2!g !s2!f!s2!e !s3!d!s3!c | Bz z2 z4 | x8 |
+[V:B] !mf!C2 x6 | x8 | z!f!E, ^F,^G, A,B, CD | E^D EF E=D CB, |
+[V:M] zA Bc de ^f^g | ag fe fe dc | Bz z2 z4 | x8 |
+[V:B] !mf!A,2 x6 | x8 | z!f!G, A,B, CD E^F | G^F GA G=F ED |
+[V:M] zc de fe dc | Bz z2 z4 | ze ^fg ag fe | ^dz z2 z4 |
+[V:B] C x3 x4 | zG, B,D GF ED | Cx x6 | zB, ^D^F BA GF |
+[V:M] zG Be ^de de | zG Bf ef ef | eg fe df ed | ce dc Bd cB |
+[V:B] !mf!E4 z4 | D4 z4 | !p!C4 G4 | A4 E4 |
+[V:M] AB cB c^c dc | de fe dc BA | zG AB cd ef | gz z2 z4 |
+[V:B] F4 z4 | D4 z4 | G,2 z2 z4 | z!f!G, B,D GF ED |
+[V:M] zG ce z!s3!B dg | z!s3!e !s2!gc' z!s3!B dg | zG ce z!3!!s3!c !2!^d!4!a | z!3!!s3!c !4!!s2!e!1!g z!3!!s3!d !2!!s2!f!4!b |
+[V:B] C4 !s4!G4 | !s4!c4 !s4!G4 | C4 !sfz!!1!^F4 | !2!!s4!G4 !1!!s4!G4 |
+[V:M] z!s3!e !s2!gc' z!s3!B dg | zG ce z!3!E !1!^G!4!d | zE Ac z!3!F !2!A!4!d | zE Gc zD GB |
+[V:B] !s4!c4 !s4!G4 | C4 !sfz!!2!B,4 | A,4 !1!F,4 | G,4 G,4 |
+[V:M] zC DE !<(!FG A!<)!B | z!>(!c de fg !1!ab | z!4!c' ba !3!gf e!4!d | zc BA GF E!>)!D |
+[V:B] cx x6 | C2 x6 | !1!!s3!c2 x6 | C2 x6 |
+[V:M] x8 | [EGc]2 x2 [Gce]2 x2 | [EGc]4 x4 |]
+[V:B] C2 z2 z4 | !f!C2 z2 C2 z2 | C4 z4 |]
+`
+  });
+
+  add({
+    id: 'gitar-sor-etut-op35-13',
+    group: 'Orta parçalar',
+    title: 'Sor · Etüt, Do majör (Op. 35 No. 13)',
+    tip: 'Üstteki uzun notalar ezgidir, alttaki onaltılıklar hafif aksın. Onaltılıkların çoğunda iki notadan biri boş 3. teldeki soldur: o çalınırken sol elini bir sonraki notaya hazırla.',
+    abc: String.raw`X:1
+T:Sor · Etüt, Do majör (Op. 35 No. 13)
+C:Fernando Sor (1778–1839)
+M:2/4
+L:1/16
+Q:1/4=60
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:C
+% Kaynak: Mutopia Project (Mutopia-2014/03/23-1945), dizgi Glen Larsen, CC BY-SA 4.0;
+% dayandığı baskı: F. Sor, Vingt-quatre Exercices très faciles, Op. 35, 2. defter, N. Simrock, Bonn (2770); Boije 482. Baskıda "Andante". Tamamı.
+% Dizginin baskıya göre düzeltilen yerleri: 11. ölçünün ikinci vuruşunda ara ses fa sol fa sol (dizgide mi sol do sol); 19. ölçünün son notası bir oktav yukarıdaki re; 22. ölçünün üçüncü sekizliği mi (dizgide re);
+% 27. ölçünün ikinci vuruşunda ara ses fa si fa si (dizgide mi si mi si), aynı ölçünün başındaki fazla sol natürel çıkarıldı.
+% 16. ve 32. ölçüde aynı telde yeniden çalınan bas, yeni vuruşa kadar uzatıldı.
+% Parmak numaraları baskıdaki gibi (Sor’un kendi parmakları); dizgide eksik olanlar baskıdan eklendi.
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] e4 c4 | !4!g4 e2c2 | !4!d4 e2d2 | !4!d4 !1!c4 |
+[V:A] xG!2!EG EGEG | xGEG EGEG | xG!3!FG FGFG | xG!2!EG EGEG |
+[V:B] !3!C8 | !3!C8 | !2!C8 | !3!C8 |
+[V:M] e4 c4 | g4 e2c2 | B4 c2e2 | !4!d8 |
+[V:A] xGEG EGEG | xGEG EGEG | xGxG xGxG | xGxG xGxG |
+[V:B] C8 | C8 | D2!3!F2 E2C2 | !2!B,2!3!G,2 A,2B,2 |
+[V:M] e4 c4 | g4 e2c2 | d4 e2d2 | d4 c4 |
+[V:A] xGEG EGEG | xGEG EGEG | xGFG FGFG | xGEG EGEG |
+[V:B] !3!C8 | C8 | C8 | C8 |
+[V:M] e4 c4 | !4!g4 e2c2 | B4 c2e2 | d4 z4 |
+[V:A] xGEG EGEG | xGEG EGEG | DGFG EGCG | xGDB, G,2G2 |
+[V:B] C8 | C8 | x8 | B,3x3 x2 |
+[V:M] !4!d4 d4 | d2c2 e2!4!g2 | !4!g2!1!f2 !1!f2!1!f2 | !1!f4 e4 |
+[V:A] xG!3!FG FGFG | xG!2!EG EGEG | xBGB x!4!dGd | x!4!dGd G!1!cEG |
+[V:B] !2!B,8 | !3!C8 | D4 !2!B,4 | !3!C8 |
+[V:M] d4 d4 | d2c2 e2g2 | !1!f2!4!d2 e2!1!c2 | BG!2!AB !1!c!2!^c!3!d!4!^d |
+[V:A] xGFG FGFG | xGEG EGEG | DG!2!B,G !3!CGA,G | x8 |
+[V:B] B,8 | C8 | x8 | !3!G,4 z4 |
+[V:M] e4 c4 | g4 e2c2 | !1!d4 !4!!s2!e2!1!d2 | !4!d4 !1!c4 |
+[V:A] xGEG EGEG | xGEG EGEG | x!3!!s3!B!1!F!s3!B F!s3!BF!s3!B | x!3!A!2!EA EAEA |
+[V:B] !3!C8 | C8 | !2!^G,8 | A,8 |
+[V:M] !1!^c4 c4 | e2!4!d2 !1!f2d2 | !4!dx!1!c2 c2B2 | !1!c4 z4 |]
+[V:A] x!3!_B!1!EB EBEB | x!2!A!3!FA FAFA | xG!2!EG DG!4!FG | xG!2!EG C4 |]
+[V:B] !2!G,8 | !1!F,8 | !3!G,8 | !3!C4 x4 |]
+`
+  });
+
+  add({
     id: 'gitar-carcassi-etut-op60-3',
     group: 'Orta parçalar',
     title: 'Carcassi · Etüt, La majör (Op. 60 No. 3)',
@@ -2230,6 +2327,112 @@ K:Bm
 [V:M] !2!g4 g2 | !1!f4 f2 | !1!f4- f^A | [!1!B,D!4!!s3!B]4 z2 :|
 [V:A] x!1!c !3!!s3!Bc xc | x!2!d !4!!s3!Bd xd | x!1!c !2!^Ac x2 | x6 :|
 [V:B] !1!E6 | !3!F6 | !1!F,4 !1!E2 | x6 :|
+`
+  });
+
+  add({
+    id: 'gitar-sor-etut-op35-17',
+    group: 'Orta parçalar',
+    title: 'Sor · Etüt, Re majör (Op. 35 No. 17)',
+    tip: 'Hemen her yarım ölçüde aynı düzen var: vuruşta ezgi, ardından bas, sonra ara ses. Ezgi notasını basan parmağını alttakiler çalınırken kaldırma, sesi sürsün; bası da vurgulama.',
+    abc: String.raw`X:1
+T:Sor · Etüt, Re majör (Op. 35 No. 17)
+C:Fernando Sor (1778–1839)
+M:4/4
+L:1/8
+Q:1/4=88
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:D
+% Kaynak: Mutopia Project (Mutopia-2014/05/24-1954), dizgi Glen Larsen, CC BY-SA 4.0;
+% dayandığı baskı: F. Sor, Vingt-quatre Exercices très faciles, Op. 35, 2. defter, N. Simrock, Bonn (2770); Boije 482. Baskıda "Moderato". Tamamı.
+% Dizginin baskıya göre düzeltilen yerleri (baştaki eksik ölçü sayılmadan): 10. ölçünün ikinci bası la (dizgide do diyez); 31. ve 32. ölçüde alttaki akor fa diyez - la (dizgide mi - la);
+% 31. ölçünün ikinci bası ötekiler gibi vuruştan sonra gelir (dizgide yarım vuruş erken).
+% 24. ölçünün do diyezi iki vuruş: baskıda yanında hem nokta hem dörtlük es durur, ikisi birlikte ölçüye sığmaz.
+% Parmak numaraları baskıdaki gibi (Sor’un kendi parmakları); 9. ölçünün ikinci la notasındaki ve 18. ölçünün si notasındaki 4 ele uymadığı için yazılmadı.
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] !1!A2 | !2!f3 f e3 e | !2!d3 !1!f !1!A3 A | B3 B e3 !2!d | !3!d3 !2!c e2 z!1!A |
+[V:A] x2 | x8 | x8 | x8 | x8 |
+[V:B] x2 | zD A2 zA, G2 | z!4!!s5!D F2 z!s5!D F2 | z!2!G, G2 z!3!^G, !1!E2 | zA, !1!E2 zA, E2 |
+[V:M] !2!f3 f e3 e | !2!d3 d !4!^d3 d | e3 B !2!c3 e | [!2!F!3!d]2 x4 zf |
+[V:A] x8 | x8 | x8 | x8 |
+[V:B] zD !1!A2 zA, G2 | z!1!B, !3!F2 zA, F2 | z!2!G, [!1!EG]2 zA, [EG]2 | z!4!!s5!D !1!AF !s5!D2 x2 |
+[V:M] e3 e !4!^d3 d | e3 e !2!c3 c | !2!d3 d B3 e | !4!d4 !4!c2 ze |
+[V:A] x8 | x8 | x8 | x8 |
+[V:B] z!3!C !1!A2 z!2!^B, A2 | z!3!C !1!A2 zA, A2 | z!1!B, !3!F2 z!2!E !1!^G2 | zE ^GE !3!A!2!E A,2 |
+[V:M] e3 e !1!^e3 e | !1!f3 f B3 !2!^B | !4!c3 c !2!d3 B | !1!c2 x4 za |
+[V:A] x8 | x8 | x4 x!1!E !s3!B!1!^G | x!1!A !1!E!4!C x4 |
+[V:B] z!4!C !2!A2 zC A2 | zD !2!A2 z^D !3!A2 | z!2!E !3!A2 E,4 | A,2 x2 A,2 x2 |
+[V:M] a3 a !1!=c3 c | B3 B f3 f | !4!g3 g _B3 B | A3 A e3 e |
+[V:A] x8 | x8 | x8 | x8 |
+[V:B] z!2!F A2 z!2!E !3!A2 | z^D !3!A2 zD A2 | z!2!E G2 z!3!!s5!D !s4!G2 | z!3!C !4!!s4!G2 zC G2 |
+[V:M] =f3 d !2!c3 e | d3 e =f3 e | !4!d3 d e3 e | !1!c4 x2 zA |
+[V:A] x8 | x8 | x8 | x8 |
+[V:B] z!4!!s5!D !2!=F2 z!1!E G2 | z=F A2 zD A2 | z_B, !2!A2 z!1!B, !2!^G2 | zA, !1!A!1!E !4!CE A,2 |
+[V:M] f3 f e3 e | !2!d3 !1!f !1!A3 d | B3 B e3 d | d3 c e3 A |
+[V:A] x8 | x8 | x8 | x8 |
+[V:B] zD A2 zA, G2 | z!4!!s5!D !3!F2 z!s5!D F2 | zG, G2 z^G, E2 | zA, E2 zA, E2 |
+[V:M] !2!f3 (!4!g/2!2!f/2) e3 (!3!f/2e/2) | ^d4 e3 (!1!f/2e/2) | !2!d3 d !2!c3 c | [!3!F!2!d]4 x4 |]
+[V:A] x8 | x8 | x8 | x8 |]
+[V:B] zD !1!A2 z^A, G2 | z!1!B, !3!F!1!A GE, [E,!3!!s3!B]2 | zA, [!3!F!1!A]2 zA, [!1!EG]2 | z!4!!s5!D !1!A!3!F !4!!s5!D2 z2 |]
+`
+  });
+
+  add({
+    id: 'gitar-sor-etut-op6-8',
+    group: 'Orta parçalar',
+    title: 'Sor · Etüt, Do majör (Op. 6 No. 8)',
+    tip: '2. ve 4. ölçüde üst ses ile bas beklerken ara ses yürür: tutan parmaklarını kaldırma. 33. ölçüden 38. ölçüye kadar ilk vuruştaki üst nota önceki ölçüden bağlıdır; onu yeniden çalma, altında değişen sesleri dinle.',
+    abc: String.raw`X:1
+T:Sor · Etüt, Do majör (Op. 6 No. 8)
+C:Fernando Sor (1778–1839)
+M:3/4
+L:1/8
+Q:1/4=76
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:C
+% Kaynak: Mutopia Project (Mutopia-2016/08/01-2128), dizgi Glen Larsen, CC BY-SA 4.0;
+% dayandığı baskı: F. Sor, 12 Études, Op. 6, N. Simrock, Berlin (9106); Boije 461. Baskıda "Andantino". Tamamı.
+% Dizginin baskıya göre düzeltilen yerleri: 10. ölçünün ilk notası (sol) ve 31. ölçünün son üst notası (si) bir oktav aşağıda; 25. ölçünün son bası sol (dizgide si).
+% Baskıda parmak ve tel numarası yoktur; tel işaretleri, birlikte basılan notaların zorunlu ya da bizim seçtiğimiz telleridir.
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] [ce]2 [ce]2 [ce]2 | d4 [^ce]2 | [df]2 [df]2 [df]2 | e4 [df]2 |
+[V:A] x6 | !s3!c2 !s3!B2 x2 | x6 | d2 c2 x2 |
+[V:B] C2 E2 F2 | !s4!G4 FE | D2 F2 G2 | A4 GF |
+[V:M] [!s2!eg]2 [ce]2 [df][ce] | [!s3!Bd]2 [ce][!s3!Bd] [Ac]2 | [!s3!Bd][Ac] [^GB]2 [Ac][=GB] | [^FA]2 [Gd]2 [Ge]2 |
+[V:A] x6 | x6 | x6 | x6 |
+[V:B] E2 AG F2 | !s4!GF E2 FE | D2 ED C2 | !s5!DC B,2 C2 |
+[V:M] [GB]2 [Ac]2 [^FA]2 | G2 z2 z2 | z2 g2 f2 | {f}e4 d2 |
+[V:A] x6 | x6 | x6 | z2 G2 ^G2 |
+[V:B] D4 !s5!D2 | G,2 G2 =F2 | E4 D2 | C4 _B,2 |
+[V:M] ^c2 a2 g2 | {g}f4 [Ge]2 | d2 a2 g2 | {g}[df]4 [_Be]2 |
+[V:A] A4 !s2!e2 | d2 A2 x2 | xA- A2 ^c2 | x6 |
+[V:B] A,4 ^C2 | D4 E2 | F4 E2 | D2 A2 !s4!G2 |
+[V:M] e2 d2 c2 | B2 [Ac]2 [!s3!Bd]2 | [ce]6 | [Ac]2 [!s3!Bd]2 [ce]2 |
+[V:A] x6 | x6 | x6 | x6 |
+[V:B] [FA]4 [^FA]2 | G2 =F2 D2 | C2 D2 E2 | F2 z2 z2 |
+[V:M] [df]6 | [!s3!Bd]2 [ce]2 [df]2 | [!s2!eg]6 | [ce]2 [df]2 [!s2!fa]2 |
+[V:A] x6 | x6 | x6 | x6 |
+[V:B] D2 E2 F2 | !s4!G2 z2 z2 | E2 F2 G2 | A2 F2 D2 |
+[V:M] [ce]2 [df]2 [!s3!Bd]2 | c2 e2 ^f2 | g2 d2 e2 | f2 c2 d2 |
+[V:A] x6 | x6 | x6 | x6 |
+[V:B] G4 G,2 | C2 z2 [Dc]2 | [GB]2 z2 [C_B]2 | [FA]4 [FA]2 |
+[V:M] e2 B2 ^c2 | d2 A2 [=FB]2 | [Ec]2 [Ad]2 [FB]2 | [Ec]2 z2 a2- |
+[V:A] x6 | x6 | x6 | x4 !s3!c2 |
+[V:B] [E^G]4 [A,=G]2 | [!s5!D^F]4 G,2 | A,2 F,2 G,2 | C2 E2 ^F2 |
+[V:M] a2 g2 g2- | g2 f2 f2- | f2 e2 e2- | e2 d2 d2- |
+[V:A] B4 _B2 | A4 A2 | ^G4 =G2 | ^F4 =F2 |
+[V:B] G2 D2 E2 | F2 C2 D2 | E2 B,2 ^C2 | !s5!D2 A,2 B,2 |
+[V:M] d2 c2 c2- | c2 {/c}BA B2 | c6 |]
+[V:A] E4 ^F2 | DE =F4- | F2 {/F}ED E2 |]
+[V:B] C4 A,2 | G,6 | C6 |]
 `
   });
 
@@ -2621,6 +2824,99 @@ K:A
 [V:M] !s2!f6 | b6 | [!s3!c!s2!ea]6- | [cea]2 z4 |]
 [V:A] z2 [!s4!B!s3!^d]2 [!s4!B!s3!d]2 | z2 [!s3!=d!s2!g]2 [!s3!d!s2!g]2 | x6 | x6 |]
 [V:B] E,6 | !s5!E6 | A,2 !s5!E2 !s6!C2 | A,2 z4 |]
+`
+  });
+
+  add({
+    id: 'gitar-sor-etut-op6-11',
+    group: 'Zor parçalar',
+    title: 'Sor · Etüt, Mi minör (Op. 6 No. 11)',
+    tip: 'Ezgi çoğunlukla üçlemenin ilk notasıdır: onu belirgin çal, ardından gelen iki nota hafif ve eşit aksın. 58. ölçüde minör majöre döner; do, re ve sol artık diyezdir, elini bu yeni yerlere önce yavaş alıştır.',
+    abc: String.raw`X:1
+T:Sor · Etüt, Mi minör (Op. 6 No. 11)
+C:Fernando Sor (1778–1839)
+M:4/4
+L:1/8
+Q:1/4=88
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Em
+% Kaynak: Mutopia Project (Mutopia-2016/09/17-2134), dizgi Glen Larsen, CC BY-SA 4.0;
+% dayandığı baskı: F. Sor, 12 Études, Op. 6, N. Simrock, Berlin (9106); Boije 461. Baskıda "Allegro moderato". Tamamı.
+% Dizginin baskıya göre düzeltilen yerleri: 21. ölçünün ikinci vuruşunda sol (dizgide re); 30. ölçünün son notası si (sol); 54. ölçünün üçlemelerinde fa diyez (mi);
+% 62. ölçünün son vuruşu mi - sol diyez - si; 70. ölçünün son üç üçlemesi sol diyez ile biter (la); 72. ölçü yalnız mi ile başlar; 81. ölçünün üçüncü vuruşundaki mi bir oktav yukarıda.
+% 58. ölçüde donanım baskıdaki gibi dört diyeze (mi majör) döner.
+% Baskıda parmak ve tel numarası yoktur; tel işaretleri, kırık akorun notaları ayrı tellerde çınlasın diye bizim seçimimiz.
+% Kaynakta aynı anda iki seste birden yazılı notalar burada bir kez, onu uzun tutan seste yazıldı.
+% Notalar kaynağın MIDI dosyasıyla ve eski baskının taramasıyla ölçü ölçü karşılaştırıldı.
+[V:M] x2 B2 e2 e2 | e2 B2 B2 B2 | x2 B2 e2 g2 | g4 f4 |
+[V:A] (3zEG (3zEG (3zEG (3zEG | (3zGB (3zEG (3zEG (3zEG | (3zEG (3zEG (3zEG (3zEG | (3zEA (3cEA (3zEA (3cEA |
+[V:B] E,8 | E,8 | E,8 | E,8 |
+[V:M] x2 f2 f2 f2 | f2 B2 B2 x2 | x2 f2 g2 f2 | f4 e4 |
+[V:A] (3zEA (3zEA (3zEA (3zEA | (3z^DA (3zDA (3zDA (3zDA | (3z^DA (3zDA (3zDA (3zDA | (3zEA (3BEA (3zEG (3BEG |
+[V:B] E,8 | F,6 F,2 | B,8 | E,8 |
+[V:M] x2 g2 g2 g2 | g2 f2 f4 | x2 a2 a2 a2 | a2 g2 g4 |
+[V:A] (3zEB (3zEB (3zEc (3zE^c | (3zAd (3zAd (3zAd (3zAd | (3z!s3!cd (3z!s3!cd (3z!s3!cd (3z!s3!cd | (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd |
+[V:B] E,8 | D6 D2 | F6 F2 | !s4!G6 !s4!G2 |
+[V:M] x2 b2 b2 b2 | b2 a2 a4 | x2 g2 g2 g2 | g2 f2 f4 |
+[V:A] (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd | (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e | (3z_B!s2!e (3zB!s2!e (3zB!s2!e (3zB!s2!e | (3zAd (3zAd (3zAd (3zAd |
+[V:B] G,8 | C6 C2 | ^C8 | D6 D2 |
+[V:M] x2 f2 f2 f2 | f2 g2 g4 | x2 a2 a2 a2 | ^a2 b2 b4 |
+[V:A] (3zAd (3zAd (3zAd (3zAd | (3zGd (3zGd (3zGd (3zGd | (3zD!s3!c (3zD!s3!c (3zD!s3!c (3zD!s3!c | (3zDB (3zDB (3zDB (3zDB |
+[V:B] C8 | B,6 B,2 | F,8 | G,6 G,2 |
+[V:M] x2 g2 g2 g2 | x2 a2 x2 c'2 | x2 f2 f2 f2 | f2 g2 g4 |
+[V:A] (3zGB (3zGB (3zGB (3zGB | (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e | (3zAc (3zAc (3zAc (3zAc | (3zAc (3zGB (3zGB (3zGB |
+[V:B] E,6 E2 | C4 A,4 | D6 ^D2 | E6 E2 |
+[V:M] x2 =f2 f2 f2 | =f2 e2 x2 a2 | a2 g2 g2 f2 | g4 x4 |
+[V:A] (3z^Gd (3zGd (3zGd (3zGd | (3zAd (3zAc (3z!s3!c!s2!e (3z!s3!c!s2!e | (3z!s3!Bd (3z!s3!Bd (3zAc (3zAc | (3zGB (3zGB (3zGB (3zGB |
+[V:B] B,8 | C4 A,4 | D8 | G,2 D2 B,2 D2 |
+[V:M] x2 d2 b2 a2 | a4 ^g4 | x2 e2 f2 ^g2 | b4 a4 |
+[V:A] x8 | (3zE!s3!B (3dE!s3!B (3zE!s3!B (3dE!s3!B | (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd | (3z!s4!^G!s3!d (3!s2!e!s4!G!s3!d (3z!s4!A!s3!c (3!s2!e!s4!A!s3!c |
+[V:B] G,2 x6 | E,8 | E,8 | A,8 |
+[V:M] x2 e2 a2 g2 | g2 f2 f4 | x2 f2 e2 f2 | a4 g4 |
+[V:A] (3zAc (3zAc (3zAc (3zAc | (3zAc (3zAc (3zAc (3zAc | (3zAc (3zAc (3zAc (3zAc | (3zF!s3!c (3dF!s3!c (3z!s4!G!s3!B (3d!s4!G!s3!B |
+[V:B] A,8 | D6 D2 | D8 | G,8 |
+[V:M] x2 g2 g2 g2 | g4 f4 | x2 f2 f2 f2 | f4 e4 |
+[V:A] (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd | (3z^DA (3BDA (3zDA (3BDA | (3z^DA (3zDA (3zDA (3zDA | (3zEG (3BEG (3zEG (3BEG |
+[V:B] G,8 | B,8 | B,8 | E,8 |
+[V:M] x2 g2 g2 g2 | g4 f4 | x2 f2 f2 f2 | f4 e4 |
+[V:A] (3zEG (3zGB (3zGB (3zEG | (3z^DA (3BDA (3zDA (3BDA | (3z^DA (3zDA (3zDA (3zDA | (3zEG (3BEG (3zEG (3BEG |
+[V:B] E,8 | B,8 | B,8 | E,8 |
+[V:M] x2 e2 e2 e2 | g4 f4 | x2 f2 f2 f2 | a4 ^g4 |
+[V:A] (3zGB (3zGB (3zGB (3zGB | (3zEA (3cEA (3zEA (3cEA | (3zEA (3zEA (3zEA (3zEA | (3zE!s3!B (3dE!s3!B (3zE!s3!B (3dE!s3!B |
+[V:B] E,8 | E,8 | E,8 | E,8 |
+[V:M] x2 ^g2 g2 g2 | b2 a2 a2 g2 | g2 f2 f2 e2 | e2 ^d2 d4 |
+[V:A] (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd (3z!s3!Bd | (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!Bd (3z!s3!Bd | (3zAc (3zAc (3zG^c (3zGc | (3zF!s3!B (3zF!s3!B (3zF!s3!B (3zF!s3!B |
+[V:B] E,8 | A,8 | A,4 ^A,4 | B,6 B,2 |
+[V:M] x2 e2 e2 e2 | e2 ^d2 d4 | x2 e2 e2 e2 | e2 ^d2 d4 |
+[V:A] (3zG^A (3zGA (3zGA (3zGA | (3zF!s3!B (3zF!s3!B (3zF!s3!B (3zF!s3!B | (3zG^A (3zGA (3zGA (3zGA | (3zF!s3!B (3zF!s3!B (3zF!s3!B (3zF!s3!B |
+[V:B] B,8 | B,6 B,2 | B,8 | B,6 B,2 |
+[V:M] x2 B2 B2 B2 || [K:E] B2 g2 g4 | x2 f2 f2 f2 | f2 e2 e4 |
+[V:A] x8 || [K:E] (3zEG (3zEG (3zEG (3zEG | (3zAd (3zAd (3zAd (3zAd | (3zAd (3zGc (3zGc (3zGc |
+[V:B] !fermata!B,2 x6 || [K:E] E,6 E,2 | B,8 | C6 C2 |
+[V:M] x2 e2 d2 c2 | c2 B2 B4 | x2 d2 d2 d2 | d2 e2 e4 |
+[V:A] (3zAc (3zAc (3zE!s3!B (3zEA | (3zEA (3zEG (3zEG (3EGB | (3zFA (3zFA (3zFA (3zFA | (3zFA (3zEG (3zEG (3BEG |
+[V:B] A,8 | B,4 x4 | B,8 | E,8 |
+[V:M] x2 B2 B2 B2 | B2 g2 g4 | x2 f2 f2 f2 | f2 e2 e4 |
+[V:A] (3zEG (3zEG (3zEG (3zEG | (3zEG (3zEG (3zEG (3zEG | (3zAd (3zAd (3zAd (3zAd | (3zAd (3zGc (3zGc (3zGc |
+[V:B] E,8 | E,6 E,2 | B,4 ^B,4 | C6 C2 |
+[V:M] x2 e2 d2 c2 | c2 B2 B4 | x2 d2 d2 d2 | e2 g2 f2 e2 |
+[V:A] (3zAc (3zEc (3zE!s3!B (3zEA | (3zEA (3zEG (3zEG (3zEG | (3zFA (3zFA (3zFA (3zFA | (3zEG (3zEG (3zEG (3zEG |
+[V:B] A,8 | B,6 B,2 | B,8 | E,8 |
+[V:M] f2 e2 d2 c2 | c2 B2 B4 | x2 d2 d2 d2 | e2 x6 |
+[V:A] (3zEd (3zEc (3zE!s3!B (3zEA | (3zEG (3zEG (3zEG (3zEG | (3zFA (3zFA (3zFA (3zFA | (3zGB (3EGB (3EGB (3EGB |
+[V:B] A,8 | B,6 B,2 | B,8 | E,8 |
+[V:M] x2 B2 e2 d2 | x2 B2 f2 e2 | x2 B2 g2 f2 | x2 B2 f2 e2 |
+[V:A] (3zFA (3zFA (3zFA (3zFA | (3zEG (3zEG (3zEG (3zEG | (3zDA (3zDA (3zDA (3zDA | (3zEG (3zEG (3zEG (3zEG |
+[V:B] E,8 | E,8 | E,8 | E,8 |
+[V:M] x2 B2 e2 d2 | x2 B2 f2 e2 | x2 B2 g2 f2 | x2 B2 e4 |
+[V:A] (3zDA (3zDA (3zDA (3zDA | (3zEG (3zEG (3zEG (3zEG | (3zDA (3zDA (3zDA (3zDA | (3zEG (3zEG (3zEG (3zEG |
+[V:B] E,8 | E,8 | E,8 | E,6 B,2 |
+[V:M] x2 B2 e4 | x2 B2 e2 B2 | e4 x4 |]
+[V:A] (3zEG (3zEG (3zEG (3zEG | (3zEG (3zEG (3zEG (3zEG | x8 |]
+[V:B] E,6 B,2 | E,4 E,4 | E,4 x4 |]
 `
   });
 

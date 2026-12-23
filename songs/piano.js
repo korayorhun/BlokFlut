@@ -2957,6 +2957,123 @@ K:Am
   });
 
   add({
+    id: 'piyano-joplin-the-entertainer',
+    group: 'Zor parçalar',
+    title: 'Joplin · The Entertainer',
+    tip: 'Sol el düzenli gider: önce kalın bir nota ya da oktav, sonra bir akor. Onu tek başına, tuşlara bakmadan çalana kadar yavaş çalış. Ezgi çoğu yerde vuruşların arasına düşer, sol el onu beklemez. Besteci en başa “hızlı değil” diye yazmış: hızlanma, sallantı kendiliğinden duyulur.',
+    abc: String.raw`X:1
+T:Joplin · The Entertainer
+C:Scott Joplin (1868–1917)
+M:2/4
+L:1/16
+Q:1/4=72
+%%score {(RH RH2) | (LH LH2)}
+V:RH clef=treble
+V:RH2 clef=treble
+V:LH clef=bass
+V:LH2 clef=bass
+K:C
+% Kaynak: Mutopia Project, The Entertainer (Mutopia-2016/11/25-263), dizgi Chris Sawer (Simon Albrecht yeniledi), CC0; dayandığı baskı: ilk baskının tıpkısı (1902).
+% Parçanın tamamı. Baskı ikinci bölümün tekrarını sağ elde bir oktav tizden ister ("Repeat 8va"); burada iki kez de yazıldığı yerde çalınır.
+% Büyüyüp küçülen gürlük işaretleri (çatallar) alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla çalındığı gibi (tekrarlarla) nota nota aynı; ikinci bir dizgiyle (MusicXML) 92 ölçünün 92'si aynı. Humdrum dizgisinin ayrıldığı beş ölçü
+% (30, 70, 80, 86, 92) John Stark & Son 1902 ilk baskısının taramasından (Wikimedia Commons) okundu: baskı buradaki notaları doğruluyor.
+[V:RH] y !f!d'e'c'a- abg2 | decA- ABG2 | DECA,- A,B,A,_A, | G,2 z2 !^![GBdg]2(D^D) |
+[V:RH2] y x8 | x8 | x8 | x8 |
+[V:LH] y [K:clef=treble] decA- ABG2 | [K:clef=bass] DECA,- A,B,G,2 | D,E,C,A,,- A,,B,,A,,_A,, | G,,2 z2 !^![G,,,G,,]2[G,B,]2 |
+[V:LH2] y x8 | x8 | x8 | x8 |
+[V:RH] |: !p!Ec2E c2Ec- | c4- c[cec'][dfd'][^d^f^d'] | !f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2(D^D) |
+[V:RH2] |: x8 | x8 | x8 | x8 |
+[V:LH] |: C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [E,G,C]2[G,B,]2 |
+[V:LH2] |: x8 | x8 | x8 | x8 |
+[V:RH] !p!Ec2E c2Ec- | c4- c2[Aca][Gcg] | !f![^Fc^f][Aa][cc'][ee']- [ee'][dd'][cc'][Aa] | [d=fd']4- [dfd']2 (D^D) |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[_E,,_E,]2 | [D,,D,]2[D,^F,A,C]2 D,2[F,A,C]2 | [G,B,]2[G,,G,]2 [A,,A,]2[B,,B,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] !p!Ec2E c2Ec- | c4- c[cec'][dfd'][^d^f^d'] | !f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2[cc'][dd'] |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 | G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [G,CE]2 z2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] | [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] | [ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 |1 [cec']4- [cec']2(D^D) :|
+[V:RH2] x8 | x8 | x8 |1 x8 :|
+[V:LH] [C,C]2[G,CE]2 [_B,,_B,]2[G,CE]2 | [A,,A,]2[A,CF]2 [_A,,_A,]2[A,CF]2 | [G,,G,]2[G,CE]2 G,,2[G,B,]2 |1 [C,G,C]2[G,,G,]2 [A,,A,]2[B,,B,]2 :|
+[V:LH2] x8 | x8 | x8 |1 x8 :|
+[V:RH] [2 [cec']4- [cec'][Ece][Fdf][^F^d^f] |: !f![Geg]2[Aea][Geg]- [Geg][Ece][Fdf][^F^d^f] | [Geg]2[Aea][Geg]- [Geg]ecG | ABcd edcd |
+[V:RH2] [2 x8 |: x8 | x8 | x8 |
+[V:LH] [2 [C,G,C]2[G,,G,]2 [C,,C,]2 z2 |: [C,,C,]2[G,CE]2 G,,2[G,CE]2 | C,2[G,CE]2 G,,2[G,CE]2 | F,,2[A,CF]2 F,2[_A,CF]2 |
+[V:LH2] [2 x8 |: x8 | x8 | x8 |
+[V:RH] Gefg agef | [Geg]2[Aea][Geg]- [Geg][Ece][Fdf][^F^d^f] | [Geg]2[Aea][Geg]- [Geg]ga^a | [dgb][dgb]2[c^fb]- [cfb]a[cf]d |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] E,2[G,CE]2 G,,2[G,CE]2 | C,2[G,CE]2 G,,2[G,CE]2 | C,2[G,CE]2 E,2_E,2 | D,2[G,B,D]2 D,2[A,CD]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] [Bg]4- [Bg][Ece][Fdf][^F^d^f] | !p![Geg]2[Aea][Geg]- [Geg][Ece][Fdf][^F^d^f] | [Geg]2[Aea][Geg]- [Geg]ecG | ABcd edcd |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] [G,B,D]2!^![=F,,=F,]2 !^![E,,E,]2!^![D,,D,]2 | !^![C,,C,]2[G,CE]2 G,,2[G,CE]2 | C,2[G,CE]2 G,,2[G,CE]2 | F,,2[A,CF]2 F,2[_A,CF]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] c4- cG^FG | !p!c2Ac- cAcA | Gceg- gecG | [^FA]2[Fc]2 [=Fe][Fd]2[Ec]- |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] E,2[G,CE]2 C,2[_B,CE]2 | [F,A,CF]2[F,A,CF]2 [^F,A,C^D]2[F,A,CD]2 | [G,CE]2[G,CE]2 [G,CE]2[G,CE]2 | [D,C]2[D,A,]2 [G,B,]2[G,B,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] [1 [Ec]4- [Ec][ec'e'][fd'f'][^f^d'^f'] :|2 [Ec]4- [Ec]2D^D || !p!Ec2E c2Ec- | c4- c[cec'][dfd'][^d^f^d'] |
+[V:RH2] [1 x8 :|2 x8 || x8 | x8 |
+[V:LH] [1 [C,C]2!^![G,,G,]2 !^![E,,E,]2!^![D,,D,]2 :|2 [C,C]2[G,,G,]2 [C,,C,]2 z2 || C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 |
+[V:LH2] [1 x8 :|2 x8 || x8 | x8 |
+[V:RH] !f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2(D^D) | !p!Ec2E c2Ec- | c4- c2[Aca][Gcg] |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [E,G,C]2[G,B,]2 | C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[_E,,_E,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] !f![^Fc^f][Aa][cc'][ee']- [ee'][dd'][cc'][Aa] | [d=fd']4- [dfd']2 (D^D) | !p!Ec2E c2Ec- | c4- c[cec'][dfd'][^d^f^d'] |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] [D,,D,]2[D,^F,A,C]2 D,2[F,A,C]2 | [G,B,]2[G,,G,]2 [A,,A,]2[B,,B,]2 | C,2[E,G,C]2 [G,,G,]2[G,_B,C]2 | [F,,F,]2[A,C]2 [E,,E,]2[G,C]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] !f![ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4- [cec']2[cc'][dd'] | [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] | [ee'][cc'][dd'][ee']- [ee'][cc'][dd'][cc'] |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] G,,2[E,G,C]2 G,,2[F,G,B,]2 | C,2[E,G,C]2 [G,CE]2 z2 | [C,C]2[G,CE]2 [_B,,_B,]2[G,CE]2 | [A,,A,]2[A,CF]2 [_A,,_A,]2[A,CF]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] [ege'][cec'][dfd'][ege']- [ege'][Bdb][dfd']2 | [cec']4 [cec']2 z2 |: [K:F] !f![fa]^g[fa]2- [fa]2[fac']2 | [fbd']8 |
+[V:RH2] x8 | x8 |: [K:F] x8 | x2 BA Bcd2 |
+[V:LH] [G,,G,]2[G,CE]2 G,,2[G,B,]2 | [C,G,C]2[G,,G,]2 [C,,C,]2 z2 |: [K:F] F,,2[A,CF]2 C,2[A,CF]2 | B,,2[B,DF]2 F,2[B,DF]2 |
+[V:LH2] x8 | x8 |: [K:F] x8 | x8 |
+[V:RH] [df]e[df]2- [df]2[dfa]2 | [dgb]4- [dgb]3g | d2gd- dgd2 | c4 f4 |
+[V:RH2] x8 | x2 G^F GAB2 | x8 | x8 |
+[V:LH] D,,2[A,DF]2 A,,2[A,DF]2 | G,,2[B,D]2 D,2[B,D]2 | [B,,B,]2[B,D]2 [G,,G,]2[^G,,^G,]2 | [A,,A,]2[A,CF]2 D,2[A,DF]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] e^g=be'- e'd'=bc' | a4 _b4 | [fa]^g[fa]2- [fa]2[fac']2 | [fbd']8 |
+[V:RH2] x8 | x8 | x8 | x2 BA Bcd2 |
+[V:LH] E,2[=B,DE]2 ^G,2[B,DE]2 | [A,CE]4 [=G,CE]4 | F,,2[A,CF]2 C,2[A,CF]2 | B,,2[B,DF]2 F,2[B,DF]2 |
+[V:LH2] x8 | x4 G,2C,2 | x8 | x8 |
+[V:RH] [df]e[df]2- [df]2[dfa]2 | [dgb]4- [dgb]3g | d2gd- dgd2 | c4 !sfz![^G=Bf]3f |
+[V:RH2] x8 | x2 G^F GAB2 | x8 | x8 |
+[V:LH] D,,2[A,DF]2 A,,2[A,DF]2 | G,,2[B,D]2 D,2[B,D]2 | [B,,B,]2[B,D]2 [G,,G,]2[^G,,^G,]2 | [A,,A,][F,,F,][E,,E,][D,,D,] [_D,,_D,]4 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] !f![Aca][cc']2g- gcde |1 [Af]2(=Bc defg) :|2 [Af]2 z2 [fac'f']2 z2 || [K:C] c2Ac- cAcA |
+[V:RH2] x3 B- B2B2 |1 x8 :|2 x8 || [K:C] x8 |
+[V:LH] [C,,C,]2[A,CF]2 [C,C]2[C,,C,]2 |1 [F,,F,]2 z2 z4 :|2 [F,,F,]2 z2 [F,,,F,,]2 z2 || [K:C] [F,A,CF]2[F,A,CF]2 [^F,A,C^D]2[F,A,CD]2 |
+[V:LH2] x8 |1 x8 :|2 x8 || [K:C] x8 |
+[V:RH] Gceg- gecG | [^FA]2[Fc]2 [=Fe][Fd]2[Ec]- | [Ec]4 [cegc']2 z2 |: [DF]2[^CE][DF]- [DF][CE][DF]2 |
+[V:RH2] x8 | x8 | x8 |: x8 |
+[V:LH] [G,CE]2[G,CE]2 [G,CE]2[G,CE]2 | [D,C]2[D,A,]2 [G,B,]2[G,B,]2 | [C,C]4 [C,,C,]2 z2 |: F,,2[F,A,]2 A,,2[F,A,]2 |
+[V:LH2] x8 | x8 | x8 |: x8 |
+[V:RH] z A[Fd]A cdcA | [EG]2[^D^F][EG]- [EG][DF][EG]2 | z c[Ge]c dedc | [Bd]2[^A^c][Bd]- [Bd][Ac][Bd]2 |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] F,,2[F,A,]2 A,,2[F,A,]2 | C,2[E,G,C]2 G,,2[E,G,C]2 | C,2[E,G,C]2 G,,2[E,G,C]2 | G,,2[F,G,B,]2 B,,2[F,G,B,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] z f[Ba]f gagf | [cc'][cc'] [cc']4 [ca]2 | [cg]2[EG][EG] [EG]2[EG]2 | [DF]2[^CE][DF]- [DF][CE][DF]2 |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] G,,2[F,G,B,]2 D,2[F,G,B,]2 | [^D,^F,C]2 [D,F,C]4 [D,F,C]2 | [E,G,C]2 z2 z4 | F,,2[F,A,]2 A,,2[F,A,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] z A[Fd]A cdcA | [EG]2[^D^F][EG]- [EG][DF][EG]2 | z c[Ge]c dedc | A^GA[A=g]- [Ag][Af]2[Ac] |
+[V:RH2] x8 | x8 | x8 | x8 |
+[V:LH] F,,2[F,A,]2 A,,2[F,A,]2 | C,2[E,G,C]2 G,,2[E,G,C]2 | C,2[E,G,C]2 G,,2[E,G,C]2 | [F,,F,]2[D,,D,]2 [E,,E,]2[F,,F,]2 |
+[V:LH2] x8 | x8 | x8 | x8 |
+[V:RH] [Ge]^dea- ac'ge | [^Fc]2[Fc]2 [=FBe][FBd]2[EGc]- |1 [EGc]2[EG][EG] [EG]2[EG]2 :|2 [EGc]4 [cegc']2 z2 |]
+[V:RH2] x8 | x8 |1 x8 :|2 x8 |]
+[V:LH] [G,,G,]2[G,CE]2 [^F,C^D]2[G,CE]2 | [A,,A,]2[D,,D,]2 [G,,G,]2[B,,B,]2 |1 [C,C]2 z2 z4 :|2 [C,C]2[G,,G,]2 [C,,C,]2 z2 |]
+[V:LH2] x8 | x8 |1 x8 :|2 x8 |]
+`
+  });
+
+  add({
     id: 'piyano-chopin-nokturn-9-2',
     group: 'Zor parçalar',
     title: 'Chopin · Noktürn, Mi bemol majör (Op. 9 No. 2)',
@@ -3039,6 +3156,179 @@ K:Eb
 [V:RH] (!pp![G!4!e]!2!Bg [Ge]Bg [Ge]Bg [Ge]Bg | !ppp![Ge]3) [ge']3 !fermata![G,E]6 |]
 [V:LH] (.E,,B,B,, E,B,B,,) (.E,,B,B,, E,B,B,,) | x3 [K:clef=treble] [EB]3 [K:clef=bass] !fermata![E,,B,,]6 |]
 [V:LH2] x B,2 x B,2 x B,2 x B,2- | [E,B,]3 x8 x |]
+`
+  });
+
+  add({
+    id: 'piyano-debussy-clair-de-lune',
+    group: 'Zor parçalar',
+    title: 'Debussy · Clair de lune (Ay Işığı)',
+    tip: 'İlk bölümde çoğu ölçü bağla başlar: ilk vuruşta yeni nota basma, tuttuğun ses sürsün, sen içinden say. 17. ölçünün başındaki kalın Si bemolü sağ elinle al. 27. ölçüden sonra sol el altışar altışar dalgalanır, onu üstteki ezgiden hep hafif tut.',
+    abc: String.raw`X:1
+T:Debussy · Clair de lune (Ay Işığı)
+C:Claude Debussy (1862–1918) · Suite bergamasque, 3. parça
+M:9/8
+L:1/16
+Q:3/8=50
+%%score {(RH RH2) | (LH LH2 LH3)}
+V:RH clef=treble
+V:RH2 clef=treble
+V:LH clef=treble
+V:LH2 clef=treble
+V:LH3 clef=treble
+K:Db
+% Kaynak: Mutopia Project, Suite bergamasque No. 3 (Mutopia-2010/12/21-1778), dizgi Keith OHara, CC0; dayandığı baskı: E. Fromont, Paris 1905 (ilk baskı).
+% İlk baskının taraması (Bibliothèque nationale de France, Wikimedia Commons) baştan sona okundu. Ona göre düzeltilenler: 13. ölçünün son Fa sesi sonraki ölçüye bağlandı,
+% 27. ölçüde La bemolün, 59 ve 64. ölçülerde bas seslerin uzunluğu. Baskıdan ayrılan iki yer: 67. ölçüde sol elin Fa ve Do sesleri baskıda bemolsüzdür, 69. ölçünün beşinci sesi
+% baskıda Re bemoldür; karşılaştırılan bütün dizgiler ve aynı motifin öbür geçişleri buradaki gibidir.
+% Sol elin baskıda iki porte arasında bölünen kırık akorları alt portede toplandı; 8 çizgisiyle yazılan tiz notalar gerçek yerinde yazıldı. Dokuz sekizliğe yayılan dört ve altı
+% eşit nota noktalı sekizlik olarak yazıldı, süreleri aynıdır. 17. ölçünün başındaki Si bemolü baskı sağ ele verir (m.d.). Pedal, gürlük çatalları ve tempo yazıları alınmadı.
+% Kontrol: Mutopia MIDI dosyasıyla ve üç bağımsız dizgiyle (DCML ile iki MusicXML) ölçü ölçü karşılaştırıldı.
+[V:RH] z4 [fa]2- (!pp![fa]6 [df]6-) | ([df]2[ce]2[df]2 [ce]12-) | ([ce]2[Bd]2[ce]2 (2d2f2- (2f2d2- |
+[V:RH2] x18 | x18 | x6 B12- |
+[V:LH] z2 [FA]4- [FA]12 | [G__B]12- [GB]6 | [FA]12- [FA]6 |
+[V:LH2] x18 | x18 | x18 |
+[V:LH3] x18 | x18 | x18 |
+[V:RH] d2[Ac]2[Bd]2 [c-A]12) | ([c]2B2c2 B2e2B2 A2B2A2- | A2G2A2 G6 F6-) |
+[V:RH2] B2 x16 | G12 G6 | E12 E6 |
+[V:LH] [EG]12- [EG]6 | E12 E6 | [K:clef=bass] D12 C6 |
+[V:LH2] x18 | D12 C6 | [K:clef=bass] B,12 =A,6 |
+[V:LH3] x18 | x18 | [K:clef=bass] x18 |
+[V:RH] (F2F2G2 F2B2F2 E2F2E2- | E2D2E2 D6 C6 |
+[V:RH2] D12- D6 | B,12 A,6 |
+[V:LH] [K:clef=bass] B,12- B,6 | [K:clef=bass] A,12 G,6 |
+[V:LH2] A,12 G,6 | F,12 (2E,2A,,2- |
+[V:LH3] x18 | x18 |
+[V:RH] z6 [fa]6 [df]6-) | ([df]2e2f2 e12-) |
+[V:RH2] x18 | x2 [GB]4- [GB]12 |
+[V:LH] [K:clef=bass] x2 [F,A,]2 [K:clef=treble] [FA]2- [FA]12 | [K:clef=bass] z2 [D,G,B,D]4- [D,G,B,D]12 |
+[V:LH2] [D,,A,,]2 x16 | [G,,D,]12 x6 |
+[V:LH3] x18 | x18 |
+[V:RH] (e2[Dd]2[Ee]2 [Ada]6 [f-Fd]6) | ([f]2e2f2 e6 d6-) |
+[V:RH2] x2 A4 x12 | x2 [GB]4- [GB]12 |
+[V:LH] [K:clef=bass] z2 [F,A,]4 [DF]6 [A,D]6 | [K:clef=bass] z2 [D,G,B,D]4- [D,G,B,D]12 |
+[V:LH2] [F,,D,]12 x6 | [G,,D,]12 x6 |
+[V:LH3] x18 | x18 |
+[V:RH] (d2[Dd]2[Ee]2 (2[Bb]2[Aa]2- (2[Aa]2[f-F]2 | [f]2e2f2 (2e2d2- (2d2B2) |
+[V:RH2] x2 A4 f12 | x2 [FB]4- [FB]12 |
+[V:LH] [K:clef=bass] z2 [F,_C]4 [CDF]6- [CDF]2 z2 z2 | [K:clef=bass] z2 E4- (2E2D2- D6 |
+[V:LH2] A,,12- A,,6 | B,,12 x6 |
+[V:LH3] x18 | x2 [F,B,]4- [F,B,]12 |
+[V:RH] (2z2 (!pp!!tenuto![fbf']2- [fbf']2!tenuto![ebe']2!tenuto![ebe']2 !tenuto![ebe']2!tenuto![dbd']2!tenuto![dbd']2 | !tenuto![dbd']2!tenuto![cgbc']2!tenuto![cgbc']2 (2!tenuto![cgbc']2!tenuto![dbd']2 !tenuto![Bgb]6) | (2z2 ([fbf']2- [fbf']2!tenuto![gbg']2!tenuto![fbf']2 !tenuto![ebe']2!tenuto![fbf']2!tenuto![ebe']2 | !tenuto![dbd']2!tenuto![ebe']2!tenuto![dbd']2 (2!tenuto![cbc']2{/e'}!tenuto![dbd']2 [Bgb]6-) | ([Bgb]3[Gg]3[Aea]3[cc']3[Bgb]3[Gg]3) |
+[V:RH2] x18 | x18 | x18 | x18 | x18 |
+[V:LH] [K:clef=bass] (2z2 [K:clef=treble] !tenuto![FGB]2- [FGB]2!tenuto![EGB]2!tenuto![EGB]2 !tenuto![EGB]2!tenuto![DGB]2!tenuto![DGB]2 | !tenuto![DGB]2!tenuto![CGB]2!tenuto![CGB]2 (2!tenuto![CGB]2!tenuto![DGB]2 !tenuto![B,DG]6 | [K:clef=bass] (2z2 [K:clef=treble] !tenuto![FGB]2- [FGB]2!tenuto![GBe]2!tenuto![FGB]2 !tenuto![EGB]2!tenuto![FGB]2!tenuto![EGB]2 | !tenuto![DGB]2!tenuto![EGB]2!tenuto![DGB]2 (2!tenuto![CGB]2!tenuto![DGB]2 !tenuto![B,EG]6 | [K:clef=bass] z3 G,3A,3C3B,3G,3 |
+[V:LH2] [E,,,E,,]12 [K:clef=treble] x6 | x18 | [K:clef=bass] [E,,,E,,B,,]12 [K:clef=treble] x6 | x18 | [K:clef=bass] [A,,,A,,]12 x6 |
+[V:LH3] x18 | [K:clef=treble] x18 | [K:clef=bass] x18 | [K:clef=treble] x18 | [K:clef=bass] x6 [CE]6 [EG]6 |
+[V:RH] z2 !tenuto![Gceg]2!tenuto![Gceg]2 !tenuto![Gceg]2!tenuto![Gceg]2!tenuto![Acea]2 !tenuto![Gceg]6 | z3 ([Gg]3[Aa]3[dd']3[Bb]3[Gg]3) |
+[V:RH2] x18 | x3 d6 x3 g6 |
+[V:LH] [K:clef=bass] z2 (!tenuto![G,CE]2!tenuto![G,CE]2 !tenuto![G,CE]2!tenuto![G,CE]2!tenuto![_A,CE]2 !tenuto![G,CE]6) | [K:clef=bass] z3 G,3A,3D3B,3G,3 |
+[V:LH2] [=A,,,=A,,]12 x6 | [B,,,B,,]12 x6 |
+[V:LH3] x18 | x3 [B,D]6 x3 [DG]6 |
+[V:RH] z2 !tenuto![GBeg]2!tenuto![GBeg]2 !tenuto![GBeg]2!tenuto![GBeg]2!tenuto![Acfa]2 !tenuto![GBeg]6 | z3 ([Gg]3[Aa]3[ee']3[dd']3[Bb]3) |
+[V:RH2] x18 | x3 [Bd]9 [gb]6 |
+[V:LH] [K:clef=bass] z2 (!tenuto![G,B,E]2!tenuto![G,B,E]2 !tenuto![G,B,E]2!tenuto![G,B,E]2!tenuto![A,CF]2 !tenuto![G,B,E]6) | [K:clef=bass] z3 G,3A,3E3D3B,3 |
+[V:LH2] [C,,C,]12 x6 | [D,,D,]12 x6 |
+[V:LH3] x18 | x3 [B,D]9 [GB]6 |
+[V:RH] z2 !tenuto![Bgb]2!tenuto![Bgb]2 !tenuto![Bgb]2!tenuto![Bgb]2!tenuto![cac']2 !tenuto![Bgb]2!tenuto![dbd']2!tenuto![ebe']2 | !arpeggio![ad'a']12 !arpeggio![ad'a']6 |
+[V:RH2] x18 | x18 |
+[V:LH] [K:clef=bass] z2 [K:clef=treble] (!tenuto![B,DG]2!tenuto![B,DG]2 !tenuto![B,DG]2!tenuto![B,DG]2!tenuto![CEA]2 !tenuto![B,DG]2!tenuto![DGB]2!tenuto![EGB]2) | !arpeggio![FAdf]12 !arpeggio![_FABd_f]6 |
+[V:LH2] [E,,E,]12 [K:clef=treble] x6 | x18 |
+[V:LH3] x18 | [K:clef=treble] x18 |
+[V:RH] !arpeggio![ad'a']12 !arpeggio![Aea]6 | (!pp![FA]12 _c4 d2) |
+[V:RH2] x18 | x12 A6 |
+[V:LH] !arpeggio![EGAde]12 !arpeggio![A,EGc]6 | [K:clef=bass] (D,,A,,D,F,A,D) (F,,C,F,A,CF) (A,,_F,A,_C_FA) |
+[V:LH2] x18 | [K:clef=bass] D,,6 F,,6 A,,6 |
+[V:LH3] x18 | [K:clef=bass] x18 |
+[V:RH] ([FA]12 [A_c]4 A2) | ([Fd]4 [Ae]2 [df]6 [Fd]4 [df]2) |
+[V:RH2] x18 | x18 |
+[V:LH] [K:clef=bass] (D,,A,,D,F,A,D) (F,,C,F,A,CF) (A,,_F,A,_CA_F) | [K:clef=bass] (D,,A,,D,F,A,D FAFDA,F, A,F,D,A,,D,A,,) |
+[V:LH2] D,,6 F,,6 A,,6 | x18 |
+[V:LH3] x18 | x18 |
+[V:RH] ([e=g]2[df]2[Bd]2 [Bd]6) z6 | (!p!B12 c4 f2) |
+[V:RH2] x6 (=G2F2D2 D3B,3) | x16 AF |
+[V:LH] [K:clef=bass] (E,,B,,E,=G,B,E =GEB,G,E,B,, E,,B,,E,G,E,B,,) | [K:clef=bass] (A,,E,G,B,CG) (G,,D,G,B,DG) (F,,C,F,A,C2) |
+[V:LH2] x18 | A,,6 G,,6 F,,6 |
+[V:LH3] x18 | x18 |
+[V:RH] (!p!B12 c4 f2) | (g6- g3f3=d3e3 | b12 a6) |
+[V:RH2] x16 AF | x6 gGBfGB =dGBeGB | x18 |
+[V:LH] [K:clef=bass] (A,,E,G,B,CG) (G,,D,G,B,DG) (F,,C,F,A,C2) | [K:clef=bass] (E,,B,,E,G,B,E) G3F3=D3E3 | [K:clef=treble] (=DGBBgb) (EGBBgb) (C=EAc=ea) |
+[V:LH2] A,,6 G,,6 F,,6 | E,,6 x12 | [K:clef=treble] =D6 E6 A,6 |
+[V:LH3] x18 | x18 | [K:clef=treble] x18 |
+[V:RH] ([fa]12 [a_c']4 d'2) | ([fa]12 [a_c']4 a2) | [K:C#m] (c'4 g2) (e'4 c'2) (g'4 e'2) |
+[V:RH2] x18 | x18 | [K:C#m] c'3cge e'3ec'g g'3ge'b |
+[V:LH] (D,A,DFAd) (A,CFAcf) (_C_FA_c_fa) | (D,A,DFAd) (A,CFAcf) (_C_FA_ca_f) | [K:C#m] (CEGB3) (EGBc3) (GBce3) |
+[V:LH2] D,6 F,6 A,6 | D,6 F,6 A,6 | [K:C#m] B,6 C6 E6 |
+[V:LH3] x18 | x18 | [K:C#m] x18 |
+[V:RH] (g'6 f'12) | (f'12 a'4 c''2) |
+[V:RH2] x18 | x16 c''c' |
+[V:LH] (GAcgc'a) (FAcfc'a) (FAcfc'a) | (FAcfc'a) (FAcfc'a) (EAce) x2 |
+[V:LH2] G6 F6 ^E6 | E6 D6 C6 |
+[V:LH3] x18 | x18 |
+[V:RH] (f12 a4 c'2) | (!f![c'e']2[bd']2[ac']2 (2[gb]2[fa]2- [fa]2[eg]2[df]2) | ([ce]2[Bd]2[Ac]2 [GB]2[FA]2[EG]2- [EG]2[DF]2[CE]2) | [K:Db] (!pp![DE]12 [EG]4 [EGB]2) |
+[V:RH2] x18 | x18 | x12 A,6 | [K:Db] (G,4 A,2 B,4 D2 C6) |
+[V:LH] (B,DFFcA) (A,CEFcA) (G,CEAea) | (F,CEFAc efecAF) (EFECA,F,) | [K:clef=bass] (F,,C,E,F,A,C ECA,F,E,C,) (F,,C,F,,C,F,,C,) | [K:Db] [K:clef=bass] (A,,E,A,,E,A,,E, A,,E,A,,E,A,,E, A,,E,A,,E,A,,E, |
+[V:LH2] B,6 A,6 G,6 | F,12- F,6 | [K:clef=bass] x18 | [K:Db] x18 |
+[V:LH3] x18 | x18 | [K:clef=bass] x18 | [K:Db] x18 |
+[V:RH] ([DE]12 [EG]4 [EG-B-]2) | ([DGB]2[Acf]2[GBe]2 [GB]6 [GA]6) |
+[V:RH2] (G,4 A,2 B,4 D2 C6) | x6 D2B,2D2 B,2C2E2 |
+[V:LH] [K:clef=bass] A,,E,A,,E,A,,E, A,,E,A,,E,A,,E, A,,E,A,,E,A,,E,) | [K:clef=bass] (A,,E,,A,,E,A,,E, A,E,A,EA,E, A,E,A,,E,A,,E,,) |
+[V:LH2] x18 | x18 |
+[V:LH3] x18 | x18 |
+[V:RH] ([DGB]2[Acf]2[GBe]2 [GB]6 [GA]6) | (e12 g4 b2) |
+[V:RH2] x6 D2B,2D2 B,2C2E2 | e(EGBGE) x (EGBGE) x6 |
+[V:LH] [K:clef=bass] (A,,E,,A,,E,A,,E, A,E,A,EA,E, A,E,A,E,A,E,) | [K:clef=treble] D12 (CEGBce) |
+[V:LH2] x18 | [K:clef=treble] (G,4 A,2 B,4 D2 C6) |
+[V:LH3] x18 | [K:clef=treble] x18 |
+[V:RH] (e12 g4 b2) | (e'12- e'6- |
+[V:RH2] e(EGBGE) x (EGBGE) x6 | x18 |
+[V:LH] D12 (CEGBce) | (GBdegb) (GBdegc') (GBdegb) |
+[V:LH2] (G,4 A,2 B,4 D2 C6) | G12- G6 |
+[V:LH3] x18 | x18 |
+[V:RH] e'6 d'6 e'6) | z6 ([f'a']6 f'6- | f'2[c'e']2[d'f']2 [c'e']12-) |
+[V:RH2] x18 | x18 | x18 |
+[V:LH] (G=Adeg=a) (GAdeg_c') (GAdega) | (!ppp!FAcfac') x6 z6 | (F=Acef=a) z6 z6 |
+[V:LH2] G12- G6 | !tenuto!F12 !tenuto!F6 | !tenuto!F12 !tenuto!F6 |
+[V:LH3] x18 | x18 | x18 |
+[V:RH] ([c'e']2[bd']2[c'e']2 (2[bd']2[d'f']2- (2[d'f']2[bd']2- | [bd']2[ac']2[bd']2 [ac']12) |
+[V:RH2] x6 b12- | b2 x16 |
+[V:LH] (FABdfa) z6 z6 | (EGAceg) z6 z6 |
+[V:LH2] !tenuto!F12 !tenuto!F6 | !tenuto!E12 !tenuto!E6 |
+[V:LH3] x18 | x18 |
+[V:RH] z2 ([gb]2[ac']2 b2e'2b2 a2b2a2- | a2[eg]2[fa]2 [eg]6 [f-=A]6) | ([f]2[df]2[eg]2 f2b2f2 e2f2e2- |
+[V:RH2] x6 g6 f6- | f2 x16 | x6 d6 d6 |
+[V:LH] DEGBde z6 !arpeggio![CEFAc]6 | [K:clef=bass] C,G,B,CEG B6 [CE]6 | [K:clef=treble] A,B,DFAB z6 !arpeggio![G,B,DE]6 |
+[V:LH2] (D12 C6) | [K:clef=bass] (C,12 F,6) | [K:clef=treble] (A,12 G,6) |
+[V:LH3] x18 | [K:clef=bass] x18 | [K:clef=treble] x18 |
+[V:RH] e2[Bd]2[ce]2 [Bd]6 [Ac]6 | z6 !pp![fa]6 [df]6-) | ([df]2e2f2 e12-) |
+[V:RH2] x18 | x18 | x2 [GB]4- [GB]12 |
+[V:LH] (F,A,B,DFA) z6 [K:clef=bass] [G,C]6 | [K:clef=bass] x2 [F,A,]2 [K:clef=treble] [FA]2- [FA]12 | [K:clef=bass] z2 [D,G,B,D]4- [D,G,B,D]12 |
+[V:LH2] F,12 [K:clef=bass] (2E,2A,,2 | [D,,A,,]8 [K:clef=treble] x8 x2 | [K:clef=bass] [G,,D,]12 x6 |
+[V:LH3] x18 | [K:clef=bass] x6 [K:clef=treble] !>!_C12 | [K:clef=bass] x18 |
+[V:RH] (e2[Dd]2[Ee]2 [Afa]6 [f-Fd]6) | ([f]2e2f2 e6 d6) |
+[V:RH2] x2 A4 x12 | x2 [FB]4- [FB]12 |
+[V:LH] [K:clef=bass] z2 [F,A,]4 [DF]6 D6 | [K:clef=bass] z2 E4- E6 D6 |
+[V:LH2] A,,12 x6 | B,,12 x6 |
+[V:LH3] x6 _C12 | x2 [F,B,]4- [F,B,]12 |
+[V:RH] z2 (D2E2 [FB]6 [A,DF]6) | z2 (G2A2 [Bd]6 [DGB]6) |
+[V:RH2] x2 (A,4 D6) x6 | x2 ([B,D]4 G6) x6 |
+[V:LH] [K:clef=bass] F,,12- F,,6 | [K:clef=bass] x6 (E,6 E6) |
+[V:LH2] x18 | E,,12 x6 |
+[V:LH3] x18 | x18 |
+[V:RH] z2 (B2c2 [cf]6 [CGA]6) | z18 |
+[V:RH2] x2 ([CG]4 A6) x6 | x18 |
+[V:LH] [K:clef=bass] (2(A,,2E,2 [K:clef=treble] a6 [K:clef=bass] A,6) | [K:clef=bass] (!pp!D,,A,,D,F,A,D) (F,,C,F,A,CF) (D,,A,,D,F,A,D) |
+[V:LH2] A,,12 x6 | D,,6 F,,6 D,,6 |
+[V:LH3] x18 | x18 |
+[V:RH] z6 (_c6 d6) | z18 |
+[V:RH2] x6 A6 _F6 | x18 |
+[V:LH] [K:clef=bass] (F,,C,F,A,CF) (A,,_F,A,_C_FG A6) | [K:clef=treble] (D,A,DFAd) (F,CFAcf) (D,A,DFAd) |
+[V:LH2] F,,6 A,,12 | [K:clef=treble] D,6 F,6 D,6 |
+[V:LH3] x18 | [K:clef=treble] x18 |
+[V:RH] z6 (_c'6 d'6) | (_c'6 d'6 _f'6) | [f'a']12- [f'a']6 | !arpeggio![ad'f'a']12 z6 |]
+[V:RH2] x6 a12 | a12 x6 | x18 | x18 |]
+[V:LH] (F,CFAcf) (A,_C_FA_c_f- f6) | (A,_C_FA_c_f- f6) [K:clef=bass] A,,6 | [K:clef=bass] (D,,A,,D,=F,A,D [K:clef=treble] F2A2d2 f2a2d'2) | !arpeggio![DAdf]12 z6 |]
+[V:LH2] F,6 A,12 | A,12 [K:clef=bass] x6 | D,,12 [K:clef=treble] x6 | x18 |]
+[V:LH3] x18 | x18 | [K:clef=bass] x18 | [K:clef=treble] x18 |]
 `
   });
 

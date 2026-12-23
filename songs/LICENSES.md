@@ -65,7 +65,9 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Brahms · Vals, La bemol majör (Op. 39 No. 15)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=794) | Brian D. Rude | CC0 1.0 | R. Joseffy yayını; yaylar ve işaretler: J. Rieter-Biedermann, Leipzig, baskı no. 524 (kamu malı) |
 | [Mozart · Sonat, Do majör (K. 545), 1. bölüm](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) | Alejandro Sierra | CC BY-SA 4.0 | belirtilmemiş (IMSLP'den bir baskı) |
 | [Mozart · Alla Turca (Türk Marşı, K. 331)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108) | Rune Zedeler ve Chris Sawer | CC0 1.0 | IMSLP'deki bir baskı (adı kaynakta yok) |
+| [Joplin · The Entertainer](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263) | Chris Sawer, Simon Albrecht | CC0 1.0 | ilk baskının (John Stark & Son 1902) tıpkıbasımı |
 | [Chopin · Noktürn, Mi bemol majör (Op. 9 No. 2)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1590) | Renato Biolcati Rinaldi | CC BY-SA 4.0 | G. Schirmer, New York 1881 |
+| [Debussy · Clair de lune (Ay Işığı)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778) | Keith OHara | CC0 1.0 | E. Fromont, Paris 1905 |
 
 ## Klasik gitar
 
@@ -106,8 +108,12 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Mertz · Marş, Fa majör](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1675) | Louie van Bommel | CC BY 4.0 | A. Eggers, Guitar-Skole, Det Nordiske Forlag, Kopenhag 1900 (Danimarka Kraliyet Kütüphanesi, RiBS 0213) |
 | [Mertz · Adagio, Mi minör](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1663) | Louie van Bommel | CC BY 4.0 | A. Eggers, Guitar-Skole, Det Nordiske Forlag, Kopenhag 1900 (Danimarka Kraliyet Kütüphanesi, RiBS 0213) |
 | [Anonim · İspanyol Romansı](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=795) | Jeff Covey | CC BY-SA 4.0 | el yazması (dizgide "Manuscript"); anonim, 19. yüzyıl |
+| [Carcassi · Etüt, Do majör (Op. 60 No. 1)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=13) | Jeff Covey | CC0 1.0 | M. Carcassi, 25 Études, Op. 60, B. Schott’s Söhne, Mainz; Boije koleksiyonu no. 94 (karşılaştırma; dizginin kendi baskısı belirtilmemiş) |
+| [Sor · Etüt, Do majör (Op. 35 No. 13)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1945) | Glen Larsen | CC BY-SA 4.0 | F. Sor, Vingt-quatre Exercices très faciles, Op. 35, 2. defter, N. Simrock, Bonn (2770); Boije koleksiyonu no. 482 |
 | [Carcassi · Etüt, La majör (Op. 60 No. 3)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=14) | Jeff Covey | CC0 1.0 | M. Carcassi, 25 Études, Op. 60, B. Schott’s Söhne, Mainz; Boije koleksiyonu no. 94 |
 | [Sor · Etüt, Si minör (Op. 35 No. 22)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1850) | Glen Larsen | CC BY-SA 4.0 | F. Sor, Vingt-quatre Exercices très faciles, Op. 35, 2. defter, N. Simrock, Bonn (2770); Boije koleksiyonu no. 482 |
+| [Sor · Etüt, Re majör (Op. 35 No. 17)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1954) | Glen Larsen | CC BY-SA 4.0 | F. Sor, Vingt-quatre Exercices très faciles, Op. 35, 2. defter, N. Simrock, Bonn (2770); Boije koleksiyonu no. 482 |
+| [Sor · Etüt, Do majör (Op. 6 No. 8)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2128) | Glen Larsen | CC BY-SA 4.0 | F. Sor, 12 Études, Op. 6, N. Simrock, Berlin (9106); Boije koleksiyonu no. 461 |
 | [Tárrega · Lágrima](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 1946316, PDMX arşivi) | CC0 1.0 | belirtilmemiş; karşılaştırma: F. Tárrega, Lágrima, I. Alier, Madrid (5230 A), archive.org b33393382 (kamu malı işareti) |
 | [Tárrega · Adelita (mazurka)](https://boijefiles.musikverket.se/Boije_0828.pdf) | baskıdan BlokFlüt için yazıldı | kamu malı | F. Tárrega, ¡Adelita! Mazurka para guitarra, Antich y Tena, Valencia (A. y T. 361); Boije koleksiyonu no. 828 |
 | [Bach · Bourrée, Mi minör (BWV 996)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1743) | Rudy Matela | CC0 1.0 | H. D. Bruger, Kompositionen für die Laute, Zwißler, Wolfenbüttel 1921 (Mutopia-2011/04/01-1743) |
@@ -115,6 +121,7 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Bach · Prelüd, Re minör (BWV 999)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=60) | Jakob Bagterp | CC0 1.0 | Belirtilmemiş (Mutopia-2013/01/22-60) |
 | [Tárrega · Marieta (mazurka)](https://boijefiles.musikverket.se/Boije_0829.pdf) | baskıdan BlokFlüt için yazıldı | kamu malı | F. Tárrega, ¡Marieta! Mazurka para guitarra, Antich y Tena, Valencia (A. y T. 393); Boije koleksiyonu no. 829 |
 | [Tárrega · Büyük Vals (Gran Vals)](https://boijefiles.musikverket.se/Boije_0828.pdf) | baskıdan BlokFlüt için yazıldı | kamu malı | F. Tárrega, Gran Vals para guitarra, Antich y Tena, Valencia (A. y T. 360); Boije koleksiyonu no. 828 |
+| [Sor · Etüt, Mi minör (Op. 6 No. 11)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2134) | Glen Larsen | CC BY-SA 4.0 | F. Sor, 12 Études, Op. 6, N. Simrock, Berlin (9106); Boije koleksiyonu no. 461 |
 | [Tárrega · Recuerdos de la Alhambra](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=810) | Stewart Holmes | CC BY-SA 3.0 | Orfeo Tracio, Madrid (Mutopia-2009/05/09-810) |
 
 ## Mandolin
@@ -130,6 +137,8 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Iradier · La Paloma (Güvercin)](https://archive.org/details/imslp-paloma-yradier-sebastin) | baskıdan BlokFlüt için yazıldı | kamu malı (Iradier 1865'te öldü) | La Paloma, original edition, English version by H. Millard, 19. yüzyıl |
 | [Pestalozza · Ciribiribin (vals)](https://archive.org/details/ciribiribinwaltz00pest) | baskıdan BlokFlüt için yazıldı | kamu malı (Pestalozza 1934'te öldü; baskı 1909) | Ciribiribin, Waltz, piyano için düz. M. Greenwald, Century Music Publishing Co., New York 1909 |
 | [Denza · Funiculì, Funiculà](https://archive.org/details/loc-american-sheet-mus-2024745945-funiculi-funicula-and-santa-lucia) | baskıdan BlokFlüt için yazıldı | kamu malı (Denza 1922'de öldü; baskı 1886) | Mandoline or Violin, düz. Domenico Tipaldi, A. Cortada & Co., New York 1886; şarkı baskısı G. Schirmer, New York 1886 |
+| [İrlanda halk ezgisi · The Irish Washerwoman](https://archive.org/details/loc-american-sheet-mus-2023845227-over-the-water-to-charlie-and-irish-wash) | baskıdan BlokFlüt için yazıldı | kamu malı (geleneksel ezgi; baskı 1882) | Irish Jigs, düz. R. Pabst, Philadelphia 1882 |
+| [Ricci · Tarantella napoletana](https://archive.org/details/folkdancessingin00burc) | baskıdan BlokFlüt için yazıldı | kamu malı (Ricci 1859'da öldü; baskı 1909) | Elizabeth Burchenal, Folk-Dances and Singing Games, G. Schirmer, New York 1909, s. 86-87 |
 | [Monti · Csárdás: Largo](https://zenodo.org/records/15571083) | MuseScore kullanıcıları (MuseScore 1787756 ve 5973346, PDMX arşivi) | CC0 1.0 | keman partisi ve klarnet ikilisi, baskısı belirtilmemiş |
 | [Beethoven · Sonatin, Do minör (WoO 43a), mandolin partisi](https://en.wikisource.org/wiki/Page:A_Dictionary_of_Music_and_Musicians_vol_2.djvu/217) | Wikisource gönüllüleri | CC BY-SA 4.0 | G. Grove, A Dictionary of Music and Musicians, 2. cilt, Londra 1880, "Mandoline" maddesi |
 | [Barbella · Largo, Sol majör (iki mandolin ve bas için sonat, 2. bölüm)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=321) | Erik Sandberg | CC0 1.0 | Gimo koleksiyonu el yazması (Gimo 18), Uppsala Üniversite Kütüphanesi, yaklaşık 1760 |
@@ -137,6 +146,8 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Anonim · Allegro, Do majör (iki mandolin için trio, 3. bölüm)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=334) | Erik Sandberg | CC0 1.0 | Gimo koleksiyonu el yazması (Gimo 359), Uppsala Üniversite Kütüphanesi, yaklaşık 1760; bestecisi yazılı değil |
 | [Cocchi · Largo, Sol minör (iki mandolin için sinfonia, 2. bölüm)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=324) | Erik Sandberg | CC0 1.0 | Gimo koleksiyonu el yazması (Gimo 76), Uppsala Üniversite Kütüphanesi, yaklaşık 1760 |
 | [Geleneksel · Soldier's Joy](https://archive.org/details/violinmadeeasybe00bost) | baskıdan BlokFlüt için yazıldı | kamu malı (geleneksel ezgi; baskı 1851) | The Violin Made Easy, Oliver Ditson, Boston 1851, s. 25 |
+| [Geleneksel · Arkansas Traveler](https://archive.org/details/smiths200oldfavorites) | baskıdan BlokFlüt için yazıldı | kamu malı (geleneksel ezgi; baskı 1926) | Smith's Two Hundred Old Favorites for Mandolin or Violin, 1. mandolin, Wm. J. Smith Music Co., New York 1926, s. 17 |
+| [Geleneksel · Fisher's Hornpipe](https://archive.org/details/musiciansomnibus00howe) | baskıdan BlokFlüt için yazıldı | kamu malı (geleneksel ezgi; baskı 1863; Howe 1895'te öldü) | Elias Howe, Musician's Omnibus No. 1, Boston 1863, s. 43 |
 | [Mozart · Komm, liebe Zither, komm (K. 351), mandolin partisi](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=312) | Erik Sandberg | CC0 1.0 | Neue Mozart-Ausgabe |
 | [Mozart · Deh, vieni alla finestra (Don Giovanni, K. 527), mandolin partisi](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=189) | Erik Sandberg | CC0 1.0 | Neue Mozart-Ausgabe |
 | [Geleneksel · Devil's Dream](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 4572193, PDMX arşivi) | kamu malı işareti | geleneksel ezgi, belirtilmemiş |
@@ -172,6 +183,9 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Stanley · Trumpet Voluntary (Op. 6 No. 5): Andante Largo, ilk bölüm](https://archive.org/details/tenvoluntariesfo00stan) | baskıdan BlokFlüt için yazıldı | kamu malı (18. yüzyıl baskısı) | Ten Voluntaries for the Organ or Harpsichord, Op. VI, Londra, No. 5, s. 12 |
 | [Mouret · Rondeau (Fanfar Süiti)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 6295076, PDMX arşivi) | CC0 1.0 | belirtilmemiş |
 | [Händel · Marş (Deidamia, HWV 42)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1315) | Björn Sothmann | CC BY-SA 4.0 | Händel-Gesellschaft, cilt 94, 1885 |
+| [Kopprasch · Etüt, Do majör (Op. 6 No. 6)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186) | Jay Anderson (Mutopia) | CC BY-SA 3.0 | 60 Etüt, Op. 6, 1. defter; ilk baskı: Breitkopf & Härtel, Leipzig 1832/33, s. 5 |
+| [Kopprasch · Etüt, Do majör (Op. 6 No. 8)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186) | Jay Anderson (Mutopia) | CC BY-SA 3.0 | 60 Etüt, Op. 6, 1. defter; ilk baskı: Breitkopf & Härtel, Leipzig 1832/33, s. 6 |
+| [Kopprasch · Etüt, Sol majör (Op. 6 No. 25)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186) | Jay Anderson (Mutopia) | CC BY-SA 3.0 | 60 Etüt, Op. 6, 1. defter; ilk baskı: Breitkopf & Härtel, Leipzig 1832/33, s. 14 |
 | [Händel · La Réjouissance (Havai Fişek Müziği, HWV 351)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1864) | Cyprien Lecourt | CC0 1.0 | Deutsche Händelgesellschaft, Leipzig 1886, H.W. 47 |
 | [Musorgski · Promenad (Bir Sergiden Tablolar)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=475) | stelios (Mutopia, promenade-1.ly dosyası) | CC0 1.0 (bu dosyanın başlığında yazan; sayfadaki CC BY-SA 4.0, Knute Snortum'un dizdiği öbür bölümler içindir) | Pavel Lamm'ın baskısı |
 | [Haydn · Trompet Konçertosu, 2. bölüm: Andante (Hob. VIIe:1)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 6262327, PDMX arşivi) | CC0 1.0 | belirtilmemiş |
@@ -201,13 +215,17 @@ ezgilerin kaynakları da kendi "% Kaynak" satırlarındadır.
 | [Bach (Stölzel) · Bist du bei mir (BWV 508)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=257) | Shamim Mohamed | CC0 1.0 | Mutopia dizgisi; bağlar: Johannes Doebber düzenlemesi, R. Lienau, S. 9707 B |
 | [Schubert · An die Musik (D 547)](https://github.com/OpenScore/Lieder/tree/main/scores/Schubert%2C_Franz/_/An_die_Musik%2C_D.547) | OpenScore (lc6180725) | CC0 1.0 | belirtilmemiş (OpenScore Lieder Corpus) |
 | [Holst · 2. Süit, Marş: bariton solosu (Swansea Town)](https://archive.org/details/imslp-suite-for-military-band-op28-no2-holst-gustav) | baskıdan BlokFlüt için yazıldı | kamu malı (Holst 1934'te öldü) | Boosey & Co., Londra 1922, H. 10472 |
+| [Sullivan · The Lost Chord (Kayıp Akor)](https://github.com/OpenScore/Lieder) | OpenScore | CC0 1.0 | OpenScore Lieder Corpus (MuseScore 6205441); Toronto 1885 baskısına göre bir nota düzeltildi (https://archive.org/details/CSM_001987) |
 | [Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)](https://github.com/OpenScore/Lieder/tree/main/scores/Schubert%2C_Franz/Winterreise%2C_D.911/05_Der_Lindenbaum) | OpenScore (lc5016466) | CC0 1.0 | belirtilmemiş (OpenScore Lieder Corpus) |
 | [Dvořák · Annemin Öğrettiği Şarkılar (Op. 55 No. 4)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=584) | Daniel Johnson | CC0 1.0 | The University Society, 1904 |
 | [Mozart · In diesen heil'gen Hallen (Sihirli Flüt)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 3477351, PDMX arşivi) | kamu malı işareti | belirtilmemiş |
 | [Brahms · Sapphische Ode (Op. 94 No. 4)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580) | Daniel Johnson | CC0 1.0 | The University Society, 1904 |
+| [Elgar · Nimrod (Enigma Çeşitlemeleri, Op. 36)](https://archive.org/details/variationsonorig0000unse) | baskıdan BlokFlüt için yazıldı | kamu malı (Elgar 1934'te öldü) | Variations on an original theme, Op. 36, cep partisyonu, Novello, Londra / H. W. Gray, New York, s. 52-56; ezginin bariton uyarlaması BlokFlüt için yapıldı |
 | [Massenet · Élégie (Op. 10 No. 5)](https://github.com/OpenScore/Lieder/tree/main/scores/Massenet%2C_Jules/_/%C3%89l%C3%A9gie) | OpenScore (lc29026391) | CC0 1.0 | belirtilmemiş (OpenScore Lieder Corpus) |
+| [Kopprasch · Etüt (Op. 6 No. 17)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186) | Jay Anderson (Mutopia) | CC BY-SA 3.0 | 60 Etüt, Op. 6, 1. defter; ilk baskı: Breitkopf & Härtel, Leipzig 1832/33, s. 10 |
 | [Saint-Saëns · Kuğu (Hayvanlar Karnavalı)](https://zenodo.org/records/15571083) | MuseScore kullanıcısı (MuseScore 1752116, PDMX arşivi) | CC0 1.0 | Durand & Cie, Paris, D. & F. 3891 (archive.org, lecygneextraitdu1980sain) ile karşılaştırıldı |
 | [Schumann · Ich grolle nicht (Op. 48 No. 7)](https://github.com/OpenScore/Lieder/tree/main/scores/Schumann%2C_Robert/Dichterliebe%2C_Op.48/07_Ich_grolle_nicht) | OpenScore (lc4978382) | CC0 1.0 | belirtilmemiş (OpenScore Lieder Corpus) |
 | [Leoncavallo · Mattinata](https://github.com/OpenScore/Lieder/tree/main/scores/Leoncavallo%2C_Ruggero/_/Mattinata) | OpenScore (lc29421746) | CC0 1.0 | G. Ricordi & Co., New York 1904 (archive.org, mattinatatisday00leon) |
 | [Fauré · Après un rêve (Op. 7 No. 1)](https://github.com/OpenScore/Lieder/tree/main/scores/Faur%C3%A9%2C_Gabriel/3_Songs%2C_Op.7/1_Apr%C3%A8s_un_r%C3%AAve) | OpenScore (lc6810863) | CC0 1.0 | belirtilmemiş (OpenScore Lieder Corpus) |
 | [Musorgski · Bydło (Bir Sergiden Tablolar)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=475) | Knute Snortum (Mutopia) | CC BY-SA 4.0 | Pavel Lamm'ın baskısı |
+| [Kopprasch · Etüt (Op. 6 No. 22)](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1186) | Jay Anderson (Mutopia) | CC BY-SA 3.0 | 60 Etüt, Op. 6, 1. defter; ilk baskı: Breitkopf & Härtel, Leipzig 1832/33, s. 13 |

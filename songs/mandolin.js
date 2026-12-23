@@ -293,6 +293,59 @@ a2 g e2 g | d2 B B2 c | d2 c B2 A |1 G3- G2 z :|2 G2 z [G,DBg]2 z |]
   });
 
   add({
+    id: 'mandolin-irish-washerwoman',
+    group: 'Orta parçalar',
+    title: 'İrlanda halk ezgisi · The Irish Washerwoman',
+    tip: 'Ölçüde iki büyük vuruş say, her birine üç sekizlik sığdır; pena kalıbı aşağı, yukarı, aşağı. 24. ve 25. ölçülerde Mi, Re, Do, Si diye inen notaları belirgin, aralarındaki Sol\'leri hafif çal. Baştaki iki küçük nota vuruştan önce gelir.',
+    abc: String.raw`X:1
+T:İrlanda halk ezgisi · The Irish Washerwoman
+C:İrlanda halk dansı (jig)
+M:6/8
+L:1/8
+Q:3/8=112
+K:G
+% Kaynak: "Irish Jigs", Irish Washerwoman, düz. R. Pabst, Philadelphia 1882 (ABD Kongre Kütüphanesi taraması,
+% https://archive.org/details/loc-american-sheet-mus-2023845227-over-the-water-to-charlie-and-irish-wash); telif süresi dolmuş baskı.
+% Yalnız sağ elin geleneksel ezgisi alındı; ton ve ölçü baskıdaki gibi.
+% PDMX derlemesindeki bir dizgiyle (2844436) nota nota; Elias Howe'un "Musician's Omnibus" (Boston 1863, s. 44) ve
+% "Smith's Two Hundred Old Favorites for Mandolin" (New York 1926, s. 13) baskılarıyla ölçü ölçü karşılaştırıldı.
+|: d/c/ | BGG DGG | BGB dcB | cAA DAA | cAc edc |
+BGG DGG | BGB dcB | cBc Adc | BGG G2 ::
+g/a/ | bgg dgg | bgb bag | aff dff | afa agf |
+egg dgg | cgg Bgg | cBc Adc | BGG G2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-ricci-tarantella',
+    group: 'Orta parçalar',
+    title: 'Ricci · Tarantella napoletana',
+    tip: 'Ölçüde iki büyük vuruş say. İlk bölümde boş Mi teli ile onun 5. perdesindeki La arasında gidersin: La\'ya basan parmağını tele yakın tut. 22. ve 23. ölçülerin başındaki iki onaltılık birlikte bir sekizlik eder: onları ardından gelen sekizliğe eşit adımla bağla.',
+    abc: String.raw`X:1
+T:Ricci · Tarantella napoletana
+C:Luigi Ricci (1805–1859) · "La festa di Piedigrotta" (1852); halk ezgisi olarak yayıldı
+M:6/8
+L:1/8
+Q:3/8=144
+K:Am
+% Kaynak: Elizabeth Burchenal, "Folk-Dances and Singing Games", G. Schirmer, New York 1909, s. 86-87, Tarantella (Italian)
+% (https://archive.org/details/folkdancessingin00burc); telif süresi dolmuş baskı. Yalnız ezgi alındı, Emma Howells Burchenal'ın
+% piyano eşliği alınmadı. Ton ve ölçü baskıdaki gibi. Üçüncü bölümün başındaki çarpma notası yok, son akorun iki sesi yazıldı.
+% İlk bölüm Luigi Ricci'nin operasının sonundaki tarantelladır; "La ricreazione per tutti"deki 1859 baskısının ilk sayfasıyla
+% (Wikimedia Commons, Tarantella di Piedigrotta.jpg) karşılaştırıldı. Öbür iki bölüm geleneksel tarantella ezgileridir.
+% PDMX derlemesindeki bir dizgiyle (4937085) ölçü ölçü karşılaştırıldı.
+a2 a |: !>!e2 e !>!a2 a | !>!e2 z !>!e2 e | !>!f2 f fgf | !>!e2 z !>!f2 e |
+!>!d2 d !>!ded | !>!c2 c !>!cdc | B2 B BcB |1 A2 z a2 a :|2 A3 zef ||
+g^fg a2 g | f2 z zde | fef g2 f | e2 z e2 e |
+f/e/d z d2 d | e/d/c z c2 d | e2 d c2 B | A3 zGF |
+cBc e^de | a2 g g^fg | bab =fed | (e3 c)GG |
+cBc e^de | a2 g g^fg | bag =fed | c3 [ce]GG |
+cBc e^de | a2 g g^fg | bag =fed | (e3 c)GG |
+cBc e^de | a2 g g^fg | bag =fed | c3 [ce]2 z |]
+`
+  });
+
+  add({
     id: 'mandolin-monti-csardas-largo',
     group: 'Orta parçalar',
     title: 'Monti · Csárdás: Largo',
@@ -475,6 +528,53 @@ K:D
 AFDF AFDF | A2 d2 d2 de | fafd egec | d2 d2 d2 ::
 de | f2 f2 fagf | e2 e2 egfe | f2 f2 fagf | edcB A2 de |
 f2 f2 fagf | e2 e2 egfe | fafd egec | d2 d2 d2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-arkansas-traveler',
+    group: 'Orta parçalar',
+    title: 'Geleneksel · Arkansas Traveler',
+    tip: 'Sekizlikleri aşağı, onaltılıkları sırayla aşağı, yukarı vur. En hızlı yer 8. ölçüdür: pena Mi ile La telleri arasında gidip gelir. Önce yalnız o ölçüyü yavaş çal. Re telindeki Sol 5. perdede, ardından gelen La boş teldir.',
+    abc: String.raw`X:1
+T:Geleneksel · Arkansas Traveler
+C:Amerikan keman havası, 19. yüzyıl
+M:2/4
+L:1/16
+Q:1/4=96
+K:G
+% Kaynak: "Smith's Two Hundred Old Favorites for Mandolin or Violin", 1. mandolin, Wm. J. Smith Music Co., New York 1926, s. 17
+% (https://archive.org/details/smiths200oldfavorites); telif süresi dolmuş baskı. Ton ve ölçü baskıdaki gibi; yalnız geleneksel ezgi alındı.
+% İki eski baskıyla ölçü ölçü karşılaştırıldı: William Iucho, New York 1851 (re majör) ve "Winner's Excelsior Collection for the
+% Violin", 1864, s. 28 (sol majör). PDMX derlemesindeki iki serbest dizgiyle de (5056798, 4952224) karşılaştırıldı.
+|: !mf!D2 | GABG E2E2 | D2D2 E2G2 | A2A2 B2B2 | ABAG E2D2 |
+GABG E2E2 | D2D2 E2G2 | gfgd egdc | BGAF G2 ::
+!f!Bc | dcBd cBAc | BAGB AFD2 | G2G2 A2A2 | BAGB A2Bc |
+dcBd cBAc | BAGB AFD2 | gfgd egdc | BGAF G2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-fishers-hornpipe',
+    group: 'Orta parçalar',
+    title: 'Geleneksel · Fisher\'s Hornpipe',
+    tip: 'Sekizlikler hemen hiç durmaz: pena hep aşağı, yukarı gitsin, bileğin gevşek kalsın. İkinci bölüm kırık akorlarla Mi teline çıkar; 21. ölçüdeki tiz La, Mi telinin 5. perdesindedir. Önce ölçü ölçü, yarı hızda çalış.',
+    abc: String.raw`X:1
+T:Geleneksel · Fisher's Hornpipe
+C:İngiliz halk dansı, 18. yüzyıl
+M:4/4
+L:1/8
+Q:1/4=160
+K:D
+% Kaynak: Elias Howe, "Musician's Omnibus, No. 1", Boston 1863, s. 43 (https://archive.org/details/musiciansomnibus00howe); telif
+% süresi dolmuş baskı. Baskı fa majördür; burada bir küçük üçlü pes, halk çalgıcılarının tonu olan re majörde yazıldı.
+% İkinci bölümün 2. ölçüsünde yedinci nota Howe'un baskısında bir ses kalındır; 1851 (Ditson, Boston) ve 1853 (Hamilton,
+% Glasgow) baskılarına ve serbest dizgiye uyularak La yazıldı.
+% PDMX derlemesindeki iki dizgiyle (4988221 ve 5139194) nota nota karşılaştırıldı.
+|: A2 | dAFA GBAG | FAFA GBAG | FDFD GEGE | FDFD E2 A2 |
+dAFA GBAG | FAFA GBAG | FGAB cdec | d2 d2 d2 ::
+cd | ecAc ecge | fdAd fdaf | ecAc ecgf | edcB A2 GA |
+BGDG BGdB | AFDF AFdA | BdcB AGFE | D2 D2 D2 :|
 `
   });
 
