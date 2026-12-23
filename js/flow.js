@@ -98,6 +98,10 @@
   const SLIDE_PER_GIVE = 1.5;
   // A loop's names are laid out over this many rounds at most before their lines must repeat (see _ring).
   const RING_SETTLE = 4;
+  // Where they do not, _closeRing looks for lines that can, from this many of its notes and in so many steps from each
+  // beyond the one that every name takes.
+  const RING_STARTS = 4;
+  const RING_STEPS = 400;
   // The listening chip's looks (.flow-heard in app.css), tried in this order: two lines, stacked (the tuner under
   // the note, for a narrow view) and one line without its label (for a low one); and the room it keeps from the
   // dots, the names and the recorder.
@@ -365,6 +369,8 @@
       // The loop's range and the layout that the bars' ring values were made for (_ring).
       this.ringRange = null;
       this.ringL = null;
+      // The loop that the layout has room for (_fitLoop), null without one.
+      this.looped = null;
       this._tick = (t) => this._frame(t);
       this._onDpr = () => { this._watchDpr(); this._resize(); };
       this._bindPointer();
@@ -423,6 +429,7 @@
       // The count-in bar as the player clicks it (see Player.play), to number it.
       this.countBarW = tl.uneven ? tl.uneven.barW : Math.max(1, tl.beatsPerMeasure || 4) * tl.beatW;
       this.countBeats = BF.player.beatsOf({ startW: 0, endW: this.countBarW }, tl.beatW, tl.uneven).map((b) => b.w);
+      this.looped = null;
       this.flashBar = null;
       this.okBar = null;
       this.okAge = OK_SEC;
@@ -661,14 +668,34 @@
     }
 
     /**
+     * Where a loop starts again, its first notes follow its last ones, which they do nowhere in the song: names that have
+     * room along the song may have none there. A loop with such names is laid out for them too as it is switched on, and
+     * the song's own layout comes back when it is off or another one is set. Asked before every frame, for next to nothing.
+     */
+    _fitLoop() {
+      const loop = this.player.loop.on ? loopRangeOf(this) : null;
+      if (loop === this.looped) return;
+      this.looped = loop;
+      if (!this.L.nameStop && (this.L.forLoop || (loop && this._ring(loop)))) this._layout();
+    }
+
+    /**
      * Where names go with their columns all the way (not L.nameStop) and some have no line, they would be missing until
      * their notes are the next ones: gives them room with smaller names and further lines, in the order of ROOM_STEPS and
-     * from `font` down, as soon as none is left out, or else as few as can be.
+     * from `font` down, as soon as none is left out, along the song and in the loop that is on, or else as few as can be.
      */
     _makeRoom(font) {
       const L = this.L;
       const whole = L.scale;
-      let best = { left: this._dropped(), font: L.cls.size, lines: L.lines, tight: false };
+      // The song's names come first: a loop is asked about only where all of them have a line.
+      const left = () => {
+        const along = this._dropped();
+        if (along || !this.looped) return along && 1 + along;
+        const waiting = this._ring(this.looped);
+        if (waiting) L.forLoop = true;
+        return waiting;
+      };
+      let best = { left: left(), font: L.cls.size, lines: L.lines, tight: false };
       if (!best.left) return;
       const tried = new Map();
       const attempt = (f, n, tight) => {
@@ -678,8 +705,8 @@
           L.cls = this._fontClass(f);
           L.tight = tight;
           this._fit(n);
-          t = { left: 1, font: f, lines: n, tight, scale: L.scale };
-          if (this._largeEnough(whole)) { this._assign(n); t.left = this._dropped(); }
+          t = { left: 2, font: f, lines: n, tight, scale: L.scale };
+          if (this._largeEnough(whole)) { this._assign(n); t.left = left(); }
           tried.set(key, t);
         }
         return t;
@@ -929,6 +956,32 @@
     }
 
     /**
+     * The places a name can take, moved on by `shift` pixels, where the names and words so far end at `end` (once they
+     * are bold), those with the most room before them first; `mate` is the name just before it if that has a word (on
+     * tight lines), `name` the names' half widths.
+     */
+    _places(b, shift, end, mate, name, maxLines) {
+      const L = this.L;
+      const out = [];
+      const add = (line, at, joins) => {
+        if (!out.some((o) => o.line === line && o.joins === joins)) out.push({ line, word: at, joins });
+      };
+      const x = b.w0 * L.px + shift;
+      const left = x - name[QUIET][b.lid];
+      const reg = L.tight && this.labels[b.lid].reg;
+      const word = reg ? x - L.cls.word[QUIET][b.lid] : 0;
+      for (const gap of L.tight ? [L.nameSpace, L.nameSep, SEP_TIGHT] : [L.nameSpace, L.nameSep]) {
+        const joins = !!mate && !!reg && this.labels[mate.lid].reg === reg && word - end[mate.word] < gap;
+        for (let k = joins ? mate.word + 1 : L.tight ? 1 : 0; k < maxLines; k++) {
+          if (left - end[k] < gap || (reg && !joins && word - end[k - 1] < gap)) continue;
+          add(k, joins ? mate.word : reg ? k - 1 : -1, joins);
+        }
+        if (L.tight && !reg && left - end[0] >= gap) add(0, -1, false);
+      }
+      return out;
+    }
+
+    /**
      * _lineUp for tight lines (L.tight; only where names go with their columns all the way). They leave no room for the
      * register words between them: a word stands on the line above its name's (b.word), among the names there. Of notes
      * with one word that are too near each other for each to have its own, the first has it and a line goes on from it
@@ -940,25 +993,10 @@
     _lineUpTight(seq, maxLines) {
       const L = this.L;
       const c = L.cls;
-      const gaps = [L.nameSpace, L.nameSep, SEP_TIGHT];
       const wordOf = (b) => this.labels[b.lid].reg;
       const left = (b, w) => b.w0 * L.px - w[QUIET][b.lid];
       const right = (b, w) => b.w0 * L.px + w[BOLD][b.lid];
-      // The places b can take where the names and words so far end at `end` (once they are bold), the best first; `mate`
-      // is the name just before it if that has a word.
-      const places = (b, end, mate) => {
-        const out = [];
-        const reg = wordOf(b);
-        for (const gap of gaps) {
-          const joins = !!mate && !!reg && wordOf(mate) === reg && left(b, c.word) - end[mate.word] < gap;
-          for (let k = joins ? mate.word + 1 : 1; k < maxLines; k++) {
-            if (left(b, c.name) - end[k] < gap || (reg && !joins && left(b, c.word) - end[k - 1] < gap)) continue;
-            out.push({ line: k, word: joins ? mate.word : reg ? k - 1 : -1, joins });
-          }
-          if (!reg && left(b, c.name) - end[0] >= gap) out.push({ line: 0, word: -1, joins: false });
-        }
-        return out;
-      };
+      const places = (b, end, mate) => this._places(b, 0, end, mate, c.name, maxLines);
       const put = (b, at, end) => {
         b.line = at.line;
         b.word = at.word;
@@ -1109,6 +1147,7 @@
      * a whole stage ahead of that round, whose values go to its bars (b.ring, with `from` back in the bar's own
      * place). The loop's copies draw with them (_columns, _drawNames); the copy that holds a lead-in, which plays the
      * bars before the loop into it, keeps the song's. Made on the first frame that draws a new range or layout.
+     * Returns the share of the loop's names that have to wait for their turn all the same (none where names stop).
      */
     _ring(range) {
       const L = this.L;
@@ -1119,7 +1158,7 @@
       const i0 = firstFrom(bars, range[0] - EPS);
       const n = firstFrom(bars, range[1] - EPS) - i0;
       const len = range[1] - range[0];
-      if (n < 1 || len < EPS) return;
+      if (n < 1 || len < EPS) return 0;
       const rounds = RING_SETTLE + Math.ceil(L.cw / (len * L.px)) + 1;
       const seq = new Array(rounds * n);
       for (let r = 0, k = 0; r < rounds; r++) {
@@ -1137,11 +1176,19 @@
       // (they would have to alternate between rounds) takes its last settling round's, and at its wrap a name may
       // wait behind another for a moment.
       let settled = RING_SETTLE - 1;
+      let waiting = 1;
       for (let r = 1; r < RING_SETTLE; r++) {
         let same = true;
         for (let j = 0; j < n && same; j++) same = seq[r * n + j].line === seq[(r - 1) * n + j].line;
-        if (same) { settled = r; break; }
+        if (same) { settled = r; waiting = 0; break; }
       }
+      let labelled = 0;
+      for (let j = 0; j < n; j++) {
+        if (!this._labelled(seq[j])) continue;
+        labelled++;
+        if (seq[settled * n + j].line < 0) waiting++;
+      }
+      if (L.nameStop || (waiting && this._closeRing(seq.slice(settled * n, (settled + 1) * n), len * L.px))) waiting = 0;
       // Every round takes those lines.
       for (let k = 0; k < seq.length; k++) {
         const like = seq[settled * n + (k % n)];
@@ -1155,6 +1202,73 @@
         const s = seq[settled * n + j];
         bars[i0 + j].ring = { line: s.line, alt: s.alt, word: s.word, joins: s.joins, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len };
       }
+      return labelled ? waiting / labelled : 0;
+    }
+
+    /**
+     * Lines for a round of a loop, `len` pixels long, that every round can take: no name waits, neither within it nor
+     * where its first names follow its last ones. _lineUp gives each name the first line that is free, which may leave
+     * none, or another one than in the round before, for a name after the wrap; here one that finds none has the names
+     * before it moved to other lines, the nearest first. Looked for from the notes with the most room before them (few
+     * names reach over the start of such a round), and given up after so many steps (RING_STEPS): a loop may need more
+     * lines than there are. Returns whether there are such lines; if not, or if its own will do, the round keeps those.
+     */
+    _closeRing(round, len) {
+      const L = this.L;
+      const names = round.filter((b) => this._labelled(b));
+      const m = names.length;
+      if (!m || !L.lines) return !m;
+      const name = L.tight ? L.cls.name : L.cls.hw;
+      const least = L.tight ? SEP_TIGHT : L.nameSep;
+      const left = (b, w) => b.w0 * L.px - w[QUIET][b.lid];
+      const right = (b, w) => b.w0 * L.px + w[BOLD][b.lid];
+      // Its own lines need only keep clear of each other over the wrap.
+      const ends = Array(L.lines).fill(-Infinity);
+      const opens = Array(L.lines).fill(Infinity);
+      const add = (row, b, w) => {
+        ends[row] = right(b, w);
+        opens[row] = Math.min(opens[row], left(b, w) + len);
+      };
+      if (!names[0].joins && names.every((b) => b.line >= 0)) {
+        for (const b of names) {
+          add(b.line, b, name);
+          if (L.tight && b.word >= 0) add(b.word, b, L.cls.word);
+        }
+        if (ends.every((x, row) => x + least <= opens[row])) return true;
+      }
+      const roomBefore = names.map((b, i) => left(b, name) + (i ? 0 : len) - right(names[(i || m) - 1], name));
+      const starts = names.map((b, i) => i).sort((i, j) => roomBefore[j] - roomBefore[i] || i - j).slice(0, RING_STARTS);
+      for (const start of starts) {
+        const run = names.map((b, i) => names[(start + i) % m]);
+        // Those from the round's own start on come after the others, a round later.
+        const later = (i) => (start + i < m ? 0 : len);
+        const taken = [];
+        let steps = 0;
+        // `end`: where the names and words on each line end so far; `open`: where the first of them begins, a round
+        // later, which the last ones must keep clear of.
+        const settle = (i, end, open, mate) => {
+          if (i === m) return true;
+          const b = run[i];
+          for (const at of this._places(b, later(i), end, mate, name, L.lines)) {
+            if (++steps > m + RING_STEPS) return false;
+            const after = end.slice();
+            const first = open.slice();
+            const take = (row, w) => {
+              after[row] = right(b, w) + later(i);
+              if (first[row] === Infinity) first[row] = left(b, w) + later(i) + len;
+              return after[row] + least <= first[row];
+            };
+            if (!take(at.line, name) || (at.word >= 0 && !take(at.word, L.cls.word))) continue;
+            taken[i] = at;
+            if (settle(i + 1, after, first, L.tight && this.labels[b.lid].reg ? { lid: b.lid, word: at.word } : null)) return true;
+          }
+          return false;
+        };
+        if (!settle(0, Array(L.lines).fill(-Infinity), Array(L.lines).fill(Infinity), null)) continue;
+        run.forEach((b, i) => { b.line = taken[i].line; b.word = taken[i].word; b.joins = taken[i].joins; });
+        return true;
+      }
+      return false;
     }
 
     /**
@@ -1544,8 +1658,9 @@
     }
 
     draw() {
+      if (!this.L || !this.color || !this.width) return;
+      this._fitLoop();
       const { ctx, L, color: C } = this;
-      if (!L || !C || !this.width) return;
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       const pos = this.target + this.off;
       const left = pos - NEAR_PX / L.px;

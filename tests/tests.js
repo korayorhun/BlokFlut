@@ -3107,15 +3107,16 @@
       // round after round, so that it is the same one before and after a wrap.
       let last = new Map();
       const key = (c) => c.b.index + ':' + Math.round(((c.x - L.lineX) / L.px + flow.target + flow.off + flow.loops * round) * 1000);
-      // Each name to its column: _drawNames asks _labelled once for every column, in order, before drawing its name.
+      // Each name to its column: _drawNames asks _labelled once for every column, in order, before drawing its name (a
+      // layout made for a loop before that asks it too).
       let blits = [];
       let col = -1;
+      flow._drawNames = function () { col = -1; return Object.getPrototypeOf(this)._drawNames.call(this); };
       flow._labelled = function (b) { col++; return Object.getPrototypeOf(this)._labelled.call(this, b); };
       flow._blit = function (spr, x, y, a, clip) { blits.push({ k: col, spr, x, y, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
       try {
         for (; n < frames && P.playing; n++) {
           blits = [];
-          col = -1;
           vsync(1);
           const t = n * 1000 / 60;
           const edge = L.cutX - 2 - L.fadeR * 0.6;
@@ -3196,6 +3197,7 @@
       } finally {
         delete flow._blit;
         delete flow._labelled;
+        delete flow._drawNames;
       }
       check(tag + ': each name under its column, by the body or behind the one before it, none over another or pushed back, the next one\'s and the one after it always there', n > 100 && bad.length === 0,
         n + ' frames, ' + L.lines + ' lines, ' + (unnamed * 100).toFixed(1) + ' % of the notes without a name; ' + bad.join(' '));
@@ -4190,6 +4192,15 @@
     trumpet: ['mozart-nachtmusik', 'izmir-marsi'],
     baritone: ['caykovski-findikkiran-mars', 'izmir-marsi']
   };
+  // Bars whose last notes and first ones, neighbours only in a loop, left a name without a place: whether the loop needs
+  // smaller names or further lines than the song (or only other lines for some of its names).
+  const WRAP_LOOPS = {
+    alto: [['mozart-alla-turca', 34, 390, 844, true], ['rossini-william-tell', 20, 320, 568, false]],
+    guitar: [['gitar-tarrega-adelita', 22, 568, 280, true], ['gitar-anonim-ispanyol-romansi', 1, 390, 844, false]],
+    mandolin: [['kacanik-marsi', 25, 320, 568, true], ['izmir-marsi', 20, 390, 844, false]],
+    trumpet: [['trompet-clarke-danimarka-prensi', 1, 390, 844, true], ['izmir-marsi', 20, 390, 844, false]],
+    baritone: [['bizet-habanera', 48, 568, 280, true], ['kacanik-marsi', 28, 320, 568, false]]
+  };
   for (const id of Object.keys(CLOSE_SONGS)) {
     await test('app: ' + id + ', close notes', async () => {
       const f = await loadFrame('../index.html?test&view=flow&theme=light&inst=' + id + '#/' + CLOSE_SONGS[id][0], 390, 844);
@@ -4201,6 +4212,81 @@
       const hand = inHand(w);
       const { P, vsync } = hand;
       const keys = id === 'piano';
+      const over = [];
+      const off = [];
+      // Names in view whose turn has not come.
+      const waits = [];
+      const look = () => {
+        if (keys) {
+          // The names as they stand in their bars or, in a short one, over it; letters are 0.76 of their size tall.
+          const names = flow.hits.filter((h) => h.tag).map((h) => {
+            const tall = h.foot - h.head;
+            return { n: h.tag.name, x: h.key.mid, y: tall < h.tag.h + 6 ? (h.head + h.foot) / 2 : h.foot - h.tag.h / 2 - 4, w: h.tag.wide, h: 0.76 * h.tag.px };
+          });
+          names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
+            if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 0.5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 0.5) over.push(a.n + '/' + b.n + ' ' + Math.abs(a.y - b.y).toFixed(1));
+          }));
+          return;
+        }
+        for (let k = 0; k < flow.nCols; k++) {
+          if (flow.pX[k] < flow.L.cutX - 60 && !blits.some((r) => r.k === k)) waits.push(flow.pBar[k].name + ' at ' + Math.round(flow.pX[k]));
+        }
+        if (flow.L.tight) { lookTight(); return; }
+        const lines = new Map();
+        for (const r of blits) {
+          if (r.a <= 0.02) continue;
+          const mid = r.x + r.spr.hw;
+          if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(flow.pBar[r.k].name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
+          const line = Math.round(r.y / 6);
+          const o = lines.get(line);
+          if (o !== undefined && r.x < o - 0.5) over.push(flow.pBar[r.k].name + ' ' + (o - r.x).toFixed(1));
+          lines.set(line, r.x + 2 * r.spr.hw);
+        }
+      };
+      // On tight lines: no name, register word or line that goes on from one over another, and every name with its
+      // word above it, or under such a line; the next note's always with its own.
+      const lookTight = () => {
+        const c = flow.L.cls;
+        const boxes = blits.filter((r) => r.a > 0.02).map((r) => {
+          if (r.to !== undefined) return { k: r.k, line: true, x0: r.x, x1: r.to, y0: r.y - 0.6, y1: r.y + 0.6, n: 'line' };
+          const b = flow.pBar[r.k];
+          const v = r.spr === flow.labels[b.lid].spr[0] ? 0 : 1;
+          const half = c[r.word ? 'word' : 'name'][v][b.lid];
+          const px = (v ? 1 : 1.28) * c.size * (r.word ? 0.75 : 1);
+          const foot = r.y + (r.word ? c.looks[v].regBase : c.looks[v].head);
+          const mid = r.x + r.spr.hw;
+          if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(b.name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
+          return { k: r.k, word: r.word, x0: mid - half, x1: mid + half, y0: foot - 0.7 * px, y1: foot, n: (r.word ? 'word of ' : '') + b.name, reg: flow.labels[b.lid].reg };
+        });
+        boxes.forEach((p, i) => boxes.slice(i + 1).forEach((q) => {
+          if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 0.5 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 0.5) over.push(p.n + '/' + q.n);
+        }));
+        for (const p of boxes) {
+          if (p.line || p.word || !p.reg) continue;
+          const own = boxes.some((q) => q.word && q.k === p.k);
+          shared += own ? 0 : 1;
+          if (!own && (p.k === flow.iNext || !boxes.some((q) => q.line && q.k === p.k) && !boxes.some((q) => q.word && q.k === p.k - 1 && q.x1 > p.x0))) off.push(p.n + ' without its word');
+        }
+      };
+      let shared = 0;
+      let blits = [];
+      let col = -1;
+      const proto = Object.getPrototypeOf(flow);
+      const watch = () => {
+        if (keys) return;
+        // Only the drawing asks for each column in turn; a layout may ask before it.
+        flow._drawNames = function () { col = -1; return proto._drawNames.call(this); };
+        flow._labelled = function (b) { col++; return proto._labelled.call(this, b); };
+        flow._blit = function (spr, x, y, a) { blits.push({ k: col, spr, x, y, a }); return proto._blit.apply(this, arguments); };
+        flow._blitPart = function (spr, x, y, a, from, to) { blits.push({ k: col, spr, x, y, a, word: to > 0 }); return proto._blitPart.apply(this, arguments); };
+        flow._goOn = function (from, to, y, a) { blits.push({ k: col, x: from, to, y, a }); return proto._goOn.apply(this, arguments); };
+      };
+      const unwatch = () => { for (const own of ['_drawNames', '_labelled', '_blit', '_blitPart', '_goOn']) delete flow[own]; };
+      const play = (n) => {
+        P.play({ countIn: false });
+        for (let i = 0; i < n; i++) { blits = []; vsync(1); look(); }
+        P.pause();
+      };
       try {
         for (const song of CLOSE_SONGS[id]) {
           app.openSong(song);
@@ -4218,73 +4304,9 @@
             check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
             // What is drawn, while the closest notes play and then with their bar in a loop.
             const k = flow.bars.reduce((best, b, i) => (i && b.w0 - flow.bars[i - 1].w0 > 1e-6 && b.w0 - flow.bars[i - 1].w0 < flow.bars[best].w0 - flow.bars[best - 1].w0 - 1e-6 ? i : best), flow.bars.findIndex((b, i) => i && b.w0 - flow.bars[i - 1].w0 > 1e-6));
-            const over = [];
-            const off = [];
-            const sizes = [];
-            const look = () => {
-              if (keys) {
-                // The names as they stand in their bars or, in a short one, over it; letters are 0.76 of their size tall.
-                const names = flow.hits.filter((h) => h.tag).map((h) => {
-                  const tall = h.foot - h.head;
-                  return { n: h.tag.name, x: h.key.mid, y: tall < h.tag.h + 6 ? (h.head + h.foot) / 2 : h.foot - h.tag.h / 2 - 4, w: h.tag.wide, h: 0.76 * h.tag.px };
-                });
-                names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
-                  if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 0.5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 0.5) over.push(a.n + '/' + b.n + ' ' + Math.abs(a.y - b.y).toFixed(1));
-                }));
-                return;
-              }
-              if (flow.L.tight) { lookTight(); return; }
-              const lines = new Map();
-              for (const r of blits) {
-                if (r.a <= 0.02) continue;
-                const mid = r.x + r.spr.hw;
-                if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(flow.pBar[r.k].name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
-                const line = Math.round(r.y / 6);
-                const o = lines.get(line);
-                if (o !== undefined && r.x < o - 0.5) over.push(flow.pBar[r.k].name + ' ' + (o - r.x).toFixed(1));
-                lines.set(line, r.x + 2 * r.spr.hw);
-              }
-            };
-            // On tight lines: no name, register word or line that goes on from one over another, and every name with its
-            // word above it, or under such a line; the next note's always with its own.
-            const lookTight = () => {
-              const c = flow.L.cls;
-              const boxes = blits.filter((r) => r.a > 0.02).map((r) => {
-                if (r.to !== undefined) return { k: r.k, line: true, x0: r.x, x1: r.to, y0: r.y - 0.6, y1: r.y + 0.6, n: 'line' };
-                const b = flow.pBar[r.k];
-                const v = r.spr === flow.labels[b.lid].spr[0] ? 0 : 1;
-                const half = c[r.word ? 'word' : 'name'][v][b.lid];
-                const px = (v ? 1 : 1.28) * c.size * (r.word ? 0.75 : 1);
-                const foot = r.y + (r.word ? c.looks[v].regBase : c.looks[v].head);
-                const mid = r.x + r.spr.hw;
-                if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(b.name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
-                return { k: r.k, word: r.word, x0: mid - half, x1: mid + half, y0: foot - 0.7 * px, y1: foot, n: (r.word ? 'word of ' : '') + b.name, reg: flow.labels[b.lid].reg };
-              });
-              boxes.forEach((p, i) => boxes.slice(i + 1).forEach((q) => {
-                if (Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0) > 0.5 && Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0) > 0.5) over.push(p.n + '/' + q.n);
-              }));
-              for (const p of boxes) {
-                if (p.line || p.word || !p.reg) continue;
-                const own = boxes.some((q) => q.word && q.k === p.k);
-                shared += own ? 0 : 1;
-                if (!own && (p.k === flow.iNext || !boxes.some((q) => q.line && q.k === p.k) && !boxes.some((q) => q.word && q.k === p.k - 1 && q.x1 > p.x0))) off.push(p.n + ' without its word');
-              }
-            };
-            let shared = 0;
-            let blits = [];
-            let col = -1;
-            const proto = Object.getPrototypeOf(flow);
-            if (!keys) {
-              flow._labelled = function (b) { col++; return proto._labelled.call(this, b); };
-              flow._blit = function (spr, x, y, a) { blits.push({ k: col, spr, x, y, a }); return proto._blit.apply(this, arguments); };
-              flow._blitPart = function (spr, x, y, a, from, to) { blits.push({ k: col, spr, x, y, a, word: to > 0 }); return proto._blitPart.apply(this, arguments); };
-              flow._goOn = function (from, to, y, a) { blits.push({ k: col, x: from, to, y, a }); return proto._goOn.apply(this, arguments); };
-            }
-            const play = (n) => {
-              P.play({ countIn: false });
-              for (let i = 0; i < n; i++) { blits = []; col = -1; vsync(1); look(); }
-              P.pause();
-            };
+            over.length = off.length = waits.length = 0;
+            shared = 0;
+            watch();
             try {
               P.setLoop({ on: false });
               P.seek(flow.bars[Math.max(0, k - 6)].index);
@@ -4309,7 +4331,7 @@
                 check(tag + 'no note without a name, of 12 px or more, in the stage', named === 1 && L.cls.size >= 12 && L.cy + L.nameY + L.nameH <= flow.height + 5,
                   [L.lines, L.cls.size, named.toFixed(3), L.cy + L.nameY + L.nameH, flow.height].join(' '));
               }
-              over.length = off.length = 0;
+              over.length = off.length = waits.length = 0;
               const ms = app.state.tl.measures;
               const m = ms.findIndex((x) => x.endW > flow.bars[k].w0 + 1e-9) + 1;
               P.setLoop({ on: true, from: m, to: m });
@@ -4321,16 +4343,70 @@
               if (!keys) {
                 const kept = closeDiscs(flow, r);
                 check(tag + 'and its discs keep apart where it starts again', !kept.bad.length, kept.say);
-                const waiting = flow.bars.filter((b) => b.ring && b.ring.line < 0).length;
-                check(tag + 'and no name waits in it', !waiting || (fw > fh && id !== 'alto'), waiting + ' wait');
+                check(tag + 'and no name waits in it', !waits.length, waits.length + ' wait: ' + waits.slice(0, 4).join(', '));
               }
             } finally {
               P.setLoop({ on: false });
-              delete flow._labelled;
-              delete flow._blit;
-              delete flow._blitPart;
-              delete flow._goOn;
+              unwatch();
             }
+          }
+        }
+        for (const [song, bar, fw, fh, room] of WRAP_LOOPS[id] || []) {
+          // A layout as far as names go: the song's own one comes back whenever no loop needs another.
+          const laid = () => JSON.stringify([flow.L.scale, flow.L.cls.size, flow.L.lines, !!flow.L.tight, flow.bars.map((b) => [b.line, b.word, b.size])]);
+          const tag = id + ' flow, ' + song + ' ' + fw + '×' + fh + ', bar ' + bar + ' round and round: ';
+          f.width = fw;
+          f.height = fh;
+          await wait(120);
+          app.openSong(song);
+          flow._resize();
+          vsync(40);
+          const own = laid();
+          const turn = (from) => {
+            P.setLoop({ on: true, from, to: from });
+            const r = P.loopRange();
+            P.seek(flow.bars.find((b) => b.w0 >= r[0] - 1e-9).index);
+            vsync(40);
+            return Math.ceil(2.5 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60);
+          };
+          watch();
+          over.length = off.length = waits.length = 0;
+          let made = 0;
+          try {
+            const frames = turn(bar);
+            const looped = laid();
+            flow._layout = function () { made++; return proto._layout.call(this); };
+            play(frames);
+            check(tag + 'every name in its place at the wrap too', !waits.length && !over.length && !off.length,
+              waits.length + ' wait: ' + waits.slice(0, 4).join(', ') + '; ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off');
+            check(tag + (room ? 'with room made for them' : 'in the song\'s own layout'), looped !== own === room && flow.L.cls.size >= 12, looped.slice(0, 60) + ' / ' + own.slice(0, 60));
+            eq(tag + 'laid out once, not again as it plays', made, 0);
+            flow._resize();
+            vsync(2);
+            check(tag + 'the same after the stage is measured again', laid() === looped, laid().slice(0, 60));
+            turn(bar > 2 ? 2 : 6);
+            check(tag + 'a loop without such notes has the song\'s own layout', laid() === own, laid().slice(0, 60));
+            // As it is switched on and off in the app, with the music stopped.
+            P.setLoop({ on: false });
+            const by = (id) => w.document.getElementById(id);
+            const set = (from) => { by('loopFrom').value = by('loopTo').value = String(from); by('loopTo').dispatchEvent(new w.Event('change')); };
+            by('btnLoop').click();
+            set(bar);
+            vsync(2);
+            check(tag + 'the app\'s loop button makes the same room', laid() === looped, laid().slice(0, 60));
+            by('btnLoop').click();
+            vsync(2);
+            check(tag + 'and so has the song without a loop', laid() === own, laid().slice(0, 60));
+            turn(bar);
+            app.openSong(CLOSE_SONGS[id][0]);
+            app.openSong(song);
+            P.setLoop({ on: false });
+            vsync(40);
+            check(tag + 'and when it is opened again', laid() === own, laid().slice(0, 60));
+          } finally {
+            P.setLoop({ on: false });
+            delete flow._layout;
+            unwatch();
           }
         }
         if (id === 'alto') {
