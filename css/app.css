@@ -139,6 +139,14 @@ a { color: var(--accent); }
 .song-pick { min-width: 0; }
 .song-pick select:hover { border-color: var(--accent); }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+/* A new version is ready: the offer has its own place in the bar, so that it covers nothing while it stays. */
+.update-note {
+  display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto;
+  padding: 3px 3px 3px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft);
+  font-weight: 650; font-size: 13.5px; white-space: nowrap;
+}
+.update-note:not([hidden]) + .top-actions { margin-left: 0; }
+.update-note .btn { min-height: 32px; border-radius: 8px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 7px;
@@ -468,6 +476,28 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
   .app .top-actions .btn { padding: 6px 8px; }
   .app .topbar .icon-btn { width: 34px; height: 34px; }
 }
+/* The offer of a new version takes its room from the tools' words, not from the song's name. Where these are gone already
+   it gets a row of its own, and on a phone on its side, whose height belongs to the music, only its button shows. */
+@media (max-width: 1700px) {
+  .topbar.has-update .top-actions .btn:not(.btn-accent) span { display: none; }
+}
+@media (max-width: 1100px) {
+  .topbar.has-update { flex-wrap: wrap; row-gap: 6px; }
+  /* As wide as without the offer: a row that may wrap would rather wrap than make the song list narrower. */
+  .topbar.has-update .song-pick { flex: 1 1 0; }
+  .update-note { order: 2; flex: 1 1 100%; justify-content: space-between; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topbar.has-update .song-pick { max-width: 40vw; }
+}
+@media (min-width: 481px) and (max-width: 1100px) {
+  .update-note { justify-content: center; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .topbar.has-update { flex-wrap: nowrap; }
+  .update-note { order: 0; flex: none; padding: 0; border: 0; background: none; }
+  .update-note span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
 @media (max-width: 760px) and (orientation: landscape) and (max-height: 500px) {
   .stage.flow-on .flow { margin: 4px 6px 6px; }
 }
@@ -760,12 +790,11 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 /* In the flow view a message shows at the top, over the top bar, as wide as its text (up to the screen's width) so
    that it takes few lines: at the bottom it would cover the names and the lowest rows, which the eyes follow there.
-   Taps go through it to the top bar under it (the view switch, the song list); only its button takes them. */
+   Taps go through it to the top bar under it (the view switch, the song list). */
 .app.flow-on ~ .toast {
   top: max(8px, env(safe-area-inset-top)); bottom: auto; transform: translate(-50%, -12px);
   width: max-content; padding: 8px 12px; font-size: 14px; pointer-events: none;
 }
-.app.flow-on ~ .toast button { pointer-events: auto; }
 .app.flow-on ~ .toast.show { transform: translate(-50%, 0); }
 
 /* ---------------------------------------------------------------- tablets and small laptops: one transport row */

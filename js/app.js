@@ -176,16 +176,10 @@
   }
 
   let toastTimer = 0;
-  function toast(message, action) {
+  function toast(message) {
     const t = $('toast');
     t.textContent = '';
     t.appendChild(el('span', '', message));
-    if (action) {
-      const b = el('button', 'btn btn-accent small', action.label);
-      b.type = 'button';
-      b.addEventListener('click', () => { hideToast(); action.run(); });
-      t.appendChild(b);
-    }
     // In the flow view beside the recorder's head where there is room, else where app.css puts it, over the top bar.
     const room = flow && flow.messageRoom();
     t.style.left = room ? room.x + 'px' : '';
@@ -195,7 +189,7 @@
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add('show'));
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, action ? 15000 : 3200);
+    toastTimer = setTimeout(hideToast, 3200);
   }
   function hideToast() {
     const t = $('toast');
@@ -709,6 +703,7 @@
       toast('Bitti! Yeniden çalmak için Boşluk tuşuna bas.');
     }
     if (state.needsRender) renderScore();
+    if (state.updateReady) showUpdate();
     updateHash();
   }
 
@@ -1393,12 +1388,19 @@
   /**
    * A new version finished downloading. Right after start-up nobody is in the middle of anything, so
    * switch at once (like an app that updated itself before opening); later, offer a button and
-   * otherwise let it take over at the next launch.
+   * otherwise let it take over at the next launch. While the music plays the offer waits until it
+   * stops: on a phone held upright it takes a row of its own, and the notes would move under the eyes.
    */
   function updateReady(worker, startedAt) {
     state.updateReady = worker;
     if (Date.now() - startedAt < 10000 && !player.playing && player.cursor < 0) { applyUpdate(); return; }
-    toast('BlokFlüt\'un yeni sürümü hazır.', { label: 'Yenile', run: applyUpdate });
+    if (!player.playing) showUpdate();
+  }
+
+  /** The offer stays in the top bar until its button is pressed; nothing takes it away, as a toast's successor would. */
+  function showUpdate() {
+    $('updateNote').hidden = false;
+    document.querySelector('.topbar').classList.add('has-update');
   }
 
   function applyUpdate() {
@@ -1429,6 +1431,7 @@
   function bind() {
     $('songSelect').addEventListener('change', (e) => onSongPicked(e.target.value));
     $('btnInstrument').addEventListener('click', openInstruments);
+    $('btnUpdate').addEventListener('click', applyUpdate);
     // Closed without a choice (Esc, ×) the first time: the app stays with the recorder and does not ask again.
     $('dlgInstrument').addEventListener('close', () => { if (!settings.instrument) { settings.instrument = inst.id; saveSettings(); } });
     $('btnAdd').addEventListener('click', () => openAdd());
@@ -1715,7 +1718,7 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, nextPart, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments,
+    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments, updateReady,
     get flow() { return flow; }, get practice() { return practice; }, get instrument() { return inst; }
   };
 })();

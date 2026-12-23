@@ -55,7 +55,7 @@ Bir kez açıldıktan sonra internet olmadan da çalışır.
 
 ## Güncellemeler
 
-Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saatte bir yeni sürüme bakar, varsa arka planda indirir. Açılıştan hemen sonra hazır olursa kendini yeniler; sonradan gelirse altta **Yenile** düğmesi çıkar, basmasan da bir sonraki açılışta yeni sürüme geçer.
+Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saatte bir yeni sürüme bakar, varsa arka planda indirir. Açılıştan hemen sonra hazır olursa kendini yeniler; sonradan gelirse üst çubukta **Yenile** düğmesi çıkar ve basana kadar orada kalır (müzik çalıyorsa durunca çıkar). Basmasan da bir sonraki açılışta yeni sürüme geçer.
 
 ## Kullanım
 

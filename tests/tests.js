@@ -2787,8 +2787,7 @@
       const band = rect(cv.left + L.lineX - L.dot / 2, cv.top + L.rowY[0] - L.dot / 2, cv.left + L.cutX, cv.top + (L.lines ? L.nameY + L.nameH : L.rowY[7] + L.dot / 2));
       check(tag + 'a message clear of the rows and the names', !meets(msg, band) && within(msg, rect(0, 0, fw, fh)),
         JSON.stringify({ msg: [msg.left, msg.top, msg.right, msg.bottom].map(Math.round), band: [band.left, band.top, band.right, band.bottom].map(Math.round) }));
-      // It lies over the top bar: a tap there still reaches the control under it (the view switch, the song list),
-      // and its button, where it has one, takes its own.
+      // It lies over the top bar: a tap there still reaches the control under it (the view switch, the song list).
       toastEl.style.transition = 'none';
       toastEl.textContent = 'Döngü: 9–10. ölçüler tekrar edecek.';
       toastEl.hidden = false;
@@ -2802,18 +2801,11 @@
         const hit = d.elementFromPoint(x, y);
         return !hit || !e.contains(hit);
       }).map((e) => e.id || e.className || e.tagName);
-      const act = d.createElement('button');
-      act.className = 'btn btn-accent small';
-      act.textContent = 'Geri al';
-      toastEl.appendChild(act);
-      const aBox = act.getBoundingClientRect();
-      const own = d.elementFromPoint((aBox.left + aBox.right) / 2, (aBox.top + aBox.bottom) / 2) === act;
       toastEl.classList.remove('show');
       toastEl.hidden = true;
       toastEl.textContent = '';
       toastEl.style.transition = '';
-      check(tag + 'a tap on the top bar goes through the message to the control under it, its button takes its own', missed.length === 0 && own,
-        JSON.stringify({ under: under.length, missed, own }));
+      check(tag + 'a tap on the top bar goes through the message to the control under it', missed.length === 0, JSON.stringify({ under: under.length, missed }));
       // The transport leaves the flow its height: on a phone on its side in one row, and on a phone in rows that
       // stay the same when the position gets more digits (a long song's last bars) and a loop's round.
       const tp = d.querySelector('.transport');
@@ -3675,6 +3667,103 @@
     check('lists: the baritone\'s groups, all with songs', groups().includes('Ünlü ezgiler') && [...d.querySelectorAll('#songSelect optgroup')].every((g) => g.children.length), groups().join(', '));
     eq('lists: no script errors', w.__bfErrors, []);
     f.remove();
+  });
+
+  // The offer of a new version: it stays in the top bar until its button is pressed, whatever else happens, and has its
+  // own place there. The worker is a stand-in that notes what it is told; the real one is only used by the group 'sw'.
+  await test('app: update', async () => {
+    const f = await loadFrame('../index.html?test#/izmir-marsi', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (id) => d.getElementById(id);
+    const bar = d.querySelector('.topbar');
+    // The test page's row of frames would squeeze a frame wider than itself.
+    f.style.flex = 'none';
+    const told = [];
+    const worker = (name) => ({ postMessage: (m) => told.push(name + ' ' + m.type) });
+    const shown = () => $('updateNote').getClientRects().length > 0;
+    const look = () => {
+      const b = bar.getBoundingClientRect();
+      const parts = [...bar.querySelectorAll('button, select, .seg-top')].filter((e) => e.getClientRects().length).map((e) => ({ id: e.id || e.className, r: e.getBoundingClientRect() }));
+      const wrong = parts.filter((x) => x.r.left < b.left || x.r.right > b.right + 0.5 || x.r.bottom > b.bottom + 0.5).map((x) => x.id + ' outside');
+      parts.forEach((x, i) => parts.slice(i + 1).forEach((y) => {
+        if (x.r.left < y.r.right - 0.5 && y.r.left < x.r.right - 0.5 && x.r.top < y.r.bottom - 0.5 && y.r.top < x.r.bottom - 0.5) wrong.push(x.id + ' over ' + y.id);
+      }));
+      return { wrong, h: b.height, song: $('songSelect').getBoundingClientRect().width };
+    };
+    // The bar without the offer, in both views, with the install button too, to compare with.
+    const SIZES = [[1920, 1080], [1701, 900], [1500, 900], [1280, 720], [1241, 800], [1101, 700], [1100, 700], [1024, 768], [820, 1180], [761, 600], [600, 960], [390, 844], [320, 568], [932, 430], [844, 390], [667, 375], [568, 280]];
+    const round = () => {
+      const all = {};
+      for (const view of ['score', 'flow']) {
+        app.setView(view);
+        for (const [fw, fh] of SIZES) {
+          f.width = fw;
+          f.height = fh;
+          for (const install of [false, true]) {
+            $('btnInstall').hidden = !install;
+            all[view + ' ' + fw + '×' + fh + (install ? ' with the install button' : '')] = { ...look(), low: fh <= 500, real: w.innerWidth === fw };
+          }
+        }
+      }
+      $('btnInstall').hidden = true;
+      f.width = 1280;
+      f.height = 800;
+      app.setView('score');
+      return all;
+    };
+    const before = round();
+    eq('update: no offer without a new version', shown(), false);
+    const hand = inHand(w);
+    try {
+      hand.P.play({ countIn: false });
+      hand.vsync(30);
+      app.updateReady(worker('a'), 0);
+      hand.vsync(30);
+      eq('update: it does not come up while the music plays', [hand.P.playing, shown()], [true, false]);
+      hand.P.pause();
+      eq('update: but as soon as it stops', [shown(), $('updateNote').textContent.trim().split(/\s*\n\s*/)], [true, ['Yeni sürüm hazır', 'Yenile']]);
+      // Other messages come and go, the music plays, the view and the song change, and time passes.
+      $('btnLoop').click();
+      $('btnLoop').click();
+      hand.P.play({ countIn: false });
+      hand.vsync(60);
+      const whilePlaying = shown();
+      hand.P.pause();
+      app.setView('flow');
+      app.openSong('bach-air');
+      await wait(20000);
+      eq('update: it stays: under other messages, while the music plays, in the other view, with another song, and as time passes', [whilePlaying, shown(), $('toast').hidden, told], [true, true, true, []]);
+    } finally {
+      hand.free();
+    }
+    const after = round();
+    const bad = [];
+    for (const k of Object.keys(after)) {
+      const a = after[k];
+      const b = before[k];
+      if (!a.real) bad.push(k + ': not this wide');
+      if (a.wrong.length) bad.push(k + ': ' + a.wrong.join(', '));
+      // Beside the song list it leaves that its width or a good part of the bar; on a phone on its side no height is taken.
+      if (a.song < Math.min(b.song - 0.5, 150)) bad.push(k + ': the song list ' + Math.round(b.song) + ' > ' + Math.round(a.song));
+      if (a.h > b.h + (a.low ? 0.5 : 48)) bad.push(k + ': the bar ' + Math.round(b.h) + ' > ' + Math.round(a.h));
+    }
+    eq('update: on every screen it covers nothing in the bar and leaves the song\'s name its room', bad, []);
+    // A still newer version takes the place of the one that waited, and the button switches to that one, once.
+    app.updateReady(worker('b'), 0);
+    $('btnUpdate').click();
+    $('btnUpdate').click();
+    eq('update: the button switches to the newest version, once', told, ['b SKIP_WAITING']);
+    // Right after the start, with nothing going on, no offer: the app switches by itself.
+    const g = await loadFrame('../index.html?test#/izmir-marsi', 1280, 800);
+    await wait(300);
+    g.contentWindow.BF.app.updateReady(worker('c'), g.contentWindow.Date.now());
+    eq('update: right after the start it switches by itself', [told, g.contentDocument.getElementById('updateNote').hidden], [['b SKIP_WAITING', 'c SKIP_WAITING'], true]);
+    eq('update: no script errors', [w.__bfErrors, g.contentWindow.__bfErrors], [[], []]);
+    f.remove();
+    g.remove();
   });
 
   await test('app: piano together', async () => {
