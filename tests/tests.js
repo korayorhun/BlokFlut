@@ -478,6 +478,32 @@
       eq('songs: every one in the range of the ' + x.id, bad, []);
       check('songs: nearly all in a key that is easy on the ' + x.id, easy >= 0.95 * shared.length, easy + ' of ' + shared.length);
     }
+    // No note gets two signs by the move that had one or none, in any key; every note and grace note still sounds what it did.
+    const sounds = (text) => {
+      const out = [];
+      for (const line of BF.score.parse(text).tune.lines) for (const staff of line.staff || []) for (const x of staff.voices.flat()) {
+        if (x.el_type === 'note') out.push([x.startChar, (x.midiGraceNotePitches || []).map((q) => q.pitch), (x.midiPitches || []).map((q) => q.pitch)]);
+      }
+      return out.sort((x, y) => x[0] - y[0]).flatMap((x) => [...x[1], ...x[2]]);
+    };
+    const twoSigns = (text) => /(\^\^|__)[A-Ga-g]/.test(text.replace(/"[^"]*"|![^!]*!|%.*/g, ''));
+    const doubles = [];
+    let checked = 0;
+    for (const id of ['mandolin', 'trumpet', 'baritone']) {
+      for (const s of BF.library.songsFor(id).filter((y) => !y.instrument)) {
+        // By itself, and one that has a lot of signs in every key, as a user may choose it.
+        for (const transpose of s.id === 'neside-i-zafer' && id === 'mandolin' ? [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5] : [0]) {
+          const q = BF.score.prepare(s.abc, { instrument: I.get(id), transpose });
+          checked++;
+          if (twoSigns(q.text)) doubles.push([id, s.id, transpose, 'two signs'].join(' '));
+          if (sounds(s.abc).map((m) => m + q.shift).join() !== sounds(q.text).join()) doubles.push([id, s.id, transpose, 'sounds different'].join(' '));
+        }
+      }
+    }
+    eq('songs: no double sharp or flat comes in by a move, nothing sounds different for it', [checked > 180, doubles], [true, []]);
+    // A song that has one keeps it, and one with chords is left as it was moved.
+    const signs = (key, body) => (BF.score.prepare('X:1\nT:Deneme\nM:4/4\nL:1/4\nK:' + key + '\n' + body + '\n', { instrument: I.get('mandolin'), autoOctave: false, transpose: 2, names: false }).text.match(/[\^_=]+[A-Ga-g]/g) || []).join(' ');
+    eq('songs: plain where the song is, with two signs where it has them itself', [signs('Am', 'A ^E A2 |]'), signs('Em', 'E ^D E ^^F |]'), signs('Am', '[Ac] ^E A2 |]')], ['=G', '^E ^^G', '^^F']);
     // Moved in the score as it was worked out, in every key: abcjs lands an octave off between some of them.
     const slipped = [];
     for (const s of BF.library.songs.filter((y) => !y.instrument)) {

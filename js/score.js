@@ -715,19 +715,25 @@
 
   /**
    * Moved to another key, a note that was flat or sharp there can get two signs (a C flat a tone lower is a B double flat).
-   * A song that had no such note does not get one: it is written as the plain note that sounds the same. For a single line.
+   * A song that had no such note does not get one: it is written as the plain note that sounds the same. For a single line
+   * without chords, which is read as one on every instrument: only so its grace notes are among the sounds that are checked.
    */
-  function plainSpelling(text, want, moved, original) {
-    const isDouble = (s) => s.at >= 0 && Math.abs(s.midi - naturalMidi(s.step)) > 1;
-    const doubles = writtenSounds(text, moved).filter(isDouble);
-    if (!doubles.length || original.some(isDouble)) return text;
+  function plainSpelling(text, abc, shift) {
+    const read = (t) => writtenSounds(t, timeline(parseTunes(t)[0], false));
+    const isDouble = (s) => Math.abs(s.midi - naturalMidi(s.step)) > 1;
+    const original = read(abc);
+    if (original.some((s) => s.at < 0 || isDouble(s))) return text;
+    let plain = text;
     // From the end, so that earlier places stay valid. Each gets its sign, as a note before it in the bar may have another.
-    for (const s of doubles.sort((a, b) => b.at - a.at)) {
+    for (const s of read(text).filter((x) => x.at >= 0 && isDouble(x)).sort((a, b) => b.at - a.at)) {
       const step = s.step + Math.sign(s.midi - naturalMidi(s.step));
-      const old = PITCH.exec(text.slice(s.at))[0];
-      text = text.slice(0, s.at) + ACCIDENTAL_FOR[s.midi - naturalMidi(step)] + writeStep(step) + text.slice(s.at + old.length);
+      const old = PITCH.exec(plain.slice(s.at))[0];
+      plain = plain.slice(0, s.at) + ACCIDENTAL_FOR[s.midi - naturalMidi(step)] + writeStep(step) + plain.slice(s.at + old.length);
     }
-    return repairAccidentals(text, want, timeline(parseTunes(text)[0], false));
+    const want = original.map((s) => s.midi + shift);
+    plain = repairAccidentals(plain, want, timeline(parseTunes(plain)[0], false));
+    // Two signs are better than a wrong note.
+    return read(plain).map((s) => s.midi).join() === want.join() ? plain : text;
   }
 
   // ------------------------------------------------------------------ strings that a guitar piece asks for
@@ -908,10 +914,9 @@
     // Reading it once more takes as long as the first time.
     let shifted = shift ? timeline(parseTunes(text)[0], poly) : base;
     if (shift) {
-      const original = writtenSounds(abc, base);
-      const want = original.map((s) => s.midi + shift);
+      const want = writtenSounds(abc, base).map((s) => s.midi + shift);
       let fixed = repairAccidentals(text, want, shifted);
-      if (!several && !poly) fixed = plainSpelling(fixed, want, fixed === text ? shifted : timeline(parseTunes(fixed)[0], false), original);
+      if (!several && /\^\^|__/.test(fixed)) fixed = plainSpelling(fixed, abc, shift);
       if (fixed !== text) {
         text = fixed;
         shifted = timeline(parseTunes(text)[0], poly);
