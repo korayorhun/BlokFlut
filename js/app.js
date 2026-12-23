@@ -63,7 +63,7 @@
   let inst = BF.instruments.get('alto');
   let view = BF.views[inst.family];
 
-  /** Where the last song and the songs' settings of the instrument are kept: { lastSong, songs }. */
+  /** Where the last song and the songs' settings of the instrument are kept: { lastSong, songs }, with a choice of clefs also { clef }. */
   function ownSettings() {
     if (inst.id === 'alto') return settings;
     const own = settings.byInstrument;
@@ -80,7 +80,9 @@
   function setUserSongs(list) { writeJson(SONGS_KEY, list); }
   /** The songs for the instrument: its own lessons and pieces, those of the others that suit it, and the user's. */
   function allSongs() {
-    return BF.library.songsFor(inst.id).concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
+    // What a song's title and advice say of its notes may differ with the clef.
+    const own = BF.library.songsFor(inst.id).map((s) => (s.bass && inst.clef === 'bass' ? Object.assign({}, s, s.bass) : s));
+    return own.concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
   }
   function findSong(id) { return allSongs().find((s) => s.id === id) || null; }
   /** Whose song a link means where the instrument in use does not have it: its own one's, or the recorder's. */
@@ -617,7 +619,7 @@
     const shownFlow = !!(flow && flow.visible);
     if (player.playing) player.pause();
     stopListen();
-    inst = BF.instruments.get(id);
+    inst = BF.instruments.inClef(id, (settings.byInstrument[id] || {}).clef);
     view = BF.views[inst.family];
     const app = document.querySelector('.app');
     app.dataset.instrument = inst.id;
@@ -642,6 +644,7 @@
     $('btnChart').title = inst.chart;
     $('autoOctText').textContent = inst.id === 'alto' ? 'Alto flüt aralığına otomatik oktav uydur' : 'Şarkıyı ' + inst.to + ' otomatik uydur';
     for (const x of document.querySelectorAll('[data-for]')) x.hidden = !x.dataset.for.split(' ').some((f) => f === inst.id || f === inst.family);
+    for (const r of document.querySelectorAll('input[name="clef"]')) r.checked = r.value === inst.clef;
     if (practice) practice.setInstrument(inst);
     if (shownFlow) flow.show(true);
   }
@@ -656,6 +659,17 @@
     if (change) setInstrument(id);
     fillSongSelect();
     openSong(o.song || ownSettings().lastSong || inst.firstSong, { noteNo: o.noteNo });
+  }
+
+  /** Another clef for an instrument that has the choice: the same music at the same place, read differently. */
+  function setClef(clef) {
+    if (!inst.clef || clef === inst.clef) return;
+    ownSettings().clef = clef;
+    saveSettings();
+    setInstrument(inst.id);
+    state.song = findSong(state.song.id) || state.song;
+    fillSongSelect();
+    rebuild();
   }
 
   function openInstruments() {
@@ -1488,6 +1502,7 @@
     for (const r of document.querySelectorAll('input[name="theme"]')) {
       r.addEventListener('change', () => { settings.theme = r.value; saveSettings(); applyTheme(); });
     }
+    for (const r of document.querySelectorAll('input[name="clef"]')) r.addEventListener('change', () => setClef(r.value));
     for (const r of document.querySelectorAll(VIEW_RADIOS)) r.addEventListener('change', () => setView(r.value));
     mqDark.addEventListener('change', applyTheme);
     document.addEventListener('pointerdown', (e) => {
@@ -1718,7 +1733,7 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, nextPart, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments, updateReady,
+    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments, setClef, updateReady,
     get flow() { return flow; }, get practice() { return practice; }, get instrument() { return inst; }
   };
 })();

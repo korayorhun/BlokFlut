@@ -4099,6 +4099,141 @@
     });
   }
 
+  // The baritone in the bass clef: the same music for the same fingers, written where it sounds.
+  await test('app: baritone, bass clef', async () => {
+    const f = await loadFrame('../index.html?test&inst=baritone#/bariton-08/3', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (id) => d.getElementById(id);
+    const pick = (clef) => { d.querySelector('input[name="clef"][value="' + clef + '"]').click(); };
+    const [sol, fa] = ['treble', 'bass'].map((clef) => I.inClef('baritone', clef));
+    eq('bass clef: nine notes lower, at the pitch that sounds', [fa.clef, fa.concert, fa.min, fa.max, sol.clef, sol.concert, sol.min, sol.max], ['bass', 0, 40, 70, 'treble', -14, 54, 84]);
+    eq('bass clef: only where there is a choice', [I.inClef('trumpet', 'bass') === I.get('trumpet'), I.inClef('baritone') === I.get('baritone'), I.list.filter((x) => x.clef).map((x) => x.id)], [true, true, ['baritone']]);
+    const same = (x, m) => [x.fingering(m), x.where(m), x.word(m), x.tips(m), x.inRange(m)];
+    const differ = [];
+    for (let m = 50; m <= 88; m++) if (JSON.stringify(same(sol, m)) !== JSON.stringify(same(fa, m - 14))) differ.push(m);
+    eq('bass clef: each sound with the fingers, the words and the advice it had', differ, []);
+
+    // The switch in the settings.
+    const look = () => [app.instrument.clef, $('songTitle').textContent, $('songSelect').selectedOptions[0].textContent, $('nowName').textContent, $('nowSub').textContent.split(' · ')[0], app.state.cursor, $('songMeta').textContent.split(' · ').slice(2).join(' · ')];
+    const asSol = ['treble', 'Adım 8 · Do majör gamı', 'Adım 8 · Do majör gamı', 'Mi', 'Mi4', 2, 'Do majör · 4/4 · 12 ölçü · Do4–Do5'];
+    const asFa = ['bass', 'Adım 8 · Si♭ majör gamı', 'Adım 8 · Si♭ majör gamı', 'Re', 'Re3', 2, 'Si♭ majör · 4/4 · 12 ölçü · Si♭2–Si♭3'];
+    eq('bass clef: the treble clef to begin with', look(), asSol);
+    $('btnSettings').click();
+    eq('bass clef: the choice stands in the settings', [d.querySelector('input[name="clef"]').closest('.set-block').hidden, d.querySelector('input[name="clef"]:checked').value], [false, 'treble']);
+    pick('bass');
+    eq('bass clef: chosen, the same place in the same song is read there', look(), asFa);
+    eq('bass clef: which is the key that sounds', $('toneInfo').textContent, 'Çalınan ton: Si♭ majör.');
+    app.useInstrument('piano');
+    const hidden = d.querySelector('input[name="clef"]').closest('.set-block').hidden;
+    app.useInstrument('baritone');
+    eq('bass clef: no choice on the piano, and the baritone keeps its own', [hidden, app.instrument.clef, d.querySelector('input[name="clef"]:checked').value, app.settings.byInstrument.baritone.clef], [true, 'bass', 'bass', 'bass']);
+    app.player.seek(2);
+    pick('treble');
+    eq('bass clef: and back', look(), asSol);
+    $('settingsClose').click();
+
+    // What it plays, hears and shows with either clef.
+    const hand = inHand(w);
+    try {
+      const heard = [];
+      for (const clef of ['treble', 'bass']) {
+        app.setClef(clef);
+        app.player.seek(0);
+        app.player.countIn = false;
+        hand.eng.notes = [];
+        hand.sounded.length = 0;
+        app.player.play({ countIn: false });
+        hand.vsync(240);
+        app.player.pause();
+        heard.push(hand.sounded.slice());
+      }
+      check('bass clef: it sounds the same', heard[0].length > 2 && heard[0][0] === 46 && heard[0].join() === heard[1].join(), JSON.stringify(heard));
+    } finally {
+      hand.free();
+    }
+
+    // Every song of the baritone, both ways.
+    const NAME = /(^|[^A-Za-zÇĞİÖŞÜçğıöşü])(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]?)(?![a-zçğıöşü])/g;
+    const namesIn = (text) => [...text.matchAll(NAME)].map((m) => m[2] + m[3]);
+    const SOL = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+    const HALF = [0, 2, 4, 5, 7, 9, 11];
+    /** The name of the note a tone lower, on the letter before. */
+    const toneDown = (name) => {
+      const i = SOL.findIndex((x) => name.replace(/[♯♭]/, '') === x);
+      const j = (i + 6) % 7;
+      const by = HALF[i] + (/♯/.test(name) ? 1 : /♭/.test(name) ? -1 : 0) - 2 - (HALF[j] - (i ? 0 : 12));
+      return SOL[j] + { '-1': '♭', 0: '', 1: '♯' }[by];
+    };
+    const bad = [];
+    const doubled = (text) => /(\^\^|__)[A-Ga-g]/.test(text.replace(/"[^"]*"|![^!]*!|%.*/g, ''));
+    const songs = BF.library.songsFor('baritone');
+    for (const s of songs) {
+      const say = (what) => bad.push(s.id + ': ' + what);
+      const both = [sol, fa].map((inst) => BF.score.prepare(s.abc, { instrument: inst, written: s.instrument === 'baritone' }));
+      const tl = both.map((p) => BF.score.parse(p.text));
+      const seen = tl.map((t, i) => t.events.map((e) => [e.kind, e.startW, e.durW, e.kind === 'note' ? e.midi + [sol, fa][i].concert : 0].join()).join(' '));
+      if (seen[0] !== seen[1] || seen[0].length < 40) say('sounds different');
+      if (both.some((p) => p.warning)) say('could not be moved');
+      if (both.some((p) => doubled(p.text)) && !doubled(s.abc)) say('has got notes with two signs');
+      if (!/^K:[^\n]* clef=bass$/m.test(both[1].text) || /clef/.test(both[0].text)) say('has the wrong clef');
+      if (s.instrument && s.id !== 'bariton-12') {
+        const text = [s.title + ' ' + s.tip, s.bass ? (s.bass.title || s.title) + ' ' + s.bass.tip : s.title + ' ' + s.tip].map(namesIn);
+        if (text[0].map(toneDown).join() !== text[1].join()) say('speaks of ' + text[0] + ', in the bass clef of ' + text[1]);
+      }
+    }
+    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [100, []]);
+
+    // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
+    app.setClef('bass');
+    const PLACE = { sharp: { f: 8, c: 5, g: 9, d: 6, a: 3, e: 7, b: 4 }, flat: { b: 4, e: 7, a: 3, d: 6, g: 2, c: 5, f: 1 } };
+    const astray = [];
+    let inner = 0;
+    for (const id of ['bariton-schubert-ihlamur-agaci', 'bariton-mars-cift-basli-kartal', 'bariton-mars-gladyatorler', 'kacanik-marsi']) {
+      app.openSong(id);
+      for (const line of app.state.full.tune.lines) for (const staff of line.staff || []) {
+        if (staff.clef.type !== 'bass') astray.push(id + ' ' + staff.clef.type);
+        const signs = [staff.key];
+        for (const x of staff.voices.flat()) {
+          if (x.el_type === 'key' || x.el_type === 'keySignature') { signs.push(x); inner++; }
+          if (x.el_type === 'clef') astray.push(id + ' another clef');
+          if (x.pitches && x.pitches.some((q) => q.verticalPos - q.pitch !== 12)) astray.push(id + ' a note');
+        }
+        // (Without the marks that engrave.js leaves among them, which are not drawn.)
+        for (const k of signs) for (const q of (k && k.accidentals || []).filter((y) => y.verticalPos != null)) {
+          const want = PLACE[q.acc === 'natural' ? 'flat' : q.acc][q.note.toLowerCase()];
+          if (q.verticalPos !== want && !(q.acc === 'natural' && q.verticalPos === PLACE.sharp[q.note.toLowerCase()])) astray.push(id + ' ' + q.acc + ' ' + q.note + ' at ' + q.verticalPos);
+        }
+      }
+    }
+    check('bass clef: clefs, notes and signs at their places on every line', inner > 4 && astray.length === 0, inner + ' ' + astray.slice(0, 6).join(', '));
+
+    // A song of the user's with clefs of its own gets the player's, and keeps its music.
+    const own = (k, body) => 'X:1\nT:Deneme\nM:4/4\nL:1/4\nK:' + k + '\n' + body + '\n';
+    const plain = own('F', 'F,A,CF | B,4 | C4 |]');
+    const read = (abc, inst) => { const p = BF.score.prepare(abc, { instrument: inst }); return [noteMidis(BF.score.parse(p.text)).map((m) => m + inst.concert).join(' '), (p.text.match(/clef\s*=\s*\S+|\b(?:treble|bass|alto|tenor)\b/g) || []).join()]; };
+    for (const [what, abc] of Object.entries({
+      'none': plain, 'clef=bass': own('F clef=bass', 'F,A,CF | B,4 | C4 |]'), 'its name alone': own('F bass', 'F,A,CF | B,4 | C4 |]'),
+      'one inside': own('F clef=bass', 'F,A,CF | [K:clef=treble] B,4 | C4 |]'), 'one on a line of its own': own('F bass', 'F,A,CF | B,4 |\nK:treble\nC4 |]')
+    })) eq('bass clef: a song of the user\'s, its clef: ' + what, [read(abc, sol), read(abc, fa)], [[read(plain, sol)[0], ''], [read(plain, sol)[0], 'clef=bass']]);
+    eq('bass clef: the clef of a song stays on the other instruments', /clef=bass/.test(BF.score.prepare(own('F clef=bass', 'F,4 |]'), { instrument: I.get('piano') }).text), true);
+
+    // What is said with a shared song is meant for its player: no holes and no fingers of the recorder.
+    const strange = [];
+    for (const id of ['trumpet', 'baritone', 'mandolin']) {
+      for (const s of BF.library.songsFor(id).filter((x) => !x.instrument)) {
+        if (/delik|deliğ|başparma|çatal|kapalı/.test(s.tip) || namesIn(s.tip).length || (id === 'mandolin' && /nefes/.test(s.tip))) strange.push(id + ' ' + s.id + ': ' + s.tip);
+      }
+    }
+    eq('bass clef: advice with the shared songs without the recorder\'s fingers', strange, []);
+    const tipOf = (id, song) => BF.library.songsFor(id).find((s) => s.id === song).tip;
+    eq('bass clef: the rest of it stays, all of it on the recorder', [tipOf('baritone', 'ceddin-deden'), /çatal/.test(tipOf('alto', 'ceddin-deden'))], ['Ağır ve görkemli yürü: noktalı sekizliği tam tut, on altılığı kısa çal.', true]);
+    eq('bass clef: no script errors', w.__bfErrors, []);
+    f.remove();
+  });
+
   for (const id of ['trumpet', 'baritone']) {
     await test('app: ' + id, async () => {
       const inst = I.get(id);

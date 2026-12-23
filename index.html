@@ -197,6 +197,14 @@
   <label class="check"><input type="checkbox" id="optAccel"> Döngüde her turda %5 hızlan (en çok %100)</label>
   <label class="check"><input type="checkbox" id="optNames"> Nota adlarını göster</label>
   <label class="check"><input type="checkbox" id="optSparks"> Akışta ışık efekti</label>
+  <div class="set-block" data-for="baritone" hidden>
+    <div class="set-title">Nota yazısı</div>
+    <div class="seg" role="radiogroup" aria-label="Nota yazısı">
+      <label><input type="radio" name="clef" value="treble"><span>Sol anahtarı</span></label>
+      <label><input type="radio" name="clef" value="bass"><span>Fa anahtarı</span></label>
+    </div>
+    <div class="set-note">Fa anahtarında notalar duyulduğu gibi yazılır: sol anahtarındaki Do, orada Si♭ olur. Parmaklar ve ses değişmez.</div>
+  </div>
   <div class="set-block">
     <div class="set-title">Ton</div>
     <div class="stepper-row">
@@ -465,8 +473,8 @@
         <li>Pistonlara sağ elin işaret, orta ve yüzük parmağıyla, parmak uçlarınla ve sonuna kadar bas.</li>
         <li>Dudaklarını “m” der gibi kapat, ağızlığa hafifçe daya, dudağını titreterek üfle. Her notaya “tu” diyerek başla.</li>
         <li>İnce ses için ağızlığı bastırma: dudak köşelerini sık, havayı hızlandır. Sık sık kısa molalar ver.</li>
-        <li>İkisi de Si♭ enstrümandır: sen Do okurken Si♭ duyulur. Uygulama notayı sana göre yazar, sesi gerçek yüksekliğinde çalar.</li>
-        <li data-for="baritone">Bariton burada trompet gibi sol anahtarıyla yazılır: parmaklar aynıdır, ses trompetten bir oktav kalındır.</li>
+        <li>İkisi de Si♭ enstrümandır: sol anahtarında sen Do okurken Si♭ duyulur. Uygulama notayı sana göre yazar, sesi gerçek yüksekliğinde çalar.</li>
+        <li data-for="baritone">Bariton trompet gibi sol anahtarıyla yazılır: parmaklar aynıdır, ses trompetten bir oktav kalındır. Fa anahtarıyla okuyorsan <b>Ayarlar → Nota yazısı</b>'ndan seç; notalar o zaman duyulduğu gibi yazılır.</li>
       </ul>
     </section>
     <section data-for="alto">

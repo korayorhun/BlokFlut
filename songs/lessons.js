@@ -11,16 +11,21 @@
   const BF = root.BF = root.BF || {};
   const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton' };
 
-  /** A course: every step is [title, tip, what it is, [meter, unit length, quarter notes a minute, key], bars]. */
-  function course(instrument, steps) {
+  /**
+   * A course: every step is [title, tip, what it is, [meter, unit length, quarter notes a minute, key], bars]. `bass` has
+   * the same steps' [title, tip] for a player who reads the bass clef, where the notes have other names.
+   */
+  function course(instrument, steps, bass) {
+    const titleOf = (name, i) => `Adım ${i + 1} · ${name}`;
     steps.forEach(([name, tip, info, [M, L, Q, K], bars], i) => {
-      const title = `Adım ${i + 1} · ${name}`;
+      const title = titleOf(name, i);
       BF.library.add({
         id: PREFIX[instrument] + '-' + String(i + 1).padStart(2, '0'),
         group: 'Adım adım',
         instrument,
         title,
         tip,
+        bass: bass && { title: titleOf(bass[i][0], i), tip: bass[i][1] },
         abc: `X:1\nT:${title}\nC:${info}\nM:${M}\nL:${L}\nQ:1/4=${Q}\nK:${K}\n${bars}\n`
       });
     });
@@ -279,7 +284,7 @@ G3G c3c | e4 c4 | e3c G3c | G8 |
 C3C G3G | c4 e4 | c3G G3G | c8 |]`],
       ['İzmir Marşı: 1. bölüm, yavaş', T.izmir,
         IZMIR, ['2/4', '1/16', 66, 'Am'], IZMIR_AM]
-    ]);
+    ], T.bass);
   }
 
   brass('trumpet', {
@@ -292,6 +297,21 @@ C3C G3G | c4 e4 | c3G G3G | c8 |]`],
     first: 'Ağızlık büyüktür: dudakların gevşek dursun, "mmm" der gibi kapat ve bol, yavaş bir havayla üfle. Sol pistonsuzdur. Çok ince çıkarsa dudağını gevşet, çok kalın çıkarsa biraz sık.',
     low: 'Re: 1. ve 3. piston. Do: pistonsuz, ama dudakların Sol\'den daha gevşek. Kalın seslerde havan bol olsun, yanakların şişmesin.',
     high: 'İnce Do da pistonsuzdur: dudak köşelerini biraz daha sık ve havanı hızlandır. Ağızlığı dudağına bastırma.',
-    izmir: 'Marşın 1. bölümü yavaş hızda. Bariton için La minörde yazılıdır, Sol minörde ve trompetten bir oktav kalın duyulur. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.'
+    izmir: 'Marşın 1. bölümü yavaş hızda. Bariton için La minörde yazılıdır, Sol minörde ve trompetten bir oktav kalın duyulur. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.',
+    // Every step as a player of the bass clef reads it: at the pitch that sounds.
+    bass: [
+      ['İlk ses: Fa (pistonsuz)', 'Ağızlık büyüktür: dudakların gevşek dursun, "mmm" der gibi kapat ve bol, yavaş bir havayla üfle. Fa pistonsuzdur. Çok ince çıkarsa dudağını gevşet, çok kalın çıkarsa biraz sık.'],
+      ['Mi♭ ve Re', 'Mi♭: 1. piston, işaret parmağınla. Re: 1. ve 2. piston birlikte. Pistona parmak ucunla, sonuna kadar ve çabuk bas; havan hiç kesilmesin.'],
+      ['Do ve Si♭', 'Do: 1. ve 3. piston. Si♭: pistonsuz, ama dudakların Fa\'dan daha gevşek. Kalın seslerde havan bol olsun, yanakların şişmesin.'],
+      ['İlk ezgi: Sıcak Çörekler', 'Sekizlik notalar dörtlüklerin yarısı kadar sürer; her birine ayrı "tu" de. Havanı kesme, yalnız dilinle böl.'],
+      ['Küçük Hans', 'Beş nota: Si♭ pistonsuz, Do 1-3, Re 1-2, Mi♭ 1, Fa pistonsuz. Nefesi dört ölçüde bir al.'],
+      ['Neşeye Övgü', 'Yan yana notalar: her birinde piston değişir, dudağın neredeyse aynı kalır. Dört ölçüyü bir nefeste çalmayı dene.'],
+      ['Sol, La♭ ve La', 'Sol: 1. ve 2. piston, Re ile aynı. La♭: yalnız 1., Mi♭ ile aynı. La: yalnız 2. Parmak aynı, dudak farklı: hangi sesin çıkacağını dudağın seçer.'],
+      ['Si♭ majör gamı', 'İnce Si♭ de pistonsuzdur: dudak köşelerini biraz daha sık ve havanı hızlandır. Ağızlığı dudağına bastırma.'],
+      ['Daha Dün Annemizin', 'Si♭\'den Fa\'ya piston basmadan sıçrarsın: dudağını sık, havanı hızlandır. Fa\'yı çalmadan önce içinden duy.'],
+      ['Dudak çalışması', 'Hiç piston basma: notayı yalnız dudağın ve havan değiştirir. Yayın altında dilini kullanma, ses bir notadan ötekine kaysın.'],
+      ['Boru sesi: marş ritmi', 'Hepsi pistonsuz, eski süvari boruları gibi. Noktalı sekizlik uzun, ardındaki onaltılık kısa: "taaa-ta". Tiz Re\'de dudak köşelerini sık.'],
+      ['İzmir Marşı: 1. bölüm, yavaş', 'Marşın 1. bölümü yavaş hızda. Burada duyulduğu gibi, Sol minörde yazılıdır; trompetten bir oktav kalındır. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.']
+    ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

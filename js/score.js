@@ -713,6 +713,23 @@
     return text;
   }
 
+  /**
+   * Moved to another key, a note that was flat or sharp there can get two signs (a C flat a tone lower is a B double flat).
+   * A song that had no such note does not get one: it is written as the plain note that sounds the same. For a single line.
+   */
+  function plainSpelling(text, want, moved, original) {
+    const isDouble = (s) => s.at >= 0 && Math.abs(s.midi - naturalMidi(s.step)) > 1;
+    const doubles = writtenSounds(text, moved).filter(isDouble);
+    if (!doubles.length || original.some(isDouble)) return text;
+    // From the end, so that earlier places stay valid. Each gets its sign, as a note before it in the bar may have another.
+    for (const s of doubles.sort((a, b) => b.at - a.at)) {
+      const step = s.step + Math.sign(s.midi - naturalMidi(s.step));
+      const old = PITCH.exec(text.slice(s.at))[0];
+      text = text.slice(0, s.at) + ACCIDENTAL_FOR[s.midi - naturalMidi(step)] + writeStep(step) + text.slice(s.at + old.length);
+    }
+    return repairAccidentals(text, want, timeline(parseTunes(text)[0], false));
+  }
+
   // ------------------------------------------------------------------ strings that a guitar piece asks for
 
   /** Takes the string hints (!s1! the thinnest string … !s6!) out of a text; abcjs does not know them. */
@@ -827,18 +844,40 @@
 
   // ------------------------------------------------------------------ a song made ready for the screen
 
+  // A clef in what follows a K: or a voice's name: as clef=… or by its name alone, with a line and an octave.
+  const CLEF = /(?:^|\s+)(?:clef\s*=\s*"?[^\s"\]%]+"?|(?:treble|bass|alto|tenor)\d?(?:[+-](?:8|15))?(?=[\s\]%]|$))/g;
+  /** The text without clefs of its own, for an instrument whose player has chosen one. */
+  function dropClefs(abc) {
+    let begun = false;
+    return abc.replace(/^(K:|V:\s*\S+).*$|\[(K:|V:\s*[^\s\]]+)[^\]\n]*\]/gm, (field, line, inside) => {
+      const at = line ? line.length : inside.length + 1;
+      const left = field.slice(0, at) + field.slice(at).replace(CLEF, '');
+      const first = !begun;
+      begun = begun || line === 'K:';
+      if (left === field || first || !/^(?:K:|\[K:)\s*\]?$/.test(left)) return left;
+      // A later field that did nothing but change the clef goes too, but leaves no empty line, which would end the tune.
+      return line ? '%' : '';
+    });
+  }
+  /** The text with this clef from the start on; treble is what a text without one gets. */
+  function withClef(text, clef) {
+    return clef === 'treble' ? text : text.replace(/^K:[^%\n]*/m, (field) => field.trimEnd() + ' clef=' + clef);
+  }
+
   /**
    * Prepares a song for display: transposes (user shift + automatic octave), labels notes and drops
    * header lines the app shows itself. Returns { text, shift, autoOctave, move, info, base }.
    *
    * With an `instrument` other than the recorder (BF.instruments) the song, which is written at the pitch it sounds,
    * goes where that instrument's player reads it and then, with autoOctave, to the key and octave that suit it best
-   * (`move`, in semitones). A song made for the instrument (`written`: its own lessons) stands as it should already.
+   * (`move`, in semitones). A song made for the instrument (`written`: its own lessons) stands as it should already, or
+   * always equally far from it (instrument.ownShift).
    */
   function prepare(abc, options) {
     const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false }, options);
     const poly = !!(o.instrument && o.instrument.poly);
-    const hinted = takeHints(oneTempo(abc));
+    const clef = o.instrument && o.instrument.clef;
+    const hinted = takeHints(oneTempo(clef ? dropClefs(abc) : abc));
     abc = hinted.text;
     const tunes = parseTunes(abc);
     const base = timeline(tunes[0], poly);
@@ -849,7 +888,7 @@
     const auto = o.autoOctave && !inst ? bestOctave(midis) : 0;
     let move = inst && o.autoOctave && !o.written ? inst.move(midis, songInfo.key) : 0;
     // The user's own shift comes on top of the move: taken into it, the best key would only undo it.
-    let shift = user + 12 * auto + (inst && !o.written ? move - inst.concert : 0);
+    let shift = user + 12 * auto + (!inst ? 0 : o.written ? inst.ownShift : move - inst.concert);
     let text = abc;
     let warning = null;
     const several = tunes[0].lines.some((l) => l.staff && (l.staff.length > 1 || l.staff[0].voices.length > 1));
@@ -869,8 +908,10 @@
     // Reading it once more takes as long as the first time.
     let shifted = shift ? timeline(parseTunes(text)[0], poly) : base;
     if (shift) {
-      const want = writtenSounds(abc, base).map((s) => s.midi + shift);
-      const fixed = repairAccidentals(text, want, shifted);
+      const original = writtenSounds(abc, base);
+      const want = original.map((s) => s.midi + shift);
+      let fixed = repairAccidentals(text, want, shifted);
+      if (!several && !poly) fixed = plainSpelling(fixed, want, fixed === text ? shifted : timeline(parseTunes(fixed)[0], false), original);
       if (fixed !== text) {
         text = fixed;
         shifted = timeline(parseTunes(text)[0], poly);
@@ -890,6 +931,7 @@
     if (o.names) text = annotate(text, shifted);
     // The printed fingers are for the places on the neck that these notes had; a fifth one shows that a pianist's are meant.
     if (inst && inst.strings && (shift || /!5!/.test(text))) text = text.replace(/![1-5]!/g, '');
+    if (clef) text = withClef(text, clef);
     return {
       text: stripHeader(text),
       shift,

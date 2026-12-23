@@ -374,6 +374,26 @@
     return (brassWord(m) ? brassWord(m) + ' · ' : '') + valveText(VALVES[m] || 'ooo');
   }
 
+  /**
+   * The same brass instrument for a player who reads the bass clef, where the notes stand at the pitch that sounds. The
+   * fingers, the words and the advice go with the sound, so all of them are those of the treble clef's note for it, and
+   * a song that is moved to suit the instrument sounds the same with either clef.
+   */
+  function inBassClef(inst) {
+    const up = -inst.concert;
+    const keys = {};
+    for (let f = -5; f <= 6; f++) keys[f] = inst.fit.keys[movedFifths(f, up)];
+    return Object.assign({}, inst, {
+      clef: 'bass', concert: 0, ownShift: -up,
+      min: inst.min - up, max: inst.max - up, comfortMin: inst.comfortMin - up, comfortMax: inst.comfortMax - up,
+      fit: Object.assign({}, inst.fit, { keys }),
+      word(m) { return inst.word(m + up); },
+      fingering(m) { return inst.fingering(m + up); },
+      where(m) { return inst.where(m + up); },
+      tips(m) { return inst.tips(m + up); }
+    });
+  }
+
   // ------------------------------------------------------------------ piano keys
 
   // Where each key lies among the black ones: that is how a pianist finds it.
@@ -414,6 +434,10 @@
     // Set while its view is being made: the choice of instruments leaves it out.
     soon: false,
     concert: 0,
+    // Where a player can choose the clef, the one that is read here, 'treble' or 'bass'; null where the songs bring theirs.
+    clef: null,
+    // How far from the way they are written its own songs (song.instrument) stand for it, in semitones.
+    ownShift: 0,
     comfortMin: 60, comfortMax: 84,
     // The share of a note's length it sounds for: a wind player's tongue needs a moment, a string rings on.
     articulation: 0.9,
@@ -576,6 +600,7 @@
     chart: 'Bariton piston tablosu', chartShort: 'Piston tablosu', outText: 'baritonun aralığı dışında',
     // Written in the treble clef as for a trumpet, with the same fingers: it sounds an octave lower than one.
     concert: -14,
+    clef: 'treble',
     min: 54, max: 84, comfortMin: 58, comfortMax: 76,
     articulation: 0.92,
     fit: { low: 0.8, high: 2.6, keys: BRASS_KEYS },
@@ -683,7 +708,11 @@
 
   const get = (id) => list.find((x) => x.id === id) || list[0];
 
+  const bassClef = { baritone: inBassClef(get('baritone')) };
+  /** The instrument as a player of this clef reads it, where there is a choice; else as it is. */
+  const inClef = (id, clef) => (clef === 'bass' && bassClef[id]) || get(id);
+
   // How each family is drawn; the files that draw them add themselves (see flow.js for what a view has to offer).
   BF.views = BF.views || {};
-  BF.instruments = { list, get, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, arrangeTogether, isBlack, clamp, VALVES };
+  BF.instruments = { list, get, inClef, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, arrangeTogether, isBlack, clamp, VALVES };
 })(typeof window !== 'undefined' ? window : globalThis);

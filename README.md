@@ -11,7 +11,7 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım
 | **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım; melodisi ve bası birlikte 22 marş ve 23 gitar parçası |
 | **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Napoli şarkılarından Csárdás'a, mandolin için yazılmış ya da ona yakışan 21 parça |
 | **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; 9 ünlü dünya marşı, trompetin bilinen ezgileri ve boru çağrılarından 21 parça |
-| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın | 12 adım; 9 ünlü dünya marşı, bando soloları ve şarkılardan 20 parça |
+| **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın; sol ya da fa anahtarı | 12 adım; 9 ünlü dünya marşı, bando soloları ve şarkılardan 20 parça |
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
@@ -35,7 +35,7 @@ Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra mar
 
 Trompet ve baritonda bandoların çaldığı **Dünya marşları** da vardır: Alford'un Colonel Bogey'i, Planquette'in Sambre et Meuse'ü, J. F. Wagner'in Çift Başlı Kartal'ı, Teike'nin Alte Kameraden'i, Fučík'in Gladyatörlerin Girişi, Sousa'nın Washington Post'u, The Thunderer'ı, Semper Fidelis'i ve Liberty Bell'i. Thunderer, Semper Fidelis, Washington Post ve Liberty Bell'de iki çalgının partisi ayrıdır.
 
-Bir enstrümanın kendi parçaları kendiliğinden kaydırılmaz; kimisi o enstrümana uysun diye baştan başka bir tonda yazılmıştır. Ortak marşlar ve ezgiler enstrümana kolay gelen tona ve oktava kendiliğinden kaydırılır (Ayarlar → **Ton**). Bariton burada trompet gibi sol anahtarıyla yazılır.
+Bir enstrümanın kendi parçaları kendiliğinden kaydırılmaz; kimisi o enstrümana uysun diye baştan başka bir tonda yazılmıştır. Ortak marşlar ve ezgiler enstrümana kolay gelen tona ve oktava kendiliğinden kaydırılır (Ayarlar → **Ton**). Bariton trompet gibi sol anahtarıyla yazılır; fa anahtarıyla okuyorsan Ayarlar → **Nota yazısı**'ndan seçersin: notalar, adlar, dersler ve ipuçları o zaman duyulduğu gibi yazılır, parmaklar ve ses değişmez.
 
 **Marşlar:** İzmir Marşı, Osman Paşa Marşı, Gençlik Marşı, Hoş Gelişler Ola, Ceddin Deden, Ey Şanlı Ordu, Gafil Ne Bilir, Genç Osman, Estergon Kal'ası, Sivastopol Marşı, Sancak Marşı, Ordunun Duası, Cihad-ı Ekber Marşı, Şehzade Sultan Süleyman Marşı, Alay Marşı, Âmâlimiz Efkârımız, Neşide-i Zafer, İstiklal Marşı'nın 1924'teki ilk bestesi, Osmanlı saray marşları Mahmudiye, Mecidiye ve Aziziye, Kaçanik Marşı'nın kısa sürümü. Piyanoda hepsi iki elle, gitarda hepsi melodisi ve basıyla birlikte çalınır.
 

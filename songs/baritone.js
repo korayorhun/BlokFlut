@@ -1,5 +1,6 @@
 /*
- * BlokFlüt — pieces for the baritone in B♭, written in the treble clef a ninth above the sound.
+ * BlokFlüt — pieces for the baritone in B♭, written in the treble clef a ninth above the sound; `bass` is what is said
+ * otherwise to a player of the bass clef, for whom the app moves them down to where they sound.
  *
  * Only works whose composers and arrangers died in or before 1955, or old folk tunes; where the notes come from, who set
  * them and under which licence stands in each piece's "% Kaynak" lines and in songs/LICENSES.md. They are written as the
@@ -15,6 +16,7 @@
     group: 'Dünya marşları',
     title: 'Alford · Colonel Bogey',
     tip: 'İkinci bölümün ezgisi bandoda bas çalgılarındır, yani seninki: geniş, dolu ve vurgulu çal. İlk bölümdeki Sol-Mi çağrısını ise hafif tut, aradaki esleri tam say.',
+    bass: { tip: 'İkinci bölümün ezgisi bandoda bas çalgılarındır, yani seninki: geniş, dolu ve vurgulu çal. İlk bölümdeki Fa-Re çağrısını ise hafif tut, aradaki esleri tam say.' },
     abc: String.raw`X:1
 T:Alford · Colonel Bogey
 C:Kenneth J. Alford (1881–1945) · 1914
@@ -61,6 +63,7 @@ G2 z2 (EF^FG) | !>!c2 z2 !>!E2 z2 | !>!F8- |1 F2 z2 !p!.c.c.c.c :|2 F2 z2 {CDE}F
     group: 'Dünya marşları',
     title: 'Planquette · Sambre et Meuse Alayı',
     tip: 'Fransız ordusunun geçit marşı: 1870\'lerin bir şarkısı bandoya uyarlanmıştır. Son bölümdeki uzun La, Fa ve Re\'ler bandoda trombonla birlikte baritonun ezgisidir; onları sonuna kadar dolu tut.',
+    bass: { tip: 'Fransız ordusunun geçit marşı: 1870\'lerin bir şarkısı bandoya uyarlanmıştır. Son bölümdeki uzun Sol, Mi♭ ve Do\'lar bandoda trombonla birlikte baritonun ezgisidir; onları sonuna kadar dolu tut.' },
     abc: String.raw`X:1
 T:Planquette · Sambre et Meuse Alayı
 C:Robert Planquette (1848–1903) · bando için Joseph Rauski (1837–1910)
@@ -105,6 +108,7 @@ c2 z2 | !>!c z !>!c z | !>!c z z2 |]
     group: 'Dünya marşları',
     title: 'J. F. Wagner · Çift Başlı Kartal (op. 159)',
     tip: 'İkinci bölüm (Do-Sol-Mi) bas ezgisidir: her notaya aynı ağırlığı ver, sesi kısaltma. Trioda ise ezgi yumuşar; bağlı notaları tek solukta söyle.',
+    bass: { tip: 'İkinci bölüm (Si♭-Fa-Re) bas ezgisidir: her notaya aynı ağırlığı ver, sesi kısaltma. Trioda ise ezgi yumuşar; bağlı notaları tek solukta söyle.' },
     abc: String.raw`X:1
 T:J. F. Wagner · Çift Başlı Kartal (op. 159)
 C:Josef Franz Wagner (1856–1908)
@@ -139,6 +143,7 @@ F8- | F2 z2 !p!c4 :|2 F2 z2 !>!c4 | f2ff f2 z2 |]
     group: 'Dünya marşları',
     title: 'Sousa · The Washington Post',
     tip: 'Ölçüyü ikiye say, sekizlikleri üçer üçer hisset. Trio baritonun rahat aralığındadır; ezginin arasına giren Sol-Fa♯-Sol cevapları basların sesidir, onları biraz öne çıkar.',
+    bass: { tip: 'Ölçüyü ikiye say, sekizlikleri üçer üçer hisset. Trio baritonun rahat aralığındadır; ezginin arasına giren Fa-Mi-Fa cevapları basların sesidir, onları biraz öne çıkar.' },
     abc: String.raw`X:1
 T:Sousa · The Washington Post
 C:John Philip Sousa (1854–1932) · 1889
@@ -176,6 +181,7 @@ G z (G ^F2 G) | A z A B z G |1 c2 (G ^F2 G | G,2) (g ^f2 g :|2 c2) (G ^F2) !>!B 
     group: 'Dünya marşları',
     title: 'Sousa · The Thunderer (bariton partisi)',
     tip: 'Sousa\'nın bando baskısındaki bariton partisi: ilk bölümde ezgiye karşı ses, trioda ezginin kendisi. Re-Fa♯-La, Re-Sol-Si diye açılan akorlarda son notaya yaslan.',
+    bass: { tip: 'Sousa\'nın bando baskısındaki bariton partisi: ilk bölümde ezgiye karşı ses, trioda ezginin kendisi. Do-Mi-Sol, Do-Fa-La diye açılan akorlarda son notaya yaslan.' },
     abc: String.raw`X:1
 T:Sousa · The Thunderer (bariton partisi)
 C:John Philip Sousa (1854–1932) · 1889
@@ -261,6 +267,7 @@ DGB dGB | ded c2 d | g2 G B2 d |1 G2 !>!B !>!d2 !>!g :|2 G2 z z3 |]
     group: 'Dünya marşları',
     title: 'Teike · Alte Kameraden (Eski Silah Arkadaşları)',
     tip: 'Trionun ezgisi (Fa-Sol-La-Si♭) bandoda eufonyum ve baritonundur: uzun notaları bağlı ve sıcak söyle. Pesteki La ve Re için dudağını gevşet, havayı yavaşlatma.',
+    bass: { tip: 'Trionun ezgisi (Mi♭-Fa-Sol-La♭) bandoda eufonyum ve baritonundur: uzun notaları bağlı ve sıcak söyle. Pesteki Sol ve Do için dudağını gevşet, havayı yavaşlatma.' },
     abc: String.raw`X:1
 T:Teike · Alte Kameraden (Eski Silah Arkadaşları)
 C:Carl Teike (1864–1922) · 1889
@@ -402,6 +409,7 @@ f8 | g4 ^g4 | (a8 | f4) f4 | !>!f8 | !>!e4 !>!d4 |
     group: 'Kolay parçalar',
     title: 'Vaccai · 1. Ders: Gam (Metodo pratico)',
     tip: 'Şan dersi: gamın her notası bir sonrakine boşluk bırakmadan bağlansın, yalnız suslarda nefes al. Dört ölçüyü aynı hava hızıyla çal; Fa♯ 2., Si♭ 1. pistondur.',
+    bass: { tip: 'Şan dersi: gamın her notası bir sonrakine boşluk bırakmadan bağlansın, yalnız suslarda nefes al. Dört ölçüyü aynı hava hızıyla çal; Mi 2., La♭ 1. pistondur.' },
     abc: String.raw`X:1
 T:Vaccai · 1. Ders: Gam (Metodo pratico)
 C:Nicola Vaccai (1790–1848) · Metodo pratico di canto, 1832, Lezione I: "Manca sollecita"
@@ -425,6 +433,7 @@ e2 d c | (B A) G F | E2 D3/ D/ | C2 z2 |]
     group: 'Kolay parçalar',
     title: 'Bishop · Home, Sweet Home',
     tip: 'Noktalı dörtlüğü tam say, ardındaki sekizlik kısa kalsın. Bağlı La ve Fa üç vuruş sürer: önce sonuna kadar tut, sonra nefes al.',
+    bass: { tip: 'Noktalı dörtlüğü tam say, ardındaki sekizlik kısa kalsın. Bağlı Sol ve Mi♭ üç vuruş sürer: önce sonuna kadar tut, sonra nefes al.' },
     abc: String.raw`X:1
 T:Bishop · Home, Sweet Home
 C:Henry Rowley Bishop (1786–1855) · Clari operasından, 1823
@@ -452,6 +461,7 @@ c8 | !>(!(B4 G4)!>)! | !wedge!F4 !wedge!G4 | A4- A2 c2 |
     group: 'Kolay parçalar',
     title: 'Giordani · Caro mio ben',
     tip: 'Ağır ve bağlı bir aryadır: noktalı sekizlikleri tam say, ardından gelen onaltılık kısa ama yumuşak olsun. 4. ölçüde Do\'dan kalın Si\'ye (2. piston) inerken dudağını gevşet, havanı kesme. Uzatma işaretli uzun Sol\'ler için nefes sakla.',
+    bass: { tip: 'Ağır ve bağlı bir aryadır: noktalı sekizlikleri tam say, ardından gelen onaltılık kısa ama yumuşak olsun. 4. ölçüde Si♭\'den kalın La\'ya (2. piston) inerken dudağını gevşet, havanı kesme. Uzatma işaretli uzun Fa\'lar için nefes sakla.' },
     abc: String.raw`X:1
 T:Giordani · Caro mio ben
 C:Giuseppe Giordani (1751–1798) adıyla bilinir · Arya, 1780'ler
@@ -478,6 +488,7 @@ E4 D3 C | C4 |]
     group: 'Kolay parçalar',
     title: 'Tosti · Malìa',
     tip: 'Şarkı 3/4\'lüktür ve her cümle birinci vuruşta bir susla başlar: nefesi orada al, dört ölçüyü tek solukta bağla. 9-11. ölçülerde Sol\'den Sol♯\'e geçerken yalnız pistonlar (2-3) değişir, havan aynı kalır.',
+    bass: { tip: 'Şarkı 3/4\'lüktür ve her cümle birinci vuruşta bir susla başlar: nefesi orada al, dört ölçüyü tek solukta bağla. 9-11. ölçülerde Fa\'dan Fa♯\'e geçerken yalnız pistonlar (2-3) değişir, havan aynı kalır.' },
     abc: String.raw`X:1
 T:Tosti · Malìa
 C:Francesco Paolo Tosti (1846–1916) · İtalyan salon şarkısı, 1887
@@ -508,6 +519,7 @@ z C C | E D C | E !tenuto!D- D/C/ | C2 z :|
     group: 'Kolay parçalar',
     title: 'Holst · Jüpiter: Thaxted ilahisi (Gezegenler)',
     tip: 'Cümleler dört ölçüdür: nefesi uzun notadan sonra, iki sekizlikten önce al. Ortada ezgi kalın Do ve Re\'ye iner; orada dudağını gevşet, havanı azaltma.',
+    bass: { tip: 'Cümleler dört ölçüdür: nefesi uzun notadan sonra, iki sekizlikten önce al. Ortada ezgi kalın Si♭ ve Do\'ya iner; orada dudağını gevşet, havanı azaltma.' },
     abc: String.raw`X:1
 T:Holst · Jüpiter: Thaxted ilahisi (Gezegenler)
 C:Gustav Holst (1874–1934) · "Jüpiter"in orta ezgisi (Op. 32), ilahi biçimi, 1921
@@ -533,6 +545,7 @@ A3c B>G | (cd) e2 e2 | ed c2 d2 | c4 |]
     group: 'Kolay parçalar',
     title: 'Tosti · Sogno',
     tip: '6/8\'i ölçüde iki büyük vuruş gibi say, sekizlikleri konuşur gibi eşit ve bağlı çal. Baştaki Do♯ (1-2-3) biraz tiz çıkar: dudağını gevşetip sesi yerine indir. Nefesi uzun notalardan sonraki suslarda al.',
+    bass: { tip: '6/8\'i ölçüde iki büyük vuruş gibi say, sekizlikleri konuşur gibi eşit ve bağlı çal. Baştaki Si (1-2-3) biraz tiz çıkar: dudağını gevşetip sesi yerine indir. Nefesi uzun notalardan sonraki suslarda al.' },
     abc: String.raw`X:1
 T:Tosti · Sogno
 C:Francesco Paolo Tosti (1846–1916) · Salon şarkısı, 1886
@@ -564,6 +577,7 @@ A3 {GA}G2 F | F3- F z z |]
     group: 'Kolay parçalar',
     title: 'Holst · 2. Süit: Sözsüz Şarkı (I\'ll Love My Love)',
     tip: 'Uzun yayları tek nefeste çal: nefesi yaydan hemen önce, uzun notanın sonunda al. Mi hep natüreldir, donanımdaki bemole kanma.',
+    bass: { tip: 'Uzun yayları tek nefeste çal: nefesi yaydan hemen önce, uzun notanın sonunda al. Re hep natüreldir, donanımdaki bemole kanma.' },
     abc: String.raw`X:1
 T:Holst · 2. Süit: Sözsüz Şarkı (I'll Love My Love)
 C:Gustav Holst (1874–1934) · Askerî Bando için 2. Süit, Op. 28 No. 2, 2. bölüm; ezgi: Cornwall halk ezgisi "I'll Love My Love"
@@ -593,6 +607,7 @@ G3 A B3 c | d=e f2 !fermata!g2) (dc | B4 A4 | G6) |]
     group: 'Kolay parçalar',
     title: 'Bach (Stölzel) · Bist du bei mir (BWV 508)',
     tip: '8. ve 17. ölçüdeki noktalı ritmi koşturma: uzun nota dolu, onaltılık hafif. Do\'dan Fa\'ya inerken (3. ölçü) dudağını gevşet ama havanı kesme.',
+    bass: { tip: '8. ve 17. ölçüdeki noktalı ritmi koşturma: uzun nota dolu, onaltılık hafif. Si♭\'den Mi♭\'e inerken (3. ölçü) dudağını gevşet ama havanı kesme.' },
     abc: String.raw`X:1
 T:Bach (Stölzel) · Bist du bei mir (BWV 508)
 C:Gottfried Heinrich Stölzel (1690–1749) · Anna Magdalena Bach'ın nota defterinden, 1725
@@ -627,6 +642,7 @@ c6 |]
     group: 'Kolay parçalar',
     title: 'Schubert · An die Musik (D 547)',
     tip: 'Her cümle dörtlük susla başlar: nefesi orada al, sonra uzun Mi\'leri sonuna kadar tut. 11. ölçüde tiz Mi\'den Fa\'ya inen sekizlikleri ikişer ikişer bağla, hızlanma.',
+    bass: { tip: 'Her cümle dörtlük susla başlar: nefesi orada al, sonra uzun Re\'leri sonuna kadar tut. 11. ölçüde tiz Re\'den Mi♭\'e inen sekizlikleri ikişer ikişer bağla, hızlanma.' },
     abc: String.raw`X:1
 T:Schubert · An die Musik (D 547)
 C:Franz Schubert (1797–1828) · Op. 88 No. 4, 1817
@@ -652,6 +668,7 @@ C4 z4 |]
     group: 'Orta parçalar',
     title: 'Holst · 2. Süit, Marş: bariton solosu (Swansea Town)',
     tip: '2/2\'lik: ölçüde iki vuruş duy. Cümleler dört ölçüdür; nefesi uzun Sol\'den sonra, kısa notalardan önce al. Mi\'den tiz La\'ya çıkan dörtlü aralıkta havanı hızlandır, dudağını sıkma.',
+    bass: { tip: '2/2\'lik: ölçüde iki vuruş duy. Cümleler dört ölçüdür; nefesi uzun Fa\'dan sonra, kısa notalardan önce al. Re\'den tiz Sol\'e çıkan dörtlü aralıkta havanı hızlandır, dudağını sıkma.' },
     abc: String.raw`X:1
 T:Holst · 2. Süit, Marş: bariton solosu (Swansea Town)
 C:Gustav Holst (1874–1934) · Askerî Bando için 2. Süit, Op. 28 No. 2, 1. bölüm; ezgi: İngiliz halk ezgisi "Swansea Town"
@@ -680,6 +697,7 @@ d3 e | d c A F) | G4- | G2 |]
     group: 'Orta parçalar',
     title: 'Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)',
     tip: 'Ezgi hep aynı cümleyle döner; ikinci kıta minörde başlar: La\'lar La♭ (2-3) olur, sonra yeniden La\'ya (1-2) döner. Üçlemeyi acele etmeden, eşit üç nota çal. Ortadaki fırtınalı bölümde Re♭\'den bir oktav aşağı inerken havanı kesme.',
+    bass: { tip: 'Ezgi hep aynı cümleyle döner; ikinci kıta minörde başlar: Sol\'ler Sol♭ (2-3) olur, sonra yeniden Sol\'e (1-2) döner. Üçlemeyi acele etmeden, eşit üç nota çal. Ortadaki fırtınalı bölümde Do♭\'den bir oktav aşağı inerken havanı kesme.' },
     abc: String.raw`X:1
 T:Schubert · Ihlamur Ağacı (Der Lindenbaum, D 911 No. 5)
 C:Franz Schubert (1797–1828) · Kış Yolculuğu, 1827
@@ -715,6 +733,7 @@ G3 G GG | A3/2B/ c2 z c | (f2 c)A BG | c4 z c |
     group: 'Orta parçalar',
     title: 'Dvořák · Annemin Öğrettiği Şarkılar (Op. 55 No. 4)',
     tip: '3. ölçüde Do\'dan tiz Fa\'ya çıkıp bir oktav aşağı inersin: havanı kesme, yalnız dudağın değişsin. İkinci kıtada aynı yer üç hızlı notayla (üçleme) başlar; onları hafif ve çabuk geç.',
+    bass: { tip: '3. ölçüde Si♭\'den tiz Mi♭\'e çıkıp bir oktav aşağı inersin: havanı kesme, yalnız dudağın değişsin. İkinci kıtada aynı yer üç hızlı notayla (üçleme) başlar; onları hafif ve çabuk geç.' },
     abc: String.raw`X:1
 T:Dvořák · Annemin Öğrettiği Şarkılar (Op. 55 No. 4)
 C:Antonín Dvořák (1841–1904) · Çingene Ezgileri, 1880
@@ -744,6 +763,7 @@ B2 (AG) | B2 (AG) | ((3B/c/d/ e2E) | E2 z2 |
     group: 'Orta parçalar',
     title: 'Mozart · In diesen heil\'gen Hallen (Sihirli Flüt)',
     tip: 'Çok ağır bir bas aryasıdır: ölçüyü dört sekizlik olarak say, onaltılıkları eşit ve bağlı tut. 8. ölçüdeki otuzikilikleri önce yavaş ve ayrı çalış. Sona doğru ezgi kalın Sol\'e (1-3) iner: orada dudağını gevşet, havayı bol ver.',
+    bass: { tip: 'Çok ağır bir bas aryasıdır: ölçüyü dört sekizlik olarak say, onaltılıkları eşit ve bağlı tut. 8. ölçüdeki otuzikilikleri önce yavaş ve ayrı çalış. Sona doğru ezgi kalın Fa\'ya (1-3) iner: orada dudağını gevşet, havayı bol ver.' },
     abc: String.raw`X:1
 T:Mozart · In diesen heil'gen Hallen (Sihirli Flüt)
 C:Wolfgang Amadeus Mozart (1756–1791) · Sihirli Flüt, K. 620, 1791
@@ -771,6 +791,7 @@ FB, CC | F2 A,2 | (G,2 B,)D | (DC2)(D/E/) |1 F2 z c :|2 F2 z2 |]
     group: 'Orta parçalar',
     title: 'Brahms · Sapphische Ode (Op. 94 No. 4)',
     tip: '3/2\'lik ölçülerde altı dörtlük say. Ezgi hep kalın Do\'ya iner: orada havanı azaltma, sesi de zorlama. Yarım susların hepsinde bol nefes al.',
+    bass: { tip: '3/2\'lik ölçülerde altı dörtlük say. Ezgi hep kalın Si♭\'e iner: orada havanı azaltma, sesi de zorlama. Yarım susların hepsinde bol nefes al.' },
     abc: String.raw`X:1
 T:Brahms · Sapphische Ode (Op. 94 No. 4)
 C:Johannes Brahms (1833–1897) · Beş Şarkı, 1884
@@ -797,6 +818,7 @@ E2 FC (^G2 A)F | d4 c2 z2 | z4 f2 _e2 | [M:3/2] _d2 c2 =B2 c_A (G2 A)F |
     group: 'Orta parçalar',
     title: 'Massenet · Élégie (Op. 10 No. 5)',
     tip: 'İlk iki nota arasında bir oktav vardır: kalın Mi\'yi yumuşak başlat, havanı hızlandırıp tiz Mi\'ye kaydır. Noktalı ritimdeki onaltılıkları uzun notaya yapıştırma, kısa ama dolu çal.',
+    bass: { tip: 'İlk iki nota arasında bir oktav vardır: kalın Re\'yi yumuşak başlat, havanı hızlandırıp tiz Re\'ye kaydır. Noktalı ritimdeki onaltılıkları uzun notaya yapıştırma, kısa ama dolu çal.' },
     abc: String.raw`X:1
 T:Massenet · Élégie (Op. 10 No. 5)
 C:Jules Massenet (1842–1912) · Les Érinnyes'in viyolonsel ezgisi, şarkı biçimi, 1875
@@ -824,6 +846,7 @@ e2 z6 |]
     group: 'Orta parçalar',
     title: 'Saint-Saëns · Kuğu (Hayvanlar Karnavalı)',
     tip: 'Ölçüde altı dörtlük vardır ve ezgi su gibi akar: nefesi suslarda al, bağlı notalarda havayı hiç kesme. 7. ölçüde kalın Si\'den tiz Re♯\'e çıkan gamı önce yavaş, diyezlerin pistonlarını ezberleyerek çalış. Sondaki uzun Do için nefes sakla.',
+    bass: { tip: 'Ölçüde altı dörtlük vardır ve ezgi su gibi akar: nefesi suslarda al, bağlı notalarda havayı hiç kesme. 7. ölçüde kalın La\'dan tiz Do♯\'e çıkan gamı önce yavaş, diyezlerin pistonlarını ezberleyerek çalış. Sondaki uzun Si♭ için nefes sakla.' },
     abc: String.raw`X:1
 T:Saint-Saëns · Kuğu (Hayvanlar Karnavalı)
 C:Camille Saint-Saëns (1835–1921) · Hayvanlar Karnavalı, 1886
@@ -851,6 +874,7 @@ K:C
     group: 'Orta parçalar',
     title: 'Schumann · Ich grolle nicht (Op. 48 No. 7)',
     tip: 'Ezgi konuşur gibi aynı notada tekrarlar: her sekizliğe ayrı "tu" de, notaları kısaltma. 27. ölçüdeki tiz La\'dan önce derin nefes al; zor gelirse orada Re çal, Schumann ona da izin verir.',
+    bass: { tip: 'Ezgi konuşur gibi aynı notada tekrarlar: her sekizliğe ayrı "tu" de, notaları kısaltma. 27. ölçüdeki tiz Sol\'den önce derin nefes al; zor gelirse orada Do çal, Schumann ona da izin verir.' },
     abc: String.raw`X:1
 T:Schumann · Ich grolle nicht (Op. 48 No. 7)
 C:Robert Schumann (1810–1856) · Dichterliebe (Şair Aşkı), 1840
@@ -881,6 +905,7 @@ C4 z4 |]
     group: 'Orta parçalar',
     title: 'Leoncavallo · Mattinata',
     tip: '6/8\'i ölçüde iki büyük vuruş gibi say. Onaltılık üçlemeler (2. ölçü) dilsiz, tek hareketle döner. Nakarat ikinci kez bir oktav yukarıda biter: son Fa\'lara nefes sakla.',
+    bass: { tip: '6/8\'i ölçüde iki büyük vuruş gibi say. Onaltılık üçlemeler (2. ölçü) dilsiz, tek hareketle döner. Nakarat ikinci kez bir oktav yukarıda biter: son Mi♭\'lere nefes sakla.' },
     abc: String.raw`X:1
 T:Leoncavallo · Mattinata
 C:Ruggero Leoncavallo (1857–1919) · 1904
@@ -941,6 +966,7 @@ A6) | D6 |]
     group: 'Zor parçalar',
     title: 'Musorgski · Bydło (Bir Sergiden Tablolar)',
     tip: 'Orkestra uyarlamasında çoğu kez eufonyumla çalınan ünlü solo. Bütün notalar ağır ve doludur: sesi yalnız suslarda kes. Re\'den tiz La\'ya (1-2) sıçrarken havanı önceden hızlandır, dudağını sıkma. Tema orta bölümden sonra yeniden gelir; gücünü oraya sakla.',
+    bass: { tip: 'Orkestra uyarlamasında çoğu kez eufonyumla çalınan ünlü solo. Bütün notalar ağır ve doludur: sesi yalnız suslarda kes. Do\'dan tiz Sol\'e (1-2) sıçrarken havanı önceden hızlandır, dudağını sıkma. Tema orta bölümden sonra yeniden gelir; gücünü oraya sakla.' },
     abc: String.raw`X:1
 T:Musorgski · Bydło (Bir Sergiden Tablolar)
 C:Modest Musorgski (1839–1881) · Bir Sergiden Tablolar, 1874

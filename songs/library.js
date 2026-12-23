@@ -3847,6 +3847,17 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   // Which of the songs above suit another instrument as well: ids by the instrument's (its own song file says them).
   const shared = {};
 
+  // Sentences that hold for the recorder only: its fingers and holes, and notes by the names they have in its key.
+  const RECORDER = /delik|deliğ|parma[kğ]|kapalı|kapan|kapat|çatal|üfle|(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])(?:Do|Re|Mi|Fa|Sol|La|Si)(?![a-zçğıöşü])/;
+  // And those that only a wind player can follow.
+  const BREATH = /nefes|(?:^|\s)dil|"tu/i;
+  /** What the advice of a song of the recorder says to a player of another instrument: its other sentences. */
+  function adviceFor(instrument, tip) {
+    const plucked = instrument === 'mandolin' || instrument === 'guitar';
+    return (tip || '').replace(/([.!?])\s+(?=[A-ZÇĞİÖŞÜ"])/g, '$1\n').split('\n')
+      .filter((sentence) => !RECORDER.test(sentence) && !(plucked && BREATH.test(sentence))).join(' ');
+  }
+
   /**
    * The songs for an instrument, in the order of its list. The melodies of this file are the recorder's; another
    * instrument has its own pieces and takes over the marches and tunes that suit it. The piano and the guitar, which
@@ -3858,7 +3869,7 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
     if (instrument === 'alto') return songs.filter((s) => !s.instrument || s.instrument === instrument);
     if (!shared[instrument]) return mine.concat(common);
     const taken = shared[instrument].map((id) => common.find((s) => s.id === id)).filter(Boolean)
-      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler' }));
+      .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler', tip: adviceFor(instrument, s.tip) }));
     const all = mine.concat(taken);
     return OWN_GROUPS.flatMap((g) => all.filter((s) => s.group === g));
   }
