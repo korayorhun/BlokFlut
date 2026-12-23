@@ -371,6 +371,10 @@
       // The loop's range and the layout that the bars' ring values were made for (_ring).
       this.ringRange = null;
       this.ringL = null;
+      // The round (as `turn` counts them) after a lead-in that the loop's lines were fitted to (_joinRing), and whether
+      // the copy with the lead-in has its loop's bars on them too.
+      this.joined = NaN;
+      this.leadRing = false;
       // The loop that the layout has room for (_fitLoop), null without one.
       this.looped = null;
       this._tick = (t) => this._frame(t);
@@ -1171,6 +1175,7 @@
       const bars = this.bars;
       this.ringRange = range;
       this.ringL = L;
+      this.joined = NaN;
       for (const b of bars) b.ring = null;
       const i0 = firstFrom(bars, range[0] - EPS);
       const n = firstFrom(bars, range[1] - EPS) - i0;
@@ -1229,6 +1234,67 @@
         bars[i0 + j].ring.odd = { ...bars[i0 + j].ring, line, alt, word, joins };
       }
       return labelled ? Math.min(1, waiting / labelled) : 0;
+    }
+
+    /**
+     * Played into from before it (leadCopyOf), a loop has its first round on the song's lines, and a name of the next one
+     * (`turn`) could have to wait for one of those, once. Any two of the loop's lines can change places in all rounds
+     * alike, but for tight ones; so the one that begins first goes where the song's names end first. Where that does not
+     * help, the first round is on the loop's lines too, if those go on from the names before it.
+     */
+    _joinRing(turn, range) {
+      const L = this.L;
+      this.joined = turn;
+      this.leadRing = false;
+      const run = this.bars.filter((b) => b.ring && this._labelled(b));
+      if (L.nameStop || !L.lines || !run.length) return;
+      const name = L.tight ? L.cls.name : L.cls.hw;
+      const least = L.tight ? SEP_TIGHT : L.nameSep;
+      const regOf = (b) => (L.tight ? this.labels[b.lid].reg : '');
+      // Where the names and words of the loop's round `t` begin on each line, `shift` pixels on.
+      const opens = (t, shift) => {
+        const open = Array(L.lines).fill(Infinity);
+        const add = (row, x) => { open[row] = Math.min(open[row], x + shift); };
+        for (const b of run) {
+          const o = (t & 1 && b.ring.odd) || b.ring;
+          if (o.line < 0) continue;
+          add(o.line, b.w0 * L.px - name[QUIET][b.lid]);
+          if (regOf(b) && !o.joins) add(o.word, b.w0 * L.px - L.cls.word[QUIET][b.lid]);
+        }
+        return open;
+      };
+      // Where those of the song's names before `w` end.
+      const endsBefore = (w) => {
+        const end = Array(L.lines).fill(-Infinity);
+        end.last = null;
+        for (const b of this.bars) {
+          if (b.w0 >= w - EPS) break;
+          if (!this._labelled(b)) continue;
+          const x = b.w0 * L.px;
+          end[b.line >= 0 ? b.line : b.alt] = x + name[BOLD][b.lid];
+          if (regOf(b) && b.line >= 0) end[b.word] = x + L.cls.word[BOLD][b.lid];
+          end.last = b;
+        }
+        return end;
+      };
+      // A first name that shares the word before it needs that one there.
+      const head = run[0];
+      const fits = (end, open) => end.every((x, row) => x + least <= open[row]) &&
+        (!head.ring.joins || (!!end.last && regOf(end.last) === regOf(head) && end.last.word === head.ring.word));
+      const end = endsBefore(range[1]);
+      const open = opens(turn, (range[1] - range[0]) * L.px);
+      if (fits(end, open)) return;
+      if (!L.tight) {
+        const rows = open.map((x, row) => row);
+        const byEnd = rows.slice().sort((a, b) => end[a] - end[b]);
+        const to = [];
+        rows.sort((a, b) => (open[a] === open[b] ? a - b : open[a] - open[b])).forEach((row, k) => { to[row] = byEnd[k]; });
+        if (rows.every((row) => end[to[row]] + least <= open[row])) {
+          for (const b of run) for (const o of [b.ring, b.ring.odd]) if (o && o.line >= 0) o.line = to[o.line];
+          return;
+        }
+      }
+      this.leadRing = fits(endsBefore(range[0]), opens(turn - 1, 0));
     }
 
     /**
@@ -1695,7 +1761,10 @@
       // in view may stand half beyond it.
       const right = pos + (L.cutX - L.lineX + L.dot / 2) / L.px;
       const strips = this.strips(left, right);
-      if (strips !== WHOLE && (strips.range !== this.ringRange || this.ringL !== L)) this._ring(strips.range);
+      if (strips !== WHOLE) {
+        if (strips.range !== this.ringRange || this.ringL !== L) this._ring(strips.range);
+        if (strips.lead === 0 && this.turn + 1 !== this.joined) this._joinRing(this.turn + 1, strips.range);
+      }
       const F = this._find(pos, strips, this.F);
       this.active = F.active;
       this._drawCount();
@@ -1819,8 +1888,9 @@
         const shift = strips[s][0];
         const from = strips[s][1];
         const to = strips[s][2];
-        // 1 or 2: the loop's values for even or for odd rounds (_laid).
-        const ring = strips !== WHOLE && from !== -Infinity ? 1 + ((this.turn + strips.k0 + s) & 1) : 0;
+        // 1 or 2: the loop's values for even or for odd rounds (_laid); 0: the song's, for a copy with a lead-in, whose
+        // bars before the loop have no others.
+        const ring = strips !== WHOLE && (from !== -Infinity || this.leadRing) ? 1 + ((this.turn + strips.k0 + s) & 1) : 0;
         for (let i = firstFrom(bars, Math.max(from, left - shift) - EPS); i < bars.length; i++) {
           const b = bars[i];
           if (b.w0 < from - EPS) continue;

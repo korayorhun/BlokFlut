@@ -4202,6 +4202,14 @@
     trumpet: [['trompet-reveille', 1, 320, 568, false, 'turns'], ['beethoven-turk-marsi', 29, 390, 844, true], ['trompet-clarke-danimarka-prensi', 1, 390, 844, true], ['izmir-marsi', 20, 390, 844, false]],
     baritone: [['bizet-habanera', 48, 568, 280, true], ['kacanik-marsi', 28, 320, 568, false]]
   };
+  // Loops (from a bar to a bar) that left a name without a place for once when the music played into them from before.
+  const LEAD_LOOPS = {
+    alto: [['izmir-marsi', 20, 20, 320, 568], ['mozart-alla-turca', 33, 34, 568, 280]],
+    guitar: [['gitar-mars-kacanik', 35, 35, 320, 568], ['gitar-tarrega-alhambra', 102, 102, 320, 568]],
+    mandolin: [['genc-osman', 30, 30, 320, 568], ['radetzky-marsi', 21, 21, 320, 568]],
+    trumpet: [['izmir-marsi', 3, 3, 320, 568], ['trompet-haydn-final', 19, 19, 320, 568]],
+    baritone: [['bizet-toreador', 65, 65, 320, 568], ['hos-gelisler-ola', 5, 5, 390, 844]]
+  };
   for (const id of Object.keys(CLOSE_SONGS)) {
     await test('app: ' + id + ', close notes', async () => {
       const f = await loadFrame('../index.html?test&view=flow&theme=light&inst=' + id + '#/' + CLOSE_SONGS[id][0], 390, 844);
@@ -4288,6 +4296,15 @@
         for (let i = 0; i < n; i++) { blits = []; vsync(1); look(); }
         P.pause();
       };
+      // The line of each name in view, by its bar and where that is in the music as it is played, round after round.
+      const rows = () => {
+        const [a, z] = P.loopRange();
+        const at = new Map();
+        for (const r of blits) if (r.a > 0.02) at.set(flow.pBar[r.k].index + ':' + Math.round(((flow.pX[r.k] - flow.L.lineX) / flow.L.px + flow.target + flow.off + P.loopCount * (z - a)) * 500), r.y + flow.L.cls.looks[r.spr === flow.labels[flow.pBar[r.k].lid].spr[0] ? 0 : 1].head);
+        return at;
+      };
+      const moved = [];
+      const still = (was, now) => { for (const [k, y] of now) if (was.has(k) && Math.abs(was.get(k) - y) > 2) moved.push(k + ' ' + (y - was.get(k)).toFixed(0)); };
       try {
         for (const song of CLOSE_SONGS[id]) {
           app.openSong(song);
@@ -4370,15 +4387,7 @@
             vsync(40);
             return Math.max(150, Math.ceil(2.5 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60));
           };
-          // The line of each name in view, by its bar and where that is in the music as it is played, round after round.
-          const rows = () => {
-            const [a, z] = P.loopRange();
-            const at = new Map();
-            for (const r of blits) if (r.a > 0.02) at.set(flow.pBar[r.k].index + ':' + Math.round(((flow.pX[r.k] - flow.L.lineX) / flow.L.px + flow.target + flow.off + P.loopCount * (z - a)) * 500), r.y + flow.L.cls.looks[r.spr === flow.labels[flow.pBar[r.k].lid].spr[0] ? 0 : 1].head);
-            return at;
-          };
-          const moved = [];
-          const still = (was, now) => { for (const [k, y] of now) if (was.has(k) && Math.abs(was.get(k) - y) > 2) moved.push(k + ' ' + (y - was.get(k)).toFixed(0)); };
+          moved.length = 0;
           watch();
           over.length = off.length = waits.length = 0;
           let made = 0;
@@ -4443,6 +4452,76 @@
             delete flow._layout;
             unwatch();
           }
+        }
+        for (const [song, from, to, fw, fh] of LEAD_LOOPS[id] || []) {
+          f.width = fw;
+          f.height = fh;
+          await wait(120);
+          app.openSong(song);
+          flow._resize();
+          P.setLoop({ on: false });
+          P.seek(flow.bars.find((b) => b.w0 >= app.state.tl.measures[from - 2].startW - 1e-9).index);
+          vsync(40);
+          watch();
+          over.length = off.length = waits.length = moved.length = 0;
+          let frames = 0;
+          try {
+            P.play({ countIn: false });
+            vsync(2);
+            P.setLoop({ on: true, from, to });
+            const [a, z] = P.loopRange();
+            const most = Math.ceil((3.2 * (z - a) + 2 * (app.state.tl.measures[from - 1].startW - app.state.tl.measures[from - 2].startW)) * flow.msPerWhole / 1000 / P.speed * 60);
+            let was = null;
+            for (; frames < most && P.loopCount < 3; frames++) {
+              blits = [];
+              vsync(1);
+              look();
+              const now = rows();
+              if (was) still(was, now);
+              was = now;
+            }
+            check(id + ' flow, ' + song + ' ' + fw + '×' + fh + ', bars ' + from + '-' + to + ' played into from before: no name waits, moves to another line or lies over one',
+              P.loopCount === 3 && !waits.length && !over.length && !off.length && !moved.length, frames + ' frames, ' + P.loopCount + ' wraps; ' + waits.length + ' wait: ' + waits.slice(0, 3).join(', ') + '; ' +
+              over.length + ' over: ' + over.slice(0, 3).join(', ') + '; ' + off.length + ' off: ' + off.slice(0, 3).join(', ') + '; moved ' + moved.length + ': ' + moved.slice(0, 3).join(', '));
+          } finally {
+            P.pause();
+            P.setLoop({ on: false });
+            unwatch();
+          }
+        }
+        if (keys) {
+          // The one bar whose first name, as it comes round again, came to lie over its last one.
+          f.width = 568;
+          f.height = 280;
+          await wait(120);
+          app.openSong('piyano-13');
+          flow._resize();
+          P.setLoop({ on: false });
+          P.seek(flow.bars.find((b) => b.w0 >= app.state.tl.measures[12].startW - 1e-9).index);
+          vsync(40);
+          over.length = 0;
+          P.play({ countIn: false });
+          vsync(2);
+          P.setLoop({ on: true, from: 14, to: 14 });
+          const [a, z] = P.loopRange();
+          const inside = flow.bars.filter((b) => b.w0 >= a - 1e-9 && b.w0 < z - 1e-9);
+          // Played into from the bar before it, and round: the names seen before their notes' turn the first time, and all.
+          const ahead = new Set();
+          const named = new Set();
+          for (let i = 0; i < 2000 && P.loopCount < 3; i++) {
+            vsync(1);
+            look();
+            for (const h of flow.hits) {
+              if (!h.tag) continue;
+              if (P.loopCount) named.add(h.index);
+              else if (flow.F.next && flow.F.next.index !== h.index) ahead.add(h.index);
+            }
+          }
+          const loops = P.loopCount;
+          P.pause();
+          P.setLoop({ on: false });
+          check('piano flow, piyano-13 568×280, bar 14 round and round: no name over another, and each to be seen', loops === 3 && !over.length && inside.every((b) => named.has(b.index) && ahead.has(b.index)),
+            loops + ' wraps, ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + inside.map((b) => b.index + ' ' + b.name + ' ' + ahead.has(b.index) + ' ' + named.has(b.index)).join(', '));
         }
         if (id === 'alto') {
           // Every song that needs tight lines on a phone lying down, and each of its bars as a loop: every note has its

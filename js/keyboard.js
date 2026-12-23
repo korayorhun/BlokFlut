@@ -195,6 +195,8 @@
   // How long the light of a landing lasts (seconds), and the column of light over the key.
   const LAND_SEC = 0.42;
   const TOP_FADE = 44;
+  // Names further from each other than this along the way to the keys never meet.
+  const TAG_NEAR = 40;
 
   function canvasOf(w, h, dpr) {
     const c = document.createElement('canvas');
@@ -563,21 +565,43 @@
      * its note is the next (hush), and the earlier one goes as its key takes the name over (brief).
      */
     _placeTags() {
-      const { px } = this.L;
+      this.tagRange = null;
       const near = [];
       for (const b of this.bars) {
-        b.hush = b.brief = false;
-        const t = this.tags.get(this._tagId(b));
-        if (!t) continue;
-        const y = b.w0 * px + this._tagUp(t, (b.w1 - b.w0) * px);
-        while (near.length && near[0].y < y - 40) near.shift();
-        for (const o of near) {
-          // Letters are about three quarters of the font's size tall.
-          if (b.w0 - o.b.w0 < EPS || y - o.y >= 0.38 * (t.px + o.t.px) || Math.abs(b.key.mid - o.b.key.mid) >= (t.wide + o.t.wide) / 2) continue;
-          b.hush = o.b.brief = true;
-        }
-        near.push({ b, t, y });
+        b.hush = b.brief = b.late = b.early = false;
+        const tag = this._tagOf(b, 0);
+        if (!tag) continue;
+        while (near.length && near[0].y < tag.y - TAG_NEAR) near.shift();
+        for (const o of near) if (this._tagsMeet(o, tag)) b.hush = o.b.brief = true;
+        near.push(tag);
       }
+    }
+
+    /** The same where a loop starts again, for the names of its last notes (early) and of its first ones after them (late). */
+    _wrapTags(range) {
+      this.tagRange = range;
+      const near = TAG_NEAR / this.L.px;
+      const last = [];
+      const first = [];
+      for (const b of this.bars) {
+        b.late = b.early = false;
+        if (b.w0 < range[0] - EPS || b.w0 >= range[1] - EPS) continue;
+        if (b.w0 > range[1] - near) last.push(this._tagOf(b, 0));
+        if (b.w0 < range[0] + near) first.push(this._tagOf(b, range[1] - range[0]));
+      }
+      for (const o of last) for (const tag of first) if (o && tag && this._tagsMeet(o, tag)) tag.b.late = o.b.early = true;
+    }
+
+    /** A bar's name and where it stands on the way to the keys, in pixels, with the bar `shift` later than in the song. */
+    _tagOf(b, shift) {
+      const { px } = this.L;
+      const t = this.tags.get(this._tagId(b));
+      return t ? { b, t, w0: b.w0 + shift, y: (b.w0 + shift) * px + this._tagUp(t, (b.w1 - b.w0) * px) } : null;
+    }
+
+    /** Whether the name of a later note lies over that of an earlier one. Letters are about 0.76 of their size tall. */
+    _tagsMeet(o, tag) {
+      return tag.w0 - o.w0 >= EPS && tag.y - o.y < 0.38 * (tag.t.px + o.t.px) && Math.abs(tag.b.key.mid - o.b.key.mid) < (tag.t.wide + o.t.wide) / 2;
     }
 
     /** What a bar's name is kept under: the name, its kind of key and its hand decide how it looks. */
@@ -800,6 +824,7 @@
       const pos = this.target + this.off;
       const right = pos + L.lineY / L.px;
       const strips = this.strips(pos - NEAR_PX / L.px, right);
+      if (strips.range && strips.range !== this.tagRange) this._wrapTags(strips.range);
       const F = this._find(pos, strips, this.F);
       this.active = F.active;
       this._drawCount();
@@ -887,7 +912,8 @@
           hit.y0 = Math.max(0, y0);
           hit.y1 = Math.min(L.lineY, y1);
           hit.key = k;
-          hit.tag = (sounding ? b.hush || b.brief : b.hush && !next) ? null : this.tags.get(this._tagId(b)) || null;
+          const hush = b.hush || (s > 0 && b.late);
+          hit.tag = (sounding ? hush || b.brief || (!!strips.range && b.early) : hush && !next) ? null : this.tags.get(this._tagId(b)) || null;
           hit.kind = kind;
           hit.head = y0;
           hit.foot = y1;
