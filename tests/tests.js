@@ -4095,7 +4095,8 @@
       if (!had) await caches.delete(sounds);
       await reg.unregister();
       await caches.delete(name);
-    })(), 3000));
+      // Many rounds: virtual time makes each about a millisecond long, and the files of a published site take seconds.
+    })(), 20000));
   }
 
   // ------------------------------------------------------------------ report
