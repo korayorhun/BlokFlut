@@ -8,10 +8,11 @@
  * vertical line; where the hole is only half closed (a pinched thumb, or only the larger circle of a double hole),
  * the dot is a thin ring with its lower half filled, as the fingering chart draws it. All the dots of a column reach
  * their holes together, at the moment the note is heard, and go into them: those holes turn blue on the recorder and
- * stay so while the note sounds. Under every column goes its note's name, centred, with its register word ("ince")
- * on a small line above it; where names would run into each other they take turns on a second line. On a small stage
- * the names' lines are under the recorder's foot, so that each stays with its column as far as the holes. The next
- * column is drawn at full strength with its name in bold, the later ones softer.
+ * stay so while the note sounds. The song's dots are all of one size, but for the smaller ones of notes too close to
+ * each other for it. Under every column goes its note's name, centred, with its register word ("ince") on a small line
+ * above it; where names would run into each other they take turns on a second line. On a small stage the names' lines
+ * are under the recorder's foot, so that each stays with its column as far as the holes. The next column is drawn at
+ * full strength with its name in bold, the later ones softer.
  *
  * Horizontal distance is musical time (whole notes, "W"), not seconds: slowing the song down slows the movement
  * and leaves the picture unchanged. The position comes from the audio clock (Player.heard), which advances in
@@ -41,16 +42,18 @@
   const FLASH_MIN = 0.42;
   // The green of a note the microphone has heard.
   const OK_SEC = 0.7;
-  // The app's starting speed, and the music in view ahead of the holes at it: about 3 seconds, less where the
-  // song's closest notes need more room on a small screen (see _fit).
+  // The app's starting speed, and the seconds of music in view ahead of the holes at it.
   const REF_SPEED = 0.7;
   const AHEAD_SEC = 3;
-  // And how many at least: on the instruments that lie on their side (see SideFlow), and where close notes move apart
-  // for their names (see _spread).
+  // And how many at least where close notes need more room: for the numbered discs of the instruments that lie on their
+  // side (see SideFlow), and for the names (see _spread).
   const LEAST_AHEAD = 2.2;
-  // The least room between two dots in a row, against a dot's size (3 px for the smallest dots): close notes stay
-  // apart at a glance.
+  // The least room between two dots in a row, against a dot's size: close notes stay apart at a glance.
   const GAP_SHARE = 0.3;
+  // The share of a song's steps between two notes that may be too close for its dots (see _fitTime), and the least size
+  // (px) of the smaller ones that those notes get.
+  const CLOSE_SHARE = 0.15;
+  const LEAST_DOT = 4;
   // The later columns' strength against the next one's.
   const SOFT = 0.6;
   // Below this scale the whole recorder is too small to read (holes under about 10 px across): the view then
@@ -60,19 +63,21 @@
   // _namesUnder); where the stage's edges cut the head off, the foot fades out over FOOT_FADE pixels above the names.
   const UNDER_WIDTH = 800;
   const UNDER_HEIGHT = 480;
+  // A phone held upright has a stage narrower than this: its short way always holds AHEAD_SEC (see _leastAhead).
+  const UPRIGHT_WIDTH = 500;
   const FOOT_FADE = 8;
   // The least width and height for a message beside the recorder's head (messageRoom): two lines of a short one.
   const MESSAGE_ROOM = [220, 70];
   // Transparent margin round every sprite (CSS pixels), so that antialiased edges are never cut.
   const PAD = 2;
   // The names: the next one's size against the later ones', a register word's against its name's, and the share of
-  // the stage's height that two lines of names may take at most (else they keep to one): a fifth, or three tenths
+  // the stage's height that two lines of names may take at most (else they keep to one): a fifth, or a third
   // where one line would leave more than DENSE_DROPPED of the notes (one in about thirty) without a name, as a dense
   // song does on a small or low screen; the dots get a little smaller for it.
   const NEXT_GROW = 1.28;
   const REG_SHARE = 0.75;
   const NAMES_SHARE = 0.2;
-  const NAMES_SHARE_DENSE = 0.3;
+  const NAMES_SHARE_DENSE = 1 / 3;
   const DENSE_DROPPED = 0.03;
   // Where names are never moved (see _lineUp), the share of them without a place of their own that close notes move apart
   // for, by SPREAD_STEP at a time (see _spread).
@@ -121,6 +126,12 @@
   const numPx = (s) => clamp(8.5 + 2.5 * s, 10, 12);
   const namePx = (s) => clamp(Math.round(11 + 5 * s), 14, 20);
   const nameGapPx = (s) => clamp(Math.round(6 * s + 1), 5, 10);
+  // The room a song's dots of size d keep, and how small they may get: to four fifths of a hole's cover D0, so that a
+  // dot still fills its hole.
+  const gapPx = (d) => Math.max(3, d * GAP_SHARE);
+  const leastDot = (D0) => Math.min(D0, Math.max(9, 0.8 * D0));
+  // The largest dot, D0 at most, that keeps its gap within a step.
+  const dotWithin = (step, D0) => Math.min(D0, step / (1 + GAP_SHARE), step - 3);
 
   /** The bar of a note `n` that starts with event `e`; where an event has only one, it is that note itself. */
   function barOf(I, e, n) {
@@ -143,6 +154,8 @@
       give: 0,
       exit: 1,
       rise: 1,
+      // How large its dots are at the current size (see _sizeDots).
+      size: 0,
       // Where the notes one and two before it start: there it becomes the next one and the one after the next.
       prev: -Infinity,
       from: -Infinity,
@@ -271,6 +284,8 @@
       this.labels = [];
       this.painted = null;
       this.minStep = Infinity;
+      // Every distance between two notes' starts, the shortest first.
+      this.steps = [];
       this.endW = 0;
       this.msPerWhole = 2000;
       this.target = 0;
@@ -390,6 +405,7 @@
         b.lid = id;
       }
       this.minStep = this._closest();
+      this.steps = this.bars.map((b) => b.w0 - b.prev).filter((d) => d > EPS && d < Infinity).sort((a, b) => a - b);
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.names = names;
@@ -412,7 +428,7 @@
       this.kick();
     }
 
-    /** The shortest distance between two notes' starts: their columns must not touch (see _fit). */
+    /** The shortest distance between two notes' starts. */
     _closest() {
       let least = Infinity;
       for (let k = 1; k < this.bars.length; k++) {
@@ -546,6 +562,7 @@
         lines = n;
       }
       if (used && !L.nameStop) this._spread(lines);
+      this._sizeDots(this.bars);
       this._placeStand();
       const c = this.canvas;
       c.style.left = L.cx + 'px';
@@ -626,7 +643,7 @@
     }
 
     /**
-     * Whether a second line of names may be had: in a fifth of the stage (three tenths where one line, as _assign
+     * Whether a second line of names may be had: in a fifth of the stage (a third where one line, as _assign
      * has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
      */
     _twoLines() {
@@ -720,39 +737,56 @@
       L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + L.dot / 2;
     }
 
-    /** The scale of time and the dots' size, D0 at most, from the width right of the line the notes land on. */
-    _fitTime(D0) {
+    /** The way of the notes in view: from the line they land on to the middle of the right edge's fade. */
+    _way() {
       const L = this.L;
-      L.fadeR = Math.round(clamp(this.width * 0.05, Math.max(24, D0 + 4), 64));
-      // The scale: about AHEAD_SEC seconds of music at the starting speed from the holes to the right edge. Where
-      // the song's closest notes would then come nearer than GAP_SHARE of a dot, the dots get a little smaller, down
-      // to four fifths of a hole's cover (so that a dot still fills its hole), and past that the music in view gets
-      // shorter.
-      const ahead = L.cw - L.lineX - L.fadeR * 0.5;
-      let px = ahead / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole);
-      const gapOf = (d) => Math.max(3, d * GAP_SHARE);
-      const step = this.minStep * px;
-      let D = D0;
-      if (step < D0 + gapOf(D0)) {
-        const least = Math.min(D0, Math.max(9, 0.8 * D0));
-        // The largest dot that keeps its gap within the step.
-        D = Math.min(step / (1 + GAP_SHARE), step - 3);
-        if (D < least) { D = least; px = (least + gapOf(least)) / this.minStep; }
-      }
-      L.px = px;
-      L.spread = 1;
-      L.dot = D;
-      L.gap = gapOf(D);
-      L.ringW = Math.max(1.5, D * 0.1);
+      return L.cw - L.lineX - L.fadeR * 0.5;
     }
 
     /**
+     * The scale of time, AHEAD_SEC seconds of music at the starting speed over the notes' way, and the size of the song's
+     * dots, D0 at most: the largest that keeps its gap in every step between two notes that the least one (leastDot) fits,
+     * and in all but CLOSE_SHARE of the song's. The closer notes get smaller dots of their own (see _sizeDots): a single
+     * run must neither shorten the music in view of the whole song nor make all its dots small.
+     */
+    _fitTime(D0) {
+      const L = this.L;
+      L.fadeR = Math.round(clamp(this.width * 0.05, Math.max(24, D0 + 4), 64));
+      L.px = this._way() / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole);
+      L.spread = 1;
+      const steps = this.steps;
+      const need = (leastDot(D0) + gapPx(leastDot(D0))) / L.px;
+      let k = 0;
+      while (k < steps.length * CLOSE_SHARE && steps[k] < need) k++;
+      L.dot = steps.length ? dotWithin(steps[Math.min(k, steps.length - 1)] * L.px, D0) : D0;
+      L.ringW = Math.max(1.5, L.dot * 0.1);
+    }
+
+    /**
+     * How large each note's dots are, over a run of notes in played order (as _lineUp): the song's size, or where the note
+     * before or after it is nearer than that needs, as large as the nearer one leaves room for.
+     */
+    _sizeDots(seq) {
+      const L = this.L;
+      const px = L.px / (1 + GAP_SHARE);
+      for (let i = 0; i < seq.length; i++) {
+        const b = seq[i];
+        const after = i + 1 < seq.length ? seq[i + 1].w0 - b.w0 : Infinity;
+        b.size = clamp(Math.min(b.w0 - b.prev, after) * px, Math.min(LEAST_DOT, L.dot), L.dot);
+      }
+    }
+
+    /** How many seconds of music stay in view at least where _spread moves the columns apart. */
+    _leastAhead(lines) { return lines > 1 || this.width < UPRIGHT_WIDTH ? AHEAD_SEC : LEAST_AHEAD; }
+
+    /**
      * Moves the columns apart, with less music in view, where close notes leave many names without a line: as little as
-     * gives them one, never to less than LEAST_AHEAD seconds in view, and only as far as it helps.
+     * gives them one, never to less than _leastAhead seconds in view, and only as far as it helps. On the recorder that is
+     * for a phone on its side, with its one line of names; two lines hold nearly all of them with AHEAD_SEC in view.
      */
     _spread(lines) {
       const L = this.L;
-      const most = (L.cw - L.lineX - L.fadeR * 0.5) / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
+      const most = this._way() / (this._leastAhead(lines) * REF_SPEED * 1000 / this.msPerWhole);
       const from = L.px;
       let best = from;
       let least = this._dropped();
@@ -963,13 +997,13 @@
       const i0 = firstFrom(bars, range[0] - EPS);
       const n = firstFrom(bars, range[1] - EPS) - i0;
       const len = range[1] - range[0];
-      if (!L.lines || n < 1 || len < EPS) return;
+      if (n < 1 || len < EPS) return;
       const rounds = RING_SETTLE + Math.ceil(L.cw / (len * L.px)) + 1;
       const seq = new Array(rounds * n);
       for (let r = 0, k = 0; r < rounds; r++) {
         for (let j = 0; j < n; j++, k++) {
           const b = bars[i0 + j];
-          seq[k] = { lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1 };
+          seq[k] = { lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1, size: 0 };
         }
       }
       for (let k = 1; k < seq.length; k++) {
@@ -997,9 +1031,10 @@
       }
       if (L.lines > 1 && L.nameStop) this._alts(seq);
       this._gives(seq);
+      this._sizeDots(seq);
       for (let j = 0; j < n; j++) {
         const s = seq[settled * n + j];
-        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, from: s.from - settled * len };
+        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, size: s.size, from: s.from - settled * len };
       }
     }
 
@@ -1506,7 +1541,6 @@
       const px = L.px;
       const lx = L.lineX;
       const tol = this._tol();
-      const r = L.dot / 2;
       const hits = this.hits;
       const pool = this.hitPool;
       let n = 0;
@@ -1534,6 +1568,7 @@
           this.pRing[n] = ring;
           if (kind === NEXT) this.iNext = n;
           const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0 });
+          const r = this._sizeOf(n) / 2;
           hit.index = b.index;
           hit.x0 = x - r - 2;
           hit.x1 = x + r + 2;
@@ -1545,6 +1580,12 @@
       }
       hits.length = n;
       this.nCols = n;
+    }
+
+    /** The size of the dots of the k-th column in view: its bar's, or as the loop plays it. */
+    _sizeOf(k) {
+      const b = this.pBar[k];
+      return (this.pRing[k] && b.ring ? b.ring : b).size;
     }
 
     _grow() {
@@ -1580,8 +1621,6 @@
     _drawDots() {
       const { ctx, L, color: C } = this;
       const n = this.nCols;
-      const r = L.dot / 2;
-      const cut = L.cutX + r;
       for (let pass = 0; pass < 2; pass++) {
         const kind = pass ? NEXT : LATER;
         let whole = false;
@@ -1592,6 +1631,8 @@
           const f = this.pBar[k].fingering;
           if (!f) continue;
           const dx = this.pX[k] - L.lineX;
+          const r = this._sizeOf(k) / 2;
+          const cut = L.cutX + r;
           for (let i = 0; i < 8; i++) {
             const st = f[i];
             if (st === 'o') continue;
@@ -1618,8 +1659,6 @@
       const { ctx, L } = this;
       const n = this.nCols;
       const lw = L.ringW;
-      const rr = L.dot / 2 - lw / 2;
-      const cut = L.cutX + rr;
       for (let part = 0; part < 2; part++) {
         ctx.beginPath();
         for (let k = 0; k < n; k++) {
@@ -1627,6 +1666,8 @@
           const f = this.pBar[k].fingering;
           if (!f) continue;
           const dx = this.pX[k] - L.lineX;
+          const rr = (this._sizeOf(k) - lw) / 2;
+          const cut = L.cutX + rr;
           for (let i = 0; i < 8; i++) {
             if (f[i] !== 'h') continue;
             const x = L.holeX[i] + dx;
@@ -1934,13 +1975,27 @@
       return [over, [Math.max(under[0], this._standBottom() + clear), under[1], 1, this.L.m]];
     }
 
+    /**
+     * The discs have numbers in them, so they are all of one size: where the least one does not fit the closest notes, the
+     * music in view gets shorter instead, to LEAST_AHEAD seconds, and past that they lie a little over each other.
+     */
     _fitTime(D0) {
       super._fitTime(D0);
       const L = this.L;
-      const ahead = L.cw - L.lineX - L.fadeR * 0.5;
-      const wanted = ahead / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
-      if (L.px > wanted) L.px = Math.max(wanted, OVERLAP * L.dot / this.minStep);
+      const least = leastDot(D0);
+      L.dot = dotWithin(this.minStep * L.px, D0);
+      if (L.dot >= least) return;
+      L.dot = least;
+      L.px = (least + gapPx(least)) / this.minStep;
+      const wanted = this._way() / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
+      if (L.px > wanted) L.px = Math.max(wanted, OVERLAP * least / this.minStep);
     }
+
+    _sizeDots(seq) {
+      for (const b of seq) b.size = this.L.dot;
+    }
+
+    _leastAhead() { return LEAST_AHEAD; }
 
     _restyle() {
       super._restyle();

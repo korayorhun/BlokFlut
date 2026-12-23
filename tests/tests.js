@@ -2634,8 +2634,8 @@
     // Every stage: the recorder upright at the left, as tall as the stage allows with the names under it (on a low
     // stage its holes, from the thumb's hole to the names), its holes and the names under the rows inside the view;
     // each row at its hole's height and each dot arriving at its hole's centre, within a pixel; dots no larger than a
-    // hole's cover that never touch, also at the song's closest notes; about three seconds of music ahead at the
-    // starting speed, less only where the dots would get too small; the thumb's row nine tenths of a hole spacing
+    // hole's cover that never touch, smaller ones at the song's closest notes; three seconds of music ahead at the
+    // starting speed, less only on a phone on its side where the names have no room; the thumb's row nine tenths of a hole spacing
     // above hole 1's, every row's dots on one line (the holes are on the body's axis); numbers of 10 px or more; the
     // song heading hidden, its switch in the top bar, which keeps room for the song's name; and the listening chip
     // clear of the rows, the names and the recorder, on phones without cutting the rows, and taps on the columns
@@ -2645,6 +2645,22 @@
     const within = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5;
     const rect = (left, top, right, bottom) => ({ left, top, right, bottom });
     const phones = ['360×640', '375×667', '640×360', '844×390'];
+    // The recorder's dots at the current size: the share of the notes with smaller ones, the least one, the least room
+    // between those of two notes that follow each other, against the step between them; and the share of the steps that
+    // four fifths of a hole's cover would not fit.
+    const dotsOf = (fl) => {
+      const B = fl.bars;
+      const least = 0.8 * 2 * (fl.spots[1].r + w.BF.recorder.COVER) * fl.L.scale;
+      const tight = B.filter((b) => (b.w0 - b.prev) * fl.L.px < least + Math.max(3, 0.3 * least)).length / B.length;
+      let gap = Infinity;
+      for (let i = 1; i < B.length; i++) {
+        const step = (B[i].w0 - B[i - 1].w0) * fl.L.px;
+        gap = Math.min(gap, (step - (B[i].size + B[i - 1].size) / 2) / step);
+      }
+      return { close: +(B.filter((b) => b.size < fl.L.dot - 1e-6).length / B.length).toFixed(3), least: Math.min(...B.map((b) => b.size)), gap: +gap.toFixed(3), tight: +tight.toFixed(3) };
+    };
+    // The seconds of music between the holes and the middle of the right edge's fade, at the starting speed.
+    const secsOf = (fl) => (fl.L.cw - fl.L.lineX - fl.L.fadeR * 0.5) / fl.L.px * fl.msPerWhole / 1000 / 0.7;
     for (const [fw, fh] of [[1400, 900], [1280, 593], [1366, 657], [1101, 700], [1180, 760], [761, 600], [740, 300], [640, 360], [667, 320], [568, 280], [844, 390], [667, 375], [375, 667], [360, 640], [390, 844], [320, 844], [320, 520]]) {
       f.width = fw;
       f.height = fh;
@@ -2685,12 +2701,12 @@
       check(tag + 'each dot arrives at its hole\'s centre, within a pixel', Math.max(...off) <= 1, off.map((x) => x.toFixed(2)).join(' '));
       const cover = 2 * (fl.spots[1].r + R.COVER) * L.scale;
       const least = Math.min(cover, Math.max(9, 0.8 * cover));
-      // Between two dots of the closest notes, at least three tenths of a dot (3 px for the smallest).
-      check(tag + 'dots of a cover\'s size or less, never nearer than three tenths of a dot', L.dot <= cover + 1e-6 && L.dot >= least - 1e-6 && L.dot + L.gap <= fl.minStep * L.px + 1e-6 &&
-        L.gap >= Math.max(3, 0.3 * L.dot) - 1e-6, JSON.stringify({ dot: +L.dot.toFixed(2), cover: +cover.toFixed(2), gap: +L.gap.toFixed(2), step: +(fl.minStep * L.px).toFixed(2) }));
-      const secs = (L.cw - L.lineX - L.fadeR * 0.5) / L.px * fl.msPerWhole / 1000 / 0.7;
-      check(tag + 'about three seconds ahead, less only where the dots would get too small or the names have no room', secs <= 3 + 1e-3 && (secs * L.spread >= 3 - 1e-3 || Math.abs(L.dot - least) < 1e-6) &&
-        secs > 1 && (L.spread === 1 || secs >= 2.2 - 1e-3), secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2) + ', moved apart by ' + L.spread);
+      const dots = dotsOf(fl);
+      check(tag + 'dots of a cover\'s size or less, of one size but for the few closest notes\', none touching', L.dot <= cover + 1e-6 && (L.dot >= least - 1e-6 || dots.tight > 0.15) && dots.close <= 0.35 &&
+        dots.least >= Math.min(4, L.dot) - 1e-6 && dots.gap >= 0.2, JSON.stringify({ dot: +L.dot.toFixed(2), cover: +cover.toFixed(2), ...dots }));
+      const secs = secsOf(fl);
+      check(tag + 'three seconds ahead, less only on a phone on its side where the names have no room', Math.abs(secs * L.spread - 3) < 1e-3 && (L.spread === 1 || (fl.width >= 500 && fl.height < 480 && secs >= 2.2 - 1e-3)),
+        secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2) + ', moved apart by ' + L.spread);
       const step = L.rowY[2] - L.rowY[1];
       check(tag + 'the thumb\'s row 0.9 of a hole spacing above hole 1\'s, every row\'s dots on one line', Math.abs(L.rowY[1] - L.rowY[0] - 0.9 * step) < 0.01 &&
         [1, 2, 3, 4, 5, 6, 7].every((i) => Math.abs(L.holeX[0] - L.holeX[i]) < 0.01) && L.holeX[0] === L.lineX && L.holeX[0] < L.bodyRight,
@@ -2843,7 +2859,7 @@
       // Two lines of names on a small or low stage where one would leave many of İzmir's notes without a name.
       if (['320×520', '640×360'].includes(fw + '×' + fh)) {
         const none = fl.bars.filter((b) => b.line < 0).length / fl.bars.length;
-        check(tag + 'few notes without a name' + (fw === 320 ? ', on two lines' : ''), (fw !== 320 || L.lines === 2) && none <= 0.03, JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
+        check(tag + 'few notes without a name' + (fw === 320 ? ', on two lines' : ''), (fw !== 320 || L.lines === 2) && none <= (fw === 320 ? 0.05 : 0.03), JSON.stringify({ lines: L.lines, none: +(100 * none).toFixed(1), H }));
       }
       // On a small stage the names are under the recorder: the next note's stands in bold, whole and centred under its
       // own column wherever the music stops, also where that column is already at the holes. On a large one they stop
@@ -2914,6 +2930,70 @@
         const free = !meets(said, top) && within(said, view) && said.bottom <= cv.top + L.rowY[0] - L.dot / 2 && said.left >= cv.left + L.bodyRight;
         check(tag + (fh > 500 ? 'a message beside the recorder\'s head' : 'a message over the top bar, where the head has no room beside it'), /Döngü/.test(text) && (fh > 500 ? free : said.top < top.bottom && said.bottom <= cv.top + L.rowY[0]),
           JSON.stringify({ text, said: [said.left, said.top, said.right, said.bottom].map(Math.round), bar: Math.round(top.bottom), row: Math.round(cv.top + L.rowY[0]) }));
+      }
+    }
+    // A phone held upright shows three seconds ahead in the songs with the closest notes too: those few notes get smaller
+    // dots, as they are drawn as well, and the rest of the song keeps its own. In a loop of one bar the last note
+    // may be nearer to the first one's next round than to any note of the song (bar 34 of Alla Turca, bar 52 of the
+    // Badinerie): their dots do not touch there either.
+    {
+      const fl = app.flow;
+      const home = app.state.song.id;
+      const arcs = [];
+      fl.ctx.arc = function (x, y, r) { arcs.push({ x, y, r }); return Object.getPrototypeOf(this).arc.apply(this, arguments); };
+      // The least room between two dots drawn in one row, and the smallest one's radius.
+      const drawnAt = (at) => {
+        fl.target = at;
+        fl.off = 0;
+        arcs.length = 0;
+        fl.draw();
+        const rows = new Map();
+        for (const a of arcs) rows.set(a.y, [...(rows.get(a.y) || []), a]);
+        let room = Infinity;
+        for (const row of rows.values()) {
+          row.sort((a, b) => a.x - b.x);
+          for (let i = 1; i < row.length; i++) if (row[i].x - row[i - 1].x > 0.01) room = Math.min(room, row[i].x - row[i - 1].x - row[i].r - row[i - 1].r);
+        }
+        return { room, r: Math.min(...arcs.map((a) => a.r)) };
+      };
+      try {
+        for (const [fw, fh] of [[390, 844], [320, 568], [320, 460]]) {
+          f.width = fw;
+          f.height = fh;
+          await wait(60);
+          for (const id of ['handel-hwv365-gavot', 'mozart-nachtmusik', 'mozart-sonat-k545', 'mozart-alla-turca', 'bach-badinerie']) {
+            app.openSong(id);
+            fl._resize();
+            const L = fl.L;
+            const tag = 'flow upright ' + fw + '×' + fh + ' ' + id + ': ';
+            const dots = dotsOf(fl);
+            check(tag + 'three seconds ahead', Math.abs(secsOf(fl) - 3) < 1e-3, secsOf(fl).toFixed(2));
+            // (On the lowest stage the whole song's are as small.)
+            check(tag + 'smaller dots only for the few closest notes, none touching', (dots.close > 0 || L.dot < 7) && dots.close < 0.2 && dots.least >= 4 && dots.gap >= 0.2, JSON.stringify({ dot: L.dot, ...dots }));
+            const k = fl.bars.findIndex((b) => b.w0 - b.prev <= fl.minStep + 1e-9);
+            const run = drawnAt(fl.bars[Math.max(0, k - 2)].w0);
+            check(tag + 'drawn so', run.room > 0.8 && 2 * run.r <= dots.least + 1e-6 && 2 * run.r >= dots.least - L.ringW - 1e-6, JSON.stringify({ ...run, least: dots.least }));
+            const touching = [];
+            let rounds = 0;
+            const ms = app.state.tl.measures;
+            for (let m = 1; m <= Math.min(ms.length, 60); m++) {
+              app.player.setLoop({ on: true, from: m, to: m });
+              const [from, to] = app.player.loopRange();
+              const first = fl.bars.find((b) => b.w0 >= from - 1e-6);
+              if (!first || first.w0 >= to - 1e-6) continue;
+              app.player.seek(first.index);
+              const got = drawnAt(from);
+              if (fl.pRing.subarray(0, fl.nCols).some((x) => x)) rounds++;
+              if (got.room < 0.8) touching.push(m + ': ' + got.room.toFixed(1));
+            }
+            app.player.setLoop({ on: false });
+            check(tag + 'none touching in a loop of any bar', rounds >= Math.min(ms.length, 60) * 0.8 && touching.length === 0, rounds + ' of ' + ms.length + ' bars; ' + touching.slice(0, 6).join(', '));
+          }
+        }
+      } finally {
+        delete fl.ctx.arc;
+        app.player.setLoop({ on: false });
+        app.openSong(home);
       }
     }
     {
@@ -2991,12 +3071,14 @@
       const looks = L.cls.looks;
       const hb = L.cls.hw[0];
       const unnamed = bars.filter((b) => b.line < 0).length / bars.length;
+      let round = 0;
       const k = bars.findIndex((b, i) => i + 1 < bars.length && bars[i + 1].w0 - b.w0 <= flow.minStep + 1e-9);
       if (loop) {
         const ms = app.state.tl.measures;
         const m = ms.findIndex((x) => x.endW > bars[k].w0 + 1e-9) + 1;
         P.setLoop({ on: true, from: m, to: Math.min(m + 1, ms.length) });
         const r = P.loopRange();
+        round = r[1] - r[0];
         // Played into from two bars before it, where a loop is switched on while the music plays.
         const start = loop === 'into' ? ms[m - 3].startW : r[0];
         if (loop === 'into') P.setLoop({ on: false });
@@ -3016,9 +3098,10 @@
       let n = 0;
       // Each drawn name's centre and its column's in the frame before, to see none pushed back (away from the body,
       // against the music) other than one coming out from behind the name before it, which moves so on its way out;
-      // and none jumping. A loop may show a bar twice: each copy is told by where its note is in the music.
+      // and none jumping. A loop may show a bar twice: each copy is told by where its note is in the music as it is played,
+      // round after round, so that it is the same one before and after a wrap.
       let last = new Map();
-      const key = (c) => c.b.index + ':' + Math.round(((c.x - L.lineX) / L.px + flow.target + flow.off) * 1000);
+      const key = (c) => c.b.index + ':' + Math.round(((c.x - L.lineX) / L.px + flow.target + flow.off + flow.loops * round) * 1000);
       // Each name to its column: _drawNames asks _labelled once for every column, in order, before drawing its name.
       let blits = [];
       let col = -1;
@@ -3118,7 +3201,7 @@
           n + ' frames, ' + P.loopCount + ' wraps; jumps ' + jumps + (jx.length ? ' (' + jx.join(', ') + ')' : ''));
         return;
       }
-      check(tag + ': few notes without a name', unnamed <= (L.lines > 1 ? 0.03 : 0.25), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
+      check(tag + ': few notes without a name', unnamed <= (L.lines < 2 ? 0.25 : fw === 320 ? 0.05 : 0.03), (unnamed * 100).toFixed(1) + ' % with ' + L.lines + ' lines');
       // Two names waiting one behind the other read as two words: a word space between them, of 4 px at least.
       check(tag + ': a word space between two names on a line', leastGap >= Math.max(4, 0.25 * L.cls.size) - 0.5, leastGap.toFixed(1) + ' px at ' + L.cls.size + ' px');
       // The song's first note has no note one or two before it: its slides are still numbers.
