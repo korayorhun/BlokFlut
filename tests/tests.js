@@ -4230,11 +4230,13 @@
           // The names as they stand in their bars or, in a short one, over it; letters are 0.76 of their size tall.
           const names = flow.hits.filter((h) => h.tag).map((h) => {
             const tall = h.foot - h.head;
-            return { n: h.tag.name, x: h.key.mid, y: tall < h.tag.h + 6 ? (h.head + h.foot) / 2 : h.foot - h.tag.h / 2 - 4, w: h.tag.wide, h: 0.76 * h.tag.px };
+            return { n: h.tag.name, x: h.tagX, y: tall < h.tag.h + 6 ? (h.head + h.foot) / 2 : h.foot - h.tag.h / 2 - 4, w: h.tag.wide, h: 0.76 * h.tag.px };
           });
           names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
             if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 0.5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 0.5) over.push(a.n + '/' + b.n + ' ' + Math.abs(a.y - b.y).toFixed(1));
           }));
+          // Every bar has its name; one that both hands strike has it once.
+          for (const h of flow.hits) if (!h.tag && !flow.hits.some((o) => o.tag && o.key === h.key && Math.abs(o.foot - h.foot) < 0.6)) waits.push(flow.bars.find((b) => b.index === h.index).name + ' at ' + Math.round(h.foot));
           return;
         }
         for (let k = 0; k < flow.nCols; k++) {
@@ -4337,6 +4339,7 @@
                 play(120);
               }
               check(tag + 'no name over another, each at its note', !over.length && !off.length, over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off: ' + off.slice(0, 4).join(', '));
+              if (keys) check(tag + 'no bar without its name', !waits.length, waits.length + ' without: ' + waits.slice(0, 4).join(', '));
               if (!keys) {
                 const kept = closeDiscs(flow);
                 check(tag + 'the discs keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75, kept.say);
@@ -4508,6 +4511,7 @@
           // Played into from the bar before it, and round: the names seen before their notes' turn the first time, and all.
           const ahead = new Set();
           const named = new Set();
+          waits.length = 0;
           for (let i = 0; i < 2000 && P.loopCount < 3; i++) {
             vsync(1);
             look();
@@ -4520,8 +4524,34 @@
           const loops = P.loopCount;
           P.pause();
           P.setLoop({ on: false });
-          check('piano flow, piyano-13 568×280, bar 14 round and round: no name over another, and each to be seen', loops === 3 && !over.length && inside.every((b) => named.has(b.index) && ahead.has(b.index)),
-            loops + ' wraps, ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + inside.map((b) => b.index + ' ' + b.name + ' ' + ahead.has(b.index) + ' ' + named.has(b.index)).join(', '));
+          check('piano flow, piyano-13 568×280, bar 14 round and round: no name over another, and each to be seen', loops === 3 && !over.length && !waits.length && inside.every((b) => named.has(b.index) && ahead.has(b.index)),
+            loops + ' wraps, ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + waits.length + ' without; ' + inside.map((b) => b.index + ' ' + b.name + ' ' + ahead.has(b.index) + ' ' + named.has(b.index)).join(', '));
+        }
+        if (keys) {
+          // Songs whose names met in a fast run or in a chord, whole: every name clear of the others, in the stage and beside
+          // its key at the most, and in the middle of it where there is room.
+          const met = (bars) => {
+            const { L } = flow;
+            const names = bars.filter((b) => b.tagX > 0).map((b) => { const t = flow.tags.get(flow._tagId(b)); return { b, t, x: b.tagX, y: b.w0 * L.px + flow._tagUp(t, (b.w1 - b.w0) * L.px) }; }).sort((p, q) => p.y - q.y);
+            const bad = [];
+            names.forEach((q, i) => {
+              for (let j = i - 1; j >= 0 && q.y - names[j].y < 0.38 * (q.t.px + names[j].t.px) - 0.01; j--) if (Math.abs(q.x - names[j].x) < (q.t.wide + names[j].t.wide) / 2 - 0.01) bad.push(names[j].b.name + '/' + q.b.name);
+              if (q.x < q.t.wide / 2 - 0.01 || q.x > L.cw - q.t.wide / 2 + 0.01 || Math.abs(q.x - q.b.key.mid) > (q.b.key.bw + q.t.wide) / 2 + 12) bad.push(q.b.name + ' at ' + q.x.toFixed(0) + ', key ' + q.b.key.mid.toFixed(0));
+            });
+            const twins = bars.filter((b) => !(b.tagX > 0));
+            for (const b of twins) if (!bars.some((o) => o !== b && o.key === b.key && Math.abs(o.w0 - b.w0) < 1e-9 && o.tagX > 0)) bad.push(b.name + ' has none');
+            return { bad, moved: names.filter((n) => Math.abs(n.x - n.b.key.mid) > 0.01).length, twins: twins.length };
+          };
+          for (const [song, fw, fh, moves] of [['piyano-mozart-sonat-k545-1', 640, 280, true], ['piyano-brahms-vals-39-15', 320, 568, true], ['piyano-schumann-mirildanma', 390, 844, false]]) {
+            f.width = fw;
+            f.height = fh;
+            await wait(120);
+            app.openSong(song);
+            flow._resize();
+            const got = met(flow.bars);
+            check('piano flow, ' + song + ' ' + fw + '×' + fh + ': every name to be read, ' + (moves ? 'some a little aside' : 'one for a key that both hands strike, all on their keys'),
+              !got.bad.length && got.moved > 0 === moves && (moves || got.twins > 0), got.moved + ' moved, ' + got.twins + ' twins, ' + got.bad.length + ' bad: ' + got.bad.slice(0, 5).join(', '));
+          }
         }
         if (id === 'alto') {
           // Every song that needs tight lines on a phone lying down, and each of its bars as a loop: every note has its

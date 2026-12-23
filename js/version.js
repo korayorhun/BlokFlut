@@ -4,7 +4,7 @@
  */
 (function (root) {
   'use strict';
-  (root.BF = root.BF || {}).VERSION = '1.32.5';
+  (root.BF = root.BF || {}).VERSION = '1.32.6';
   // The edition of the instruments' recordings (audio/), which are cached apart from the app: raise it when they change.
   root.BF.SOUND_EDITION = 1;
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -560,48 +560,50 @@
     _tagUp(t, tall) { return tall < t.h + 6 ? tall / 2 : t.h / 2 + 4; }
 
     /**
-     * Which names stand in their bars from the start. Of short notes in a fast run, on a low stage a few pixels high, one
-     * name would lie over another where they are on one key or on a black key and its neighbour: the later one waits until
-     * its note is the next (hush), and the earlier one goes as its key takes the name over (brief).
+     * Where each name stands across its key's lane (tagX): in the middle, but for one that would lie over another there.
+     * On a low stage the short notes of a fast run are a few pixels high, and on one key, or on a black key and its
+     * neighbour, their names would meet: the later one moves aside, as far as it has to.
      */
     _placeTags() {
       this.tagRange = null;
       const near = [];
-      for (const b of this.bars) {
-        b.hush = b.brief = b.late = b.early = false;
-        const tag = this._tagOf(b, 0);
-        if (!tag) continue;
-        while (near.length && near[0].y < tag.y - TAG_NEAR) near.shift();
-        for (const o of near) if (this._tagsMeet(o, tag)) b.hush = o.b.brief = true;
-        near.push(tag);
-      }
+      for (const b of this.bars) b.tagX = b.loopX = this._tagX(b, 0, near);
     }
 
-    /** The same where a loop starts again, for the names of its last notes (early) and of its first ones after them (late). */
+    /** The same for the bars of a loop as they go round (loopX), its first notes after its last ones. */
     _wrapTags(range) {
       this.tagRange = range;
-      const near = TAG_NEAR / this.L.px;
-      const last = [];
-      const first = [];
-      for (const b of this.bars) {
-        b.late = b.early = false;
-        if (b.w0 < range[0] - EPS || b.w0 >= range[1] - EPS) continue;
-        if (b.w0 > range[1] - near) last.push(this._tagOf(b, 0));
-        if (b.w0 < range[0] + near) first.push(this._tagOf(b, range[1] - range[0]));
-      }
-      for (const o of last) for (const tag of first) if (o && tag && this._tagsMeet(o, tag)) tag.b.late = o.b.early = true;
+      const bars = this.bars.filter((b) => b.w0 >= range[0] - EPS && b.w0 < range[1] - EPS);
+      const near = [];
+      // In the first round nothing comes before them; the third one shows whether the second one's places can stay.
+      for (let k = 0; k < 3; k++) for (const b of bars) b.loopX = this._tagX(b, k * (range[1] - range[0]), near);
     }
 
-    /** A bar's name and where it stands on the way to the keys, in pixels, with the bar `shift` later than in the song. */
-    _tagOf(b, shift) {
-      const { px } = this.L;
+    /**
+     * The place of a bar's name, with the bar `shift` later than in the song: the one nearest to the middle of its key
+     * that is clear of the names before it. Those are in `near`, which it joins. NaN for no name: the other hand strikes
+     * the same key with it, and has it already.
+     */
+    _tagX(b, shift, near) {
       const t = this.tags.get(this._tagId(b));
-      return t ? { b, t, w0: b.w0 + shift, y: (b.w0 + shift) * px + this._tagUp(t, (b.w1 - b.w0) * px) } : null;
-    }
-
-    /** Whether the name of a later note lies over that of an earlier one. Letters are about 0.76 of their size tall. */
-    _tagsMeet(o, tag) {
-      return tag.w0 - o.w0 >= EPS && tag.y - o.y < 0.38 * (tag.t.px + o.t.px) && Math.abs(tag.b.key.mid - o.b.key.mid) < (tag.t.wide + o.t.wide) / 2;
+      if (!t) return NaN;
+      const { L } = this;
+      const w0 = b.w0 + shift;
+      const y = w0 * L.px + this._tagUp(t, (b.w1 - b.w0) * L.px);
+      while (near.length && near[0].y < y - TAG_NEAR) near.shift();
+      if (near.some((o) => o.key === b.key && Math.abs(o.w0 - w0) < EPS)) return NaN;
+      // Letters are about three quarters of the font's size tall.
+      const met = near.filter((o) => Math.abs(y - o.y) < 0.38 * (t.px + o.t.px));
+      const apart = (o) => (t.wide + o.t.wide) / 2;
+      const clear = (x) => x >= t.wide / 2 && x <= L.cw - t.wide / 2 && met.every((o) => Math.abs(x - o.x) >= apart(o) - EPS);
+      const { mid } = b.key;
+      let x = mid;
+      if (met.length && !clear(mid)) {
+        const beside = met.flatMap((o) => [o.x + apart(o) + 2, o.x - apart(o) - 2]).filter(clear);
+        if (beside.length) x = beside.reduce((best, at) => (Math.abs(at - mid) < Math.abs(best - mid) - EPS ? at : best));
+      }
+      near.push({ t, x, y, w0, key: b.key });
+      return x;
     }
 
     /** What a bar's name is kept under: the name, its kind of key and its hand decide how it looks. */
@@ -905,15 +907,15 @@
           let y0 = L.lineY - (w1 - pos) * px + Math.min(3, (w1 - w0) * px * 0.2);
           if (still) { y0 = Math.round(y0); y1 = Math.round(y1); }
           this._bar(b, kind, y0, y1);
-          const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0, key: null, tag: null, kind: 0, foot: 0, head: 0 });
+          const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0, key: null, tag: null, tagX: 0, kind: 0, foot: 0, head: 0 });
           hit.index = b.index;
           hit.x0 = k.bx;
           hit.x1 = k.bx + k.bw;
           hit.y0 = Math.max(0, y0);
           hit.y1 = Math.min(L.lineY, y1);
           hit.key = k;
-          const hush = b.hush || (s > 0 && b.late);
-          hit.tag = (sounding ? hush || b.brief || (!!strips.range && b.early) : hush && !next) ? null : this.tags.get(this._tagId(b)) || null;
+          hit.tagX = strips.range && from !== -Infinity ? b.loopX : b.tagX;
+          hit.tag = hit.tagX > 0 ? this.tags.get(this._tagId(b)) : null;
           hit.kind = kind;
           hit.head = y0;
           hit.foot = y1;
@@ -947,7 +949,7 @@
       this.ctx.globalAlpha = this.fadeIn;
       for (const h of this.hits) {
         const t = h.tag;
-        if (t) this._name(t, h.kind === NEXT, h.key.mid, h.foot - this._tagUp(t, h.foot - h.head));
+        if (t) this._name(t, h.kind === NEXT, h.tagX, h.foot - this._tagUp(t, h.foot - h.head));
       }
       this.ctx.globalAlpha = 1;
     }
