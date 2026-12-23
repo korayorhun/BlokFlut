@@ -194,9 +194,6 @@
   const STEAM = 2;
   // How long the light of a landing lasts (seconds), and the column of light over the key.
   const LAND_SEC = 0.42;
-  // The shortest look-ahead a dense song may shrink the view to, and the height a short bar is given if that allows it.
-  const LEAST_SEC = 1.7;
-  const SHORT_BAR = 20;
   const TOP_FADE = 44;
 
   function canvasOf(w, h, dpr) {
@@ -306,17 +303,9 @@
         this.keys.set(k.midi, { midi: k.midi, black: k.black, x, w, h: k.black ? kh * BLACK_H : kh, mid: x + w / 2, bw, bx: snap(x + (w - bw) / 2) });
       }
       for (const x of all) x.key = this.keys.get(x.midi) || null;
-      // About AHEAD_SEC of music at the starting speed between the top and the keys; a song of short notes shows less,
-      // so that its bars keep a height at which their names can be read.
-      const perSec = this.msPerWhole / 1000;
-      let px = L.lineY / (AHEAD_SEC * REF_SPEED / perSec);
-      const lengths = all.map((x) => x.w1 - x.w0).filter((d) => d > EPS).sort((x, y) => x - y);
-      this.longest = lengths.length ? lengths[lengths.length - 1] : 0;
-      if (lengths.length) {
-        const short = lengths[Math.floor(lengths.length * 0.08)];
-        px = Math.max(px, Math.min(SHORT_BAR / short, L.lineY / (LEAST_SEC * REF_SPEED / perSec)));
-      }
-      L.px = px;
+      // AHEAD_SEC of music at the starting speed between the top and the keys, in every song.
+      L.px = L.lineY / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole);
+      this.longest = Math.max(0, ...all.map((x) => x.w1 - x.w0));
       // What the shared code asks of a layout: the canvas, and where rows would end.
       L.cx = L.cy = 0;
       L.cw = L.cutX = W;
@@ -541,7 +530,7 @@
         const px = Math.max(8, Math.floor(Math.min(size, size * (k.bw - 3) / natural)));
         const sw = Math.ceil((Math.max(k.bw, natural * px / size) + 6) * dpr);
         const sh = Math.ceil(px * 1.5 * dpr);
-        this.tags.set(id, { name: b.name, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr, tone: this.tones[b.hand] });
+        this.tags.set(id, { name: b.name, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr, wide: natural * px / size, tone: this.tones[b.hand] });
         y += sh + 2;
         wide = Math.max(wide, sw);
       }
@@ -561,6 +550,33 @@
           g.fillStyle = strong ? '#fff' : t.tone.soft;
           g.fillText(t.name, t.w / 2, t.h / 2 + t.px * 0.04);
         }
+      }
+      this._placeTags();
+    }
+
+    /** How far above a bar's foot the middle of its name is: at its lower end, or in the middle of a short bar. */
+    _tagUp(t, tall) { return tall < t.h + 6 ? tall / 2 : t.h / 2 + 4; }
+
+    /**
+     * Which names stand in their bars from the start. Of short notes in a fast run, on a low stage a few pixels high, one
+     * name would lie over another where they are on one key or on a black key and its neighbour: the later one waits until
+     * its note is the next (hush), and the earlier one goes as its key takes the name over (brief).
+     */
+    _placeTags() {
+      const { px } = this.L;
+      const near = [];
+      for (const b of this.bars) {
+        b.hush = b.brief = false;
+        const t = this.tags.get(this._tagId(b));
+        if (!t) continue;
+        const y = b.w0 * px + this._tagUp(t, (b.w1 - b.w0) * px);
+        while (near.length && near[0].y < y - 40) near.shift();
+        for (const o of near) {
+          // Letters are about three quarters of the font's size tall.
+          if (b.w0 - o.b.w0 < EPS || y - o.y >= 0.38 * (t.px + o.t.px) || Math.abs(b.key.mid - o.b.key.mid) >= (t.wide + o.t.wide) / 2) continue;
+          b.hush = o.b.brief = true;
+        }
+        near.push({ b, t, y });
       }
     }
 
@@ -871,7 +887,7 @@
           hit.y0 = Math.max(0, y0);
           hit.y1 = Math.min(L.lineY, y1);
           hit.key = k;
-          hit.tag = this.tags.get(this._tagId(b)) || null;
+          hit.tag = (sounding ? b.hush || b.brief : b.hush && !next) ? null : this.tags.get(this._tagId(b)) || null;
           hit.kind = kind;
           hit.head = y0;
           hit.foot = y1;
@@ -905,7 +921,7 @@
       this.ctx.globalAlpha = this.fadeIn;
       for (const h of this.hits) {
         const t = h.tag;
-        if (t) this._name(t, h.kind === NEXT, h.key.mid, h.foot - h.head < t.h + 6 ? (h.head + h.foot) / 2 : h.foot - t.h / 2 - 4);
+        if (t) this._name(t, h.kind === NEXT, h.key.mid, h.foot - this._tagUp(t, h.foot - h.head));
       }
       this.ctx.globalAlpha = 1;
     }

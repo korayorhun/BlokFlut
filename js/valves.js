@@ -6,7 +6,7 @@
  * disc for each valve it presses, in that valve's row and with its number; a note without valves is one tall ring across
  * the rows. When it is heard its discs push their buttons in, which turn blue; the ring only rests against the buttons.
  * The same valves give several notes, so that the names under the rows matter more here than anywhere: each has its
- * register word (flow.js).
+ * register word (flow.js). Notes too close to each other for the song's discs have smaller ones.
  *
  * Cost: the valves are one SVG, and a button's way in is a short transition of it. A frame draws the discs from sprites
  * and the names.
@@ -248,6 +248,7 @@
       L.lineX = face + D0 / 2;
       this._fitTime(D0);
       L.lineX = face + L.dot / 2;
+      this._pace();
       this._fitNames(lines, names, L.rowY[2] + HALF * P + nameGapPx(s) - PAD);
       // Under the valves the names have nothing to stop at: each goes on with its note's time to the end.
       L.nameMinX = L.lineX - Math.max(0, ...L.cls.hw[0]) - 2;
@@ -278,25 +279,33 @@
       ctx.fill();
     }
 
-    /** The discs 1 to 3 and the tall ring, each as the next note's and as a later one's. */
-    _paintDiscs() {
-      const { dpr, L, block: B } = this;
-      const side = L.dot + 2 * HALO;
+    _paintDiscs() { this.sheets = new Map(); }
+
+    /** The sheet of one size: the discs 1 to 3 and the tall ring, each as the next note's and as a later one's. */
+    _sheet(size) {
+      const key = Math.round(size * 2);
+      let d = this.sheets.get(key);
+      if (d) return d;
+      const { dpr, block: B } = this;
+      const D = key / 2;
+      const side = D + 2 * HALO;
       const cell = Math.ceil(side * dpr);
       const tall = Math.ceil((side + 2 * B.pitch) * dpr);
-      const c = this.discs;
+      const c = document.createElement('canvas');
       c.width = 2 * cell;
       c.height = 3 * cell + tall;
       const g = c.getContext('2d');
       for (const next of [true, false]) {
         for (let i = 0; i < 3; i++) {
           g.setTransform(dpr, 0, 0, dpr, next ? 0 : cell, i * cell);
-          this._disc(g, side / 2, side / 2, String(i + 1), next, false);
+          this._disc(g, side / 2, side / 2, String(i + 1), next, false, 0, this.tone, D);
         }
         g.setTransform(dpr, 0, 0, dpr, next ? 0 : cell, 3 * cell);
-        this._disc(g, side / 2, side / 2 + B.pitch, '0', next, true, 2 * B.pitch);
+        this._disc(g, side / 2, side / 2 + B.pitch, '0', next, true, 2 * B.pitch, this.tone, D);
       }
-      this.disc = { side, cell, tall };
+      d = { c, side, cell, tall };
+      this.sheets.set(key, d);
+      return d;
     }
 
     // ---------------------------------------------------------------- a frame
@@ -311,17 +320,18 @@
     _topRow(b) { return b.fingering && !isOpen(b.fingering) ? b.fingering.indexOf('x') : 0; }
 
     /** A note's discs, or its tall ring, with their middle at x. */
-    _drawNote(f, x, next) {
-      const { ctx, L, dpr, disc: d } = this;
+    _drawNote(f, x, next, size = this.L.dot) {
+      const { ctx, L, dpr } = this;
+      const d = this._sheet(size);
       const sx = next ? 0 : d.cell;
       const at = Math.round((x - d.side / 2) * dpr) / dpr;
       if (isOpen(f)) {
-        ctx.drawImage(this.discs, sx, 3 * d.cell, d.cell, d.tall, at, Math.round((L.rowY[0] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.tall / dpr);
+        ctx.drawImage(d.c, sx, 3 * d.cell, d.cell, d.tall, at, Math.round((L.rowY[0] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.tall / dpr);
         return;
       }
       for (let i = 0; i < 3; i++) {
         if (f[i] !== 'x') continue;
-        ctx.drawImage(this.discs, sx, i * d.cell, d.cell, d.cell, at, Math.round((L.rowY[i] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
+        ctx.drawImage(d.c, sx, i * d.cell, d.cell, d.cell, at, Math.round((L.rowY[i] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
       }
     }
 
@@ -353,7 +363,7 @@
       const cut = L.cutX + L.dot / 2;
       for (let k = this.nCols - 1; k >= 0; k--) {
         const f = this.pBar[k].fingering;
-        if (f && this.pX[k] <= cut) this._drawNote(f, this.pX[k], this.pKind[k] === NEXT);
+        if (f && this.pX[k] <= cut) this._drawNote(f, this.pX[k], this.pKind[k] === NEXT, this._laid(k).size);
       }
     }
 

@@ -3438,6 +3438,39 @@
       }
     };
   }
+  /** The seconds of music between the instrument and where the notes come up, at the starting speed. */
+  const secondsAhead = (flow) => (flow.L.cw - flow.L.lineX - flow.L.fadeR * 0.5) / flow.L.px * flow.msPerWhole / 1000 / 0.7;
+  /**
+   * The discs that have to keep clear of each other, on strings those of one string: `bad` are the pairs that lie over each
+   * other by more than a seventh of their size, or at all where they are large, and are not of the least size; `full` is the
+   * share of them that the song's own size leaves room for. With `loop` ([start, end]) as those bars are played round and round.
+   */
+  function closeDiscs(flow, loop) {
+    const { px, dot } = flow.L;
+    let run = [];
+    const add = (b, at, o) => (b.parts || [{ p: { string: 0 } }]).forEach((x, j) => run.push({ s: x.p.string, x: at * px, d: o.sizes ? o.sizes[j] : o.size, name: b.name }));
+    if (loop) for (let r = 0; r < 2; r++) for (const b of flow.bars) { if (b.w0 >= loop[0] - 1e-9 && b.w0 < loop[1] - 1e-9) add(b, b.w0 + r * (loop[1] - loop[0]), b.ring); }
+    else for (const b of flow.bars) add(b, b.w0, b);
+    const bad = [];
+    const last = [];
+    let n = 0;
+    let full = 0;
+    let least = Infinity;
+    for (const c of run) {
+      const o = last[c.s];
+      least = Math.min(least, c.d);
+      if (c.d > dot + 1e-6 || c.d < 3.99) bad.push(c.name + ' of ' + c.d.toFixed(1));
+      if (o && c.x - o.x > 1e-6) {
+        const step = c.x - o.x;
+        const both = (c.d + o.d) / 2;
+        n++;
+        if (step >= dot * 0.86 - 1e-6) full++;
+        if (both > 4.01 && step < both * (both > 20.01 ? 1.08 : 0.86) - 1e-6) bad.push(o.name + '-' + c.name + ' ' + step.toFixed(1) + ' for ' + both.toFixed(1));
+      }
+      last[c.s] = c;
+    }
+    return { bad, full: n ? full / n : 1, least, say: 'least ' + least.toFixed(1) + ' of ' + dot.toFixed(1) + ', ' + Math.round(100 * full / Math.max(1, n)) + ' % full; ' + bad.length + ': ' + bad.slice(0, 5).join(', ') };
+  }
   const STAGES = [[1400, 900], [1280, 593], [768, 1024], [844, 390], [640, 360], [390, 844], [320, 568]];
 
   await test('app: piano', async () => {
@@ -3522,7 +3555,7 @@
         check(tag + 'every key of the song in view, between a sixth and three tenths of the height', played.every((m) => flow.keys.has(m)) && whites[0].x >= 0 && whites[whites.length - 1].x + whites[whites.length - 1].w <= L.cw + 0.5 &&
           L.kh >= 0.16 * flow.height && L.kh <= 0.3 * flow.height, JSON.stringify([whites.length, L.kh, flow.height]));
         const sec = L.lineY / L.px * flow.msPerWhole / 1000 / 0.7;
-        check(tag + 'one and a half to three seconds ahead', sec > 1.6 && sec < 3.05, sec.toFixed(2));
+        check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
         const names = [...flow.tags.values()];
         check(tag + 'names of 8 px or more, no wider than their bars', names.length > 0 && names.every((t) => t.px >= 8), names.map((t) => t.name + ' ' + t.px).join(', '));
         // On a note: its bar meets the key it stands for, the key is blue, the next one's key has its dot.
@@ -3884,17 +3917,10 @@
           check(tag + 'the song list beside the view switch, not under it', [d.querySelector('.topbar .seg-top')].every((s) => { const a = $('songSelect').getBoundingClientRect(); const b = s.getBoundingClientRect(); return a.right <= b.left + 0.5 || a.bottom <= b.top + 0.5; }), 'they overlap');
           check(tag + 'the whole neck and the names in the stage', G.top >= 16 && G.bottom <= flow.height && L.cy + L.nameY >= G.bottom - 4 && L.cy + L.nameY + L.nameH <= flow.height + 5, JSON.stringify([G.top, G.bottom, L.cy + L.nameY, L.nameH, flow.height]));
           check(tag + 'every fret of the song on it, over a third to a half of the stage', G.frets >= most && G.end / flow.width > 0.32 && G.end / flow.width < 0.51 && G.cell > 0.5 * L.dot, JSON.stringify([G.frets, most, G.end, flow.width, G.cell, L.dot]));
-          const sec = (L.cw - L.lineX) / L.px * flow.msPerWhole / 1000 / 0.7;
-          check(tag + 'one and a half to three and a half seconds ahead', sec > 1.5 && sec < 3.6, sec.toFixed(2));
-          // Discs on one string keep clear of each other, in the whole song; on a phone they may overlap by a fifth.
-          const last = [];
-          let least = Infinity;
-          for (const b of flow.bars) {
-            const s = b.fingering.string;
-            if (last[s] !== undefined) least = Math.min(least, (b.w0 - last[s]) * L.px);
-            last[s] = b.w0;
-          }
-          check(tag + 'the discs on one string keep apart', least >= (fw > 800 && fh > 400 ? L.dot + 2 : 0.8 * L.dot - 1e-6) && L.dot >= 13, least.toFixed(1) + ' for discs of ' + L.dot.toFixed(1));
+          const sec = secondsAhead(flow);
+          check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
+          const kept = closeDiscs(flow);
+          check(tag + 'the discs on one string keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75 && L.dot >= 12, kept.say);
           // On a pressed note: the disc has gone from the notes' way to its place, which is blue; the next place is ringed.
           for (const open of [false, true]) {
             const at = flow.bars.findIndex((b, i) => i > 6 && !b.fingering.fret === open && flow.bars[i + 1] && flow.bars[i + 1].fingering.fret && Math.abs(flow.bars[i + 1].w0 - b.w1) < 1e-6 && flow.bars[i + 1].fingering.string !== b.fingering.string);
@@ -4060,12 +4086,10 @@
           check(tag + 'the song list beside the view switch, not under it', [d.querySelector('.topbar .seg-top')].every((s) => { const a = $('songSelect').getBoundingClientRect(); const b = s.getBoundingClientRect(); return a.right <= b.left + 0.5 || a.bottom <= b.top + 0.5; }), 'they overlap');
           check(tag + 'the three valves and the names in the stage', B.top >= 6 && B.bottom <= flow.height && L.cy + L.nameY >= B.bottom - 4 && L.cy + L.nameY + L.nameH <= flow.height + 5, JSON.stringify([B, L.cy + L.nameY, L.nameH, flow.height]));
           check(tag + 'the valves over a fifth to a third of the stage, a disc smaller than their distance', B.face / flow.width > 0.2 && B.face / flow.width < 0.34 && L.dot >= 13 && L.dot < 0.6 * B.pitch, JSON.stringify([B.face, flow.width, L.dot, B.pitch]));
-          const sec = (L.cw - L.lineX) / L.px * flow.msPerWhole / 1000 / 0.7;
-          check(tag + 'one and a half to three and a half seconds ahead', sec > 1.5 && sec < 3.6, sec.toFixed(2));
-          // Notes side by side keep clear of each other, in the whole song; on a phone they may overlap by a fifth.
-          let least = Infinity;
-          for (let i = 1; i < flow.bars.length; i++) least = Math.min(least, (flow.bars[i].w0 - flow.bars[i - 1].w0) * L.px);
-          check(tag + 'the notes keep apart', least >= (fw > 800 && fh > 400 ? L.dot + 2 : 0.8 * L.dot - 1e-6), least.toFixed(1) + ' for discs of ' + L.dot.toFixed(1));
+          const sec = secondsAhead(flow);
+          check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
+          const kept = closeDiscs(flow);
+          check(tag + 'the notes keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75, kept.say);
           // On a note: its discs rest against their buttons, which they have pushed in; without valves its ring stands
           // before all three.
           for (const open of [false, true]) {
@@ -4146,6 +4170,157 @@
         P.pause();
         vsync(60);
         eq(id + ' flow: no script errors', w.__bfErrors, []);
+      } finally {
+        hand.free();
+      }
+      f.remove();
+    });
+  }
+
+  // The songs with the closest notes of each instrument, on phones: three seconds ahead in them too, which their discs and
+  // names have to make do with.
+  const CLOSE_SONGS = {
+    piano: ['piyano-mozart-sonat-k545-1', 'piyano-mozart-alla-turca'],
+    guitar: ['gitar-tarrega-alhambra', 'gitar-mars-izmir'],
+    mandolin: ['mozart-nachtmusik', 'mozart-alla-turca'],
+    trumpet: ['mozart-nachtmusik', 'izmir-marsi'],
+    baritone: ['caykovski-findikkiran-mars', 'izmir-marsi']
+  };
+  for (const id of Object.keys(CLOSE_SONGS)) {
+    await test('app: ' + id + ', close notes', async () => {
+      const f = await loadFrame('../index.html?test&view=flow&theme=light&inst=' + id + '#/' + CLOSE_SONGS[id][0], 390, 844);
+      await wait(300);
+      const w = f.contentWindow;
+      const app = w.BF.app;
+      app.setView('flow');
+      const flow = app.flow;
+      const hand = inHand(w);
+      const { P, vsync } = hand;
+      const keys = id === 'piano';
+      try {
+        for (const song of CLOSE_SONGS[id]) {
+          app.openSong(song);
+          eq(id + ', close notes: ' + song + ' is there', app.state.song.id, song);
+          for (const [fw, fh] of [[390, 844], [320, 568], [568, 280]]) {
+            f.width = fw;
+            f.height = fh;
+            await wait(120);
+            flow._resize();
+            vsync(40);
+            flow.draw();
+            const L = flow.L;
+            const tag = id + ' flow, ' + song + ' ' + fw + '×' + fh + ': ';
+            const sec = keys ? L.lineY / L.px * flow.msPerWhole / 1000 / 0.7 : secondsAhead(flow);
+            check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
+            // What is drawn, while the closest notes play and then with their bar in a loop.
+            const k = flow.bars.reduce((best, b, i) => (i && b.w0 - flow.bars[i - 1].w0 > 1e-6 && b.w0 - flow.bars[i - 1].w0 < flow.bars[best].w0 - flow.bars[best - 1].w0 - 1e-6 ? i : best), flow.bars.findIndex((b, i) => i && b.w0 - flow.bars[i - 1].w0 > 1e-6));
+            const over = [];
+            const off = [];
+            const sizes = [];
+            const look = () => {
+              if (keys) {
+                // The names as they stand in their bars or, in a short one, over it; letters are 0.76 of their size tall.
+                const names = flow.hits.filter((h) => h.tag).map((h) => {
+                  const tall = h.foot - h.head;
+                  return { n: h.tag.name, x: h.key.mid, y: tall < h.tag.h + 6 ? (h.head + h.foot) / 2 : h.foot - h.tag.h / 2 - 4, w: h.tag.wide, h: 0.76 * h.tag.px };
+                });
+                names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
+                  if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 0.5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - 0.5) over.push(a.n + '/' + b.n + ' ' + Math.abs(a.y - b.y).toFixed(1));
+                }));
+                return;
+              }
+              const lines = new Map();
+              for (const r of blits) {
+                if (r.a <= 0.02) continue;
+                const mid = r.x + r.spr.hw;
+                if (Math.abs(mid - flow.pX[r.k]) > 1.01) off.push(flow.pBar[r.k].name + ' ' + (mid - flow.pX[r.k]).toFixed(1));
+                const line = Math.round(r.y / 6);
+                const o = lines.get(line);
+                if (o !== undefined && r.x < o - 0.5) over.push(flow.pBar[r.k].name + ' ' + (o - r.x).toFixed(1));
+                lines.set(line, r.x + 2 * r.spr.hw);
+              }
+            };
+            let blits = [];
+            let col = -1;
+            const proto = Object.getPrototypeOf(flow);
+            if (!keys) {
+              flow._labelled = function (b) { col++; return proto._labelled.call(this, b); };
+              flow._blit = function (spr, x, y, a) { blits.push({ k: col, spr, x, y, a }); return proto._blit.apply(this, arguments); };
+            }
+            const play = (n) => {
+              P.play({ countIn: false });
+              for (let i = 0; i < n; i++) { blits = []; col = -1; vsync(1); look(); }
+              P.pause();
+            };
+            try {
+              P.setLoop({ on: false });
+              P.seek(flow.bars[Math.max(0, k - 6)].index);
+              vsync(40);
+              play(150);
+              check(tag + 'no name over another, each at its note', !over.length && !off.length, over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off: ' + off.slice(0, 4).join(', '));
+              if (!keys) {
+                const kept = closeDiscs(flow);
+                check(tag + 'the discs keep apart, most of them of the song\'s size', !kept.bad.length && kept.full >= 0.75, kept.say);
+                const named = flow.bars.filter((b) => b.line >= 0).length / flow.bars.length;
+                check(tag + 'names on three lines at most, few notes without one', L.lines <= 3 && named > (song === 'gitar-tarrega-alhambra' ? 0.5 : 0.75) && L.cy + L.nameY + L.nameH <= flow.height + 5, [L.lines, named.toFixed(2), L.cy + L.nameY + L.nameH, flow.height].join(' '));
+              }
+              over.length = off.length = 0;
+              const ms = app.state.tl.measures;
+              const m = ms.findIndex((x) => x.endW > flow.bars[k].w0 + 1e-9) + 1;
+              P.setLoop({ on: true, from: m, to: m });
+              const r = P.loopRange();
+              P.seek(flow.bars.find((b) => b.w0 >= r[0] - 1e-9).index);
+              vsync(40);
+              play(Math.ceil(2.2 * (r[1] - r[0]) * flow.msPerWhole / 1000 / P.speed * 60));
+              check(tag + 'in a loop of one bar too', !over.length && !off.length, over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + off.length + ' off: ' + off.slice(0, 4).join(', '));
+              if (!keys) {
+                const kept = closeDiscs(flow, r);
+                check(tag + 'and its discs keep apart where it starts again', !kept.bad.length, kept.say);
+              }
+            } finally {
+              P.setLoop({ on: false });
+              delete flow._labelled;
+              delete flow._blit;
+            }
+          }
+        }
+        if (!keys) {
+          // The size the discs are really drawn with: their own on the way, the full one where a neck is reached.
+          app.openSong(CLOSE_SONGS[id][0]);
+          f.width = 390;
+          f.height = 844;
+          await wait(120);
+          flow._resize();
+          vsync(40);
+          const L = flow.L;
+          const small = flow.bars.findIndex((b, i) => i > 8 && b.size < 0.8 * L.dot && (id === 'trumpet' || id === 'baritone' ? b.fingering !== 'ooo' : b.fingering.fret));
+          const drawn = (draw) => {
+            const got = [];
+            flow.ctx.drawImage = function (img, sx, sy, sw, sh, dx, dy, dw) { got.push({ mid: dx + dw / 2, w: dw }); return w.CanvasRenderingContext2D.prototype.drawImage.apply(this, arguments); };
+            try { draw(); } finally { delete flow.ctx.drawImage; }
+            return got;
+          };
+          const b = flow.bars[small];
+          let far = 0;
+          for (let back = 7; back > 0 && !far; back--) {
+            P.seek(flow.bars[small - back].index);
+            vsync(60);
+            const c = flow.pBar.findIndex((x, i) => i < flow.nCols && x === b);
+            if (c < 0 || flow.pX[c] > L.cw - 20) continue;
+            const at = flow.neck ? flow._over(flow.pX[c], b.fingering.fret) : flow.pX[c];
+            far = Math.min(...drawn(() => flow._drawDots()).filter((g) => Math.abs(g.mid - at) < 1).map((g) => g.w));
+          }
+          // Its picture has room for a glow around it, which on strings gets smaller with it.
+          const glow = 14;
+          const own = b.size;
+          const want = flow.neck ? (L.dot + glow) * own / L.dot : own + glow;
+          check(id + ' flow, close notes: a small disc is drawn small', small > 0 && Math.abs(far - want) < 1.5, [small, far, want, own, L.dot].join(' '));
+          if (flow.neck) {
+            const [there] = drawn(() => flow._drawDisc(b.parts[0], L.edge - L.zone, own, 0));
+            check(id + ' flow, close notes: and comes to its fret at the full size', Math.abs(there.w - L.dot - glow) < 1.5, [there.w, L.dot + glow].join(' '));
+          }
+        }
+        eq(id + ', close notes: no script errors', w.__bfErrors, []);
       } finally {
         hand.free();
       }

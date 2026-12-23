@@ -74,6 +74,7 @@
   const NAMES_SHARE = 0.2;
   const NAMES_SHARE_DENSE = 1 / 3;
   const DENSE_DROPPED = 0.03;
+  const MOST_LINES = 3;
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
@@ -117,12 +118,9 @@
   const numPx = (s) => clamp(8.5 + 2.5 * s, 10, 12);
   const namePx = (s) => clamp(Math.round(11 + 5 * s), 14, 20);
   const nameGapPx = (s) => clamp(Math.round(6 * s + 1), 5, 10);
-  // The room a song's dots of size d keep, and how small they may get: to four fifths of a hole's cover D0, so that a
-  // dot still fills its hole.
-  const gapPx = (d) => Math.max(3, d * GAP_SHARE);
+  // How small a song's dots may get for its close notes: to four fifths of a hole's cover D0, so that a dot still fills its
+  // hole.
   const leastDot = (D0) => Math.min(D0, Math.max(9, 0.8 * D0));
-  // The largest dot, D0 at most, that keeps its gap within a step.
-  const dotWithin = (step, D0) => Math.min(D0, step / (1 + GAP_SHARE), step - 3);
 
   /** The bar of a note `n` that starts with event `e`; where an event has only one, it is that note itself. */
   function barOf(I, e, n) {
@@ -145,14 +143,22 @@
       give: 0,
       exit: 1,
       rise: 1,
-      // How large its dots are at the current size (see _sizeDots).
+      // How large its dots are at the current size (see _sizeDots); on strings each of them.
       size: 0,
+      sizes: null,
       // Where the notes one and two before it start: there it becomes the next one and the one after the next.
       prev: -Infinity,
       from: -Infinity,
       // The same values as a loop plays the bar (its first note after its last), or null (see _ring).
       ring: null
     };
+  }
+
+  /** The line of names on which the last one, at x[k] and hb[k] wide on its right, leaves the most room before `at`. */
+  function roomiest(at, x, hb) {
+    let best = 0;
+    for (let k = 1; k < x.length; k++) if (at - x[k] - hb[k] > at - x[best] - hb[best]) best = k;
+    return best;
   }
 
   /** The notes to draw. A tied note is one bar: its event already carries the total length. */
@@ -275,7 +281,8 @@
       this.labels = [];
       this.painted = null;
       this.minStep = Infinity;
-      // Every distance between two notes' starts, the shortest first.
+      this.closeShare = CLOSE_SHARE;
+      // The distances of _steps, the shortest first.
       this.steps = [];
       this.endW = 0;
       this.msPerWhole = 2000;
@@ -341,7 +348,7 @@
       this.pRing = new Uint8Array(64);
       this.nCols = 0;
       this.iNext = -1;
-      this.nameEnds = new Float64Array(2);
+      this.nameEnds = new Float64Array(MOST_LINES);
       // The loop's range and the layout that the bars' ring values were made for (_ring).
       this.ringRange = null;
       this.ringL = null;
@@ -395,8 +402,8 @@
         }
         b.lid = id;
       }
-      this.minStep = this._closest();
-      this.steps = this.bars.map((b) => b.w0 - b.prev).filter((d) => d > EPS && d < Infinity).sort((a, b) => a - b);
+      this.steps = this._steps().sort((a, b) => a - b);
+      this.minStep = this.steps.length ? this.steps[0] : Infinity;
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.names = names;
@@ -419,15 +426,12 @@
       this.kick();
     }
 
-    /** The shortest distance between two notes' starts. */
-    _closest() {
-      let least = Infinity;
-      for (let k = 1; k < this.bars.length; k++) {
-        const d = this.bars[k].w0 - this.bars[k - 1].w0;
-        if (d > EPS) least = Math.min(least, d);
-      }
-      return least;
-    }
+    /** The distances between the starts of two notes whose dots must keep clear of each other. */
+    _steps() { return this.bars.map((b) => b.w0 - b.prev).filter((d) => d > EPS && d < Infinity); }
+
+    /** The largest dots of two notes that far apart (px): the song's own, which keep 3 px at least, and those of close notes. */
+    _dotWithin(step) { return Math.min(this._closeDot(step), step - 3); }
+    _closeDot(step) { return step / (1 + GAP_SHARE); }
 
     show(on) {
       this.visible = on;
@@ -536,7 +540,7 @@
       const L = this.L = {};
       L.m = clamp(Math.round(Math.min(W, H) * 0.025), 6, 16);
       // The names' size follows the scale, which the names' room changes in turn: a few passes settle both. The size
-      // only shrinks from pass to pass and a second line of names, once needed, stays, so the passes end.
+      // only shrinks from pass to pass and a further line of names, once needed, stays, so the passes end.
       const named = this.bars.some((b) => this._labelled(b));
       let font = namePx(this._fullScale());
       let lines = named ? 1 : 0;
@@ -545,14 +549,19 @@
         L.cls = this._fontClass(font);
         this._fit(lines);
         used = named ? this._assign(1) : 0;
-        if (used && this._twoLines()) used = this._assign(2);
+        for (let n = 2; n <= MOST_LINES && used && this._mayHave(n); n++) used = this._assign(n);
         const f = Math.min(font, namePx(L.scale));
         const n = Math.max(lines, used);
         if (f === font && n === lines) break;
         font = f;
         lines = n;
       }
-      if (used) this._spread(lines);
+      // A third line that only the larger names of the first pass needed goes again.
+      if (lines > 2 && used < lines) {
+        lines = 2;
+        this._fit(lines);
+        this._assign(lines);
+      }
       this._sizeDots(this.bars);
       this._placeStand();
       const c = this.canvas;
@@ -634,10 +643,11 @@
     }
 
     /**
-     * Whether a second line of names may be had: in a fifth of the stage (a third where one line, as _assign
-     * has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
+     * Whether this many lines of names may be had: a second one in a fifth of the stage (a third where one line, as
+     * _assign has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
      */
-    _twoLines() {
+    _mayHave(lines) {
+      if (lines > 2) return false;
       const share = this._dropped() > DENSE_DROPPED ? NAMES_SHARE_DENSE : NAMES_SHARE;
       if (this._block(2) > share * this.height) return false;
       return this._wholeScale(0) < CROP_BELOW || this._wholeScale(2) >= CROP_BELOW;
@@ -734,22 +744,24 @@
       return L.cw - L.lineX - L.fadeR * 0.5;
     }
 
+    /** The scale of time: AHEAD_SEC seconds of music at the starting speed over the notes' way, in every song. */
+    _pace() { this.L.px = this._way() / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole); }
+
     /**
-     * The scale of time, AHEAD_SEC seconds of music at the starting speed over the notes' way, and the size of the song's
-     * dots, D0 at most: the largest that keeps its gap in every step between two notes that the least one (leastDot) fits,
-     * and in all but CLOSE_SHARE of the song's. The closer notes get smaller dots of their own (see _sizeDots): a single
-     * run must neither shorten the music in view of the whole song nor make all its dots small.
+     * The scale of time and the size of the song's dots, D0 at most: the largest that keeps its gap in every step
+     * between two notes that the least one (leastDot) fits, and in all but the closest of the song's (closeShare). The
+     * closer notes get smaller dots of their own (see _sizeDots): a single run must neither shorten the music in view of
+     * the whole song nor make all its dots small.
      */
     _fitTime(D0) {
       const L = this.L;
       L.fadeR = Math.round(clamp(this.width * 0.05, Math.max(24, D0 + 4), 64));
-      L.px = this._way() / (AHEAD_SEC * REF_SPEED * 1000 / this.msPerWhole);
-      L.spread = 1;
+      this._pace();
       const steps = this.steps;
-      const need = (leastDot(D0) + gapPx(leastDot(D0))) / L.px;
+      const least = leastDot(D0);
       let k = 0;
-      while (k < steps.length * CLOSE_SHARE && steps[k] < need) k++;
-      L.dot = steps.length ? dotWithin(steps[Math.min(k, steps.length - 1)] * L.px, D0) : D0;
+      while (k < steps.length * this.closeShare && this._dotWithin(steps[k] * L.px) < least) k++;
+      L.dot = steps.length ? Math.min(D0, this._dotWithin(steps[Math.min(k, steps.length - 1)] * L.px)) : D0;
       L.ringW = Math.max(1.5, L.dot * 0.1);
     }
 
@@ -758,17 +770,18 @@
      * before or after it is nearer than that needs, as large as the nearer one leaves room for.
      */
     _sizeDots(seq) {
-      const L = this.L;
-      const px = L.px / (1 + GAP_SHARE);
       for (let i = 0; i < seq.length; i++) {
         const b = seq[i];
         const after = i + 1 < seq.length ? seq[i + 1].w0 - b.w0 : Infinity;
-        b.size = clamp(Math.min(b.w0 - b.prev, after) * px, Math.min(LEAST_DOT, L.dot), L.dot);
+        b.size = this._sizeFor(Math.min(b.w0 - b.prev, after));
       }
     }
 
-    /** What gives way to names without a line: on the recorder nothing, AHEAD_SEC stay in view (but see SideFlow). */
-    _spread() {}
+    /** The size of a dot whose nearest neighbour is that far away (W). */
+    _sizeFor(step) {
+      const { px, dot } = this.L;
+      return clamp(this._closeDot(step * px), Math.min(LEAST_DOT, dot), dot);
+    }
 
     /** Where the names' lines go, from y down, and the room names keep from each other. */
     _fitNames(lines, block, y) {
@@ -788,7 +801,7 @@
      * that one is the next note's (bold) name; and of the name just before it, which stays by the body while its
      * column goes into the holes, so that the note after the next one keeps its name too. A name that can keep clear
      * of the first only, or by no more than a word space, has a line too (it waits behind the next one's, see
-     * _drawNames); one that two lines cannot hold has none (-1), and is drawn only as the next note's or the one after
+     * _drawNames); one that the lines cannot hold has none (-1), and is drawn only as the next note's or the one after
      * it, on a line kept here (alt, see _alts), so that it never changes while drawn. Returns how many lines are used.
      * A loop plays its bars in another order, and gets its own values when it is drawn (_ring); a new layout makes
      * those anew too.
@@ -819,17 +832,16 @@
       const sep = L.nameSep;
       const hold = L.nameMinX - L.lineX;
       const named = this.names;
-      const lastX = [-Infinity, -Infinity];
-      const lastHb = [0, 0];
-      const lastI = [-2, -2];
+      const lastX = Array(maxLines).fill(-Infinity);
+      const lastHb = Array(maxLines).fill(0);
+      const lastI = Array(maxLines).fill(-2);
       let used = 0;
-      let lastLine = 1;
       for (let i = 0; i < seq.length; i++) {
         const b = seq[i];
         b.line = -1;
         if (!named && !b.out) continue;
-        b.alt = maxLines > 1 ? 1 - lastLine : 0;
         const x = b.w0 * px;
+        b.alt = roomiest(x, lastX, lastHb);
         const hq = hw[QUIET][b.lid];
         let pick = -1;
         for (let tier = 0; tier < 2 && pick < 0; tier++) {
@@ -845,11 +857,11 @@
           b.line = pick;
           used = Math.max(used, pick + 1);
         }
-        lastLine = pick >= 0 ? pick : b.alt;
+        const line = pick >= 0 ? pick : b.alt;
         if (pick < 0 && L.nameStop) continue;
-        lastX[lastLine] = x;
-        lastHb[lastLine] = hw[BOLD][b.lid];
-        lastI[lastLine] = i;
+        lastX[line] = x;
+        lastHb[line] = hw[BOLD][b.lid];
+        lastI[line] = i;
       }
       return used;
     }
@@ -973,7 +985,7 @@
       for (let r = 0, k = 0; r < rounds; r++) {
         for (let j = 0; j < n; j++, k++) {
           const b = bars[i0 + j];
-          seq[k] = { lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1, size: 0 };
+          seq[k] = { of: b, lid: b.lid, out: b.out, w0: b.w0 + r * len, prev: -Infinity, from: -Infinity, line: -1, alt: 0, give: 0, exit: 1, rise: 1, size: 0 };
         }
       }
       for (let k = 1; k < seq.length; k++) {
@@ -990,21 +1002,18 @@
         for (let j = 0; j < n && same; j++) same = seq[r * n + j].line === seq[(r - 1) * n + j].line;
         if (same) { settled = r; break; }
       }
-      // Every round takes those lines, and the alt of a name without one follows them as in _lineUp.
-      let lastLine = 1;
+      // Every round takes those lines.
       for (let k = 0; k < seq.length; k++) {
-        const s = seq[k];
-        s.line = seq[settled * n + (k % n)].line;
-        if (!this.names && !s.out) continue;
-        s.alt = L.lines > 1 ? 1 - lastLine : 0;
-        lastLine = s.line >= 0 ? s.line : s.alt;
+        const like = seq[settled * n + (k % n)];
+        seq[k].line = like.line;
+        seq[k].alt = like.alt;
       }
       if (L.lines > 1 && L.nameStop) this._alts(seq);
       this._gives(seq);
       this._sizeDots(seq);
       for (let j = 0; j < n; j++) {
         const s = seq[settled * n + j];
-        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, size: s.size, from: s.from - settled * len };
+        bars[i0 + j].ring = { line: s.line, alt: s.alt, give: s.give, exit: s.exit, rise: s.rise, size: s.size, sizes: s.sizes, from: s.from - settled * len };
       }
     }
 
@@ -1538,7 +1547,7 @@
           this.pRing[n] = ring;
           if (kind === NEXT) this.iNext = n;
           const hit = pool[n] || (pool[n] = { index: 0, x0: 0, x1: 0, y0: 0, y1: 0 });
-          const r = this._sizeOf(n) / 2;
+          const r = this._laid(n).size / 2;
           hit.index = b.index;
           hit.x0 = x - r - 2;
           hit.x1 = x + r + 2;
@@ -1552,10 +1561,10 @@
       this.nCols = n;
     }
 
-    /** The size of the dots of the k-th column in view: its bar's, or as the loop plays it. */
-    _sizeOf(k) {
+    /** What a layout has worked out for the k-th column in view: its bar's own values, or those of the loop that plays it. */
+    _laid(k) {
       const b = this.pBar[k];
-      return (this.pRing[k] && b.ring ? b.ring : b).size;
+      return this.pRing[k] && b.ring ? b.ring : b;
     }
 
     _grow() {
@@ -1601,7 +1610,7 @@
           const f = this.pBar[k].fingering;
           if (!f) continue;
           const dx = this.pX[k] - L.lineX;
-          const r = this._sizeOf(k) / 2;
+          const r = this._laid(k).size / 2;
           const cut = L.cutX + r;
           for (let i = 0; i < 8; i++) {
             const st = f[i];
@@ -1636,7 +1645,7 @@
           const f = this.pBar[k].fingering;
           if (!f) continue;
           const dx = this.pX[k] - L.lineX;
-          const rr = (this._sizeOf(k) - lw) / 2;
+          const rr = (this._laid(k).size - lw) / 2;
           const cut = L.cutX + rr;
           for (let i = 0; i < 8; i++) {
             if (f[i] !== 'h') continue;
@@ -1676,12 +1685,12 @@
       const ends = this.nameEnds;
       const wall = L.nameMinX;
       const sep = L.nameSep;
-      ends[0] = ends[1] = wall - sep;
+      ends.fill(wall - sep);
       const moving = this.player.playing || this.off !== 0 || !!(this.drag && this.drag.moved);
       for (let k = 0; k < n; k++) {
         const b = this.pBar[k];
         if (!this._labelled(b)) continue;
-        const o = this.pRing[k] && b.ring ? b.ring : b;
+        const o = this._laid(k);
         const rank = this.iNext >= 0 && k >= this.iNext ? k - this.iNext : 2;
         const line = o.line >= 0 ? o.line : rank < 2 ? o.alt : -1;
         if (line < 0) continue;
@@ -1884,16 +1893,16 @@
 
   // How long a landing's ring is seen to run out (seconds).
   const LAND_SEC = 0.36;
-  // The seconds of music in view at least (at the starting speed) where close notes need more room for their discs or
-  // their names, on a small stage.
-  const LEAST_AHEAD = 2.2;
-  // The share of the names without a line of their own that close notes move apart for, by SPREAD_STEP at a time (see
-  // _spread).
-  const SPREAD_DROPPED = 0.01;
-  const SPREAD_STEP = 1.07;
-  // A phone's stage is so short that in the fastest runs the discs lie a little over each other for LEAST_AHEAD, by a
-  // fifth at most: the numbers in them stay whole.
-  const OVERLAP = 0.8;
+  // The step between two notes against the size of their discs: large ones stand apart; under LAP_BELOW pixels close ones
+  // lie a little over each other instead, so that the numbers in them stay as large as they can and are still whole.
+  const APART = 1.08;
+  const LAP = 0.86;
+  const LAP_BELOW = 20;
+  // The share of a song's steps that may be too close for its discs, which get smaller ones: with their numbers in them
+  // the song's own are kept larger than the recorder's dots.
+  const CLOSE_DISCS = 0.25;
+  // The share of a low stage that two lines of names may take where one leaves many notes without a name.
+  const NAMES_LOW = 0.4;
   // What the instrument gives up for the listening chip where that has no room beside it: a line under the names.
   const CHIP_ROOM = 34;
   // The room round a disc's sprite for its glow.
@@ -1913,8 +1922,8 @@
       this.stand = document.createElement('div');
       this.stand.className = 'flow-stand';
       this.box.appendChild(this.stand);
-      this.discs = document.createElement('canvas');
       this.chipRoom = 0;
+      this.closeShare = CLOSE_DISCS;
       // The note whose landing is still seen, and for how long already; the time, for what swings.
       this.struck = null;
       this.struckAge = Infinity;
@@ -1952,44 +1961,16 @@
       return [over, [Math.max(under[0], this._standBottom() + clear), under[1], 1, this.L.m]];
     }
 
-    /**
-     * The discs have numbers in them, so they are all of one size: where the least one does not fit the closest notes, the
-     * music in view gets shorter instead, to LEAST_AHEAD seconds, and past that they lie a little over each other.
-     */
-    _fitTime(D0) {
-      super._fitTime(D0);
-      const L = this.L;
-      const least = leastDot(D0);
-      L.dot = dotWithin(this.minStep * L.px, D0);
-      if (L.dot >= least) return;
-      L.dot = least;
-      L.px = (least + gapPx(least)) / this.minStep;
-      const wanted = this._way() / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
-      if (L.px > wanted) L.px = Math.max(wanted, OVERLAP * least / this.minStep);
-    }
-
-    _sizeDots(seq) {
-      for (const b of seq) b.size = this.L.dot;
-    }
+    _dotWithin(step) { return this._closeDot(step); }
+    _closeDot(step) { return Math.max(step / APART, Math.min(LAP_BELOW, step / LAP)); }
 
     /**
-     * Moves the columns apart, with less music in view, where close notes leave many names without a line: as little as
-     * gives them one, never to less than LEAST_AHEAD seconds in view, and only as far as it helps.
+     * The names stand under the instrument: where the stage has room there, as many lines as they need. Elsewhere a
+     * further one makes the instrument smaller, for a song that needs it.
      */
-    _spread(lines) {
-      const L = this.L;
-      const most = this._way() / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
-      const from = L.px;
-      let best = from;
-      let least = this._dropped();
-      for (let px = from * SPREAD_STEP; px <= most && least > SPREAD_DROPPED; px *= SPREAD_STEP) {
-        L.px = px;
-        this._assign(lines);
-        const dropped = this._dropped();
-        if (dropped < least * 0.8) { least = dropped; best = px; }
-      }
-      if (L.px !== best) { L.px = best; this._assign(lines); }
-      L.spread = best / from;
+    _mayHave(lines) {
+      if (this._wholeScale(lines) > this._wholeScale(1) - 1e-6) return this._dropped() > 0;
+      return this._dropped() > DENSE_DROPPED && this._block(lines) <= (lines === 2 ? NAMES_LOW : NAMES_SHARE_DENSE) * this.height;
     }
 
     _restyle() {
@@ -2020,10 +2001,9 @@
      * Paints a disc round (x, y) with a number in it: the next note's full and glowing, a later one's pale with a rim.
      * `hollow`: a ring, for nothing to press; `tall`: how much higher than wide it is.
      */
-    _disc(g, x, y, text, next, hollow, tall = 0, T = this.tone) {
+    _disc(g, x, y, text, next, hollow, tall = 0, T = this.tone, D = this.L.dot) {
       const { dpr } = this;
       const { bg, blue, dark } = T;
-      const D = this.L.dot;
       const r = D / 2;
       const shape = (d) => { g.beginPath(); g.roundRect(x - r + d, y - r - tall / 2 + d, D - 2 * d, D + tall - 2 * d, r - d); };
       const glow = (a, b, k) => { g.shadowColor = css(blue, dark ? a : b); g.shadowBlur = HALO * dpr * k; };

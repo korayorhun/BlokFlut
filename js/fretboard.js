@@ -8,7 +8,7 @@
  * it ever faster, so that it lies on the place to press at the moment the note is heard. That place turns blue, and the
  * string swings from there on, as a plucked one does. An open string's ring goes on to the string's name behind the nut,
  * which lights up instead. A thin ring on the neck shows where the next note will be. The notes' names stand under the
- * strings (flow.js).
+ * strings (flow.js). Discs too close to each other on their string are smaller, and grow on their way over the neck.
  *
  * Notes that are struck together come together, each on its string; what is held from before stays lit, only softer. In
  * a piece with a melody and a bass the melody is blue and the bass, which the thumb plays, orange; the name under the
@@ -315,6 +315,7 @@
 
     _makeStand() {
       super._makeStand();
+      this.discs = document.createElement('canvas');
       this.frets = this.inst.strings.shown;
       this.neck = null;
       // The places that sound at the moment, the bars of a part that is not practised, and the song's longest note.
@@ -357,25 +358,42 @@
       super.load(tl, msPerWhole, names);
     }
 
-    /**
-     * Only discs on one string have to keep clear of each other; neighbours on different strings may stand closer, but
-     * their names have to be told apart.
-     */
-    _closest() {
+    /** Only discs on one string have to keep clear of each other. */
+    _steps() {
       const last = [];
-      let same = Infinity;
-      let before = -Infinity;
-      let any = Infinity;
+      const out = [];
       for (const b of this.bars) {
-        if (b.w0 - before > EPS) any = Math.min(any, b.w0 - before);
-        before = b.w0;
         for (const x of b.parts) {
           const s = x.p.string;
-          if (last[s] !== undefined && b.w0 - last[s] > EPS) same = Math.min(same, b.w0 - last[s]);
+          if (last[s] !== undefined && b.w0 - last[s] > EPS) out.push(b.w0 - last[s]);
           last[s] = b.w0;
         }
       }
-      return Math.min(same, any / 0.62);
+      return out;
+    }
+
+    /** Each disc by its neighbours on its string; the part that is not practised too. */
+    _sizeDots(seq) {
+      const last = [];
+      for (const b of seq) {
+        const { parts } = b.of || b;
+        b.sizes = parts.map(() => Infinity);
+        parts.forEach((x, j) => {
+          const s = x.p.string;
+          const before = last[s];
+          if (before) {
+            const step = b.w0 - before.b.w0;
+            before.b.sizes[before.j] = Math.min(before.b.sizes[before.j], step);
+            b.sizes[j] = step;
+          }
+          last[s] = { b, j };
+        });
+      }
+      for (const b of seq) {
+        b.sizes = b.sizes.map((step) => this._sizeFor(step));
+        b.size = Math.max(0, ...b.sizes);
+      }
+      if (seq === this.bars && this.pale.length) this._sizeDots(this.pale);
     }
 
     // ---------------------------------------------------------------- layout
@@ -569,7 +587,7 @@
 
     /** The discs of the part that is not practised: they show what goes with it, and press nothing. */
     _drawPale(strips) {
-      const { ctx, L, pale, dpr } = this;
+      const { ctx, L, pale } = this;
       const d = this.disc;
       const pos = this.target + this.off;
       ctx.globalAlpha = 0.3 * this.fadeIn;
@@ -578,9 +596,7 @@
         for (let i = firstFrom(pale, Math.max(strips[s][1], pos - shift + this._tol())); i < pale.length && pale[i].w0 < strips[s][2] - EPS; i++) {
           const x = L.lineX + (pale[i].w0 + shift - pos) * L.px;
           if (x > L.cutX + L.dot / 2) break;
-          for (const { p, hand } of pale[i].parts) {
-            ctx.drawImage(this.discs, hand * this.pill.half + d.cell, p.fret * d.cell, d.cell, d.cell, Math.round((this._over(x, p.fret) - d.side / 2) * dpr) / dpr, Math.round((L.rowY[p.string] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
-          }
+          for (let j = 0; j < pale[i].parts.length; j++) this._drawDisc(pale[i].parts[j], x, pale[i].sizes[j], d.cell);
         }
       }
       ctx.globalAlpha = 1;
@@ -659,18 +675,25 @@
 
     /** The discs, the furthest first: where two meet the earlier one lies on top. */
     _drawDots() {
-      const { ctx, L, dpr } = this;
-      const d = this.disc;
-      const cut = L.cutX + L.dot / 2;
+      const cut = this.L.cutX + this.L.dot / 2;
       for (let k = this.nCols - 1; k >= 0; k--) {
-        const b = this.pBar[k];
         if (this.pX[k] > cut) continue;
-        const later = this.pKind[k] !== NEXT ? d.cell : 0;
-        for (const { p, hand } of b.parts) {
-          const x = this._over(this.pX[k], p.fret);
-          ctx.drawImage(this.discs, hand * this.pill.half + later, p.fret * d.cell, d.cell, d.cell, Math.round((x - d.side / 2) * dpr) / dpr, Math.round((L.rowY[p.string] - d.side / 2) * dpr) / dpr, d.cell / dpr, d.cell / dpr);
-        }
+        const { parts } = this.pBar[k];
+        const { sizes } = this._laid(k);
+        for (let j = 0; j < parts.length; j++) this._drawDisc(parts[j], this.pX[k], sizes[j], this.pKind[k] !== NEXT ? this.disc.cell : 0);
       }
+    }
+
+    /**
+     * One disc whose time is at x, from its column on the sheet (`look`): a small one grows on its way over the neck to the
+     * size it is pressed with, so that its number can be read there.
+     */
+    _drawDisc({ p, hand }, x, size, look) {
+      const { ctx, L, dpr, disc: d } = this;
+      const own = size / L.dot;
+      const k = own < 1 ? own + (1 - own) * clamp((L.edge - x) / L.zone, 0, 1) : 1;
+      const half = d.side * k / 2;
+      ctx.drawImage(this.discs, hand * this.pill.half + look, p.fret * d.cell, d.cell, d.cell, Math.round((this._over(x, p.fret) - half) * dpr) / dpr, Math.round((L.rowY[p.string] - half) * dpr) / dpr, d.cell * k / dpr, d.cell * k / dpr);
     }
 
     /** Round the places that are pressed, or the open strings' names. */
