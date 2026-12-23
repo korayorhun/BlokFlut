@@ -38,11 +38,20 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /**
-   * Awaits work done off the main thread (offline audio rendering). The headless runner uses virtual
-   * time, which jumps to its end when no timer is pending; short timers plus a little real work per
-   * round keep the page alive and give the other thread real time to finish. A second of the recorder's sound takes 50
-   * to 60 rounds, and near 200 with eight browsers at work; a busy computer once took more than 400. What is not done after
-   * 3000 waits for the network: the clock of the page must not run ahead of it, so each round then takes longer.
+   * One round of waiting for something that takes real time. The headless runner uses virtual time, which jumps to its
+   * end when no timer is pending; short timers plus a little real work per round keep the page alive and give the rest
+   * of the browser real time to finish. What is not done after 3000 rounds waits for the network: the clock of the page
+   * must not run ahead of it, so each round then takes longer.
+   */
+  async function realTime(i) {
+    let x = 0;
+    for (let k = 0; k < (i < 3000 ? 3e5 : 3e6); k++) x += Math.sqrt(k);
+    await wait(x < 0 ? 1 : 5);
+  }
+
+  /**
+   * Awaits work done off the main thread (offline audio rendering). A second of the recorder's sound takes 50 to 60
+   * rounds, and near 200 with eight browsers at work; a busy computer once took more than 400.
    */
   async function settle(promise, rounds = 3000) {
     let done = false;
@@ -51,12 +60,19 @@
     promise.then((v) => { done = true; value = v; }, (e) => { done = true; error = e; });
     for (let i = 0; !done; i++) {
       if (i >= rounds) throw new Error('settle: gave up waiting after ' + rounds + ' rounds');
-      let x = 0;
-      for (let k = 0; k < (i < 3000 ? 3e5 : 3e6); k++) x += Math.sqrt(k);
-      await wait(x < 0 ? 1 : 5);
+      await realTime(i);
     }
     if (error) throw error;
     return value;
+  }
+
+  /**
+   * Waits for what follows an event that the browser sends in its own time, such as a new address or a crossed media
+   * query: on a busy computer the page's clock is past any fixed wait before the event comes. Gives up without an
+   * error, so that the check after it tells what it found instead.
+   */
+  async function waitFor(ready, rounds = 6000) {
+    for (let i = 0; i < rounds && !ready(); i++) await realTime(i);
   }
 
   // ------------------------------------------------------------------ notes
@@ -3384,6 +3400,7 @@
     f.width = 1280;
     f.height = 800;
     await wait(300);
+    await waitFor(() => d.querySelector('#flute svg.recorder-vertical'));
     app.setView('score');
     check('app: back to the score', d.getElementById('flow').hidden && !d.querySelector('.score-panel').classList.contains('is-flow'), 'flow still open');
     // The score view's recorder keeps its own text sizes, unmoved: what the flow enlarges is its own drawing.
@@ -3787,7 +3804,17 @@
     const groups = () => [...d.querySelectorAll('#songSelect optgroup')].map((g) => g.label).slice(0, -2);
     eq('lists: a link opens a piece of the piano', [w.__bfErrors, app.state.song.id, app.state.full.split, d.getElementById('btnPart').hidden], [[], 'piyano-fur-elise', 'hands', false]);
     eq('lists: the piano\'s groups', groups(), ['Adım adım', 'Marşlar', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar']);
-    const at = async (hash) => { w.location.hash = hash; await wait(150); return [app.instrument.id, app.state.song.id]; };
+    // The app listens since its start, so it has opened the piece by the time this listener is called.
+    let told = 0;
+    w.addEventListener('hashchange', () => { told++; });
+    const at = async (hash) => {
+      // An opened piece writes its own address after 400 ms: over the new one, if the app has not heard of that yet.
+      await wait(500);
+      const before = told;
+      w.location.hash = hash;
+      await waitFor(() => told > before);
+      return [app.instrument.id, app.state.song.id];
+    };
     eq('lists: a link to another instrument\'s piece brings that instrument along', await at('#/gitar-tarrega-alhambra'), ['guitar', 'gitar-tarrega-alhambra']);
     eq('lists: one to a melody that the guitar does not have, the recorder', await at('#/bach-air'), ['alto', 'bach-air']);
     eq('lists: one to an unknown piece changes nothing', await at('#/yok-boyle-bir-parca'), ['alto', 'bach-air']);
