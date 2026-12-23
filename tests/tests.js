@@ -2689,8 +2689,8 @@
       check(tag + 'dots of a cover\'s size or less, never nearer than three tenths of a dot', L.dot <= cover + 1e-6 && L.dot >= least - 1e-6 && L.dot + L.gap <= fl.minStep * L.px + 1e-6 &&
         L.gap >= Math.max(3, 0.3 * L.dot) - 1e-6, JSON.stringify({ dot: +L.dot.toFixed(2), cover: +cover.toFixed(2), gap: +L.gap.toFixed(2), step: +(fl.minStep * L.px).toFixed(2) }));
       const secs = (L.cw - L.lineX - L.fadeR * 0.5) / L.px * fl.msPerWhole / 1000 / 0.7;
-      check(tag + 'about three seconds ahead, less only where the dots would get too small', secs <= 3 + 1e-3 && (secs >= 3 - 1e-3 || Math.abs(L.dot - least) < 1e-6) && secs > 1,
-        secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2));
+      check(tag + 'about three seconds ahead, less only where the dots would get too small or the names have no room', secs <= 3 + 1e-3 && (secs * L.spread >= 3 - 1e-3 || Math.abs(L.dot - least) < 1e-6) &&
+        secs > 1 && (L.spread === 1 || secs >= 2.2 - 1e-3), secs.toFixed(2) + ' s, dot ' + L.dot.toFixed(2) + ', moved apart by ' + L.spread);
       const step = L.rowY[2] - L.rowY[1];
       check(tag + 'the thumb\'s row 0.9 of a hole spacing above hole 1\'s, every row\'s dots on one line', Math.abs(L.rowY[1] - L.rowY[0] - 0.9 * step) < 0.01 &&
         [1, 2, 3, 4, 5, 6, 7].every((i) => Math.abs(L.holeX[0] - L.holeX[i]) < 0.01) && L.holeX[0] === L.lineX && L.holeX[0] < L.bodyRight,
@@ -2854,8 +2854,12 @@
       let named = null;
       const at = [fl.target, fl.off];
       fl._labelled = function (b) { named = b; return Object.getPrototypeOf(this)._labelled.call(this, b); };
-      fl._blit = function (spr, x, y, a, clip) { drawn.push({ b: named, spr, x, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
+      fl._blit = function (spr, x, y, a, clip) { drawn.push({ b: named, spr, x, y, a, clip }); return Object.getPrototypeOf(this)._blit.apply(this, arguments); };
       const astray = [];
+      // What is wrong with any of the names in view: one off its column, or one over another on its line.
+      const moved = [];
+      const over = [];
+      let count = 0;
       try {
         for (let i = 0; i + 1 < fl.bars.length; i++) {
           const next = fl.bars[i + 1];
@@ -2865,6 +2869,16 @@
           drawn.length = 0;
           fl.draw();
           const x = L.lineX + (next.w0 - fl.target) * L.px;
+          const ends = [];
+          for (const q of drawn) {
+            const col = L.lineX + (q.b.w0 - fl.target) * L.px;
+            const look = L.cls.looks[q.spr === fl.labels[q.b.lid].spr[0] ? 0 : 1];
+            const line = Math.round((q.y + look.head - L.nameBase) / L.cls.pitch);
+            count++;
+            if (Math.abs(q.x + q.spr.hw - col) > 1) moved.push(q.b.index + ' ' + q.b.name + ' ' + (q.x + q.spr.hw - col).toFixed(1));
+            if (q.x < ends[line] + 3) over.push(q.b.index + ' ' + q.b.name + ' by ' + (ends[line] - q.x).toFixed(1));
+            ends[line] = q.x + 2 * q.spr.hw;
+          }
           if (x > L.cutX - L.fadeR - 40) continue;
           const m = drawn.find((q) => q.b === next && q.spr === fl.labels[next.lid].spr[0]);
           if (!m || m.a < 0.98 || m.clip !== undefined || Math.abs(m.x + m.spr.hw - x) > 1) astray.push(next.index + ' ' + next.name + ' ' + (m ? (m.x + m.spr.hw - x).toFixed(1) : 'none'));
@@ -2878,6 +2892,8 @@
       if (small) {
         check(tag + 'the next note\'s name whole under its own column, however near the holes', astray.length === 0,
           JSON.stringify({ astray: astray.length, of: fl.bars.length, first: astray.slice(0, 4) }));
+        check(tag + 'no name anywhere in the song off its column or over another', count > fl.bars.length && moved.length === 0 && over.length === 0,
+          JSON.stringify({ names: count, moved: moved.length, over: over.length, first: [...moved.slice(0, 3), ...over.slice(0, 3)] }));
         check(tag + 'the names under the recorder\'s foot, which ends above them', (L.crop ? L.footEnd - L.cy : footEnd) <= L.nameY + 0.35 * L.nameH / L.lines && L.nameMinX < L.lineX - 10,
           JSON.stringify({ crop: L.crop, foot: +footEnd.toFixed(1), end: L.footEnd, names: +L.nameY.toFixed(1), from: +L.nameMinX.toFixed(1), line: +L.lineX.toFixed(1) }));
       } else {
@@ -3054,6 +3070,7 @@
               const moves = going(m.c) || coming(m.c);
               if (!moves && !own && !wall && !queued && !behind) problems.push('off ' + m.c.b.name + ' ' + Math.round(m.mid) + ' col ' + Math.round(m.c.x));
               if (cut && !moves) problems.push('cut ' + m.c.b.name);
+              if (!L.nameStop && (!own || cut)) problems.push('moved ' + m.c.b.name + ' ' + (m.mid - m.c.x).toFixed(1));
               // Cut off, no more than what is left of it allows: none at half, whole only uncut.
               const share = (m.end - m.vis) / (m.end - m.x);
               if (cut && (share < 0.5 || m.a > 2 * share - 1 + 0.02)) problems.push('scrap ' + m.c.b.name + ' ' + share.toFixed(2) + ' ' + m.a.toFixed(2));
@@ -3071,7 +3088,7 @@
           const n1 = lead(1);
           if (n0 && !going(n0) && (bold.length !== 1 || bold[0].c !== n0 || bold[0].a < 0.98)) problems.push('bold ' + bold.length);
           // Whole as soon as it is in from the right edge.
-          if (n1 && n1.x < L.cutX - L.fadeR - 40 && !coming(n1) && !drawn.some((m) => m.v === 1 && m.c === n1 && m.a > 0.98)) problems.push('after next');
+          if (n1 && (L.nameStop || L.lines > 1 || n1.o.line >= 0) && n1.x < L.cutX - L.fadeR - 40 && !coming(n1) && !drawn.some((m) => m.v === 1 && m.c === n1 && m.a > 0.98)) problems.push('after next');
           // Per note: drawn, gone and drawn again; and its line, while drawn.
           for (const c of cols) {
             if (c.x + 40 > edge) continue;

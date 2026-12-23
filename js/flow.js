@@ -45,6 +45,9 @@
   // song's closest notes need more room on a small screen (see _fit).
   const REF_SPEED = 0.7;
   const AHEAD_SEC = 3;
+  // And how many at least: on the instruments that lie on their side (see SideFlow), and where close notes move apart
+  // for their names (see _spread).
+  const LEAST_AHEAD = 2.2;
   // The least room between two dots in a row, against a dot's size (3 px for the smallest dots): close notes stay
   // apart at a glance.
   const GAP_SHARE = 0.3;
@@ -71,6 +74,10 @@
   const NAMES_SHARE = 0.2;
   const NAMES_SHARE_DENSE = 0.3;
   const DENSE_DROPPED = 0.03;
+  // Where names are never moved (see _lineUp), the share of them without a place of their own that close notes move apart
+  // for, by SPREAD_STEP at a time (see _spread).
+  const SPREAD_DROPPED = 0.01;
+  const SPREAD_STEP = 1.07;
   // A name keeps a word space from the name before it on its line (L.nameSep: SEP_SHARE of the later names' size, at
   // least SEP_LEAST pixels; nearer, two names read as one word): where that one waits by the body, it waits behind
   // it (see _drawNames). A name slides into the body over SLIDE_DOTS dots' width of its column's way, or over
@@ -538,6 +545,7 @@
         font = f;
         lines = n;
       }
+      if (used && !L.nameStop) this._spread(lines);
       this._placeStand();
       const c = this.canvas;
       c.style.left = L.cx + 'px';
@@ -605,11 +613,8 @@
       return Math.min(s, (room - nameGapPx(s) + PAD - this._block(lines)) / (lowU - E.top));
     }
 
-    /**
-     * Whether a second line of names may be had: in a fifth of the stage (three tenths where one line, as _assign
-     * has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
-     */
-    _twoLines() {
+    /** The share of the names that _assign has found no line for. */
+    _dropped() {
       let dropped = 0;
       let labelled = 0;
       for (const b of this.bars) {
@@ -617,7 +622,15 @@
         labelled++;
         if (b.line < 0) dropped++;
       }
-      const share = dropped > DENSE_DROPPED * labelled ? NAMES_SHARE_DENSE : NAMES_SHARE;
+      return labelled ? dropped / labelled : 0;
+    }
+
+    /**
+     * Whether a second line of names may be had: in a fifth of the stage (three tenths where one line, as _assign
+     * has just laid them, leaves many notes without a name), and not at the cost of the whole recorder.
+     */
+    _twoLines() {
+      const share = this._dropped() > DENSE_DROPPED ? NAMES_SHARE_DENSE : NAMES_SHARE;
       if (this._block(2) > share * this.height) return false;
       return this._wholeScale(0) < CROP_BELOW || this._wholeScale(2) >= CROP_BELOW;
     }
@@ -702,6 +715,7 @@
       this._fitNames(lines, block, nameTop - top);
       let bodyU = 0;
       for (let u = (nameTop - recTop) / s + vb[1]; u <= (nameTop + block - recTop) / s + vb[1] + 1; u += 2) bodyU = Math.max(bodyU, R.halfWidth(u));
+      L.nameStop = !under;
       L.nameMinX = under ? Math.max(PAD, L.lineX - nameHalf) : X(E.mid + bodyU) + 4 - cx;
       L.hitBottom = lines ? L.nameY + block - PAD : L.rowY[7] + L.dot / 2;
     }
@@ -726,9 +740,30 @@
         if (D < least) { D = least; px = (least + gapOf(least)) / this.minStep; }
       }
       L.px = px;
+      L.spread = 1;
       L.dot = D;
       L.gap = gapOf(D);
       L.ringW = Math.max(1.5, D * 0.1);
+    }
+
+    /**
+     * Moves the columns apart, with less music in view, where close notes leave many names without a line: as little as
+     * gives them one, never to less than LEAST_AHEAD seconds in view, and only as far as it helps.
+     */
+    _spread(lines) {
+      const L = this.L;
+      const most = (L.cw - L.lineX - L.fadeR * 0.5) / (LEAST_AHEAD * REF_SPEED * 1000 / this.msPerWhole);
+      const from = L.px;
+      let best = from;
+      let least = this._dropped();
+      for (let px = from * SPREAD_STEP; px <= most && least > SPREAD_DROPPED; px *= SPREAD_STEP) {
+        L.px = px;
+        this._assign(lines);
+        const dropped = this._dropped();
+        if (dropped < least * 0.8) { least = dropped; best = px; }
+      }
+      if (L.px !== best) { L.px = best; this._assign(lines); }
+      L.spread = best / from;
     }
 
     /** Where the names' lines go, from y down, and the room names keep from each other. */
@@ -753,10 +788,14 @@
      * it, on a line kept here (alt, see _alts), so that it never changes while drawn. Returns how many lines are used.
      * A loop plays its bars in another order, and gets its own values when it is drawn (_ring); a new layout makes
      * those anew too.
+     *
+     * All that waiting is for names that stop at the body (L.nameStop), on a large stage. Elsewhere a name is never moved
+     * off its column: one without a line keeps its alt clear for the time when it is the next note's or the one after it,
+     * and the names behind it take their lines clear of that too.
      */
     _assign(maxLines) {
       const used = this._lineUp(this.bars, maxLines);
-      if (maxLines > 1) this._alts(this.bars);
+      if (maxLines > 1 && this.L.nameStop) this._alts(this.bars);
       this._gives(this.bars);
       this.ringL = null;
       return used;
@@ -798,22 +837,25 @@
             break;
           }
         }
-        if (pick < 0) { lastLine = b.alt; continue; }
-        b.line = lastLine = pick;
-        lastX[pick] = x;
-        lastHb[pick] = hw[BOLD][b.lid];
-        lastI[pick] = i;
-        used = Math.max(used, pick + 1);
+        if (pick >= 0) {
+          b.line = pick;
+          used = Math.max(used, pick + 1);
+        }
+        lastLine = pick >= 0 ? pick : b.alt;
+        if (pick < 0 && L.nameStop) continue;
+        lastX[lastLine] = x;
+        lastHb[lastLine] = hw[BOLD][b.lid];
+        lastI[lastLine] = i;
       }
       return used;
     }
 
     /**
-     * The line a name with no line of its own comes out on, as the one after the next note's: the line the name
-     * before it leaves free, where it comes out by the body, unless the names on that line would then be pushed back
-     * (away from the body, against the music) further than on the line of the name before it, where this one comes
-     * out from behind that name, which then slides into the body before it (see _gives). Over a run of notes in
-     * played order, as _lineUp.
+     * Where names stop at the body, the line a name with no line of its own comes out on, as the one after the next
+     * note's: the line the name before it leaves free, where it comes out by the body, unless the names on that line
+     * would then be pushed back (away from the body, against the music) further than on the line of the name before
+     * it, where this one comes out from behind that name, which then slides into the body before it (see _gives). Over
+     * a run of notes in played order, as _lineUp.
      */
     _alts(seq) {
       const L = this.L;
@@ -861,15 +903,15 @@
     }
 
     /**
-     * The next note's name waits whole by the body until its column reaches the holes, and goes with it. Where it
-     * would then still keep the name behind it on its line waiting (see _drawNames), that one would jump to its
-     * own column as it goes: instead it slides into the body and fades on its last few pixels to the holes, just so
-     * far (give) that the one behind stands free by then, and that one moves up smoothly behind it. The way it
-     * slides on (exit) is SLIDE_DOTS dots, or SLIDE_PER_GIVE times its give where that is longer, and no longer
+     * Where names stop at the body, the next note's name waits whole there until its column reaches the holes, and
+     * goes with it. Where it would then still keep the name behind it on its line waiting (see _drawNames), that one
+     * would jump to its own column as it goes: instead it slides into the body and fades on its last few pixels to the
+     * holes, just so far (give) that the one behind stands free by then, and that one moves up smoothly behind it. The
+     * way it slides on (exit) is SLIDE_DOTS dots, or SLIDE_PER_GIVE times its give where that is longer, and no longer
      * than the step from the note before, so that it stands whole again when it becomes the next one; a name with no
-     * line of its own comes out from behind the one before it over that step too, at most SLIDE_DOTS dots (rise).
-     * Per note, over a run of notes in played order, as _lineUp: once per layout along the song, and for a loop as
-     * it goes round (_ring).
+     * line of its own comes out from behind the one before it over that step too, at most SLIDE_DOTS dots (rise). Per
+     * note, over a run of notes in played order, as _lineUp: once per layout along the song, and for a loop as it goes
+     * round (_ring).
      */
     _gives(seq) {
       const L = this.L;
@@ -886,7 +928,7 @@
         // The song's first note has no note one or two before it (both -Infinity, whose difference is no number).
         const step = b.prev - b.from;
         b.rise = Math.max(1, Math.min(most, Number.isFinite(step) ? step * L.px : most));
-        if (!named && !b.out) continue;
+        if (!L.nameStop || (!named && !b.out)) continue;
         const line = b.line >= 0 ? b.line : b.alt;
         const hb = hw[BOLD][b.lid];
         for (let j = i + 1; j < seq.length; j++) {
@@ -896,7 +938,7 @@
           if ((!named && !f.out) || (f.line >= 0 ? f.line : j === i + 1 ? f.alt : -1) !== line) continue;
           // The name behind on its line, as it stands when b's column reaches the holes.
           const free = Math.max(L.lineX + NEAR_PX + ahead, wall + hw[BOLD][f.lid]) - hw[QUIET][f.lid] - sep;
-          b.give = clamp(Math.max(L.lineX + NEAR_PX, wall + hb) + hb - free, 0, 2 * hb + sep);
+          b.give = clamp(wall + 2 * hb - free, 0, 2 * hb + sep);
           b.exit = Math.max(1, Math.min(way, Math.max(most, SLIDE_PER_GIVE * b.give)));
           break;
         }
@@ -953,7 +995,7 @@
         s.alt = L.lines > 1 ? 1 - lastLine : 0;
         lastLine = s.line >= 0 ? s.line : s.alt;
       }
-      if (L.lines > 1) this._alts(seq);
+      if (L.lines > 1 && L.nameStop) this._alts(seq);
       this._gives(seq);
       for (let j = 0; j < n; j++) {
         const s = seq[settled * n + j];
@@ -1601,17 +1643,20 @@
 
     /**
      * Names under the columns, each centred on its own, on the line _assign gave it; each keeps its line while it is
-     * drawn. The next note's name is always there, in bold, and so is the one after it: by the body they wait whole
-     * right of it while their columns go into the holes, so that they can be read even in a fast run, where the next
-     * column is never far from them. A name that comes up to the one before it on its line waits behind it, a word
-     * space (L.nameSep) away, rather than giving way: one that went and came back would seem to blink. So that it
-     * never jumps when that one goes, the next note's name slides into the body as far as it must on its last pixels
-     * (see _gives), and a name with no line of its own (only the next note's and the one after it are drawn, on a
-     * line kept for them, see _assign) comes out from behind the name before it as it becomes the one after the
-     * next; both only while the music moves (stopped, they stand whole), and both fade by what is left in view, so
-     * that no sliver of a glyph shows at the body or behind a name. Every name keeps the bold name's room on its
-     * right and waits by the body where the bold one would, so that nothing moves when the one after the next becomes
-     * the next. A column drawn as the loop plays it takes its bar's ring values (_ring).
+     * drawn. The next note's name is always there, in bold. Where names do not stop at the body (L.nameStop) that is all:
+     * one that has no room behind the name before it shows when that one has gone, and none is ever moved.
+     *
+     * Where they do, the one after the next note's is always there too: by the body the two wait whole right of it
+     * while their columns go into the holes, so that they can be read even in a fast run, where the next column is
+     * never far from them. A name that comes up to the one before it on its line waits behind it, a word space
+     * (L.nameSep) away, rather than giving way: one that went and came back would seem to blink. So that it never
+     * jumps when that one goes, the next note's name slides into the body as far as it must on its last pixels (see
+     * _gives), and a name with no line of its own (only the next note's and the one after it are drawn, on a line kept
+     * for them, see _assign) comes out from behind the name before it as it becomes the one after the next; both only
+     * while the music moves (stopped, they stand whole), and both fade by what is left in view, so that no sliver of a
+     * glyph shows at the body or behind a name. Every name keeps the bold name's room on its right and waits by the
+     * body where the bold one would, so that nothing moves when the one after the next becomes the next. A column
+     * drawn as the loop plays it takes its bar's ring values (_ring).
      */
     _drawNames() {
       const L = this.L;
@@ -1634,7 +1679,12 @@
         const hw = c.hw[v][b.lid];
         // Nothing of it left of the body or of the name before it on its line.
         const from = Math.max(wall, ends[line] + sep);
-        let x = Math.max(this.pX[k], wall + hb, from + hw);
+        let x = Math.max(this.pX[k], wall + hb);
+        if (x - hw < from - 0.01) {
+          // Where names are never moved it waits for that one to go.
+          if (!L.nameStop) continue;
+          x = from + hw;
+        }
         let a = this._enter(x + hw);
         // Going into the body (see _gives); or, with no line of its own, coming out from behind the name before it
         // (or the body) on the first `rise` pixels after the note two before it has gone in, fading in as it comes.
@@ -1642,7 +1692,7 @@
           x -= o.give * (1 - clamp((this.pX[k] - L.lineX - NEAR_PX) / o.exit, 0, 1));
         } else if (moving && rank === 1 && o.line < 0) {
           const out = clamp(((b.w0 - o.from) * L.px - (this.pX[k] - L.lineX - NEAR_PX)) / o.rise, 0, 1);
-          x -= (2 * hb + sep) * (1 - out);
+          if (L.nameStop) x -= (2 * hb + sep) * (1 - out);
           a *= out;
         }
         // A name coming out from behind the one before it keeps the names behind it no further left than that did.
@@ -1823,9 +1873,8 @@
 
   // How long a landing's ring is seen to run out (seconds).
   const LAND_SEC = 0.36;
-  // How many seconds of music a stage shows at least, at the starting speed. A phone's is so short that in the fastest
-  // runs the discs lie a little over each other for it, by a fifth at most: the numbers in them stay whole.
-  const LEAST_AHEAD = 2.2;
+  // A phone's stage is so short that in the fastest runs the discs lie a little over each other for LEAST_AHEAD, by a
+  // fifth at most: the numbers in them stay whole.
   const OVERLAP = 0.8;
   // What the instrument gives up for the listening chip where that has no room beside it: a line under the names.
   const CHIP_ROOM = 34;
