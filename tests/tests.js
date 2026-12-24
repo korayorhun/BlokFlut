@@ -538,6 +538,78 @@
     eq('songs: the recorder\'s way is what it was', [BF.score.prepare(izmir, { instrument: I.get('alto') }).shift, BF.score.prepare(izmir, {}).shift], [0, 0]);
   });
 
+  // ------------------------------------------------------------------ which finger plays which piano key
+  await test('fingers', () => {
+    const { forHand } = BF.fingers;
+    // Notes one after the other, four in a second; those in an array at once. A printed finger: [midi, finger] as `at`.
+    const play = (keys, left, printed = {}) => {
+      const notes = keys.flatMap((k, i) => [].concat(k).map((midi) => ({ midi, w0: i / 8, w1: (i + 1) / 8, finger: printed[i] || 0 })));
+      return forHand(notes, !!left, 0.5).join('');
+    };
+    const up = (first) => [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24].map((x) => first + x);
+    const back = (x) => [...x].reverse();
+    for (const [name, first] of [['C', 60], ['G', 55], ['D', 62], ['A', 57], ['E', 64]]) {
+      const keys = up(first);
+      eq('fingers: the scale of ' + name + ' as it is taught, both hands, up and down', [play(keys), play(back(keys)), play(keys, true), play(back(keys), true)],
+        ['123123412312345', '543213214321321', '543213214321321', '123123412312345']);
+    }
+    eq('fingers: F major has its fourth finger on B flat', play(up(53)), '123412312341234');
+    eq('fingers: in a key with many flats the thumb takes white keys only', [58, 63, 56, 61].map((first) => [false, true].some((left) => [...play(up(first), left)].some((f, i) => f === '1' && [1, 3, 6, 8, 10].includes(up(first)[i] % 12)))), [false, false, false, false]);
+    eq('fingers: five notes under five fingers, and a broken chord like the chord', [play([60, 62, 64, 65, 67, 65, 64, 62, 60]), play([60, 64, 67, 64, 60]), play([48, 55, 52, 55, 48, 55, 52, 55], true)], ['123454321', '13531', '51315131']);
+    // The notes of a chord come from the top down, as the app keeps them.
+    eq('fingers: triads, an octave, and the left hand\'s', [play([[67, 64, 60]]), play([[72, 67, 64]]), play([[76, 72, 67]]), play([[72, 60]]), play([[55, 52, 48]], true)], ['531', '521', '531', '51', '135']);
+    eq('fingers: a low note and its chord far above it, again and again: the little finger, then the same three', play([43, [66, 62, 59], 38, [66, 62, 59], 43, [66, 62, 59]], true), '512451245124');
+    eq('fingers: a note or a chord that is struck again keeps its fingers', [play([64, 64, 64, 65, 65, 65]).replace(/(.)\1\1/g, '$1').length, play([[67, 64, 60], [67, 64, 60], [67, 64, 60]])], [2, '531531531']);
+    // A held note keeps its finger: the thumb and its neighbours play under it.
+    const under = forHand([{ midi: 72, w0: 0, w1: 1 }, { midi: 60, w0: 0, w1: 0.125 }, { midi: 64, w0: 0.125, w1: 0.25 }, { midi: 67, w0: 0.25, w1: 0.375 }, { midi: 64, w0: 0.375, w1: 0.5 }], false, 0.5);
+    check('fingers: under a held note the other fingers play', under[0] === 5 && under.slice(1).every((f) => f < 5) && under[1] === 1, under.join(''));
+    // What is printed stays, and what comes round again follows it.
+    const tune = [67, 65, 64, 62, 60, 62, 64, 60, 67, 65, 64, 62, 60, 62, 64, 60];
+    eq('fingers: a printed one is kept', [play(tune, false, { 3: 3 })[3], play([60, 62, 64], false, { 0: 2, 1: 1 }).slice(0, 2), play([[64, 60]], false, { 0: 4 })], ['3', '21', '44']);
+    const twice = play(tune.concat(tune), false, { 6: 4 });
+    eq('fingers: and the same passage is played with it wherever it comes', [twice[6], twice[14 + 8], [...twice].every((f) => f >= '1' && f <= '5')], ['4', '4', true]);
+    eq('fingers: none for no notes, and for a chord of more notes than fingers each has one', [forHand([], false, 0.5), play([[60, 62, 64, 65, 67, 69]]).length], [[], 6]);
+    // The lessons' own advice, and the pieces with printed fingers.
+    const paper = document.createElement('div');
+    paper.style.cssText = 'position:absolute;left:-9999px;width:900px';
+    document.body.appendChild(paper);
+    try {
+      const read = (s) => {
+        const p = BF.score.prepare(s.abc, { instrument: BF.instruments.get('piano'), written: true, names: false });
+        const tl = BF.score.render(paper, p.text, { width: 900, poly: true, hints: p.hints });
+        return [0, 1].map((hand) => {
+          const notes = tl.events.flatMap((e) => e.notes.filter((n) => (tl.split === 'hands' ? n.part : 0) === hand).map((n) => ({ midi: n.midi, w0: e.startW, w1: e.startW + n.durW, finger: n.finger || 0 })));
+          return { notes, fingers: forHand(notes, hand === 1, 1000 / p.info.msPerWhole) };
+        });
+      };
+      const songs = BF.library.songsFor('piano');
+      const lesson = (n) => read(songs.find((s) => s.id === 'piyano-' + n))[0].fingers.join('');
+      eq('fingers: the lessons\' notes are played as their advice says', ['04', '05', '07', '08', '09', '11'].map((n) => lesson(n).slice(0, 14)),
+        ['12345543211353', '53342212345555', '13133451321233', '11445544433221', '12312345543213', '12345' + lesson('11').slice(5, 14)]);
+      const crossed = read(songs.find((s) => s.id === 'piyano-mars-izmir')).flatMap(({ notes, fingers }, hand) => notes.map((n, i) => {
+        const [a, b] = [notes[i - 1], notes[i + 1]];
+        const alone = a && a.w0 < n.w0 && (!b || b.w0 > n.w0) && (i < 2 || notes[i - 2].w0 < a.w0) && n.w0 < a.w1 + 1e-9;
+        return alone && Math.min(fingers[i], fingers[i - 1]) > 1 && (fingers[i] - fingers[i - 1]) * (n.midi - a.midi) * (hand ? -1 : 1) < 0 ? i : -1;
+      }).filter((i) => i >= 0));
+      eq('fingers: along a line only the thumb goes under the others', crossed, []);
+      const bad = [];
+      let printed = 0;
+      for (const s of songs.filter((x) => /![1-5]!/.test(x.abc))) {
+        read(s).forEach(({ notes, fingers }, hand) => {
+          notes.forEach((n, i) => {
+            if (!(fingers[i] >= 1 && fingers[i] <= 5)) bad.push(s.id + ' ' + i + ': ' + fingers[i]);
+            if (n.finger && ++printed && fingers[i] !== n.finger) bad.push(s.id + ' ' + i + ': ' + fingers[i] + ' for ' + n.finger);
+            const other = i && Math.abs(notes[i - 1].w0 - n.w0) < 1e-9 && notes[i - 1].midi !== n.midi && !n.finger && !notes[i - 1].finger ? fingers[i - 1] : 0;
+            if (other && (fingers[i] - other) * (n.midi - notes[i - 1].midi) * (hand ? -1 : 1) <= 0) bad.push(s.id + ' ' + i + ': crossed ' + other + ' ' + fingers[i]);
+          });
+        });
+      }
+      check('fingers: in the pieces every note has one, the printed ones as they are, and no chord is crossed', !bad.length && printed > 2000, printed + ' printed; ' + bad.length + ': ' + bad.slice(0, 6).join(', '));
+    } finally {
+      paper.remove();
+    }
+  });
+
   // ------------------------------------------------------------------ the lessons of the instruments
   await test('lessons', () => {
     for (const x of I.list.filter((y) => y.id !== 'alto')) {
@@ -3714,7 +3786,7 @@
         const sec = L.lineY / L.px * flow.msPerWhole / 1000 / 0.7;
         check(tag + 'three seconds ahead', Math.abs(sec - 3) < 0.005, sec.toFixed(3));
         const names = [...flow.tags.values()];
-        check(tag + 'names of 8 px or more, no wider than their bars', names.length > 0 && names.every((t) => t.px >= 8), names.map((t) => t.name + ' ' + t.px).join(', '));
+        check(tag + 'the fingers\' numbers of 8 px or more, no wider than their bars, and nothing but numbers', names.length > 0 && names.every((t) => t.px >= 8 && t.wide <= Math.min(...whites.map((k) => k.bw)) && /^[1-5]$/.test(t.text)), names.map((t) => t.text + ' ' + t.px).join(', '));
         // On a note: its bar meets the key it stands for, the key is blue, the next one's key has its dot.
         const at = flow.bars.findIndex((b, i) => i > 6 && flow.bars[i + 1] && flow.bars[i + 1].midi !== b.midi && Math.abs(flow.bars[i + 1].w0 - b.w1) < 1e-6);
         P.seek(flow.bars[at].index);
@@ -3735,6 +3807,8 @@
         check(tag + 'the listening chip inside the stage', chip.width > 0 && chip.left >= view.left && chip.right <= view.right && chip.bottom <= view.top + L.lineY, JSON.stringify([chip.left, chip.right, chip.bottom]));
         flow.listen(false);
       }
+      flow.load(app.state.tl, flow.msPerWhole, false);
+      check('piano flow: the fingers are there without the notes\' names too', flow.tags.size > 0 && flow.bars.every((b) => b.finger >= 1 && b.finger <= 5), flow.tags.size + ' numbers');
       // Steering: a bar that is tapped is gone to, a drag downwards goes forward.
       f.width = 1280;
       f.height = 800;
@@ -4014,7 +4088,9 @@
         }
         eq(tag + 'every bar over its key, none over another', bad, []);
         const names = [...flow.tags.values()];
-        check(tag + 'the names can be read', names.length > 5 && names.every((t) => t.px >= 8), names.map((t) => t.name + ' ' + t.px).join(', '));
+        check(tag + 'the fingers can be read', names.length > 5 && names.every((t) => t.px >= 8 && /^[1-5]$/.test(t.text)), names.map((t) => t.text + ' ' + t.px).join(', '));
+        const chord = flow.bars.filter((b) => b.index === 6);
+        eq(tag + 'in a chord the right hand\'s fingers go down with the notes, the left one\'s up', [0, 1].map((hand) => chord.filter((b) => b.hand === hand).sort((p, q) => q.midi - p.midi).map((b) => b.finger)).map((x, hand) => x.length > 1 && x.every((f, i) => !i || (hand ? f > x[i - 1] : f < x[i - 1]))), [true, true]);
       }
       f.width = 1280;
       f.height = 800;
@@ -4923,7 +4999,7 @@
             loops + ' wraps, ' + over.length + ' over: ' + over.slice(0, 4).join(', ') + '; ' + waits.length + ' without; ' + inside.map((b) => b.index + ' ' + b.name + ' ' + ahead.has(b.index) + ' ' + named.has(b.index)).join(', '));
         }
         if (keys) {
-          // Songs whose names met in a fast run or in a chord, whole: every name clear of the others, in the stage and beside
+          // Songs whose numbers could meet in a fast run or in a chord, whole: every one clear of the others, in the stage and beside
           // its key at the most, and in the middle of it where there is room.
           const met = (bars) => {
             const { L } = flow;
@@ -4937,15 +5013,15 @@
             for (const b of twins) if (!bars.some((o) => o !== b && o.key === b.key && Math.abs(o.w0 - b.w0) < 1e-9 && o.tagX > 0)) bad.push(b.name + ' has none');
             return { bad, moved: names.filter((n) => Math.abs(n.x - n.b.key.mid) > 0.01).length, twins: twins.length };
           };
-          for (const [song, fw, fh, moves] of [['piyano-mozart-sonat-k545-1', 640, 280, true], ['piyano-brahms-vals-39-15', 320, 568, true], ['piyano-schumann-mirildanma', 390, 844, false]]) {
+          for (const [song, fw, fh, moves, twins] of [['piyano-mozart-sonat-k545-1', 640, 280, true, false], ['piyano-brahms-vals-39-15', 320, 568, false, false], ['piyano-schumann-mirildanma', 390, 844, false, true]]) {
             f.width = fw;
             f.height = fh;
             await wait(120);
             app.openSong(song);
             flow._resize();
             const got = met(flow.bars);
-            check('piano flow, ' + song + ' ' + fw + '×' + fh + ': every name to be read, ' + (moves ? 'some a little aside' : 'one for a key that both hands strike, all on their keys'),
-              !got.bad.length && got.moved > 0 === moves && (moves || got.twins > 0), got.moved + ' moved, ' + got.twins + ' twins, ' + got.bad.length + ' bad: ' + got.bad.slice(0, 5).join(', '));
+            check('piano flow, ' + song + ' ' + fw + '×' + fh + ': every number to be read, ' + (moves ? 'some a little aside' : 'all on their keys') + (twins ? ', one for a key that both hands strike' : ''),
+              !got.bad.length && got.moved > 0 === moves && got.twins > 0 === twins, got.moved + ' moved, ' + got.twins + ' twins, ' + got.bad.length + ' bad: ' + got.bad.slice(0, 5).join(', '));
           }
         }
         if (id === 'alto') {

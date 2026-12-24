@@ -83,7 +83,7 @@ F E D E | F F F2 | E E E2 | F A A2 |
 F E D E | F F F F | E E F E | D4 |]`],
     ['El açma: Daha Dün Annemizin', 'Başparmağın Do\'dayken elini aç: Sol\'ü 4., La\'yı 5. parmağınla çal. Fa\'da elini topla: Fa 4, Mi 3, Re 2, Do 1.',
       STAR, ['4/4', '1/4', 92, 'C'],
-      `C C G G | A A G2 | F F E E | D D C2 |
+      `!1!C C !4!G G | !5!A A !4!G2 | !4!F F !3!E E | !2!D D !1!C2 |
 G G F F | E E D2 | G G F F | E E D2 |
 C C G G | A A G2 | F F E E | D D C2 |]`],
     ['Do majör gamı: başparmak alttan', 'Do, Re, Mi\'yi 1-2-3 ile çal, başparmağını elinin altından Fa\'ya geçir, sonra 2-3-4-5 ile Do\'ya çık. İnerken Fa\'dan sonra 3. parmağını başparmağının üstünden Mi\'ye aşır.',

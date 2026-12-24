@@ -32,6 +32,7 @@ const ASSETS = [
   'js/score.js',
   'js/player.js',
   'js/flow.js',
+  'js/fingers.js',
   'js/keyboard.js',
   'js/fretboard.js',
   'js/valves.js',

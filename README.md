@@ -7,7 +7,7 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım
 | Enstrüman | Akışta notalar | Kendi notaları |
 |---|---|---|
 | **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım; 22 marş ve kolaydan zora 99 ünlü ezgi |
-| **Piyano** | yukarıdan düşer, süresi boyunca tuşunda yanar | 13 adım; iki elle çalınan 22 marş ve 44 piyano parçası |
+| **Piyano** | yukarıdan düşer, üstünde parmak numarasıyla; süresi boyunca tuşunda yanar | 13 adım; iki elle çalınan 22 marş ve 44 piyano parçası |
 | **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım; melodisi ve bası birlikte 22 marş ve 32 gitar parçası |
 | **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Napoli şarkılarından Csárdás'a, mandolin için yazılmış ya da ona yakışan 29 parça |
 | **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; 9 ünlü dünya marşı, trompetin bilinen ezgileri ve boru çağrılarından 28 parça |
@@ -74,6 +74,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 7. **Akış**, piyanoda: notalar yukarıdan düşer ve çalınacağı anda tuşuna değer.
    - Sağ elin notaları mavi, sol elinkiler turuncudur.
    - Çubuğun boyu notanın süresidir: çubuk bitene kadar tuşu basılı tut. Kısa çubukta bas ve bırak.
+   - Çubuğun üstündeki sayı basacağın parmaktır: 1 başparmak, 5 serçe. Notada parmak numarası yoksa uygulama önerir; elin rahat etmezse başka parmak seçebilirsin.
    - Parlak çubuk sıradaki notadır; tuşunda küçük bir nokta durur. Koyu ve dar çubuklar siyah tuşlardır.
    - Işık ve kıvılcımları Ayarlar → **Akışta ışık efekti**'nden kapatabilirsin.
 8. **Akış**, gitarda ve mandolinde: notalar tellerin üstünde sağdan sola akar ve çalınacağı anda sapa varır.
@@ -148,6 +149,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/player.js` | Zamanlayıcı: çalma, metronom, döngü |
 | `js/instruments.js` | Enstrümanlar: aralık, parmak, öğütler, şarkıyı enstrümana uydurma |
 | `js/flow.js` | Akış görünümü: sağdan sola akan notalar ve flüt; tellerle pistonların ortak yanı |
+| `js/fingers.js` | Piyano: baskıda olmayan parmak numaralarının hesabı |
 | `js/keyboard.js` | Piyano: klavye ve yukarıdan düşen notalar |
 | `js/fretboard.js` | Gitar ve mandolin: sap ve tellerin üstünde akan notalar |
 | `js/valves.js` | Trompet ve bariton: pistonlar ve onlara akan notalar |

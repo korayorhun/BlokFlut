@@ -5,8 +5,9 @@
  * In the flow every note is a bar over its key, as long as the note lasts: its lower end touches the key at the moment
  * the note is heard, and the bar goes into the key while it sounds. There it burns away: a hot edge, sparks and a
  * little steam in the notes' blue (the effects setting; without it the key only turns blue). The next bar is drawn at
- * full strength and its key carries a dot, the later ones are softer. The note's name rides on the bar and goes to the
- * key when that is pressed.
+ * full strength and its key carries a dot, the later ones are softer. Which key it is the bar shows by coming down onto
+ * it; the number that rides on it, and goes to the key when that is pressed, is the finger to press it with: the printed
+ * one, or what fingers.js suggests.
  *
  * A piece for two hands has the right hand's notes in blue and the left hand's in orange, everywhere: on the keyboard
  * beside the score, in the small pictures and in the flow. Of a hand that is not practised the bars are only faint.
@@ -195,7 +196,7 @@
   // How long the light of a landing lasts (seconds), and the column of light over the key.
   const LAND_SEC = 0.42;
   const TOP_FADE = 44;
-  // Names further from each other than this along the way to the keys never meet.
+  // Numbers further from each other than this along the way to the keys never meet.
   const TAG_NEAR = 40;
 
   function canvasOf(w, h, dpr) {
@@ -223,7 +224,7 @@
   const WHITE = [255, 255, 255];
 
   class KeysFlow extends Flow {
-    _says() { return 'Akış: notalar yukarıdan piyano tuşlarına iner; tuşa değdiği an çalınır, çubuk bitene kadar basılı tutulur'; }
+    _says() { return 'Akış: notalar yukarıdan piyano tuşlarına iner; tuşa değdiği an çalınır, çubuk bitene kadar basılı tutulur; üstündeki sayı parmak numarasıdır'; }
 
     _makeStand() {
       this.box.classList.add('is-keys');
@@ -247,6 +248,7 @@
       // The song's longest note, and the bars of a hand that is not practised.
       this.longest = 0;
       this.pale = [];
+      this.fingered = false;
     }
 
     destroy() {
@@ -263,15 +265,26 @@
       this.landed = LAND_SEC;
       this.on.length = this.down.length = 0;
       this.struck = [];
+      this.fingered = false;
       super.load(tl, msPerWhole, names);
     }
 
     /** A bar for every note, also of those that start together; `hand` is 1 for the left one's. */
     _bars(tl) {
       const two = tl.split === 'hands';
-      const bar = (e, n) => Object.assign(barOf(this.inst, e, n), { hand: two && n.part ? 1 : 0, key: null, rest: 0 });
+      const bar = (e, n) => Object.assign(barOf(this.inst, e, n), { hand: two && n.part ? 1 : 0, finger: 0, printed: n.finger || 0, key: null, rest: 0 });
       this.pale = tl.events.flatMap((e) => (e.others || []).map((n) => bar(e, n)));
       return tl.events.filter((e) => e.kind === 'note').flatMap((e) => (e.notes || [e]).map((n) => bar(e, n)));
+    }
+
+    /** Gives every bar its finger. Only once the flow is shown, which lays it out anew: in a long piece it takes a moment. */
+    _putFingers() {
+      this.fingered = true;
+      for (const hand of [0, 1]) {
+        const bars = this.bars.filter((b) => b.hand === hand);
+        const fingers = BF.fingers.forHand(bars.map((b) => ({ midi: b.midi, w0: b.w0, w1: b.w1, finger: b.printed })), hand === 1, 1000 / this.msPerWhole);
+        bars.forEach((b, i) => { b.finger = fingers[i]; });
+      }
     }
 
     // ---------------------------------------------------------------- layout
@@ -280,6 +293,7 @@
       const W = this.width;
       const H = this.height;
       if (!W || !H) return;
+      if (this.visible && !this.fingered) this._putFingers();
       const L = this.L = {};
       L.m = clamp(Math.round(Math.min(W, H) * 0.025), 6, 16);
       // The keys: the song's, with one more on each side, in the middle of as many as fit at a natural size.
@@ -350,7 +364,7 @@
       const blue = rgbOf(this.ctx, this.color.hole);
       const left = rgbOf(this.ctx, getComputedStyle(this.box).getPropertyValue('--hand-left').trim() || '#f08a2c');
       // One set of shades for each hand. `rim` is what the darker side of a bar goes to; `soft` and `under` are the
-      // softer names and the copy that lifts them off the bar.
+      // softer numbers and the copy that lifts them off the bar.
       this.tones = [
         { bg, blue, light: mix(blue, WHITE, 0.45), pale: mix(blue, WHITE, 0.78), deep: mix(blue, [8, 24, 78], 0.42), rim: [4, 14, 60], soft: '#d9e4f8', under: 'rgba(4,16,52,0.6)' },
         { bg, blue: left, light: mix(left, WHITE, 0.45), pale: mix(left, WHITE, 0.78), deep: mix(left, [84, 30, 0], 0.42), rim: [70, 22, 0], soft: '#fbe5d0', under: 'rgba(58,22,0,0.7)' }
@@ -359,7 +373,7 @@
       this.hands = this.bars.concat(this.pale).some((b) => b.hand) ? 2 : 1;
       this._paintBack();
       this._paintBars();
-      this._paintNames();
+      this._paintNumbers();
       this._paintLight();
       this.painted = this.labels;
     }
@@ -434,13 +448,6 @@
       felt.addColorStop(1, '#350a11');
       g.fillStyle = felt;
       g.fillRect(0, L.lineY, W, top - L.lineY);
-      // The Do keys carry their names: the marks from which every other key is found.
-      if (this.names && L.ww >= 17) {
-        g.font = '650 ' + clamp(L.ww * 0.27, 8.5, 12.5).toFixed(1) + 'px ' + FONT;
-        g.textAlign = 'center';
-        g.fillStyle = '#8f887a';
-        for (const k of whites) if (pc(k.midi) === 0) g.fillText('Do' + (Math.floor(k.midi / 12) - 1), k.mid, H - L.kh * 0.1 - 3);
-      }
     }
 
     /** A white key's outline, or (cut) the part of it that shows between its black neighbours. */
@@ -510,16 +517,15 @@
     }
 
     /**
-     * Every name of the song, sized to its key's bar, on one sheet: at full strength for the next bar and the pressed
-     * key, and softer. A dark copy half a pixel lower lifts the letters off the bar (a canvas shadow would leave holes
+     * Every finger's number, sized to its key's bar, on one sheet: at full strength for the next bar and the pressed
+     * key, and softer. A dark copy half a pixel lower lifts it off the bar (a canvas shadow would leave holes
      * in them on some graphics drivers).
      */
-    _paintNames() {
+    _paintNumbers() {
       const { dpr, L } = this;
       const g0 = this.ctx;
-      const size = Math.round(clamp(L.ww * 0.37, 10, 17));
+      const size = Math.round(clamp(L.ww * 0.46, 12, 21));
       this.tags = new Map();
-      if (!this.names) return;
       let y = 0;
       let wide = 1;
       for (const b of this.bars) {
@@ -527,12 +533,13 @@
         const id = this._tagId(b);
         if (!k || this.tags.has(id)) continue;
         g0.font = '700 ' + size + 'px ' + FONT;
-        const natural = g0.measureText(b.name).width;
-        // Whole sizes: between them the letters are drawn unevenly.
+        const text = String(b.finger);
+        const natural = g0.measureText(text).width;
+        // Whole sizes: between them the numbers are drawn unevenly.
         const px = Math.max(8, Math.floor(Math.min(size, size * (k.bw - 3) / natural)));
         const sw = Math.ceil((Math.max(k.bw, natural * px / size) + 6) * dpr);
         const sh = Math.ceil(px * 1.5 * dpr);
-        this.tags.set(id, { name: b.name, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr, wide: natural * px / size, tone: this.tones[b.hand] });
+        this.tags.set(id, { text, px, sw, sh, sy: y, w: sw / dpr, h: sh / dpr, wide: natural * px / size, tone: this.tones[b.hand] });
         y += sh + 2;
         wide = Math.max(wide, sw);
       }
@@ -548,21 +555,21 @@
         for (const strong of [1, 0]) {
           g.setTransform(dpr, 0, 0, dpr, t.sx[strong ? 0 : 1], t.sy);
           g.fillStyle = t.tone.under;
-          g.fillText(t.name, t.w / 2 + 0.5, t.h / 2 + t.px * 0.04 + 1);
+          g.fillText(t.text, t.w / 2 + 0.5, t.h / 2 + t.px * 0.04 + 1);
           g.fillStyle = strong ? '#fff' : t.tone.soft;
-          g.fillText(t.name, t.w / 2, t.h / 2 + t.px * 0.04);
+          g.fillText(t.text, t.w / 2, t.h / 2 + t.px * 0.04);
         }
       }
       this._placeTags();
     }
 
-    /** How far above a bar's foot the middle of its name is: at its lower end, or in the middle of a short bar. */
+    /** How far above a bar's foot the middle of its number is: at its lower end, or in the middle of a short bar. */
     _tagUp(t, tall) { return tall < t.h + 6 ? tall / 2 : t.h / 2 + 4; }
 
     /**
-     * Where each name stands across its key's lane (tagX): in the middle, but for one that would lie over another there.
+     * Where each number stands across its key's lane (tagX): in the middle, but for one that would lie over another there.
      * On a low stage the short notes of a fast run are a few pixels high, and on one key, or on a black key and its
-     * neighbour, their names would meet: the later one moves aside, as far as it has to.
+     * neighbour, their numbers would meet: the later one moves aside, as far as it has to.
      */
     _placeTags() {
       this.tagRange = null;
@@ -580,8 +587,8 @@
     }
 
     /**
-     * The place of a bar's name, with the bar `shift` later than in the song: the one nearest to the middle of its key
-     * that is clear of the names before it. Those are in `near`, which it joins. NaN for no name: the other hand strikes
+     * The place of a bar's number, with the bar `shift` later than in the song: the one nearest to the middle of its key
+     * that is clear of the numbers before it. Those are in `near`, which it joins. NaN for no number: the other hand strikes
      * the same key with it, and has it already.
      */
     _tagX(b, shift, near) {
@@ -592,7 +599,7 @@
       const y = w0 * L.px + this._tagUp(t, (b.w1 - b.w0) * L.px);
       while (near.length && near[0].y < y - TAG_NEAR) near.shift();
       if (near.some((o) => o.key === b.key && Math.abs(o.w0 - w0) < EPS)) return NaN;
-      // Letters are about three quarters of the font's size tall.
+      // Numbers are about three quarters of the font's size tall.
       const met = near.filter((o) => Math.abs(y - o.y) < 0.38 * (t.px + o.t.px));
       const apart = (o) => (t.wide + o.t.wide) / 2;
       const clear = (x) => x >= t.wide / 2 && x <= L.cw - t.wide / 2 && met.every((o) => Math.abs(x - o.x) >= apart(o) - EPS);
@@ -606,11 +613,11 @@
       return x;
     }
 
-    /** What a bar's name is kept under: the name, its kind of key and its hand decide how it looks. */
-    _tagId(b) { return b.lid + (b.key && b.key.black ? 'b' : 'w') + b.hand; }
+    /** What a bar's number is kept under: the finger, its kind of key and its hand decide how it looks. */
+    _tagId(b) { return b.finger + (b.key && b.key.black ? 'b' : 'w') + b.hand; }
 
-    /** Copies a name, its middle at (x, y), on whole device pixels: letters sliding between them would shimmer. */
-    _name(t, strong, x, y) {
+    /** Copies a number, its middle at (x, y), on whole device pixels: sliding between them it would shimmer. */
+    _number(t, strong, x, y) {
       const dpr = this.dpr;
       this.ctx.drawImage(this.atlas, t.sx[strong ? 0 : 1], t.sy, t.sw, t.sh, Math.round((x - t.w / 2) * dpr) / dpr, Math.round((y - t.h / 2) * dpr) / dpr, t.w, t.h);
     }
@@ -872,7 +879,7 @@
       ctx.globalAlpha = 1;
     }
 
-    /** The bars in view; fills the hit list for taps, which the names are drawn from as well. */
+    /** The bars in view; fills the hit list for taps, which the numbers are drawn from as well. */
     _drawBars(pos, strips, right, F) {
       const { ctx, L, bars } = this;
       const px = L.px;
@@ -942,14 +949,14 @@
     }
 
     /**
-     * Each bar's name at its lower end, where it is read as the bar comes to the key; in a short bar, in its middle.
+     * Each bar's finger at its lower end, where it is read as the bar comes to the key; in a short bar, in its middle.
      * After the light, which would wash it out.
      */
     _drawTags() {
       this.ctx.globalAlpha = this.fadeIn;
       for (const h of this.hits) {
         const t = h.tag;
-        if (t) this._name(t, h.kind === NEXT, h.tagX, h.foot - this._tagUp(t, h.foot - h.head));
+        if (t) this._number(t, h.kind === NEXT, h.tagX, h.foot - this._tagUp(t, h.foot - h.head));
       }
       this.ctx.globalAlpha = 1;
     }
@@ -974,7 +981,7 @@
       ctx.globalAlpha = 1;
     }
 
-    /** The pressed key: blue, sunk by its front edge, with the note's name on it. */
+    /** The pressed key: blue, sunk by its front edge, with the finger's number on it. */
     _drawKey(k, bar) {
       const { ctx, L } = this;
       const T = this.tones[bar.hand];
@@ -995,7 +1002,7 @@
       else this._whitePath(ctx, k, 1);
       ctx.fill();
       const t = this.tags.get(this._tagId(bar));
-      if (t) this._name(t, true, k.mid, k.black ? top + h * 0.78 : this.height - L.kh * 0.2);
+      if (t) this._number(t, true, k.mid, k.black ? top + h * 0.78 : this.height - L.kh * 0.2);
     }
 
     /** How far a landing's flash has gone (1 at the landing, then down to 0), and how the light flickers now. */
