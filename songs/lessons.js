@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
-  const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton' };
+  const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton', ocarina: 'okarina' };
 
   /**
    * A course: every step is [title, tip, what it is, [meter, unit length, quarter notes a minute, key], bars]. `bass` has
@@ -314,4 +314,87 @@ C3C G3G | c4 e4 | c3G G3G | c8 |]`],
       ['İzmir Marşı: 1. bölüm, yavaş', 'Marşın 1. bölümü yavaş hızda. Burada duyulduğu gibi, Sol minörde yazılıdır; trompetten bir oktav kalındır. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.']
     ]
   });
+
+  // ------------------------------------------------------------------ ocarina
+
+  // Its fingers open in the order of the scale: first the left hand alone (Sol, La, Si), then the right hand closes, and
+  // only then come the thumbs, the cross fingerings and the small holes.
+  course('ocarina', [
+    ['İlk ses: Sol', 'Bütün sol el ve sağ başparmak kapalı, sağ elin dört parmağı açık. Ağızlığı dudaklarının arasına al, her notaya "tu" diyerek başla. Sesi yalnız nefesinle hep aynı yükseklikte tut.',
+      'Alıştırma · sol el · uzun sesler', ['4/4', '1/4', 60, 'C'],
+      `g4 | z4 | g4 | z4 |
+g2 g2 | g2 z2 | g2 g2 | g2 z2 |
+g g g z | g g g z | g g g g | g4 |]`],
+    ['Sol ve La', 'La için yalnız sol yüzük parmağını kaldır. Sol serçe yerinde kalır; okarinayı o taşır.',
+      'Alıştırma · bir parmak', ['4/4', '1/4', 66, 'C'],
+      `a4 | z4 | a2 a2 | a2 z2 |
+g2 a2 | g2 a2 | a2 g2 | g4 |
+g a g a | g2 z2 | a g a g | a2 z2 |
+g g a a | g g a2 | a a g g | g4 |]`],
+    ['Sol, La ve Si', 'Si için sol orta parmağı da kaldır. Notalar inceldikçe nefesi biraz artır, yoksa ses pes kalır.',
+      'Alıştırma · sol el', ['4/4', '1/4', 72, 'C'],
+      `g4 | a4 | b4 | z4 |
+b2 a2 | g2 z2 | b2 a2 | g2 z2 |
+g a b z | b a g z | g a b a | g4 |]`],
+    ['İlk ezgi: Sıcak Çörekler', 'Sekizlik notalar dörtlüklerin yarısı kadar sürer; her birine ayrı "tu" de. Önce hızı düşür, rahat çalınca artır.',
+      'İngiliz halk ezgisi (Hot Cross Buns) · üç nota ve sekizlikler', ['4/4', '1/8', 80, 'C'],
+      `b2 a2 g4 | b2 a2 g4 | gggg aaaa | b2 a2 g4 |
+b2 a2 g4 | b2 a2 g4 | gggg aaaa | b2 a2 g4 |]`],
+    ['Sağ el: Fa ve Mi', 'Fa: sağ işaret parmağını indir. Mi: sağ orta parmak da iner. Büyük deliği kapatırken yanındaki küçük deliğe değme.',
+      'Alıştırma · sağ elin iki parmağı', ['4/4', '1/4', 66, 'C'],
+      `g4 | f4 | e4 | z4 |
+g2 f2 | g2 f2 | f2 e2 | f2 e2 |
+g f e z | e f g z | g f e f | g4 |
+e f g a | b a g2 | a g f e | e4 |]`],
+    ['Re ve Do', 'Re: sağ yüzük parmağı da iner. Do: serçe de iner ve on büyük deliğin hepsi kapanır. Kalın notalarda çok yumuşak üfle; ses çıkmıyorsa bir delik hava kaçırıyordur.',
+      'Alıştırma · bütün sağ el', ['4/4', '1/4', 66, 'C'],
+      `e4 | d4 | c4 | z4 |
+e2 d2 | c2 z2 | e2 d2 | c2 z2 |
+g f e d | c4 | c d e f | g4 |
+c e g e | f d c2 | g e d2 | c4 |]`],
+    ['Daha Dün Annemizin', 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi satır sonlarında al.',
+      'Alman halk ezgisi (Hänschen klein) · beş nota', ['4/4', '1/4', 100, 'C'],
+      `g e e2 | f d d2 | c d e f | g g g2 |
+g e e2 | f d d2 | c e g g | c4 |
+d d d d | d e f2 | e e e e | e f g2 |
+g e e2 | f d d2 | c e g g | c4 |]`],
+    ['Parla Parla Küçük Yıldız', 'Do\'dan Sol\'e sıçrarken sağ elin dört parmağını aynı anda kaldır; biri geç kalırsa arada başka bir ses duyulur.',
+      'Fransız halk ezgisi (Ah! vous dirai-je, maman) · Do majör', ['4/4', '1/4', 92, 'C'],
+      `c c g g | a a g2 | f f e e | d d c2 |
+g g f f | e e d2 | g g f f | e e d2 |
+c c g g | a a g2 | f f e e | d d c2 |]`],
+    ['Do majör gamı', 'İnce Do için sol işaret parmağı da kalkar: üstte yalnız sol serçe kalır. Yukarı çıkarken nefesi azar azar artır, inerken azalt.',
+      'Alıştırma · Do5\'ten Do6\'ya gam ve arpej', ['4/4', '1/4', 72, 'C'],
+      `c d e f | g a b c' | c' b a g | f e d c |
+c e g c' | c' g e c | c d e f | g4 |
+g a b c' | b a g2 | c' b a g | g4 |
+c' g e g | f d e c | d f e d | c4 |]`],
+    ['Çapraz parmak: Si♭ ve Fa♯', 'Si♭: Si\'nin parmaklarına sağ yüzüğü ekle. Fa♯: Sol\'ün parmaklarına sağ yüzüğü ekle. İkisinde de sağ yüzük tek başına iner.',
+      'Alıştırma · iki yarım ses', ['4/4', '1/4', 66, 'C'],
+      `b2 _b2 | b2 _b2 | a2 _b2 | a4 |
+g2 ^f2 | g2 ^f2 | g ^f g a | g4 |
+f g a _b | c' _b a g | f a _b a | g2 f2 |
+g a b a | g ^f e2 | d e ^f g | g4 |]`],
+    ['Bağlı çalma', 'Yay işaretinin altındaki notalarda yalnız ilkine "tu" de, ötekilerde dili kullanma: nefes akarken yalnız parmaklar değişir.',
+      'Alıştırma · yay işareti (legato)', ['4/4', '1/4', 72, 'C'],
+      `(c d) (e f) | g4 | (g f) (e d) | c4 |
+(g a) (b c') | (b a) g2 | (e f g) z | (f e d) z |
+(c d e f) | (g a b c') | (c' b a g) | (f e d c) | c4 |]`],
+    ['İnce sesler: Re, Mi, Fa', 'Re\'de sol başparmak, Mi\'de sağ başparmak, Fa\'da sol serçe açılır. Önce okarinayı dudaklarınla ve iki elinin yanlarıyla dengele. Güçlü üfle; ses cızlarsa başını biraz öne eğ.',
+      'Alıştırma · Re6, Mi6 ve Fa6', ['4/4', '1/4', 60, 'C'],
+      `c'4 | d'4 | c'4 | d'4 |
+c'2 d'2 | e'4 | d'2 e'2 | d'4 |
+b c' d' c' | d' e' d'2 | e'2 f'2 | e'4 |
+g c' e' d' | c' d' e' f' | e' d' c' b | c'4 |]`],
+    ['Küçük delikler: kalın Si ve La', 'Si: sağ orta parmağı öne kaydır, küçük deliği de kapatsın. La: sol orta parmak da aynısını yapar. Parmağı kaldırmadan kaydır ve çok yumuşak üfle.',
+      'Alıştırma · Si4 ve La4', ['4/4', '1/4', 60, 'C'],
+      `c4 | B4 | c4 | B4 |
+c2 B2 | c2 z2 | c2 B2 | A4 |
+A2 B2 | c4 | c B A B | c4 |
+e d c B | A B c2 | A c e c | A4 |]`],
+    ['İzmir Marşı: 1. bölüm, yavaş', 'İzmir Marşı\'nın 1. bölümü, okarinaya uyan Do minör tonunda ve yavaş. Mi♭, La♭ ve Fa♯ çapraz parmaklıdır, resme bak. Rahat çalınca Marşlar\'daki tam marşa geç.',
+      'Alıştırma · Mehmet Ali Bey\'in İzmir Marşı\'ndan', ['2/4', '1/16', 72, 'Cm'],
+      `c4- c(de^f | g8) | (ag^fe) (=fedc) | c6 (3cdc | =B6 c2 | (d6 f2) | (f3e) (e3d) | d4- d(g=Bd) |
+c6 (3efe | d6 g2 | (g3^f) (=fedc) | d4 d4 | (d3f e3d) | (c=B)cd (ed)ec | d2 g2 !>!=B3d | c2 c2 c2 z2 |]`]
+  ]);
 })(typeof window !== 'undefined' ? window : globalThis);

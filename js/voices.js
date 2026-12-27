@@ -7,7 +7,8 @@
  * going round in the steady part of the recording (see hold()).
  *
  * The recordings are fetched when an instrument is chosen and kept by the service worker, so that they are there
- * offline too. A note that comes before they have arrived sounds from a simple stand-in of the same character.
+ * offline too. A note that comes before they have arrived sounds from a simple stand-in of the same character; an
+ * instrument without recordings (the ocarina) has that for its own sound.
  */
 (function (root) {
   'use strict';
@@ -40,7 +41,9 @@
     baritone: {
       gain: 0.95, damp: 0.05, blown: true, partials: [1, 0.9, 0.55, 0.3, 0.15, 0.08],
       files: [[39, -1, 1.43], [41, 0, 1.50], [46, -2, 1.50], [50, 0, 0.93], [53, 1, 0.77], [60, 1, 0.82], [63, 0, 0.62], [65, 0, 0.67]]
-    }
+    },
+    // A closed vessel has next to no overtones: its tone is made here, without recordings.
+    ocarina: { gain: 1, damp: 0.04, blown: true, partials: [1, 0.045, 0.025, 0.006, 0.004], files: [] }
   };
   // The steady part a blown note goes round in: where it begins (seconds into the note) and how long its seam is blended.
   const HOLD_FROM = 1.3;
@@ -177,8 +180,14 @@
     const osc = ctx.createOscillator();
     osc.setPeriodicWave(S.waves.get(ctx));
     osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+    const sources = [osc];
     const nodes = [osc, env];
     osc.connect(env);
+    if (!S.files.length && duration >= VIBRATO_MIN) {
+      const [lfo, depth] = vibrato(ctx, osc.frequency, osc.frequency.value * 0.0032, t0, tEnd);
+      sources.push(lfo);
+      nodes.push(lfo, depth);
+    }
     let last = env;
     if (!S.blown) {
       const ring = ctx.createGain();
@@ -191,7 +200,7 @@
     last.connect(out);
     osc.start(t0);
     osc.stop(tEnd);
-    return { start: t0, end: tEnd, sources: [osc], nodes, gains: [env.gain] };
+    return { start: t0, end: tEnd, sources, nodes, gains: [env.gain] };
   }
 
   /**
@@ -206,6 +215,7 @@
       if (!bank) load(id);
       return standIn(ctx, out, S, midi, t0, duration, level * S.gain);
     }
+    if (!bank.list.length) return standIn(ctx, out, S, midi, t0, duration, level * S.gain);
     const r = nearest(bank.list, midi);
     const rate = Math.pow(2, (midi - r.pitch) / 12);
     const { env, tEnd } = envelope(ctx, S, level * S.gain * r.gain, t0, duration);
