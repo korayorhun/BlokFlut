@@ -4358,8 +4358,9 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   // Which of the songs above suit another instrument as well: ids by the instrument's (its own song file says them).
   const shared = {};
 
-  // Sentences that hold for the recorder only: its fingers and holes, and notes by the names they have in its key.
-  const RECORDER = /delik|deliğ|parma[kğ]|kapalı|kapan|kapat|çatal|üfle|(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])(?:Do|Re|Mi|Fa|Sol|La|Si)(?![a-zçğıöşü])/;
+  // Sentences that hold for the recorder only: its fingers and holes, the steps of its course, and notes by the names they
+  // have in its key.
+  const RECORDER = /Adım \d|delik|deliğ|parma[kğ]|kapalı|kapan|kapat|çatal|üfle|(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])(?:Do|Re|Mi|Fa|Sol|La|Si)(?![a-zçğıöşü])/;
   // And those that only a wind player can follow.
   const BREATH = /nefes|(?:^|\s)dil|"tu/i;
   /**

@@ -1,6 +1,6 @@
 # BlokFlüt
 
-Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
+Blok flüt, piyano, klasik gitar, mandolin, trompet, bariton ve okarina için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
@@ -12,6 +12,7 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet ve bariton için adım adım
 | **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Napoli şarkılarından Csárdás'a, mandolin için yazılmış ya da ona yakışan 29 parça |
 | **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; 9 ünlü dünya marşı, trompetin bilinen ezgileri ve boru çağrılarından 28 parça |
 | **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın; sol ya da fa anahtarı | 12 adım; 9 ünlü dünya marşı, bando soloları ve şarkılardan 28 parça |
+| **Okarina (12 delikli, Alto Do)** | sağdan sola akar, kapatacağın deliklere girer; on parmağın sırası solda | 14 adım; okarinanın 21 notasına sığan 19 marş ve 68 ünlü ezgi |
 
 ![BlokFlüt: soldaki flüt çalınacak notanın parmak pozisyonunu, sağdaki nota şarkıyı gösterir](img/screenshot-wide.png)
 
@@ -33,6 +34,7 @@ Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra mar
 - **Mandolin:** Monti'nin Csárdás'ı; Santa Lucia, Funiculì Funiculà, Torna a Surriento, Ciribiribin, La Paloma, Sobre las Olas, Kara Gözler, Korobeyniki, El Choclo ve Kâtibim; Vivaldi'nin Re majör konçertosundan Largo; Beethoven'ın mandolin için yazdığı Sonatin, Mozart'ın Komm, liebe Zither'i ve Don Giovanni'deki serenadın mandolin partisi; Gervasio, Barbella, Cocchi ve adı bilinmeyen bir bestecinin mandolin için yazdıklarından bölümler; halk ezgilerinden Tarantella napoletana, The Irish Washerwoman, Soldier's Joy, Arkansas Traveler, Fisher's Hornpipe ve Devil's Dream.
 - **Trompet:** Haydn'ın Trompet Konçertosu'ndan Andante ve Rondo'nun teması, Hummel'in Rondo teması, Suppé'nin Hafif Süvari Alayı, Wagner'in Tannhäuser'inden Konukların Girişi, Musorgski'nin Promenad'ı, Charpentier'nin Te Deum'u, Clarke'ın Danimarka Prensi'nin Marşı ve Trumpet Tune'u, Stanley'nin Trumpet Voluntary'si, Mouret'nin Rondeau'su, Händel'in Hornpipe'ı, La Réjouissance'ı, Deidamia Marşı ve Zafer Korosu, Gounod'nun Askerler Korosu, Arban'ın Venedik Karnavalı ve 11. etüdü, Kopprasch'tan üç etüt, Concone'nin ilk dersi, Silcher'in İyi Arkadaş'ı; Last Post, Reveille ve Taps boruları; Amazing Grace, When the Saints.
 - **Bariton:** Holst'un 1. Süit'inden Marş, 2. Süit'inden bariton solosu ile Sözsüz Şarkı, Gezegenler'inden Jüpiter ilahisi; Elgar'ın Nimrod'u, Sullivan'ın The Lost Chord'u, Musorgski'nin Bydło'su, Saint-Saëns'ın Kuğu'su, Mozart'ın Sihirli Flüt'ünden Sarastro'nun, Figaro'nun Düğünü'nden Figaro'nun, La traviata'dan Germont'un aryası; Händel'in Where'er You Walk'u, Vaccai'nin ilk dersi, Kopprasch'tan iki etüt; Giordani, Bach (Stölzel), Bishop, Schubert, Schumann, Brahms, Dvořák, Fauré, Massenet, Tosti ve Leoncavallo'dan şarkılar.
+- **Okarina:** kendi Adım adım yolunun dışında ortak listeden, bütün notaları bir tonda okarinaya sığan marşlar ve ezgiler. Alay, Mahmudiye ve Kaçanik marşları 21 notadan geniştir, bu yüzden listesinde yoktur.
 
 Trompet ve baritonda bandoların çaldığı **Dünya marşları** da vardır: Alford'un Colonel Bogey'i, Planquette'in Sambre et Meuse'ü, J. F. Wagner'in Çift Başlı Kartal'ı, Teike'nin Alte Kameraden'i, Fučík'in Gladyatörlerin Girişi, Sousa'nın Washington Post'u, The Thunderer'ı, Semper Fidelis'i ve Liberty Bell'i. Thunderer, Semper Fidelis, Washington Post ve Liberty Bell'de iki çalgının partisi ayrıdır.
 
@@ -60,7 +62,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 
 ## Kullanım
 
-1. En üstten enstrümanını, sonra şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki resim, çalman gereken notayı gösterir: piyanoda basacağın tuş mavidir; gitarda ve mandolinde mavi nokta basacağın teli ve perdeyi gösterir (içindeki sayı perdedir, mavi olan telin adıysa tel boş çalınır); trompette ve baritonda mavi pistonlara basarsın (üstlerinde uzun halka varsa hiçbirine basmazsın); flütte dolu delik kapalı, boş delik açıktır. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
+1. En üstten enstrümanını, sonra şarkıyı seç; yeni başlıyorsan **Adım adım** grubundaki 1. adımdan başla. Soldaki resim, çalman gereken notayı gösterir: piyanoda basacağın tuş mavidir; gitarda ve mandolinde mavi nokta basacağın teli ve perdeyi gösterir (içindeki sayı perdedir, mavi olan telin adıysa tel boş çalınır); trompette ve baritonda mavi pistonlara basarsın (üstlerinde uzun halka varsa hiçbirine basmazsın); flütte ve okarinada dolu delik kapalı, boş delik açıktır. Yarım dolu başparmak: deliği tırnakla kapat, üstte küçük bir aralık bırak.
 2. → ve ← ile notaları tek tek gez; her adımda nota çalar.
 3. Hızı düşür (%50–70), **Metronom**'u aç, **Çal**'a bas. Uygulama bir ölçü sayar, sonra başlar.
 4. Zorlandığın yerde **Döngü**'yü aç: seçili ölçüler tekrar tekrar çalar. Ayarlardan "her turda %5 hızlan"ı seçersen tempo kendiliğinden artar.
@@ -84,7 +86,11 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
 9. **Akış**, trompette ve baritonda: notalar sağdan sola akar ve çalınacağı anda pistonların düğmelerini içeri iter.
    - Her yuvarlak, basacağın bir pistondur; içindeki sayı pistonun numarasıdır, **1** ağızlığa en yakın olandır. Uzun boş halka (**0**) pistonsuz notadır.
    - Aynı pistonla birkaç nota çıkar: hangisi olduğunu altındaki ad söyler. Kalın seslerde adın üstünde küçük “kalın”, ince seslerde “ince” yazar.
-10. **İki el** (piyanoda) ve **Melodi + bas** (gitarda), alttaki düğmelerin arasında: her basışta sırayla yalnız sağ el, yalnız sol el ve yeniden ikisi birlikte çalışılır; seçmediğin el soluk görünür ve çalınmaz. Seçim her parça için ayrı hatırlanır.
+10. **Akış**, okarinada: notalar sağdan sola akar ve çalınacağı anda soldaki deliklere girer.
+   - Soldaki sıralar parmaklarındır: üstte sol el, altta sağ el; ikisinde de baş, işaret, orta, yüzük ve serçe parmak. Her yuvarlak, kapatacağın bir deliktir.
+   - Ortası beyaz yuvarlak: orta parmağını öne kaydır, yanındaki küçük deliği de kapat. Uzun boş halka (**0**) en ince notadır: bütün delikler açık.
+   - Parmak düzeni yayımlanmış iki tablodan karşılaştırılarak alındı; yapımcıların tabloları biraz değişir, okarinanla gelen tablo farklıysa onu izle.
+11. **İki el** (piyanoda) ve **Melodi + bas** (gitarda), alttaki düğmelerin arasında: her basışta sırayla yalnız sağ el, yalnız sol el ve yeniden ikisi birlikte çalışılır; seçmediğin el soluk görünür ve çalınmaz. Seçim her parça için ayrı hatırlanır.
 
 ### Notası olmayan eseri kulaktan çalışma (YouTube)
 
@@ -153,15 +159,16 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/keyboard.js` | Piyano: klavye ve yukarıdan düşen notalar |
 | `js/fretboard.js` | Gitar ve mandolin: sap ve tellerin üstünde akan notalar |
 | `js/valves.js` | Trompet ve bariton: pistonlar ve onlara akan notalar |
+| `js/ocarina.js` | Okarina: çizimi ve on parmağın deliklerine akan notalar |
 | `js/audio.js` | Flüt sesi ve metronom (Web Audio) |
-| `js/voices.js`, `audio/` | Öteki enstrümanların sesi ve kayıtları ([kaynaklar](audio/LICENSES.md)) |
+| `js/voices.js`, `audio/` | Öteki enstrümanların sesi ve kayıtları; okarinanınki kayıtsız, uygulamada üretilir ([kaynaklar](audio/LICENSES.md)) |
 | `js/importers.js` | Do-Re-Mi, MusicXML ve MIDI okuyucular |
 | `js/pitch.js` | Mikrofonla perde algılama |
 | `js/video.js` | Dinleyerek çalış: YouTube oynatıcısı, tekrar eden bölüm, duyulan notalar |
 | `js/app.js` | Arayüz |
 | `songs/library.js` | Blok flütün şarkıları, marşlar ve enstrümanların listeleri |
 | `songs/lessons.js` | Öteki enstrümanların Adım adım yolları |
-| `songs/piano.js`, `guitar.js`, `mandolin.js`, `trumpet.js`, `baritone.js` | Her enstrümanın kendi parçaları ([kaynaklar](songs/LICENSES.md)) ve ortak listeden ona uyanlar |
+| `songs/piano.js`, `guitar.js`, `mandolin.js`, `trumpet.js`, `baritone.js`, `ocarina.js` | Her enstrümanın kendi parçaları ([kaynaklar](songs/LICENSES.md)) ve ortak listeden ona uyanlar |
 | `sw.js`, `manifest.webmanifest` | Kurulum, internetsiz çalışma, güncelleme |
 
 ## Lisans

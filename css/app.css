@@ -188,7 +188,7 @@ a { color: var(--accent); }
 dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .dlg-inst .dlg-body { padding-bottom: 20px; }
 .inst-lead { margin: 0 0 14px; }
-.inst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.inst-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .inst-card {
   display: grid; justify-items: center; align-content: start; gap: 2px; padding: 16px 10px 14px; text-align: center;
   border-radius: 16px; border: 1px solid var(--line-strong); background: var(--raised); cursor: pointer;
@@ -212,8 +212,10 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 @media (max-height: 500px) {
   .inst-btn { height: 34px; }
   .inst-btn svg { width: 26px; height: 26px; }
-  .inst-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .inst-card svg { width: 56px; height: 56px; }
+  .inst-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .inst-card { padding: 10px 3px; }
+  .inst-card svg { width: 52px; height: 52px; }
+  .inst-card b { font-size: 13px; }
   .inst-card small { display: none; }
 }
 
@@ -355,6 +357,17 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .mini-valves .m-down { fill: var(--hole-on); stroke: var(--hole-on); stroke-width: 1.4; }
 .mini-valves .m-num { fill: #fff; font: 800 10.5px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
 .mini-valves .m-num.off { fill: var(--muted); font-weight: 650; }
+/* ---------------------------------------------------------------- the ocarina (js/ocarina.js); its holes are drawn as the recorder's */
+.flute svg.ocarina { height: auto; display: block; }
+.oca-slot { stroke: #2a170a; stroke-width: 4; stroke-linecap: round; fill: none; }
+.oca-num { fill: #3d1d0c; font: 750 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.oca-hand { fill: #3d1d0c; opacity: 0.75; font-weight: 750; letter-spacing: 0.1em; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.oca-lit { fill: var(--hole-on); opacity: 0; }
+.oca-spot.is-on .oca-lit { opacity: 1; }
+.mini-fing.mini-oca .m-off { stroke-width: 6; }
+.nn svg.mini-oca { width: 62px; height: 30px; }
+.sn svg.mini-oca { width: 48px; height: 23px; }
+.chart-cell svg.mini-oca { width: 66px; height: 32px; margin: 6px 0; }
 .flow-stand { position: absolute; inset: 0; pointer-events: none; }
 .flow-stand svg { width: 100%; height: 100%; }
 .mini-frets .m-string { stroke: var(--line-strong); stroke-width: 0.8; }
@@ -911,6 +924,7 @@ kbd { font: 650 12.5px ui-monospace, Consolas, monospace; padding: 2px 6px; bord
   .app:not([data-family="holes"]) .next-notes { flex-wrap: nowrap; gap: 6px; }
   .app:not([data-family="holes"]) .heard { grid-column: 1 / -1; margin-top: 6px; }
   .nn svg:is(.mini-keys, .mini-frets, .mini-valves) { width: 45px; height: 28px; }
+  .nn svg.mini-oca { width: 50px; height: 24px; }
 }
 @media (max-width: 349px) {
   .inst-btn .inst-arrow { display: none; }

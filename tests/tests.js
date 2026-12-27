@@ -434,10 +434,13 @@
       eq('lists: known groups in their order on the ' + x.id, place.filter((g, i) => g < 0 || (i && g < place[i - 1])), []);
       eq('lists: nothing twice, nothing of another instrument on the ' + x.id, [list.length - has.size, list.filter((s) => s.instrument && s.instrument !== x.id).map((s) => s.id)], [0, []]);
       eq('lists: all of the ' + x.id + '\'s own, and every tune it takes over is there', [own.filter((s) => !has.has(s.id)).map((s) => s.id), shared[x.id].filter((id) => !has.has(id))], [[], []]);
-      check('lists: pieces of its own for the ' + x.id, own.filter((s) => !isLesson(s)).length >= 8, own.filter((s) => !isLesson(s)).length + ' pieces');
+      // The ocarina plays the shared melodies only.
+      if (x.id !== 'ocarina') check('lists: pieces of its own for the ' + x.id, own.filter((s) => !isLesson(s)).length >= 8, own.filter((s) => !isLesson(s)).length + ' pieces');
       // Each march once: in the instrument's own version, or as the shared melody.
       const mine = own.filter((s) => s.group === 'Marşlar').map((s) => s.id.split('-mars-')[1]);
-      eq('lists: every march once on the ' + x.id, marches.filter((m) => Number(has.has(m)) + mine.filter((o) => m === o || m.startsWith(o + '-')).length !== 1), []);
+      // Three marches are wider than the ocarina's 21 notes.
+      const wide = { ocarina: ['alay-marsi', 'kacanik-marsi', 'mahmudiye-marsi'] }[x.id] || [];
+      eq('lists: every march once on the ' + x.id, marches.filter((m) => Number(has.has(m)) + mine.filter((o) => m === o || m.startsWith(o + '-')).length !== 1).sort(), wide);
       // A melody alone is not what the piano and the guitar are played for: they have every march in a version of their own.
       const groups = [...new Set(list.filter((s) => !s.instrument).map((s) => s.group))];
       eq('lists: what the ' + x.id + ' shares, and under which name', groups, { piano: [], guitar: [] }[x.id] || ['Marşlar', 'Ünlü ezgiler']);
@@ -446,7 +449,7 @@
 
   // ------------------------------------------------------------------ the instruments: ranges, keys, fingers
   await test('instruments', () => {
-    eq('instruments: the choice, the recorder first', I.list.map((x) => x.id), ['alto', 'piano', 'guitar', 'mandolin', 'trumpet', 'baritone']);
+    eq('instruments: the choice, the recorder first', I.list.map((x) => x.id), ['alto', 'piano', 'guitar', 'mandolin', 'trumpet', 'baritone', 'ocarina']);
     eq('instruments: an unknown one is the recorder', I.get('kaval').id, 'alto');
     eq('instruments: key signatures', ['C', 'G', 'F', 'Gm', 'F#m', 'Ddor', 'Bb', 'C#', 'Ebm'].map(I.fifthsOf), [0, 1, -1, -2, 3, 0, -2, 7, -6]);
     eq('instruments: signatures after a move, in their simplest spelling', [I.movedFifths(-2, 2), I.movedFifths(0, 1), I.movedFifths(0, 6), I.movedFifths(1, -2)], [0, -5, 6, -1]);
@@ -685,7 +688,7 @@
       const ears = [ear(0.2, mid), ear(0.4, mid), ear(1.8, mid + 1)];
       check('voices: the ' + x.id + ' is heard right by the microphone', ears.every((c) => Math.abs(c) < 25), ears.map((c) => c.toFixed(1)).join(' ') + ' cents');
       check('voices: a note of the ' + x.id + ' ends', loud(d, 1.35, 1.48) < loud(d, 0.1, 0.5) - 20, [loud(d, 0.1, 0.5), loud(d, 1.35, 1.48)].map((v) => v.toFixed(0)).join(' then ') + ' dB');
-      if (x.family === 'valves') {
+      if (x.family === 'valves' || x.family === 'ocarina') {
         const level = [2, 3, 4, 5, 6, 7].map((t) => loud(d, t, t + 0.4));
         check('voices: a long note of the ' + x.id + ' holds', Math.max(...level) - Math.min(...level) < 5, level.map((v) => v.toFixed(1)).join(' ') + ' dB');
       }
@@ -1281,6 +1284,44 @@
     eq('pictures: the small neck with every place', [[...m.querySelectorAll('.m-num')].map((x) => x.textContent).sort(), m.querySelectorAll('.m-open').length], [['1', '3'], 2]);
     g.box.remove();
     stage.remove();
+  });
+
+  // ------------------------------------------------------------------ the ocarina: its holes, its songs, its drawings
+  await test('ocarina', () => {
+    const x = I.get('ocarina');
+    const f = (m) => x.fingering(m);
+    eq('ocarina: twelve holes, closed or open, for each note', [...Array(21)].map((_, i) => f(69 + i)).filter((h) => !/^[xo]{12}$/.test(h)), []);
+    eq('ocarina: no two notes with the same holes', new Set([...Array(21)].map((_, i) => f(69 + i))).size, 21);
+    eq('ocarina: the scale of C', [72, 74, 76, 77, 79, 81, 83, 84].map(f), ['xxxxxxxxxxoo', 'xxxxxxxxxooo', 'xxxxxxxxoooo', 'xxxxxxxooooo', 'xxxxxxoooooo', 'xxxxoxoooooo', 'xxxooxoooooo', 'xxoooxoooooo']);
+    eq('ocarina: all closed for the lowest, all open for the highest', [f(69), f(89)], ['xxxxxxxxxxxx', 'oooooooooooo']);
+    eq('ocarina: a small hole only with its finger\'s own', [...Array(21)].map((_, i) => 69 + i).filter((m) => (f(m)[10] === 'x' && f(m)[3] !== 'x') || (f(m)[11] === 'x' && f(m)[7] !== 'x')), []);
+    eq('ocarina: a word for the low and the high ones', [71, 72, 83, 84].map((m) => x.word(m)), ['kalın', '', '', 'ince']);
+    // Every song in its list can be played whole.
+    const cut = [];
+    for (const s of BF.library.songsFor('ocarina').filter((y) => !y.instrument)) {
+      const q = BF.score.prepare(s.abc, { instrument: x });
+      if (q.warning || !noteMidis(BF.score.parse(q.text)).every((m) => x.inRange(m))) cut.push(s.id);
+    }
+    eq('ocarina: every song of its list whole in its range', cut, []);
+    // The İzmir Marşı in the key of the lesson that prepares it.
+    const lesson = noteMidis(BF.score.parse(BF.library.songs.find((s) => s.id === 'okarina-14').abc));
+    const march = noteMidis(BF.score.parse(BF.score.prepare(izmir, { instrument: x }).text));
+    check('ocarina: the last lesson is a part of the march as it is played', march.join().includes(lesson.slice(0, 16).join()), lesson.slice(0, 16).join() + ' in ' + march.slice(0, 60).join());
+
+    const box = document.createElement('div');
+    document.body.appendChild(box);
+    const P = BF.views.ocarina.panel(box, x, {});
+    const seen = () => [...box.querySelectorAll('.rec-hole')].map((g) => (g.classList.contains('is-on') && g.querySelector('.rec-cover').classList.contains('show') ? 'x' : 'o')).join('');
+    const wrong = [];
+    for (let m = x.min; m <= x.max; m++) { P.show({ midi: m }); if (seen() !== f(m)) wrong.push(m); }
+    eq('ocarina: the drawing closes the note\'s holes', wrong, []);
+    P.show({ midi: 72 }, { ghost: true });
+    eq('ocarina: the next one while nothing sounds is pale', box.querySelector('svg').classList.contains('rec-ghost'), true);
+    P.show(null);
+    eq('ocarina: nothing for a rest', [seen(), box.querySelector('svg').classList.contains('rec-ghost')], ['oooooooooooo', false]);
+    box.innerHTML = BF.views.ocarina.mini(x, 70);
+    eq('ocarina: the small picture', [...box.querySelectorAll('circle')].map((c) => (c.getAttribute('class') === 'm-on' ? 'x' : 'o')).join(''), f(70));
+    box.remove();
   });
 
   // ------------------------------------------------------------------ the valves beside the score, and their small pictures
@@ -4653,6 +4694,89 @@
     });
   }
 
+  await test('app: ocarina', async () => {
+    const inst = I.get('ocarina');
+    const f = await loadFrame('../index.html?test&theme=dark&inst=ocarina#/okarina-13/2', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (x) => d.getElementById(x);
+    const lit = (root, sel) => [...root.querySelectorAll(sel)].sort((a, b) => a.dataset.hole - b.dataset.hole).map((g) => (g.classList.contains('is-on') ? 'x' : 'o')).join('');
+    eq('ocarina: started with its lesson', [w.__bfErrors, app.instrument.id, app.state.song.id, $('instName').textContent, $('chartTitle').textContent, d.querySelector('.app').dataset.family], [[], 'ocarina', 'okarina-13', inst.name, inst.chart, 'ocarina']);
+    eq('ocarina: the note in words and on the drawing', [$('nowSub').textContent, lit($('flute'), '.rec-hole')], ['Si4 · kalın · 4 vuruş', inst.fingering(71)]);
+    check('ocarina: its advice', /küçük deliği/.test($('nowTips').textContent), $('nowTips').textContent);
+    const helpFor = [...d.querySelectorAll('#dlgHelp [data-for]')].filter((x) => !x.hidden).map((x) => x.dataset.for);
+    check('ocarina: help speaks of the ocarina only', helpFor.length >= 4 && helpFor.every((x) => x.split(' ').includes('ocarina')), helpFor.join(' | '));
+    $('btnChart').click();
+    eq('ocarina: a chart of every note, each with its picture', [d.querySelectorAll('.chart-cell').length, d.querySelectorAll('.chart-cell svg.mini-oca').length], [21, 21]);
+    $('dlgChart').close();
+    app.openSong('okarina-12'); // up to the highest note, which closes no hole
+    app.setView('flow');
+    const flow = app.flow;
+    const hand = inHand(w);
+    const { P, eng, sounded, frames, vsync } = hand;
+    try {
+      for (const [fw, fh] of STAGES) {
+        f.width = fw;
+        f.height = fh;
+        await wait(120);
+        flow._resize();
+        vsync(40);
+        flow.draw();
+        const L = flow.L;
+        const B = flow.block;
+        const tag = 'ocarina flow ' + fw + '×' + fh + ': ';
+        const view = flow.box.getBoundingClientRect();
+        check(tag + 'fills the stage, the page no wider than the screen', view.width > w.innerWidth - 40 && d.documentElement.scrollWidth <= w.innerWidth, [view.width, d.documentElement.scrollWidth, w.innerWidth].join(' '));
+        check(tag + 'the ten rows and the names in the stage', L.rowY.length === 10 && B.top >= 5 && B.bottom <= flow.height && L.cy + L.nameY >= B.bottom - 4 && L.cy + L.nameY + L.nameH <= flow.height + 5, JSON.stringify([B, L.cy + L.nameY, L.nameH, flow.height]));
+        check(tag + 'the discs apart from row to row, large enough to tell', L.dot >= 6 && L.dot <= 0.8 * B.pitch, JSON.stringify([L.dot, B.pitch]));
+        check(tag + 'three seconds ahead', Math.abs(secondsAhead(flow) - 3) < 0.005, secondsAhead(flow).toFixed(3));
+        const c = flow.canvas.getBoundingClientRect();
+        const off = [...flow.box.querySelectorAll('.oca-spot')].filter((g) => g.dataset.hole < 10).map((g) => { const b = g.getBoundingClientRect(); return [(b.left + b.right) / 2 - c.left - L.lineX, (b.top + b.bottom) / 2 - c.top]; });
+        check(tag + 'the notes go into the middle of the holes', off.length === 10 && off.every(([x, y], i) => Math.abs(x) < 1 && Math.abs(y - L.rowY[i]) < 1), JSON.stringify([off, L.rowY]));
+        // No name of a finger, nor of a hand, leaves the plates or lies on a hole.
+        const words = [...flow.box.querySelectorAll('.oca-num, .oca-hand')].map((t) => t.getBoundingClientRect());
+        check(tag + 'the fingers\' names beside the holes', words.every((b) => b.left >= view.left && b.right < c.left + L.lineX - B.r), JSON.stringify(words.map((b) => [b.left, b.right])));
+        const none = flow.bars.find((b) => b.midi === 89);
+        P.seek(none.index);
+        await wait(60);
+        vsync(60);
+        eq(tag + 'no hole is lit for the highest note', lit(flow.box, '.oca-spot'), 'oooooooooooo');
+        flow.listen(true);
+        flow.hear('Sol♯ +50 sent', false, 61);
+        vsync(2);
+        flow.draw();
+        const chip = flow.chip.getBoundingClientRect();
+        check(tag + 'the listening chip inside the stage', chip.width > 0 && chip.left >= view.left && chip.right <= view.right && chip.bottom <= view.bottom, JSON.stringify([chip.left - view.left, chip.top - view.top, chip.width, chip.height]));
+        flow.listen(false);
+      }
+      app.settings.sparks = flow.effects = true;
+      P.setEngine(eng);
+      P.rewind();
+      P.play({ countIn: false });
+      const wrong = [];
+      let changes = 0;
+      for (let i = 0, was = ''; i < 1500; i++) {
+        vsync(1);
+        const b = flow.active;
+        const now = lit(flow.box, '.oca-spot');
+        if (!flow.off && now !== (b ? b.fingering : 'oooooooooooo')) wrong.push(i + ': ' + now + ' for ' + (b && b.fingering));
+        if (now !== was) changes++;
+        was = now;
+      }
+      check('ocarina flow: the holes go with the sounding notes', !wrong.length && changes > 3, changes + ' changes; ' + wrong.slice(0, 5).join(', '));
+      eq('ocarina flow: sounds as it is written', sounded[0], flow.bars[0].midi);
+      P.pause();
+      vsync(260);
+      check('ocarina flow: the drawing rests', flow.raf === 0 && frames.length === 0, [flow.raf, frames.length].join(' '));
+      eq('ocarina flow: no script errors', w.__bfErrors, []);
+    } finally {
+      hand.free();
+    }
+    f.remove();
+  });
+
   // The songs with the closest notes of each instrument, on phones: three seconds ahead in them too, which their discs and
   // names have to make do with.
   const CLOSE_SONGS = {
@@ -4661,7 +4785,8 @@
     guitar: ['gitar-tarrega-alhambra', 'gitar-mars-izmir'],
     mandolin: ['mozart-nachtmusik', 'mozart-alla-turca'],
     trumpet: ['mozart-nachtmusik', 'izmir-marsi'],
-    baritone: ['caykovski-findikkiran-mars', 'izmir-marsi']
+    baritone: ['caykovski-findikkiran-mars', 'izmir-marsi'],
+    ocarina: ['mozart-nachtmusik', 'izmir-marsi']
   };
   // Bars whose last notes and first ones, neighbours only in a loop, left a name without a place: whether the loop needs
   // smaller names or further lines than the song (or only other lines for some of its names). Those with 'turns' are so
@@ -5076,8 +5201,9 @@
           check('alto flow, close notes: lying down, every note of ' + tight + ' dense songs named on tight lines, and in ' + loops + ' loops of a bar', tight >= 10 && !wrong.length, tight + ' tight; ' + wrong.length + ' wrong: ' + wrong.slice(0, 5).join('; '));
         }
         if (!keys) {
-          // Only a song that needs it has smaller names and further lines; the instrument keeps its size but for a sixth.
-          const roomy = { alto: 'aziziye-marsi', guitar: 'gitar-05', mandolin: 'mandolin-06' }[id] || 'alay-marsi';
+          // Only a song that needs it has smaller names and further lines; the instrument keeps its size but for a sixth. The
+          // ocarina's ten rows, which fill a small stage from top to bottom, move closer together for the names.
+          const roomy = { alto: 'aziziye-marsi', guitar: 'gitar-05', mandolin: 'mandolin-06', ocarina: 'aziziye-marsi' }[id] || 'alay-marsi';
           f.width = 320;
           f.height = 568;
           await wait(120);
@@ -5088,7 +5214,7 @@
           app.openSong(CLOSE_SONGS[id][0]);
           vsync(40);
           check(id + ' flow, close notes: a song with room for its names keeps them large, on ' + easy.lines + ' lines; one without room gives up a little of the instrument', easy.size >= 14 && easy.lines <= 3 && easy.left === 0 &&
-            flow.L.cls.size < 14 && flow.L.scale >= 0.8 * easy.scale, JSON.stringify([easy, flow.L.cls.size, flow.L.lines, flow.L.scale]));
+            flow.L.cls.size < 14 && flow.L.scale >= (id === 'ocarina' ? 0.65 : 0.8) * easy.scale, JSON.stringify([easy, flow.L.cls.size, flow.L.lines, flow.L.scale]));
         }
         if (!keys && id !== 'alto') {
           // The size the discs are really drawn with: their own on the way, the full one where a neck is reached.
@@ -5099,7 +5225,7 @@
           flow._resize();
           vsync(40);
           const L = flow.L;
-          const small = flow.bars.findIndex((b, i) => i > 8 && b.size < 0.8 * L.dot && (id === 'trumpet' || id === 'baritone' ? b.fingering !== 'ooo' : b.fingering.fret));
+          const small = flow.bars.findIndex((b, i) => i > 8 && b.size < 0.8 * L.dot && (id === 'trumpet' || id === 'baritone' ? b.fingering !== 'ooo' : id === 'ocarina' ? b.fingering.includes('x') : b.fingering.fret));
           const drawn = (draw) => {
             const got = [];
             flow.ctx.drawImage = function (img, sx, sy, sw, sh, dx, dy, dw) { got.push({ mid: dx + dw / 2, w: dw }); return w.CanvasRenderingContext2D.prototype.drawImage.apply(this, arguments); };

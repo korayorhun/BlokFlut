@@ -430,6 +430,67 @@
     return out;
   }
 
+  // ------------------------------------------------------------------ the ocarina: which holes give which note
+
+  /*
+   * A 12-hole ocarina in alto C, at the pitch that sounds. The holes in order: the left and the right thumb's | the left
+   * index, middle, ring and little finger's | the right one's | the small hole beside the left middle finger's, beside
+   * the right one's. x = closed, o = open; the spaces are only for reading.
+   *
+   * Two published charts were compared note by note: ocarinamaking.com's for 12 holes and the fingering font of
+   * github.com/panzi/ocarina_tabs. They agree on 19 of the 21 notes; for the high Do♯ and Mi♭ both know a cross fingering,
+   * one with the right ring finger (here) and one with the left index finger (in the advice). Makers tune their
+   * instruments differently: the chart that came with an ocarina goes before this one.
+   */
+  const OCARINA_HOLES = {
+    69: 'xx xxxx xxxx xx', // A4
+    70: 'xx xxxx xxxx xo', // Bb4
+    71: 'xx xxxx xxxx ox', // B4
+    72: 'xx xxxx xxxx oo', // C5
+    73: 'xx xxxx xxxo ox', // C#5
+    74: 'xx xxxx xxxo oo', // D5
+    75: 'xx xxxx xxoo ox', // Eb5
+    76: 'xx xxxx xxoo oo', // E5
+    77: 'xx xxxx xooo oo', // F5
+    78: 'xx xxxx ooxo oo', // F#5
+    79: 'xx xxxx oooo oo', // G5
+    80: 'xx xxox ooxo oo', // G#5
+    81: 'xx xxox oooo oo', // A5
+    82: 'xx xoox ooxo oo', // Bb5
+    83: 'xx xoox oooo oo', // B5
+    84: 'xx ooox oooo oo', // C6
+    85: 'ox ooox ooxo oo', // C#6
+    86: 'ox ooox oooo oo', // D6
+    87: 'oo ooox ooxo oo', // Eb6
+    88: 'oo ooox oooo oo', // E6
+    89: 'oo oooo oooo oo'  // F6
+  };
+  for (const m in OCARINA_HOLES) OCARINA_HOLES[m] = OCARINA_HOLES[m].replace(/ /g, '');
+
+  const OCARINA_TIPS = {
+    69: 'En kalın nota: iki orta parmağı da öne kaydır, büyük delikle birlikte yanındaki küçük deliği de kapat. Çok yumuşak üfle.',
+    70: 'Sol orta parmağı öne kaydır: küçük deliği de kapatsın. Sağdaki küçük delik açık.',
+    71: 'Sağ orta parmağı öne kaydır: küçük deliği de kapatsın. Soldaki küçük delik açık.',
+    72: 'On büyük deliğin hepsi kapalı, iki küçük delik açık. Yumuşak üfle.',
+    73: 'Sağ serçe açık; sağ orta parmak küçük deliği de kapatır.',
+    74: 'Yalnız sağ serçe açık.',
+    75: 'Sağ yüzük ve serçe açık; sağ orta parmak küçük deliği de kapatır.',
+    76: 'Sağ yüzük ve serçe açık.',
+    77: 'Sağ elde yalnız işaret parmağı ve başparmak kapalı.',
+    78: 'Çapraz parmak: sağ elde yalnız yüzük parmağı ve başparmak kapalı.',
+    79: 'Bütün sol el ve sağ başparmak kapalı; sağ elin dört parmağı açık.',
+    80: 'Çapraz parmak: sol yüzük açık, sağ yüzük kapalı.',
+    81: 'Sol yüzük açık. Sol serçe yerinde kalır, okarinayı o taşır.',
+    82: 'Çapraz parmak: sol orta ve yüzük açık, sağ yüzük kapalı.',
+    83: 'Sol orta ve yüzük açık; sol işaret ve serçe kapalı.',
+    84: 'Üstte yalnız sol serçe kapalı; iki başparmak da yerinde.',
+    85: 'Sol başparmak açık, sağ yüzük kapalı. Sesi yerinde değilse sağ yüzük yerine sol işareti dene.',
+    86: 'Sol başparmağı aç; sağ başparmak ve sol serçe kapalı kalır.',
+    87: 'İki başparmak da açık, sağ yüzük kapalı. Sesi yerinde değilse sağ yüzük yerine sol işareti dene.',
+    88: 'İki başparmak da açık; yalnız sol serçe kapalı.',
+    89: 'En ince nota: bütün delikler açık. Okarinayı iki elinin yanlarıyla ve dudaklarınla dengede tut.'
+  };
+
   const COMMON = {
     // Set while its view is being made: the choice of instruments leaves it out.
     soon: false,
@@ -610,6 +671,24 @@
     where: brassWhere,
     alike: true,
     tips(m) { return this.inRange(m) ? valveTips(false)(m) : tooFar(this, m); }
+  });
+
+  define({
+    id: 'ocarina', family: 'ocarina', sound: 'ocarina',
+    name: 'Okarina', about: '12 delikli, Alto Do', full: '12 delikli okarina (Alto Do)', of: 'okarinanın', to: 'okarinaya', mine: 'okarinanı',
+    chart: '12 delikli okarina parmak tablosu', chartShort: 'Parmak tablosu', outText: 'okarinanın aralığı dışında',
+    min: 69, max: 89, comfortMin: 71, comfortMax: 86,
+    // Every semitone has its fingers, so that no key is out of reach; with 21 notes in all a song goes where it fits. The
+    // lowest ones cost the most: they need the small holes and hardly any breath.
+    fit: { low: 2, high: 1, keys: { 0: 0, 1: 0.2, 2: 0.6, 3: 1, 4: 1.6, 5: 2.2, 6: 3, '-1': 0.2, '-2': 0.4, '-3': 0.7, '-4': 1.4, '-5': 2.2 } },
+    firstSong: 'okarina-01', lessons: 'Adım adım',
+    word(m) { return m < 72 ? 'kalın' : m < 84 ? '' : 'ince'; },
+    fingering(m) { return OCARINA_HOLES[m] || null; },
+    where(m) { return this.word(m) || 'orta'; },
+    tips(m) {
+      if (!this.inRange(m)) return tooFar(this, m);
+      return m < 84 ? [OCARINA_TIPS[m]] : [OCARINA_TIPS[m], 'İnce notalarda daha güçlü üfle; ses cızlarsa başını biraz öne eğ.'];
+    }
   });
 
   function stringText(p) {
