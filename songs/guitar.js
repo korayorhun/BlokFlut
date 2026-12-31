@@ -1684,6 +1684,87 @@ K:C
   });
 
   add({
+    id: 'gitar-santa-lucia',
+    group: 'Kolay parçalar',
+    title: 'Cottrau · Santa Lucia (Napoli barkarolü)',
+    tip: 'Her ölçünün 1. vuruşu dolgun, sonraki ikisi hafif olsun. Noktalı sekizliği tam uzat, ardından gelen onaltılık kısa kalsın. Bas çoğunlukla Do ve Sol\'dür: 5. ve 6. telin 3. perdesi.',
+    abc: String.raw`X:1
+T:Cottrau · Santa Lucia (Napoli barkarolü)
+C:Napoli halk ezgisi, yay. Teodoro Cottrau (1827–1879) · gitar düzenlemesi
+M:3/4
+L:1/8
+Q:1/4=104
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:C
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Cottrau · Santa Lucia" ile aynıdır. Onun kaynağı: Mandoline or Violin, düz. Domenico
+% Tipaldi, A. Cortada & Co., New York 1886; kamu malı (baskı 1886);
+% https://archive.org/details/loc-american-sheet-mus-2024745945-funiculi-funicula-and-santa-lucia.
+% Telif: Cottrau 1879'da öldü; ezgi serbest.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (54 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+% Kıta
+[V:M] |: !mf!G2 G3 c | c>B B4 | F2 F3 A | A>G G4 |
+[V:A] |: x2E2E2 | x2[DG]2[DG]2 | x6 | x2E2E2 |
+[V:B] |: C6 | G,6 | G,4B,2 | C6 |
+[V:M] E2 A3 G | G>^F =F4 | F2 E2 D2 | A2 G4 :|
+[V:A] x2E2E2 | x6 | x6 | x2E2E2 :|
+[V:B] C2A,4 | G,6 | G,2C2G,2 | C6 :|
+% Nakarat
+[V:M] |: !f!e2 d2 c2 | B>A d4 | !p!d2 c2 A2 | ^F>G c4 |
+[V:A] |: x2[EG]2[EG]2 | x2[DG]2[DG]2 | x2D2D2 | x2E2E2 |
+[V:B] |: C6 | G,6 | G,6 | C6 |
+[V:M] ec cG GE | Fd !>!d4 |1 d2 A3 B | d2 c4 :|
+[V:A] x6 | x2G2G2 |1 x2F2F2 | x2[EG]2[EG]2 :|
+[V:B] C2G,2C2 | G,6 |1 G,6 | G,2C4 :|
+[V:M] [2 d2 !fermata!e3 d | d2 c4 |]
+[V:A] [2 x2F2F2 | x2[EG]2[EG]2 |]
+[V:B] [2 G,6 | G,2C4 |]
+`
+  });
+
+  add({
+    id: 'gitar-nese-ye-ovgu',
+    group: 'Kolay parçalar',
+    title: 'Beethoven · Neşeye Övgü (9. Senfoni)',
+    tip: '2. satırda bas ezgiyle birlikte yürür: Do, Re, Mi diye çıkar, Mi, Re, Do, Si diye iner. Bası başparmağınla, ezgiyi işaret ve orta parmağını sırayla kullanarak çek. Son satırda araya giren boş Sol teli hafif kalsın.',
+    abc: String.raw`X:1
+T:Beethoven · Neşeye Övgü (9. Senfoni)
+C:Ludwig van Beethoven (1770–1827) · 9. Senfoni Op. 125 · gitar düzenlemesi
+M:4/4
+L:1/4
+Q:1/4=88
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:C
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Neşeye Övgü" ile aynıdır; Mutopia Project'teki "Ode to Joy" dizgisiyle (Peter Chubb,
+% Public Domain, https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528) nota nota karşılaştırıldı.
+% Telif: Beethoven 1827'de öldü; ezgi serbest.
+% Not: Senfonide 13. ölçünün ilk notası bir vuruş önce başlar (senkop); burada, yaygın söyleyişteki gibi, vuruşun üstündedir.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (62 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] e e f g | g f e d | c c d e | e3/2 d/ d2 |
+[V:A] x4 | x4 | x4 | x4 |
+[V:B] C2 G,2 | G,2 C2 | A,2 G,C | C G, G,2 |
+[V:M] e e f g | g f e d | c c d e | d3/2 c/ c2 |
+[V:A] x4 | x4 | x4 | x4 |
+[V:B] C2 DE | ED CB, | A,2 B,C | G,2 C2 |
+[V:M] d d e c | d e/f/ e c | d e/f/ e d | c d G2 |
+[V:A] x4 | x4 | x4 | x4 |
+[V:B] G,2 C2 | G,2 C2 | B,2 ^G,2 | A,^F, G,2 |
+[V:M] e e f g | g f e d | c c d e | d3/2 c/ c2 |]
+[V:A] xG xG | xG xG | xE xG | x2 [EG]2 |]
+[V:B] C2 DE | ED CB, | A,2 B,C | G,2 C2 |]
+`
+  });
+
+  add({
     id: 'gitar-carulli-vals-op241-1',
     group: 'Kolay parçalar',
     title: 'Carulli · Vals, Do majör (Op. 241 No. 1)',
@@ -1724,6 +1805,127 @@ K:C
 [V:B] F3 | E3 | D3 | C3 |
 [V:M] z[GB][GB] | z[Gc][Gc] | fdB | c2 z |]
 [V:B] F3 | E3 | D3 | C2 z |]
+`
+  });
+
+  add({
+    id: 'gitar-sessiz-gece',
+    group: 'Kolay parçalar',
+    title: 'Gruber · Sessiz Gece (Stille Nacht)',
+    tip: 'Ezginin altında ikinci bir ses var: iki notayı aynı anda çek, üsttekini biraz daha duyur. Sol elin açık Do akorunun çevresinde kalır; La basları boş 5. teldir. Son ölçüde Do uzarken akorun öbür sesleri tek tek eklenir.',
+    abc: String.raw`X:1
+T:Gruber · Sessiz Gece (Stille Nacht)
+C:Franz Xaver Gruber (1787–1863) · 1818 · gitar düzenlemesi
+M:6/8
+L:1/8
+Q:3/8=44
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:C
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Gruber · Sessiz Gece" ile aynıdır. Onun kaynağı: belirtilmemiş; dizen Steve Dunlop,
+% lisans: CC0 1.0; https://www.mutopiaproject.org/ftp/GruberFX/stille_nacht/.
+% Telif: Gruber 1863'te öldü; ezgi serbest.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (46 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] !p!G3/2A/G E3 | G3/2A/G E3 | d2d B3 | c2c G3 |
+[V:A] E3/2F/E x3 | E3/2F/E x3 | G2G D3 | E2E E3 |
+[V:B] C3 C3 | C3 C3 | G,3 G,3 | C3 C3 |
+[V:M] A2A c3/2B/A | G3/2A/G E3 | A2A c3/2B/A | G3/2A/G E3 |
+[V:A] F2F F3 | E3/2F/E x3 | F2F F3 | E3/2F/E x3 |
+[V:B] A,3 A,3 | C3 C3 | A,3 A,3 | C3 C3 |
+[V:M] !mf!d2d f3/2d/B | c3 e3 | c3/2G/E G3/2F/D | !p!C6 |]
+[V:A] G2G G3 | xEG xGc | x6 | xEG c3 |]
+[V:B] G,3 D3 | C3 C3 | G,3 G,3 | C6 |]
+`
+  });
+
+  add({
+    id: 'gitar-auld-lang-syne',
+    group: 'Kolay parçalar',
+    title: 'İskoç halk ezgisi · Auld Lang Syne',
+    tip: 'Re basları boş 4. teldir; Sol 6. telin, Do 5. telin 3. perdesindedir. Kıtada da nakaratta da ezgi bir yerde boş 1. telin Mi\'sini uzatır: orada araya giren Sol ile Do\'yu birlikte ve hafif çek.',
+    abc: String.raw`X:1
+T:İskoç halk ezgisi · Auld Lang Syne
+C:İskoç halk ezgisi, 18. yüzyıl · gitar düzenlemesi
+M:4/4
+L:1/8
+Q:1/4=88
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:G
+% Kaynak: ezgi, uygulamanın kitaplığındaki "İskoç halk ezgisi · Auld Lang Syne" ile aynıdır. Onun kaynağı: geleneksel ezgi,
+% belirtilmemiş; dizen MuseScore kullanıcısı (MuseScore 5821867, PDMX arşivi), lisans: CC0 1.0;
+% https://zenodo.org/records/15571083.
+% Telif: 18. yüzyıldan geleneksel ezgi; ezgi serbest.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (59 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] !mf!D2 |
+[V:A] x2 |
+[V:B] z2 |
+% Kıta
+[V:M] G3 F G2 B2 | A3 G A2 BA | G3 G B2 d2 | e6 e2 |
+[V:A] x8 | x8 | x8 | x2[Gc]2 x2[Gc]2 |
+[V:B] G,4 B,4 | D4 D4 | G,4 B,4 | C4 C4 |
+[V:M] d3 B B2 G2 | A3 G A2 BA | G3 E E2 D2 | G6 e2 |
+[V:A] x2G2 x4 | x8 | x8 | x8 |
+[V:B] G,4 B,4 | D4 D4 | C4 A,2^F,2 | G,4 B,2C2 |
+% Nakarat
+[V:M] !f!d3 B B2 G2 | A3 G A2 B2 | d3 B B2 d2 | e6 e2 |
+[V:A] x2G2 x2D2 | x8 | x2G2 x2G2 | x2[Gc]2 x2[Gc]2 |
+[V:B] G,4 B,4 | D4 D4 | G,4 B,4 | C4 C4 |
+[V:M] d3 B B2 G2 | A3 G A2 BA | G3 E E2 D2 | G6 |]
+[V:A] x2G2 x2D2 | x8 | x8 | x2D4 |]
+[V:B] G,4 B,4 | A,4 D4 | C4 A,2^F,2 | G,6 |]
+`
+  });
+
+  add({
+    id: 'gitar-katibim',
+    group: 'Kolay parçalar',
+    title: 'Türk halk ezgisi · Kâtibim (Üsküdar\'a Gider İken)',
+    tip: 'Basların çoğu boş teldir (La, Re, Mi), sol elin ezgiye kalır. Başparmağın her ölçüde vuruşu kaydırmadan çeksin. Ara nağmedeki sekizlikleri işaret ve orta parmağını sırayla kullanarak, önce yavaş çalış.',
+    abc: String.raw`X:1
+T:Türk halk ezgisi · Kâtibim (Üsküdar'a Gider İken)
+C:Türk halk ezgisi · gitar düzenlemesi
+M:4/4
+L:1/8
+Q:1/4=100
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Am
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Türk halk ezgisi · Kâtibim" ile aynıdır. Onun kaynağı: geleneksel ezgi, belirtilmemiş;
+% dizen MuseScore kullanıcısı (MuseScore 5885169, PDMX arşivi), lisans: CC0 1.0; https://zenodo.org/records/15571083.
+% Telif: geleneksel ezgi; ezgi serbest.
+% Not: Eşlik batı armonisiyle, sade yazıldı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (104 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+% Ara nağme
+[V:M] ef ed cB cd | ef ed cB A2 | ef ed cB cd | e8 |
+[V:A] x2E2 x2E2 | x2E2 x2E2 | x2E2 x2E2 | x8 |
+[V:B] A,4 A,4 | A,4 A,4 | A,4 A,4 | A,2G,2F,2E,2 |
+[V:M] ef ed cB cd | ef ed cB A2 | Bd cB BA A^G | A8 |
+[V:A] x2E2 x2E2 | x2E2 x2E2 | x8 | x4 E4 |
+[V:B] A,4 A,4 | A,4 A,4 | D4 E,4 | A,2E,2 A,4 |
+% Kıta
+[V:M] |: A3 e e2 e2 | fe fg e2 e2 | d2 dd c2 d2 | e8 :|
+[V:A] |: x2E2 x2[Ac]2 | x2A2 x2[Gc]2 | x2G2 x4 | x8 :|
+[V:B] |: A,4 A,4 | D4 C4 | G,4 A,2B,2 | C2B,2A,2G,2 :|
+% Nakarat
+[V:M] A3 B c2 d2 | ef ed cB A2 | Bd cB BA ^GA | B8 |
+[V:A] x2E2 x2E2 | x2E2 x2E2 | x8 | x6 ^G2 |
+[V:B] A,4 A,4 | A,4 A,4 | D4 E,4 | E,2B,2 E4 |
+[V:M] A3 B c2 d2 | ef ed cB A2 | Bd cB BA A^G | A8 |]
+[V:A] x2E2 x2E2 | x2E2 x2E2 | x8 | x4 E4 |]
+[V:B] A,4 A,4 | A,4 A,4 | D4 E,4 | A,2E,2 A,4 |]
 `
   });
 
@@ -1799,6 +2001,38 @@ K:C
 [V:B] D4 F2 | E4 C2 | B,6 | C4 C2 |
 [V:M] (!4!g!1!f)!4!d2B2 | !4!g2e2!1!c2 | !4!d2!2!A2B2 | !1!c2z2 :|
 [V:B] D4 !3!F2 | !2!E4 E2 | F4 G2 | C2z2 :|
+`
+  });
+
+  add({
+    id: 'gitar-carcassi-allegretto-op59',
+    group: 'Kolay parçalar',
+    title: 'Carcassi · Allegretto, Do majör (Op. 59)',
+    tip: '3. ve 4. ölçüde bas do 5. telin, bas sol 6. telin 3. perdesindedir; ikisini de ölçü boyunca basılı tut, üstündeki onaltılıkları boş sol teliyle eşit çal. 24. ölçüde fa diyez ile do birlikte vurulur, ardından boş re gelir; bu ölçüyü önce ayrı çalış.',
+    abc: String.raw`X:1
+T:Carcassi · Allegretto, Do majör (Op. 59)
+C:Matteo Carcassi (1792–1853)
+M:2/4
+L:1/8
+Q:1/4=84
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:C
+% Kaynak: M. Carcassi, Méthode complète pour la guitare (Gitarre-Schule), Op. 59, birinci bölüm, Do majör parçaları; B. Schott, Mainz, plaka 4556, sayfa 21 (archive.org carcassi-op.-59-guitareschule, PDF sayfa 23). Doğrudan eski baskıdan yazıldı, tamamı.
+% Baskıda "Allegretto" yazar, metronom sayısı yoktur; tempo bizimdir. Baskının sağ el işaretleri (noktalar) yazılmadı; sol el parmağı baskıda da yoktur.
+[V:M] |: !p!e | gfde | x/G/c/G/ ec | x/G/B/G/ fB | x/G/c/G/ ee |
+[V:B] |: z | x4 | C4 | G,4 | C4 |
+[V:M] gfde | x/G/c/G/ ec | x/G/B/G/ fB | c2 z :|
+[V:B] x4 | C4 | G,4 | C2 z :|
+[V:M] |: !f!G | BGBG | cGcG | dGdG | eGee |
+[V:B] |: z | F2 F2 | E2 Ez | B,2 B,2 | C2 Cz |
+[V:M] ^f2 ^f2 | [Bg]GBe | dcAB | G2 z!p!e |
+[V:B] cDcD | x4 | D4 | G,2 z2 |
+[V:M] gfde | x/G/c/G/ ec | x/G/B/G/ fB | x/G/c/G/ ee |
+[V:B] x4 | C4 | G,4 | C4 |
+[V:M] gfde | !f!x/G/c/G/ ec | x/G/B/G/ fB | c2 z :|
+[V:B] x4 | C4 | G,4 | C2 z :|
 `
   });
 
@@ -1897,6 +2131,40 @@ K:Am
 [V:B] |: ^G4 E4 E,4 !4!!s3!B4 | !3!A4 !2!E4 E,4 !3!!s3!c4 | !3!!s3!c4 !3!!s3!B4 !3!!s3!B4 A4 | ^G4 E4 E,4 z4 |
 [V:M] zBeB zBeB zBeB zded | zcec zcec zAcA zAcA | zABA zABA z^GBG zG!4!dG | zAcA zAcA x4 z4 :|
 [V:B] ^G4 E4 E,4 !s3!B4 | !3!A4 E4 A,4 C4 | D4 F4 E4 E,4 | A,4 E4 A,4 z4 :|
+`
+  });
+
+  add({
+    id: 'gitar-sanz-espanoleta',
+    group: 'Kolay parçalar',
+    title: 'Sanz · Españoleta',
+    tip: 'Baslar yalnız 4. ve 5. teldedir; bastığın parmağı ölçü bitene kadar kaldırma, üstündeki ezgi çoğu yerde 1. ve 2. telde yürür. 4. ölçüde el ikinci perdeye, 18. ölçünün sonunda dördüncü perdeye kayar. Bu iki geçişi önce yalnız sol elle dene.',
+    abc: String.raw`X:1
+T:Sanz · Españoleta
+C:Gaspar Sanz (1640–1710)
+M:3/4
+L:1/4
+Q:1/4=116
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:Dm
+% Kaynak: G. Sanz, Instrucción de música sobre la guitarra española, Zaragoza 1674, Libro I, levha 5 (yeni başlayanlar için kolay havalar); 1697 baskısının taraması (archive.org instrucciondemus0000sanz, sayfa n30). Tabulaturdan kendimiz yazdık, tamamı.
+% Bütün notalar baskıdaki tel ve perdelerdedir. 9. ölçüde ezgi 4. telde fa ve boş 3. telde sol ile girer; çağdaş düzenlemeler bu iki notayı bir oktav yukarı yazar.
+% Noktalı ritim baskıda yalnız 2 ve 6. ölçülerde yazılıdır, öteki ölçüler düz dörtlüktür. 16. ölçünün akoru baskıda noktalı ikiliktir; ardından gelen mi aynı ölçüye sığsın diye ikilik yazıldı.
+% Tabulatur notaların ne kadar tutulduğunu yazmaz; basların ölçü boyunca tutulması bizim okumamızdır. 18. ölçüde do diyezin üstündeki T (süs) alınmadı.
+[V:M] z d e | f3/2 g/ f | e f e | a g a |
+[V:B] x3 | D3 | C3 | F3 |
+[V:M] a g a | d3/2 e/ f | e f g | [cf]3 |
+[V:B] F3 | B3 | C3 | F3 |
+[V:M] z F G | a g a | a g f | [ce] d c |
+[V:B] x3 | F3 | F3 | C3 |
+[V:M] e f g | f e d | e d ^c | [df]2 e |
+[V:B] C3 | D3 | A,3 | D3 |
+[V:M] f3 | [^ce]2 a | [!s3!=B!s2!e!s1!^g] a =b | a3 |
+[V:B] D C B, | A,3 | x3 | A,3 |
+[V:M] c =B c | =B ^c d | e d ^c | d3 |]
+[V:B] [FA]3 | G3 | A,3 | D3 |]
 `
   });
 
@@ -2000,6 +2268,60 @@ K:Em
   });
 
   add({
+    id: 'gitar-greensleeves',
+    group: 'Orta parçalar',
+    title: 'İngiliz halk ezgisi · Greensleeves',
+    tip: 'Kıtada bas ölçü boyunca çınlar, araya giren iki nota ezgiden hafif kalsın. Nakarata açık Do akorunu tutarak gir: Sol\'ü serçe parmağınla 1. telin 3. perdesinde çal. Ezgi Fa♯\'ye inerken akoru bırakma.',
+    abc: String.raw`X:1
+T:İngiliz halk ezgisi · Greensleeves
+C:Geleneksel İngiliz ezgisi (16. yüzyıl) · gitar düzenlemesi
+M:3/4
+L:1/8
+Q:1/4=100
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Am
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Greensleeves" ile aynıdır. Onun kaynağı: geleneksel ezgi, belirtilmemiş; dizen Ralf
+% Axel Gehlert, lisans: Public Domain; https://www.mutopiaproject.org/ftp/Traditional/GreensleevesAcc/.
+% Telif: 16. yüzyıldan geleneksel ezgi; ezgi serbest.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (72 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] A2 |
+[V:A] x2 |
+[V:B] z2 |
+% Kıta
+[V:M] c4 d2 | e3 f e2 | d4 B2 | G3 A B2 |
+[V:A] x2E2A2 | x2E2A2 | x2D2G2 | x2B,2E2 |
+[V:B] A,6 | A,6 | G,6 | E,6 |
+[V:M] c4 A2 | A3 ^G A2 | B4 ^G2 | E4 A2 |
+[V:A] x2E2E2 | x6 | x2E2E2 | x6 |
+[V:B] A,6 | D6 | E,6 | E,2B,2E,2 |
+[V:M] c4 d2 | e3 f e2 | d4 B2 | G3 A B2 |
+[V:A] x2E2A2 | x2E2A2 | x2D2G2 | x2B,2E2 |
+[V:B] A,6 | A,6 | G,6 | E,6 |
+[V:M] c3 B A2 | ^G3 ^F G2 | A6 | A6 |
+[V:A] x2F2F2 | x2B,2B,2 | x2E2E2 | x2E2x2 |
+[V:B] A,6 | E,6 | A,6 | A,4B,2 |
+% Nakarat
+[V:M] g6 | g3 ^f e2 | d4 B2 | G3 A B2 |
+[V:A] xEGcGE | xEGcGE | xDGDGD | xB,EB,EB, |
+[V:B] C6 | C6 | G,6 | E,6 |
+[V:M] c4 A2 | A3 ^G A2 | B4 ^G2 | E6 |
+[V:A] xEAExE | x2F2F2 | xE^GExE | x6 |
+[V:B] A,6 | A,6 | E,6 | E,2^G,2B,2 |
+[V:M] g6 | g3 ^f e2 | d4 B2 | G3 A B2 |
+[V:A] xEGcGE | xEGcGE | xDGDGD | xB,EB,EB, |
+[V:B] C6 | C6 | G,6 | E,6 |
+[V:M] c3 B A2 | ^G3 ^F G2 | A6 | A6 |]
+[V:A] xFAFxF | x2B,2B,2 | x2E2E2 | E6 |]
+[V:B] A,6 | E,6 | A,6 | A,6 |]
+`
+  });
+
+  add({
     id: 'gitar-mertz-mars-fa-major',
     group: 'Orta parçalar',
     title: 'Mertz · Marş, Fa majör',
@@ -2066,6 +2388,108 @@ K:Em
   });
 
   add({
+    id: 'gitar-carcassi-siciliana-op59',
+    group: 'Orta parçalar',
+    title: 'Carcassi · Siciliana, La minör (Op. 59)',
+    tip: 'Ölçüyü iki büyük vuruş say; noktalı sekizlikten sonraki onaltılık kısadır, ardından gelen sekizliğe yakın durur. Baslar çoğu yerde boş tellerdir, 10–13. ölçülerde parmakla basılır. 19. ve 23. ölçüde la ile mi 5. perdede basılır; ikili sesleri orada önce yavaş çal.',
+    abc: String.raw`X:1
+T:Carcassi · Siciliana, La minör (Op. 59)
+C:Matteo Carcassi (1792–1853)
+M:6/8
+L:1/8
+Q:3/8=44
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:Am
+% Kaynak: M. Carcassi, Méthode complète pour la guitare (Gitarre-Schule), Op. 59, üçüncü bölüm, 50 parçanın 22.si ("Siciliano / Sicilienne"); B. Schott, Mainz, plaka 4556, sayfa 77 (archive.org carcassi-op.-59-guitareschule, PDF sayfa 79). Doğrudan eski baskıdan yazıldı, tamamı.
+% Baskıda başa dönüş D.C. ile yazılıdır; burada açık yazıldı (baştaki eksik ölçü sayılmadan 29-48. ölçüler). Majör bölüm baskıda bir kez çalınır. Baskının "pf" yazısı burada p yazıldı; baskıda tempo ve parmak numarası yoktur, tempo bizimdir.
+% La minör
+[V:M] !p!e | {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2B/c c2 e |
+[V:B] z | A,3 A,3 | D6 | E,3 E,3 | A,6 |
+[V:M] {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2e/c A2 !f!=G |
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,3- A,2 z |
+[V:M] c3/2d/c B2 G | c3/2d/c B2 g | c3/2d/e f2 e | d3 !f![^GBe]2 e |
+[V:B] E3 F2 z | E3 D2 z | E3 D2 C | B,3 E,2 z |
+[V:M] !p!{f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2B/c c2 e |
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,6 |
+[V:M] {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2e/c A2 !p!E | [K:A]
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,4 x2 | [K:A]
+% La majör (Majeur)
+[V:M] [Ac]2 e [Bd]2 f | [ce]2 a [eg]2 [df] | [ce]2 [df] [Bd]2 [ce] | [Ac]2 [Bd] [GB]2 E |
+[V:B] A,3 A,3 | A,3 A,3 | A,3 E,3 | A,3 E,3 |
+[V:M] [Ac]2 e [Bd]2 f | [ce]2 a [eg]2 [df] | [ce]2 [Ac] [Bd]2 [GB] | Aec Az !p!e | [K:Am]
+[V:B] A,3 A,3 | A,3 A,3 | A,3 E,3 | A,3- A, z z | [K:Am]
+% Başa dönüş
+[V:M] {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2B/c c2 e |
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,6 |
+[V:M] {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2e/c A2 !f!=G |
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,3- A,2 z |
+[V:M] c3/2d/c B2 G | c3/2d/c B2 g | c3/2d/e f2 e | d3 !f![^GBe]2 e |
+[V:B] E3 F2 z | E3 D2 z | E3 D2 C | B,3 E,2 z |
+[V:M] !p!{f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2B/c c2 e |
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,6 |
+[V:M] {f}e3/2d/c c3/2B/A | f3/2e/d d3/2c/B | d3/2c/B B3/2A/^G | A3/2e/c A2 z |]
+[V:B] A,3 A,3 | D6 | E,3 E,3 | A,4 z2 |]
+`
+  });
+
+  add({
+    id: 'gitar-kara-gozler',
+    group: 'Orta parçalar',
+    title: 'Hermann · Kara Gözler (Oçi Çornıye)',
+    tip: 'Vals gibi say: 1. vuruşta tek bas, 2. ve 3. vuruşta hafif akor. Ezgi yukarıdayken Mi minör akorunun sesleri boş tellerdir, elin o sırada yer değiştirir. Çeşitlemede sekizlikler başlar: hızı baştan ona göre seç.',
+    abc: String.raw`X:1
+T:Hermann · Kara Gözler (Oçi Çornıye)
+C:Florian Hermann (19. yüzyıl) · Rus romansı, 1884 · gitar düzenlemesi
+M:3/4
+L:1/8
+Q:1/4=112
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Em
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Hermann · Kara Gözler" ile aynıdır. Onun kaynağı: baskısı belirtilmemiş; dizen Jake
+% Russell ve bir MuseScore kullanıcısı (MuseScore 1724406 ve 4839377, PDMX arşivi), lisans: kamu malı işareti (PDM);
+% https://zenodo.org/records/15571083.
+% Telif: eser 1884'te yayımlandı; ezgi serbest.
+% Not: Florian Hermann'ın doğum ve ölüm yılları bulunamadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (134 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] ^A2 B2 | c3 B B2- | B2 ^A2 B2 | c3 B B2- |
+[V:A] x4 | x2A2[^DA]2 | x2^D2^D2 | x2[EG]2[EG]2 |
+[V:B] z4 | B,6 | ^F,6 | E,6 |
+[V:M] B2 B2 e2 | e3 ^d d2- | ^d2 f2 g2 | f3 e e2- |
+[V:A] x2[EG]2[EG]2 | x2A2[^DA]2 | x2A2A2 | x2[GB]2[GB]2 |
+[V:B] E,6 | B,6 | B,6 | E,6 |
+[V:M] e2 g2 a2 | g3 f f2- | f2 f2 g2 | f3 e e2- |
+[V:A] x2[GB]2[GB]2 | x2A2A2 | x2A2A2 | x2[GB]2[GB]2 |
+[V:B] E,6 | B,6 | B,6 | E,6 |
+[V:M] e2 ^A2 B2 | c3 B B2- | B2 F2 G2 | F3 E E2- |
+[V:A] x2E2E2 | x2[EA]2E2 | x6 | x6 |
+[V:B] E,6 | A,6 | B,4B,2 | B,4E,2 |
+[V:M] E2 ^A2 B2 ||
+[V:A] x6 ||
+[V:B] E,6 ||
+% Çeşitleme
+[V:M] cB ^AB cB | ^AB cB AB | cB ^AB cB | ^AB cB ef |
+[V:A] x2^D2x2 | x2^D2x2 | x2E2x2 | x2E2x2 |
+[V:B] B,4^F,2 | B,4^F,2 | E,4B,2 | E,4B,2 |
+[V:M] e^d =d^d ed | d^d ed fg | fe ^de fe | ^de fe ga |
+[V:A] x2A2x2 | x2A2x2 | x2G2x2 | x2G2x2 |
+[V:B] B,4^F,2 | B,4^F,2 | E,4B,2 | E,4B,2 |
+[V:M] gf =f^f gf | =f^f gf ag | fe ^de fe | fe ^de ^AB |
+[V:A] x2A2x2 | x2A2x2 | x2G2x2 | x2G2x2 |
+[V:B] B,4^F,2 | B,4^F,2 | E,4B,2 | E,4B,2 |
+[V:M] cB ^AB cB | ^AB !fermata!g2 f2 | e6- | e2 |]
+[V:A] x2E2x2 | x6 | x2B,2E2 | x2 |]
+[V:B] A,6 | B,6 | E,6 | E,2 |]
+`
+  });
+
+  add({
     id: 'gitar-anonim-ispanyol-romansi',
     group: 'Orta parçalar',
     title: 'Anonim · İspanyol Romansı',
@@ -2124,6 +2548,35 @@ K:Em
 [V:M] f2 f2 f2 | f2 g2 f2 | e2 e2 e2 | e4 z2 |]
 [V:A] (3zBA (3zBA (3zBA | (3zBA (3zBA (3zBA | (3zBG (3zBG (3zBG | x6 |]
 [V:B] B,6 | ^D6 | E2 B,2 G,2 | E,4 x2 |]
+`
+  });
+
+  add({
+    id: 'gitar-tarrega-etut-mi-minor',
+    group: 'Orta parçalar',
+    title: 'Tárrega · Etüt, Mi minör',
+    tip: 'Ezgi her üçlemenin ilk notasıdır ve hep 1. teldedir; onu öteki iki notadan biraz güçlü çal, bası ölçü boyunca tut. 3. ve 7. ölçüde ikinci perdedeki, 18. ölçüde beşinci perdedeki notaları tek parmakla, bareyle basabilirsin. 20. ölçüde 7. perdedeki si için dördüncü parmağı önceden aç.',
+    abc: String.raw`X:1
+T:Tárrega · Etüt, Mi minör
+C:Francisco Tárrega (1852–1909)
+M:3/4
+L:1/8
+Q:1/4=100
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:Em
+% Kaynak: MuseScore 5647164 (PDMX arşivi), CC0 1.0; dizgide "Allegro". Tamamı.
+% Son akor 12. perdede flajöledir (boş 3., 2. ve 1. tel); duyulan sesle yazıldı. Dizgideki büyüyen ve sönen ses çatalları alınmadı, kaynakta parmak numarası yoktur.
+% Kontrol: ikinci bir bağımsız dizgiyle (O. Vogel, WIMA; yalnız karşılaştırma için) ölçü ölçü okundu, notalar aynı.
+[V:M] |: (3eBG (3gBG (3gBG | (3gcA (3fcA (3fcA | (3a^dA (3gdA (3fdA | (3b!s2!BG (3b!s2!BG (3b!s2!BG |
+[V:B] |: E,6 | A,6 | B,6 | E,6 |
+[V:M] (3eBG (3gBG (3gBG | (3gcA (3fcA (3fcA | (3a^dA (3gdA (3fdA | e2 [GBe]4 :|
+[V:B] E,6 | A,6 | B,6 | E,6 :|
+[V:M] |: (3eBG (3gBG (3bBG | (3b!s2!e!s3!c (3a!s2!e!s3!c (3c'!s2!e!s3!c | (3fcA (3gcA (3ad!s3!c | (3aBG (3gBG (3bBG |
+[V:B] |: E,6 | A,6 | D6 | G,6 |
+[V:M] (3eBG (3gBG (3gBG | (3gcA (3fcA (3fcA | (3a^dA (3gdA (3fdA | e2 [!s3!g!s2!b!s1!e']4 :|
+[V:B] E,6 | A,6 | B,6 | E,6 :|
 `
   });
 
@@ -2265,6 +2718,45 @@ K:A
 [V:M] x2 !4!b2 !4!^a2 x2 | x2 !3!c'2 !1!b2 !4!d'2 | x2 !2!=f2 x2 e2 | x2 a2 x2 z2 :|
 [V:A] (3z!3!!s3!c!2!!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e (3z!s3!c!s2!e | (3z!1!!s3!d!1!!s2!f (3z!s3!d!s2!f (3z!s3!d!s2!f (3z!s3!d!s2!f | (3z!3!AB (3zAB (3zGd (3zGd | (3z!s3!c!s2!e (3z!s3!c!s2!e x4 :|
 [V:B] !1!F6 F2 | D6 x2 | !sfz!!1!^D4 E4 | !pp!A,4 A2 x2 :|
+`
+  });
+
+  add({
+    id: 'gitar-pachelbel-kanon',
+    group: 'Orta parçalar',
+    title: 'Pachelbel · Kanon (kısaltılmış)',
+    tip: 'Bas çoğunlukla aynı sekiz notayı yineler: Re, La, Si, Fa♯, Sol, Re, Sol, La. 3. ölçüde araya sekizlikler girer, 9. ölçüde ezgi onaltılıklara geçer: hızını oraya göre seç. 9. ölçünün sonunda elin 7. perdeye çıkar.',
+    abc: String.raw`X:1
+T:Pachelbel · Kanon (kısaltılmış)
+C:Johann Pachelbel (1653–1706) · Kanon, P. 37 · gitar düzenlemesi
+M:4/4
+L:1/16
+Q:1/4=50
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:D
+% Kaynak: ezgi, uygulamanın kitaplığındaki "Pachelbel · Kanon" ile aynıdır. Onun kaynağı: IMSLP'deki baskı; dizen Michael Fischer
+% v. Mollard, lisans: CC BY 4.0; https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047.
+% Yalnız 1. kemanın 3–14. ölçüleri alındı; sona bir kapanış ölçüsü eklendi.
+% Kitaplıkta flüt için bir oktav tize alınan üç nota (8, 11 ve 14. ölçülerde) burada kemandaki yerindedir.
+% Telif: Pachelbel 1706'da öldü; ezgi serbest.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Denetim: ezgi kitaplıktakiyle nota nota karşılaştırıldı (113 nota, hepsi aynı). Tel, perde ve parmak bir betikle baştan sona
+% denendi: bir telde tek ses, elin yetişemediği yer yok. Gitar, yazılandan bir oktav pes duyulur.
+[V:M] !p!f4 e4 d4 c4 | B4 A4 B4 c4 | d4 c4 B4 A4 | G4 F4 G4 E4 |
+[V:A] x16 | x16 | x2A2x2E2 x2F2x2D2 | x2D2x4 x2D2x4 |
+[V:B] D4A,4B,4^F,4 | G,4D4G,4A,4 | D4A,4B,4^F,4 | G,4^F,4G,4A,4 |
+[V:M] D2F2 A2G2 F2D2 F2E2 | D2B,2 D2A2 G2B2 A2G2 | F2D2 E2c2 d2f2 a2A2 | B2G2 A2F2 D2d2 d3c |
+[V:A] x16 | x16 | x16 | x16 |
+[V:B] x4A,4B,4^F,4 | G,4x4G,4A,4 | ^F,4A,4B,4^F,4 | G,4^F,4G,4A,4 |
+[V:M] !mf!dcdD CAEF DdcB cfab | gfeg fedc BAGF EGFE | DEFG AEAG FBAG AGFE | DB,Bc dcBA GFEB ABAG |
+[V:A] x16 | x16 | x16 | x16 |
+[V:B] D3xx4B,4^F,2x2 | G,4D4G,4A,4 | x4A,4B,4^F,4 | G,4D4G,4A,4 |
+[V:M] f16 |]
+[V:A] [Ad]16 |]
+[V:B] D16 |]
 `
   });
 
@@ -2481,6 +2973,54 @@ K:E
   });
 
   add({
+    id: 'gitar-milan-pavana-1',
+    group: 'Orta parçalar',
+    title: 'Milán · Pavana No. 1',
+    tip: 'Ölçüde iki ikilik say. 4, 8 ve 12. ölçüdeki durak akorlarını sonuna kadar tut, aradaki sekizlikli yürüyüşleri ayrı çalış. 13. ve 18. ölçünün başında 1. telin 5. perdesindeki la, birinci perdedeki do ile birlikte basılır; el geniş açılır, la\'yı en son yerleştir.',
+    abc: String.raw`X:1
+T:Milán · Pavana No. 1
+C:Luis de Milán (y. 1500 – y. 1561)
+M:4/4
+L:1/8
+Q:1/2=50
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Am
+% Kaynak: L. de Milán, Libro de música de vihuela de mano intitulado El Maestro, Valencia 1536, birinci kitabın ilk pavanası (archive.org imslp-de-msica-de-vihuela-de-mano-miln-luis, sayfa n75 ve n76). Tabulaturdan kendimiz yazdık, tamamı.
+% Vihuelanın 3. teli gitarınkinden yarım ses pestir (Fa diyez); notalar gitarın olağan akorduna göre yazıldı, hiçbir ses değişmedi. Bu yüzden baskıda boş 3. telde duran fa diyez burada 4. telin 4. perdesindedir.
+% Baskının birliği burada ikilik yazıldı; baskının iki ölçüsü burada bir ölçüdür. Son akor baskıda çift birliktir.
+% Baskının pavanalar için notu: biraz hızlıca çalınır ve iki ya da üç kez tekrarlanır. Tekrar işareti bunun içindir.
+% Tabulatur yalnız teli, perdeyi ve vuruş anını verir; notaların ne kadar tutulduğu, seslere bölünmesi ve tempo bizim okumamızdır.
+[V:M] |: A4 B2 c2 | B2 eA Bcde | d2 e2 d2 c2 | B4 B4 |
+[V:A] |: E4 [E^G]2 [EA]2 | [E^G]2 x6 | [DG]2 [Gc]2 [DG]2 [EA]2 | [E^G]4 [E^G]4 |
+[V:B] |: A,4 E,2 A,2 | E,8 | B,2 C2 B,2 A,2 | E,4 E,4 |
+[V:M] e4 xdec | dcBA B2 d2 | c2 x2 [Be]4 | ^c4 ^c4 |
+[V:A] [Gc]4 x4 | G3x [DG]2 [DG]2 | [EA]2 A2- A2 ^G2 | [EA]4 [EA]4 |
+[V:B] CDE!s4!^F G2 C2 | B,4 G,2 B,2 | A,2 [!s5!D!s4!^F]2 E4 | A,4 A,4 |
+[V:M] e4 xdec | dcBA B^cde | ^fg a2- a2 ^g2 | a4 a4 |
+[V:A] [Gc]4 x4 | G3x [DG]4 | [Ad]3c B4 | [EA]4 [EA]4 |
+[V:B] CDE!s4!^F G2 C2 | B,4 G,4 | D4 E4 | A,4 A,4 |
+[V:M] a4 c2 gf | e2 g2- gf e2 | xd c4 e2 | d2 c2- c2 B2 |
+[V:A] [Fc]2 x2 E4 | [Gc]4 x4 | x6 [Gc]2 | [DG]2 [EG]2 [DG]4 |
+[V:B] F,2 C2 C4 | C3D E3!s4!^F | G3F ED C2 | B,2 C2 G,4 |
+[V:M] c4 c4 | ag/f/ e/d/c/B/ Aa gf | [Gce]B/A/ G/F/E/D/ xe dc | B2 c2- c2 B2 |
+[V:A] [EG]4 [EG]4 | c2 x4 c2 | x6 Gx | G2 [EG]2 [DG]4 |
+[V:B] C4 C4 | F4 x2 ED | C4 C2 B,A, | G,D C2 G,4 |
+[V:M] c4 c4 | e2 d2 e2 c2 | d2 B2 c2 d2 | c2 x2 [Be]4 |
+[V:A] [EG]4 [EG]4 | [Gc]2 G2 G2 [EA]2 | [DG]2 [DG]2 [EA]2 [DG]2 | [EA]2 A2- A2 ^G2 |
+[V:B] C4 C4 | C2 B,2 C2 A,2 | B,2 G,2 A,2 B,2 | A,2 [!s5!D!s4!^F]2 E4 |
+[V:M] ^c4 ^c4 | e4 xdec | dcBA BcdB | cB x2 [Be]4 |
+[V:A] [EA]4 [EA]4 | [Gc]4 x4 | G3x [DG]2 D2 | E2 A2- A2 ^G2 |
+[V:B] A,4 A,4 | CDE!s4!^F G2 C2 | B,4 G,2 B,2 | A,2 [!s5!D!s4!^F]2 E4 |
+[V:M] ^c8 :|
+[V:A] [EA]8 :|
+[V:B] A,8 :|
+`
+  });
+
+  add({
     id: 'gitar-milan-pavana-6',
     group: 'Orta parçalar',
     title: 'Milán · Pavana No. 6',
@@ -2519,6 +3059,60 @@ K:D
 [V:M] e2 e2 dc | B4 e2 | d4 c2 | d6 :|
 [V:A] AB cA F2 | x4 AG | F2 [EA]4 | A6 :|
 [V:B] x6 | GF ED C2 | D2 A,4 | D6 :|
+`
+  });
+
+  add({
+    id: 'gitar-narvaez-vacas',
+    group: 'Orta parçalar',
+    title: 'Narváez · Guárdame las vacas',
+    tip: 'İlk dört ölçünün bası do, sol, la, mi bütün çeşitlemelerin altında yürür; önce yalnız bu dört sesi çal, sonra üstünü ekle. 17-20. ölçülerde üstteki kısa ezgi bir oktav aşağıdan cevap alır, ikisini ayrı güçte çal. 21. ölçüde el üçüncü perdeye yerleşir.',
+    abc: String.raw`X:1
+T:Narváez · Guárdame las vacas
+C:Luys de Narváez (y. 1500 – y. 1555)
+M:6/4
+L:1/8
+Q:1/4=104
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:Am
+% Kaynak: MuseScore 5506772 (CC0, PDMX arşivi, https://zenodo.org/records/15571083), Sol akortlu vihuela için; gitarın akorduna küçük üçlü aşağı alındı, hiçbir ses eklenmedi ya da çıkarılmadı.
+% Asıl baskı: L. de Narváez, Los seys libros del Delphín de música, Valladolid 1538, altıncı kitap ("Quatro diferencias sobre Guárdame las vacas"). S. Gerbode bu baskının tabulaturunu harf harf yazmıştır; dört çeşitlemenin 280 anının hepsi onunla aynıdır.
+% Vihuelanın 3. teli gitarınkinden yarım ses pestir (Fa diyez); bu yüzden boş 3. teldeki fa diyez burada 4. telin 4. perdesindedir. Tel işaretleri baskının tellerini izler.
+% Tabulatur yalnız teli, perdeyi ve vuruş anını verir; notaların ne kadar tutulduğu, seslere bölünmesi, 6/4 ölçü ve tempo bizim okumamızdır.
+% Birinci çeşitleme
+[V:M] e2 c2 A2 G2 E2 C2 | B2 d2 B2 G2 D2 G,2 | x2 c2 B2 c2 dcBA | ^G^FGA B8 |
+[V:A] x12 | x12 | x2 E2 x2 E6 | x12 |
+[V:B] C10 x2 | G,10 x2 | A,4 G,2 A,6 | E,6 E2 B,2 E,2 |
+[V:M] e2 c2 A2 G2 E2 C2 | B2 d2 B2 G2 D2 G,2 | cdcBA^G A4 ^G2 | A12 |
+[V:A] x12 | x12 | E6 x2 E4 | x12 |
+[V:B] C10 x2 | G,10 x2 | A,6 A,2 E,4 | A,12 |
+% İkinci çeşitleme
+[V:M] e2 cded fedcBA | B^FGABA B^cdcdB | cBcded fedcBA | ^G^FGA B8 |
+[V:A] x12 | x12 | x12 | x12 |
+[V:B] C6 C6 | G,8 G,4 | A,6 A,6 | E,6 E2 B,2 E,2 |
+[V:M] e2 cded fedcBA | B^FGABA B^cdcdB | cBcde^f ^ga ^g2 !s2!e2 | a12 |
+[V:A] x12 | x12 | x12 | x12 |
+[V:B] C6 C6 | G,8 G,4 | A,8 E,4 | A,12 |
+% Üçüncü çeşitleme
+[V:M] x2 e^f g2 x6 | x2 B^c d2 x6 | !s3!c2 ab c'2 !s3!A!s3!B [!s3!ca]2 d2 | [Be^g]2 ^GA B2 x6 |
+[V:A] x12 | x12 | x12 | x12 |
+[V:B] C6 E^F G2 C2 | G,6 B,^C D2 G,2 | A,8 A,4 | E,6 ^G,A, B,2 E,2 |
+[V:M] x2 !s2!e!s2!fg!s2!f ag!s2!f!s2!ed!s3!c | !s3!B!s3!cd!s3!c!s3!BA !s4!GFEDCB, | x2 c2 B2 A2 B2 ^G2 | A12 |
+[V:A] x12 | x12 | x2 E2 x8 | x12 |
+[V:B] C6 C6 | G,12 | A,4 G,2 F,2 E,4 | A,12 |
+% Dördüncü çeşitleme
+[V:M] e8 GAB^c | d12 | c2 ABcd e2 ^f^gab | ^g2 E^F^GA B6 |
+[V:A] x12 | x12 | x12 | x12 |
+[V:B] C2 A,B,CD E6 | x2 G,A,B,^C D2 B,2 G,2 | A,12 | E,8 E2 B,2 |
+[V:M] e12 | de^f^gac' b2 G2 x2 | [ce]8 [Be]4 | A8 x2 [ce]2 |
+[V:A] x12 | x12 | E2 ^F^GA^G A2 A2 ^G2 | x12 |
+[V:B] C2 A,B,CD E^FGAB^c | x10 G,2 | A,8 E,4 | A,B,CD E2 C2 A,2 x2 |
+[V:M] [df]2 [ce]2 [Bd]2 [Ac]2 B4 | A2 x8 e2 | f2 e2 d2 c2 B4 | !fermata!A12 |]
+[V:A] x10 [E^G]2 | x12 | x2 G2 B2 A2 A2 ^G2 | x12 |]
+[V:B] x12 | [DF]2 [CE]2 [B,D]2 [A,C]2 [^G,B,]2 x2 | A,2 C2 G,2 A,2 [E,E]4 | A,12 |]
 `
   });
 
@@ -2747,6 +3341,50 @@ K:Dm
 [V:B] A,4 z4 A2E2 | A,4 z4 B2G2 | A,4 z4 F2D2 | A,4 z4 F2D2 |
 [V:M] z^Gdf dGdG zGzG | zA^ce cAce fd=B^g | !fermata![A^ca]4 z4 z4 |]
 [V:B] A,4 z4 F2D2 | A,4 z4 z4 | [A,E]4 z4 z4 |]
+`
+  });
+
+  add({
+    id: 'gitar-bach-prelud-bwv-1007',
+    group: 'Zor parçalar',
+    title: 'Bach · Prelüd (Çello Süiti No. 1, BWV 1007)',
+    tip: 'Ölçü başlarındaki bas notalarını susturmadan tut, onaltılıklar üstünde eşit aksın. 33-36. ölçülerde ezginin çoğu 2. telde yürür, boş 1. tel aralarda çınlar. 38. ölçüde el yedinci perdeye tırmanır, sona kadar o dolayda kalır; bu çıkışı önce yalnız sol elle çalış.',
+    abc: String.raw`X:1
+T:Bach · Prelüd (Çello Süiti No. 1, BWV 1007)
+C:Johann Sebastian Bach (1685–1750)
+M:4/4
+L:1/16
+Q:1/4=69
+%%score (M B)
+V:M clef=treble stem=up
+V:B clef=treble stem=down
+K:D
+% Kaynak: J. S. Bach, Suite No. 1 BWV 1007, Prélude; dizgi MuseScore 1031651 (PDMX arşivi), CC0 1.0. Tamamı.
+% Gitara bizim uyarlamamız: çello partisi sol majörden re majöre aktarıldı (duyulan sesi beşli yukarıda), nota eklenmedi ve çıkarılmadı.
+% Alttaki seste yalnız bas notaları daha uzun tutulur; çello partisinde hepsi onaltılıktır. Çellonun yay bağları yazılmadı. Tel seçimi bizimdir.
+% 26. ölçünün onuncu notasında bir dizgi (Mutopia 517) bizdekinden yarım ses pes yazar; Anna Magdalena Bach’ın el yazmasında o notanın önünde bemol yoktur, el yazmasına uyuldu.
+[V:M] xAfe fAfA xAfe fAfA | xBgf gBgB xBgf gBgB | xcgf gcgc xcgf gcgc | xdfe fdfd xdfe fdfc |
+[V:B] D8 D8 | D8 D8 | D8 D8 | D8 D8 |
+[V:M] xBfe fdcd Bdcd FA^GF | xded eded xded eded | cea^g aede cede AcBA | xFdc dFdF xFdc dFdF |
+[V:B] D8 x8 | ^G8 G8 | x16 | B,8 B,8 |
+[V:M] x^GAB AGFE dcBa ^gfed | cBAa eace ABce dcBA | ^dA=cB cAdA fAcB cAdA | GBef geBA GBef gecB |
+[V:B] B,8 x8 | x16 | x16 | x16 |
+[V:M] ^AcAc ecec AcAc ecec | dcBd cdec dcBA GFED | xGAG AGAG xGAG AGAG | xF=cB cFcF xFcB cFcF |
+[V:B] x16 | x16 | C8 C8 | D8 D8 |
+[V:M] xGBA BGBG xGBA BGBG | xcgf gcgc xcgf gcgc | xAfe fdcB AGFE DCB,A, | xEBc dBcd xEBc dBcd |
+[V:B] D8 D8 | D8 D8 | D8 x8 | ^G,8 G,8 |
+[V:M] xEAB cABc xEAB cABc | xEAc e^g!fermata!a2- aEFG ABcd | ecAB cdef gecd efga | _ba^ga a=gfg gecB AEFG |
+[V:B] G,8 G,8 | G,8 x8 | x16 | x16 |
+[V:M] xEAc efge fdAG FDEF | xDFA defd ^gfe=f fe^de | edcd dB^GF EGBd e^gag | aecB ceAc EA^GF EDCB, |
+[V:B] A,8 x8 | A,8 x8 | x16 | x16 |
+[V:M] x2gf edcB Agfe dcBA | Gfed cBAG Fedc BAGF | EdcB ceAe Bece deBe | ceAe deBe ceAe deBe |
+[V:B] A,8 x8 | x16 | x16 | x16 |
+[V:M] ceAe Bece !s3!de!s2!ee !s2!fe!s4!Ae | !s2!ee!s2!fe !s2!ge!s4!Ae !s2!fe!s2!ge !s2!a!s1!e!s2!fe | !s2!ge!s2!fe !s2!g!s1!e!s2!ee !s2!fe!s2!ee !s2!fe!s3!de | !s2!ee!s3!de !s2!ee!s3!ce !s3!de!s3!ce !s3!deBe |
+[V:B] x16 | x16 | x16 | x16 |
+[V:M] ceAB =cA^cA dA^dA eA=fA | fAgA ^gAaA _bA=bA =c'A^c'A | d'fAf d'fd'f d'fAf d'fd'f | d'!s3!eA!s3!e d'!s3!ed'!s3!e d'!s3!eA!s3!e d'!s3!ed'!s3!e |
+[V:B] x16 | x16 | x16 | x16 |
+[V:M] c'!s2!g!s4!A!s2!g c'!s2!gc'!s2!g c'!s2!g!s4!A!s2!g c'!s2!gc'!s2!g | !fermata![!s4!D!s2!f!s1!d']16 |]
+[V:B] x16 | x16 |]
 `
   });
 
@@ -2984,6 +3622,68 @@ K:A
 [V:M] !s2!f6 | b6 | [!s3!c!s2!ea]6- | [cea]2 z4 |]
 [V:A] z2 [!s4!B!s3!^d]2 [!s4!B!s3!d]2 | z2 [!s3!=d!s2!g]2 [!s3!d!s2!g]2 | x6 | x6 |]
 [V:B] E,6 | !s5!E6 | A,2 !s5!E2 !s6!C2 | A,2 z4 |]
+`
+  });
+
+  add({
+    id: 'gitar-tarrega-mazurka-sol',
+    group: 'Zor parçalar',
+    title: 'Tárrega · Mazurka, Sol majör',
+    tip: 'Küçük notalar kaymadır: küçük notayı vur, parmağı telden kaldırmadan asıl notaya kaydır. 33–35. ölçülerde ezgi alt sestedir, üstteki ikili sesler hafif kalsın. 38. ve 46. ölçünün sonunda el 1. telin 11. perdesine uzanır; bu ölçüyü önce yavaş çal.',
+    abc: String.raw`X:1
+T:Tárrega · Mazurka, Sol majör
+C:Francisco Tárrega (1852–1909)
+M:3/4
+L:1/8
+Q:1/4=96
+%%score (M A B)
+V:M clef=treble stem=up
+V:A clef=treble stem=down
+V:B clef=treble stem=down
+K:G
+% Kaynak: F. Tárrega, Mazurka (Dr. Santiago Albitos’a ithaf), Orfeo Tracio, Madrid, plaka 1123; archive.org b33393606. Doğrudan eski baskıdan yazıldı, tamamı.
+% Parmak ve tel numaraları baskıdaki gibi (Tárrega’nın parmakları); işareti olmayan yerlerde konum yazılarına (Ca. 2, 3, 5, 7, 8) uyan tel yazıldı. İlk bölümün dönüşü baskıda da açık yazılıdır.
+% Kaymaların çizgisi yazılmadı, yalnız küçük çıkış notası yazıldı; 9, 13, 41 ve 45. ölçülerde alttaki sesin çıkış notası (9 ve 41’de la, 13 ve 45’te re) da dışarıda kaldı, dizekte üst üste biniyordu. "ritard." ve "a tempo" yazıları alınmadı; baskıda tempo yazısı yoktur.
+% 8 ve 40. ölçülerdeki son re baskıda 4. telin 5. perdesinde flajöledir (iki oktav yukarıdan duyulur); burada baskıdaki gibi boş re teli olarak yazıldı.
+% 20 ve 28. ölçülerde la diyez baskıda ölçü boyunca yazılıdır; aynı telde do diyez çalındığı için dörtlük yazıldı. 22 ve 30. ölçülerin son iki notası baskıda 2. teldedir (16. ve 12. perde); uygulama 15 perde bildiği için 1. telde yazıldı.
+[V:M] |: [Dc]3/2[^Dc]/ [Ec]2 [!s5!=DFd]2 | [!4!!s5!E!3!!s3!c][!3!!s5!D!2!!s3!B] {Bc}[!s5!D!s3!B]3/2[!s5!^C!s3!^A]/ [!s5!D!s3!B]2 | z!s2!g c'[!2!!s3!e!1!!s2!g] [!3!!s3!d!4!!s2!f][!3!!s3!c!4!!s2!e] | [!3!!s3!c!4!!s2!e][!s3!Bd] {de}[!s3!Bd][!s3!^Ad] [!s3!Bd]2 |
+[V:A] |: x6 | x6 | x!s3!e2x x2 | x2 !s4!G4 |
+[V:B] |: A,4 x2 | !1!G,4 x2 | {G,}!s6!C3 x3 | G,6 |
+[V:M] {^g}be [!s3!de]!1!!s2!e {e=f=g}!s2!=f!s2!e | c'3/2b/ a2 zg | !<(!f2!<)! !>(!e2 [!s3!cd]2!>)! | [^A!s2!e]2 [!s3!Bd]2 x2 |
+[V:A] x2 !s4!^Gx x2 | x2 [!s3!c!s2!e]2 !s2!e2 | (A/^A/!s3!B/!s3!c/- c2) x2 | z!s5!^C !s5!D2 x2 |
+[V:B] E,4 x2 | A,4 C2 | D2 DE FD | G,4 D2- |
+[V:M] {c}!1!d3/2!2!^d/ [!3!!s3!c!4!!s2!e]2 [!3!!s3!c!1!f]2 | [!s3!ca][!s3!Bg] {ga}[!s3!Bdg][!1!^A!s2!f] [!s3!Bdg]2 | z[!s3!e!s2!g] [!s3!e!s2!ge'][!2!!s3!e!1!!s2!g] [!3!!s3!d!4!!s2!f][!3!!s3!c!4!!s2!e] | [!3!!s3!c!4!!s2!e][!s3!Bd] {de}[!s3!Bd][!s3!^Ad] [!s3!Bd]2 |
+[V:A] !3!!s3!c3/2!3!!s3!c/ x4 | x6 | x2 !s4!c2 x2 | x2 !s4!G4 |
+[V:B] D4 D2 | G,4 x2 | {G,}!s6!C3 x3 | G,4 x2 |
+[V:M] {d'=f'}d'e {=f}!2!!s2!^g!4!d' [!3!!s3!e!2!c'][!s3!db] | [!s3!db][!s3!ca] {ab}[!s3!ca][!s3!B^g] [!3!!s3!c!4!a]2 | z{g}b [!s3!Bg][!s3!Bd] [^A^ce][=A=cf] | [Bg]4 x2 :|
+[V:A] x2 !3!!s3!=f2 x2 | x6 | x6 | x6 :|
+[V:B] E,4 x2 | A,4 !1!C2 | D4 D2 | G2 G,2 z2 :|
+% Orta bölüm
+[V:M] z2 [e!1!!s2!f]2 [!s3!^d!s2!f]2 | z2 [!s3!e!s2!g]2 [!s3!e!s2!g]2 | z2 [!s2!fa]z z2 | ze !s4!^ce !s3!d2 |
+[V:A] !4!!s4!c3!3!!s4!B !s4!A{c}!s4!B | !s5!E!s5!F !s5!G!s4!A !s4!B!s3!e | !s3!d3{A}!3!!s4!c !2!!s4!B!1!!s4!^A | !s4!^A2 x2 B2 |
+[V:B] A,4 !s6!B,2 | E,4 x2 | !s5!D6 | !s5!G4 x2 |
+[V:M] g3f !s2!^ef | !s2!e!s2!^d !s2!^^c!s2!^d !4!^d'!1!b | !2!!s2!g3!s2!f [!s3!^c!s2!e]!s2!f | [G!s2!e][Fd] {de}[Fd][^E^c] [Fd]2 |
+[V:A] z2 [^A^c]2 ^A2 | x6 | z2 [!s4!B!s3!d]2 !s4!G2 | x6 |
+[V:B] F,6 | [B,F]6 | E,4 A,2 | !s5!D4 x2 |
+[V:M] z2 [e!1!!s2!f]2 [!s3!^d!s2!f]2 | z2 [!s3!e!s2!g]2 [!s3!e!s2!g]2 | z2 [!s2!fa]z z2 | ze !s4!^ce !s3!d2 |
+[V:A] !4!!s4!c3!3!!s4!B !s4!A{c}!s4!B | !s5!E!s5!F !s5!G!s4!A !s4!B!s3!e | !s3!d3{A}!3!!s4!c !2!!s4!B!1!!s4!^A | !s4!^A2 x2 B2 |
+[V:B] A,4 !s6!B,2 | E,4 x2 | !s5!D4 x2 | !s5!G4 x2 |
+[V:M] g3f !s2!^ef | !s2!e!s2!^d !s2!^^c!s2!^d !4!^d'!1!b | !2!!s2!g3!s2!f [!s3!^c!s2!e]!s2!f | [G!s2!e]3/2[F!s3!cd]/ [F!s3!cd]2 z2 |
+[V:A] z2 [^A^c]2 ^A2 | x6 | z2 [!3!!s4!B!1!!s3!d]2 !s4!G2 | x6 |
+[V:B] F,6 | [B,F]6 | E,4 A,2 | !s5!D4 D2 |
+% İlk bölümün dönüşü
+[V:M] [Dc]3/2[^Dc]/ [Ec]2 [Fd]2 | [!4!!s5!E!3!!s3!c][!3!!s5!D!2!!s3!B] {Bc}[!s5!D!s3!B][!s5!^C!s3!^A] [!s5!D!s3!B]2 | z!s2!g c'[!2!!s3!e!1!!s2!g] [!3!!s3!d!4!!s2!f][!3!!s3!c!4!!s2!e] | [!3!!s3!c!4!!s2!e][!s3!Bd] {de}[!s3!Bd][!s3!^Ad] [!s3!Bd]2 |
+[V:A] x6 | x6 | x!s3!e2x x2 | x2 !s4!G4 |
+[V:B] A,4 !s5!D2 | !1!G,4 x2 | {G,}!s6!C3 x3 | G,4 x2 |
+[V:M] {^g}be [!s3!de]!1!!s2!e {e=f=g}!s2!=f!s2!e | c'3/2b/ a2 zg | f2 e2 [!s3!cd]2 | [^A!s2!e]2 [!s3!Bd]2 x2 |
+[V:A] x2 !s4!^Gx x2 | x2 [!s3!c!s2!e]2 !s2!e2 | (A/^A/!s3!B/!s3!c/- c2) x2 | z!s5!^C !s5!D2 x2 |
+[V:B] E,4 x2 | A,4 C2 | D2 DE FD | G,4 D2- |
+[V:M] {c}!1!d!2!^d [!3!!s3!c!4!!s2!e]2 [!3!!s3!c!1!f]2 | [!s3!ca][!s3!Bg] {ga}[!s3!Bdg][!1!^A!s2!f] [!s3!Bdg]2 | z[!s3!e!s2!g] !fermata![!s3!e!s2!ge'][!2!!s3!e!1!!s2!g] [!3!!s3!d!4!!s2!f][!3!!s3!c!4!!s2!e] | [!3!!s3!c!4!!s2!e][!s3!Bd] {de}[!s3!Bd][!s3!^Ad] [!s3!Bd]2 |
+[V:A] !3!!s3!c!3!!s3!c x4 | x6 | x2 !s4!c2 x2 | x2 !s4!G4 |
+[V:B] D4 D2 | G,4 x2 | {G,}!s6!C3 x3 | G,6 |
+[V:M] {d'=f'}d'e {=f}[!s3!=f!s2!^g]!4!d' [!3!!s3!e!2!c'][!s3!db] | [!s3!db][!s3!ca] {ab}[!s3!ca][!s3!B^g] [!3!!s3!c!4!a]2 | z{g}b [!s3!Bg][!s3!Bd] [^A^ce][=A=cf] | [Bg]4 x2 |]
+[V:A] x6 | x6 | x6 | x6 |]
+[V:B] E,6 | A,4 !1!C2 | D4 D2 | G2 G,2 z2 |]
 `
   });
 

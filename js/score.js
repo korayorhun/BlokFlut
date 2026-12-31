@@ -649,6 +649,8 @@
    * letters further as the key it stands in moves, with an accidental exactly where the old text has one. What stands in
    * the text without one then follows the signature, or the accidental before it in the bar, as it did. Where that would
    * take three sharps or flats, which no sign gives, the letter next to it takes the note, and those after it in the bar.
+   * A note tied into another key takes its letter from there: B major and B minor, a tone up, are D♭ major and C♯ minor,
+   * and A♭ is not tied to G♯. The sign it then needs is added by repairAccidentals.
    */
   function transposeVoices(abc, shift) {
     const { fifthsOf, movedFifths, movedKey } = BF.instruments;
@@ -659,6 +661,7 @@
       const near = shift * 7 / 12;
       return by + 7 * Math.round((near - by) / 7);
     };
+    const TIED_ON = /^[\d/]*-[\s|:\]]*\[K:([^\]]*)\]/; // behind a note: its tie, the barline and a new key
     const KEY = /^\s*[A-G][#b]?\s*(?:maj|min|mix|dor|phr|lyd|loc|ion|aeo|m(?![a-z]))?[a-z]*(?=\s|$)/i;
     const moveKey = (value) => value.replace(KEY, (k) => movedKey(k.trim(), shift));
     const steps = new Map(); // by voice, as each one's line carries its key on
@@ -679,7 +682,7 @@
       if (!inMusic) return line;
       // Signs, words and other fields may hold letters too: they pass as they are.
       bent.clear();
-      return line.replace(/![^!]*!|"[^"]*"|%.*$|\[([A-Za-z]):([^\]]*)\]|\||([\^=_]*)([A-Ga-g])([,']*)/g, (all, name, value, accidental, letter, marks) => {
+      return line.replace(/![^!]*!|"[^"]*"|%.*$|\[([A-Za-z]):([^\]]*)\]|\||([\^=_]*)([A-Ga-g])([,']*)/g, (all, name, value, accidental, letter, marks, at) => {
         if (all === '|') bent.clear();
         if (name === 'V') voice = value.trim().split(/\s/)[0];
         if (name === 'K' && KEY.test(value)) {
@@ -688,7 +691,8 @@
         }
         if (!letter) return all;
         const was = stepOf(letter, marks);
-        const step = was + (steps.has(voice) ? steps.get(voice) : first);
+        const on = TIED_ON.exec(line.slice(at + all.length));
+        const step = was + (on && KEY.test(on[1]) ? lettersFor(on[1].trim()) : steps.has(voice) ? steps.get(voice) : first);
         if (!accidental) return writeStep(bent.has(was) ? bent.get(was) : step);
         const midi = naturalMidi(was) + count(accidental, '^') - count(accidental, '_') + shift;
         const by = midi - naturalMidi(step);

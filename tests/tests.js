@@ -941,6 +941,15 @@
       eq('together: every note of both hands moved by ' + by, [soundsOf(moved.tl), moved.p.warning, moved.p.shift], [soundsOf(tl).map((x) => x.map((m) => m + by)), null, by]);
       moved.box.remove();
     }
+    // Tied from B major into B minor, which a tone up have another letter for the same key: A♭ and G♯.
+    const bridge = HANDS.slice(0, HANDS.indexOf('K:G')) + 'K:B\n[V:RH] [df]2 (!4!f2- || [K:Bm] fgf) d |]\n[V:LH] B,,4 || [K:Bm] B,,2 F,2 |]\n';
+    const still = readFor(bridge, 'piano');
+    still.box.remove();
+    for (const by of [2, -1, 3]) {
+      const moved = readFor(bridge, 'piano', { transpose: by });
+      eq('together: a note tied into another key, moved by ' + by, [soundsOf(moved.tl), moved.p.warning], [soundsOf(still.tl).map((x) => x.map((m) => m + by)), null]);
+      moved.box.remove();
+    }
 
     // The same piece on an instrument that plays one note at a time: the highest of each moment.
     const alone = BF.score.parse(HANDS);
