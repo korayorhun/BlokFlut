@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — flow view: the notes come from the right onto the holes of the app's wooden recorder.
+ * Nota Akışı — flow view: the notes come from the right onto the holes of the app's wooden recorder.
  *
  * The recorder stands at the left, as in the score view, with its thumb hole drawn on the body's axis a little less
  * than a hole spacing above hole 1, as a dashed ring: the hole is on the back, seen through the wood (BF.recorder,

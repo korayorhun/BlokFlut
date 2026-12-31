@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the guitar and the mandolin: the neck beside the score, its small pictures in lists, and their flow, in
+ * Nota Akışı — the guitar and the mandolin: the neck beside the score, its small pictures in lists, and their flow, in
  * which the notes come from the right along their strings.
  *
  * The neck lies at the left as a tablature has it: the nut at the left, the thinnest string on top. The strings run on

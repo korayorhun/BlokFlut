@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — recorder drawing, the same for the alto and the soprano.
+ * Nota Akışı — recorder drawing, the same for the alto and the soprano.
  *
  * Draws a front view of a recorder as SVG and shows a fingering on it.
  * Geometry is laid out on two axes: u runs along the instrument (0 = tip of the beak) and v runs across

@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — microphone pitch detection with the YIN algorithm (de Cheveigné & Kawahara, 2002).
+ * Nota Akışı — microphone pitch detection with the YIN algorithm (de Cheveigné & Kawahara, 2002).
  *
  * A recorder tone is nearly a sine wave, so plain YIN on a ~40 ms window is accurate to a few cents.
  * The search range covers the alto recorder (F4 ≈ 349 Hz … G6 ≈ 1568 Hz) with some margin; a narrow

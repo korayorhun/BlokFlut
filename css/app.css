@@ -1,4 +1,4 @@
-/* BlokFlüt — styles. Light and dark themes share one set of variables; data-theme on <html> is
+/* Nota Akışı — styles. Light and dark themes share one set of variables; data-theme on <html> is
    auto (follow the system), light or dark. */
 
 :root {
@@ -126,6 +126,7 @@ a { color: var(--accent); }
 }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: 0.2px; }
 .brand img { display: block; border-radius: 8px; }
+.brand span { white-space: nowrap; }
 .song-pick select {
   appearance: none; -webkit-appearance: none;
   font-weight: 650; font-size: 15px;

@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — sound: a small recorder synthesizer and a metronome on the Web Audio API. The other instruments sound
+ * Nota Akışı — sound: a small recorder synthesizer and a metronome on the Web Audio API. The other instruments sound
  * through BF.voices (voices.js), into the same reverb and compressor.
  *
  * A recorder tone is almost a sine wave with weak upper partials, a short noisy "chiff" when the note

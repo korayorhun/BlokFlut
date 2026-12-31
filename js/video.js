@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — practising by ear with a YouTube video ("Dinleyerek çalış").
+ * Nota Akışı — practising by ear with a YouTube video ("Dinleyerek çalış").
  *
  * The video plays in YouTube's own embedded player and stays there: nothing is downloaded, recorded or
  * transcribed. Around it this file adds what a learner needs: a slower speed (YouTube keeps the pitch), a

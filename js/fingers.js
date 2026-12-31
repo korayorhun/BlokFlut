@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — which finger plays which piano key.
+ * Nota Akışı — which finger plays which piano key.
  *
  * Few pieces have their fingers printed, and hardly any at every note. What is missing is worked out here, as a pianist
  * would try it: every way to play a hand's notes has a price, for stretches, for crossing over the thumb, for the thumb on

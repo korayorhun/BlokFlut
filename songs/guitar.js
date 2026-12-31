@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — pieces for the classical guitar: the melody in the voice M and the bass in B, written an octave above the sound; !s1! to !s6!
+ * Nota Akışı — pieces for the classical guitar: the melody in the voice M and the bass in B, written an octave above the sound; !s1! to !s6!
  * before a note is the string it asks for (score.js takes that out before the score is drawn).
  *
  * Only works whose composers and arrangers died in or before 1955, or old folk tunes; where the notes come from, who set
@@ -31,7 +31,7 @@ K:E phr
 % nota "Plevne Marşı, Beste: Mehmet Ali bey, Con tristezza"; yayımlandığı yer: E. S. Avlar, Çukurova Üniversitesi
 % İlahiyat Fakültesi Dergisi 21/2 (2021), s. 796, https://dergipark.org.tr/tr/download/article-file/1965374
 % Telif: Mehmet Ali Bey 1895'te öldü; besteyi Dikran Çuhacıyan'a (ö. 1898) veren kaynaklar da var, o durumda da serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar la, burada karar mi (Kürdî); yazılan nota kitaplıktakinden 5 yarım ses pes. Gitar, yazılandan bir oktav
 % pes duyulur.
 % Makama uygun olsun diye bölümler üçlüsüz, açık beşliyle (Mi-Si) biter.
@@ -77,7 +77,7 @@ K:A
 % Mektebe, Mektepten Sefere…", İstanbul Üniversitesi OMAR (2021), s. 90,
 % https://cdn.istanbul.edu.tr/statics/osmanlimuzigi.istanbul.edu.tr/wp-content/uploads/2022/04/Besikten_Mektebe-kapak_ve_ic_sayfalar.pdf
 % Telif: Rıfat Bey 1888'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta do majör, burada la majör (Rast); yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (138 nota, hepsi aynı). Eşlik, tel,
@@ -128,7 +128,7 @@ K:Am
 % Marşlarımızdan Bir Demet, 1975, s. 20'den),
 % https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
 % Telif: Şengel 28 Eylül 1953'te öldü, koruma 2023 sonunda bitti. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıktaki gibi karar la; aktarım yok. Gitar, yazılandan bir oktav pes duyulur.
 % İlk iki ölçünün dördüncü vuruşunda ezgi susar, bas mehterin davulu gibi sürer.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (78 nota, hepsi aynı). Eşlik, tel, perde
@@ -175,7 +175,7 @@ K:G
 % Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 152, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Besteci 3 Ekim 1950'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıktaki gibi sol (Rast); aktarım yok. Gitar, yazılandan bir oktav pes duyulur.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (129 nota, hepsi aynı). Eşlik, tel,
 % perde ve
@@ -237,7 +237,7 @@ K:A
 % Müziği Bestekârları Tarafından Bestelenmiş Marşlar", Yegah Musicology Journal 7/4 (2024), Nota 1,
 % https://dergipark.org.tr/tr/download/article-file/4358420
 % Telif: Besteci 1927'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar do, burada karar la (Rast); yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (139 nota, hepsi aynı). Eşlik, tel,
@@ -309,7 +309,7 @@ K:Bm
 % Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 158, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Ezgi kaynakta anonim; başka bir besteci adı bulunamadı. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar re, burada kaynaktaki gibi karar si; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir
 % oktav pes duyulur.
 % Eşlik Re ve Sol dem sesleriyle yürür; makamda Fa diyez olmadığı için baslarda da yoktur.
@@ -373,7 +373,7 @@ K:Em
 % tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 163,
 % https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Besteci 1935'te öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta sol minör, burada mi minör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 96 (kaynakta yazmıyor); iki sesli çalış için burada 84.
@@ -416,7 +416,7 @@ K:G
 % Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 151,
 % https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Besteci 9 Ocak 1943'te öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıktaki gibi, karar si (Segâh); yazılan nota kitaplıktakiyle aynı. Gitar, yazılandan bir oktav pes duyulur.
 % Hız kitaplıkta 96 (kaynakta yazmıyor); iki sesli çalış için burada 84.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (89 nota, hepsi aynı). Eşlik, tel, perde
@@ -475,7 +475,7 @@ K:G
 % MEB, Müzik Dersi 9. Sınıf Öğretmen Kılavuz Kitabı, s. 99-100 (yalnız tek sesli ezgi okundu),
 % https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
 % Telif: Körling 8 Ocak 1937'de öldü. Türkçe sözler serbest değil (A. U. Elöve, ö. 1975), yazılmadı. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıktaki gibi sol majör; aktarım yok. Gitar, yazılandan bir oktav pes duyulur.
 % Hız kitaplıkta 126; iki sesli çalış için burada 112.
 % Denetim: ezgi, tekrar işaretleriyle birlikte, kitaplıktakiyle nota nota karşılaştırıldı (78 nota, hepsi aynı). Eşlik, tel, perde
@@ -532,7 +532,7 @@ K:A
 % Ek 1, s. 159-160, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Notada besteci adı yok; K. Tatlısu Çağan (Milliyetçilik Araştırmaları Dergisi 8/1, 2026) savaş yıllarının anonim marşı
 % sayıyor. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta do majör, burada la majör (Rast); yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta noktalı dörtlük 112; iki sesli çalış için burada 100. 1924'ün sözleri yazılmadı.
@@ -589,7 +589,7 @@ K:D
 % Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 146,
 % https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Besteci 1927'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta fa majör, burada re majör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 96 (kaynakta yazmıyor); iki sesli çalış için burada 80.
@@ -631,7 +631,7 @@ K:D
 % Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 157,
 % https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Besteci 1927'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta sol majör, burada re majör (Mahur); yazılan nota kitaplıktakinden 5 yarım ses pes. Gitar, yazılandan bir oktav
 % pes duyulur.
 % Hız kitaplıkta 92 (kaynakta yazmıyor); iki sesli çalış için burada 80.
@@ -682,7 +682,7 @@ K:D
 % kaynağı: piyano eşlikli eski el yazısı baskı, "Müzik: Ali Rifat Çağatay" (yalnız ezgi alındı); İ. Çakıroğlu, Osmanlı Bilimi
 % Araştırmaları 27/1 (2026), s. 226-227, https://dergipark.org.tr/tr/download/article-file/5142279
 % Telif: Besteci 1935'te öldü. Bugünkü marş (O. Zeki Üngör) bu beste değildir. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta fa majör, burada re majör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 96 (kaynakta yazmıyor); iki sesli çalış için burada 80.
@@ -739,7 +739,7 @@ K:Am
 % Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 153, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: Söz ve ezgi anonim (M. Güneş, Türkbilig 21, 2011, s. 184; F. Bayram, Avrasya Etüdleri 56, 2019, s. 205). Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar si, burada karar mi (Hicaz); donanım boş, Sol diyezler notanın önünde; yazılan nota kitaplıktakinden 7
 % yarım ses pes. Gitar, yazılandan bir oktav pes duyulur.
 % Kaynakta "Davul" yazılı 4., 18. ve 29. ölçülerde ezgi susar; burada davulun yerine boş 6. tel çalar.
@@ -810,7 +810,7 @@ K:E phr
 % bemol trompet (kornet) partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 55); E. Demirtaş ve S. Okçu, "Türk Askerî
 % Marşlarında Makamsal Öğeler", Yegah Musicology Journal IX/1 (2026), Nota 4.
 % Telif: Rıfat Bey 1888'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar re, burada karar mi (Hicaz); donanım boş, değişen sesler notanın önünde; yazılan nota kitaplıktakinden 2
 % yarım ses tiz. Gitar, yazılandan bir oktav pes duyulur.
 % Hız kitaplıkta 70; iki sesli çalış için burada 60. Hızlı son bölüm kitaplıktaki gibi yarı sürelerle yazılıdır.
@@ -899,7 +899,7 @@ K:D
 % composed by Donizetti", arp düzenlemesi E. Parish Alvars, Londra, Lewis & Co., 1853 (yalnız ezgi),
 % https://archive.org/details/sultansmarch00doni ; oktav yeri "Marş-ı Sultanî" baskısından, https://nationalanthems.info/ote.htm
 % Telif: Donizetti 1856'da öldü, baskı 1853. Baskıların arp ve piyano eşlikleri kullanılmadı. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta fa majör, burada re majör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 108; iki sesli çalış için burada 100.
@@ -985,7 +985,7 @@ K:E phr
 % yazması 1. si bemol klarnet partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 53); E. Demirtaş ve S. Okçu, "Türk Askerî
 % Marşlarında Makamsal Öğeler", Yegah Musicology Journal IX/1 (2026), Nota 3.
 % Telif: Leyla Saz 1936'da öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta karar fa, burada karar mi (Hicazkâr); donanım boş, değişen sesler notanın önünde; yazılan nota kitaplıktakinden
 % 1 yarım ses pes. Gitar, yazılandan bir oktav pes duyulur.
 % Hız kitaplıkta 83; iki sesli çalış için burada 72.
@@ -1149,7 +1149,7 @@ K:Em
 % yayımlandığı yer: E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal IX/1 (2026), Nota
 % 2.
 % Telif: Mehmet Ali Bey 1895'te öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta sol minör, burada mi minör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Klarnet partisinin yayları (bağlı çalma) yazılmadı: gitarda yay başka bir tekniktir. Ezginin sustuğu 5-6., 31-32. ve 85-86.
@@ -1277,7 +1277,7 @@ K:D
 % (kornet) partisi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 149); E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal
 % Öğeler", Yegah Musicology Journal IX/1 (2026), Nota 5.
 % Telif: Rıfat Bey 1888'de öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta fa majör, burada re majör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 116; iki sesli çalış için burada 96.
@@ -1422,7 +1422,7 @@ K:Am
 % notanın tıpkıbasımı, E. Üngör, Türk Marşları, s. 86-87, https://nationalanthems.info/ote-61.htm
 % (yalnız üst dizeğin ezgisi; kaynağın piyano eşliği kullanılmadı).
 % Telif: Beste 1839, Donizetti 1856'da öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta do minör ve do majör, burada la minör ve la majör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar,
 % yazılandan bir oktav pes duyulur.
 % Hız kitaplıkta 108; iki sesli çalış için burada 100.
@@ -1492,7 +1492,7 @@ K:Am
 % "Callisto Guatelli'nin Sultan Abdülaziz'in Müzikal Kimliği Üzerindeki Etkileri", Yegah Musicology Journal 7/3 (2024), s.
 % 409-411, Nota 4, https://dergipark.org.tr/tr/download/article-file/4095397 (yalnız ezgi).
 % Telif: Guatelli 1899'da öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta do minör, burada la minör; yazılan nota kitaplıktakinden 3 yarım ses pes. Gitar, yazılandan bir oktav pes
 % duyulur.
 % Hız kitaplıkta 160 (kaynakta yalnız "Tempo di marcia"); iki sesli çalış için burada 126.
@@ -1554,7 +1554,7 @@ K:Em
 % Ali'nin el yazması mi bemol klarnet partisi ve trompet partisinin girişi, Millî Savunma Bakanlığı Müzik Arşivi (MSBMA 233); E.
 % Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal IX/1 (2026), Nota 7 ve 8.
 % Telif: Besteci 1936'da öldü. Ezgi serbest.
-% Düzenleme: BlokFlüt için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
+% Düzenleme: Nota Akışı için yazıldı; bas ve ara sesler yenidir, başka bir düzenlemeden alınmadı.
 % Ton: kitaplıkta si bemol minör, triosu mi bemol majör; burada mi minör, triosu la majör; yazılan nota kitaplıktakinden 6 yarım
 % ses pes. Gitar, yazılandan bir oktav pes duyulur.
 % Kısa sürüm: giriş, 1. bölüm ve trio (kitaplıktaki gibi). Hız kitaplıkta 112 (varsayım, kaydı yok); iki sesli çalış için burada

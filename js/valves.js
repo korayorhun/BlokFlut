@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the trumpet and the baritone: the three valves beside the score, their small pictures in lists, and their
+ * Nota Akışı — the trumpet and the baritone: the three valves beside the score, their small pictures in lists, and their
  * flow, in which the notes come from the right onto the valves' buttons.
  *
  * In the flow the valves lie on their side, the first one on top, with their buttons pointing to the notes. A note is a

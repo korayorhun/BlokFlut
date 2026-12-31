@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — application: wires the score, the instrument's drawing, the player and the dialogs together,
+ * Nota Akışı — application: wires the score, the instrument's drawing, the player and the dialogs together,
  * keeps settings in localStorage and makes the app installable and self-updating (service worker).
  *
  * URL parameters: #/<song id>/<note number> opens a song at a note; ?theme=light|dark forces a theme;
@@ -394,7 +394,7 @@
     const tl = state.tl;
     const title = s.title || p.info.title || 'Adsız';
     $('songTitle').textContent = title;
-    document.title = title + ' · BlokFlüt';
+    document.title = title + ' · Nota Akışı';
     const bits = [];
     if (p.info.composer) bits.push(p.info.composer);
     const k = keyName(p.info.key);
@@ -1162,7 +1162,7 @@
    */
   function backupAbc() {
     const list = userSongs();
-    const head = '% BlokFlüt yedeği · ' + list.length + ' nota · ' + new Date().toISOString().slice(0, 10) +
+    const head = '% Nota Akışı yedeği · ' + list.length + ' nota · ' + new Date().toISOString().slice(0, 10) +
       '\n% Başka bir cihaza yüklemek için: Nota ekle → Eklediklerim → Yedekten yükle.';
     const tunes = list.map((s, i) => 'X:' + (i + 1) + '\n' + sameAbc(s.abc));
     return [head].concat(tunes).join('\n\n') + '\n';
@@ -1402,7 +1402,7 @@
     window.addEventListener('appinstalled', () => {
       state.installEvt = null;
       $('btnInstall').hidden = true;
-      toast('BlokFlüt yüklendi. Başlat menüsünden ya da ana ekrandan açabilirsin.');
+      toast('Nota Akışı yüklendi. Başlat menüsünden ya da ana ekrandan açabilirsin.');
     });
     $('btnInstall').addEventListener('click', async () => {
       const e = state.installEvt;
@@ -1578,7 +1578,7 @@
     $('mineBackup').addEventListener('click', () => {
       const n = userSongs().length;
       if (!n) return;
-      downloadText('BlokFlut-notalarim-' + new Date().toISOString().slice(0, 10) + '.abc', backupAbc());
+      downloadText('Nota-Akisi-notalarim-' + new Date().toISOString().slice(0, 10) + '.abc', backupAbc());
       toast(n + ' nota tek dosyaya yedeklendi.');
     });
     $('mineRestore').addEventListener('click', () => $('mineRestoreFile').click());

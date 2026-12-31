@@ -1,5 +1,5 @@
 /*
- * BlokFlüt service worker: makes the app installable, lets it run offline and updates it.
+ * Nota Akışı service worker: makes the app installable, lets it run offline and updates it.
  *
  * Every release bumps BF.VERSION in js/version.js. The browser re-checks this file and the scripts it
  * imports on each visit (the page registers it with updateViaCache: 'none'), so a new version is

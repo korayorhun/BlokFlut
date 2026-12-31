@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the piano: its keyboard beside the score, its small pictures in lists, and its flow, in which the notes
+ * Nota Akışı — the piano: its keyboard beside the score, its small pictures in lists, and its flow, in which the notes
  * come from above onto the keys.
  *
  * In the flow every note is a bar over its key, as long as the note lasts: its lower end touches the key at the moment

@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — pieces for the piano: two hands, the right one in the voices RH, RH2 …, the left one in LH, LH2 ….
+ * Nota Akışı — pieces for the piano: two hands, the right one in the voices RH, RH2 …, the left one in LH, LH2 ….
  *
  * Only works whose composers and arrangers died in or before 1955, or old folk tunes; where the notes come from, who set
  * them and under which licence stands in each piece's "% Kaynak" lines and in songs/LICENSES.md. They are written as the
@@ -25,11 +25,11 @@ Q:1/4=92
 V:RH clef=treble
 V:LH clef=bass
 K:E phr
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Osman Paşa Marşı" ezgisi, nota nota ve tekrarlarıyla. Onun dayandığı baskı: "Plevne
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Osman Paşa Marşı" ezgisi, nota nota ve tekrarlarıyla. Onun dayandığı baskı: "Plevne
 % Marşı, Beste: Mehmet Ali bey, Con tristezza"; E. S. Avlar, Çukurova Üniversitesi İlahiyat Fakültesi Dergisi 21/2 (2021), s. 796,
 % https://dergipark.org.tr/tr/download/article-file/1965374
 % Telif: besteci 1895'te öldü, ezgi serbest. Kaynakta eşlik yok; dönemin piyano baskısı arandı, bulunamadı.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: kitaplıkta karar sesi La; burada tam dörtlü pes, karar sesi Mi. Böylece iki el de yalnız beyaz tuşlarda çalar.
 % Armoni: makam kürdî olduğu için yeden (Re diyez) ve yedili akor kullanılmadı. Eşlik açık beşli ve oktavdır; bölüm sonlarında bas
 % Do-Re-Mi diye çıkar, ezgi Sol-Fa-Mi diye iner.
@@ -63,10 +63,10 @@ Q:1/4=96
 V:RH clef=treble
 V:LH clef=bass
 K:G
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Şehzade Sultan Süleyman Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Şehzade Sultan Süleyman Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Şehzade Sultan Süleyman, Segâh - Nim Sofyan, Muallim Kazım Bey", elle yazılmış tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 151
 % Telif: besteci 9 Ocak 1943'te öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok. Makam segâh, karar sesi Si; sol el Sol majörden eşlik eder, Si onun üçüncü sesidir.
 % Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -109,12 +109,12 @@ Q:1/4=126
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Gençlik Marşı" ezgisi, nota nota ve tekrarıyla (dayandığı kitap: MEB, Müzik Dersi 9. Sınıf
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Gençlik Marşı" ezgisi, nota nota ve tekrarıyla (dayandığı kitap: MEB, Müzik Dersi 9. Sınıf
 % Öğretmen Kılavuz Kitabı, s. 99-100; yalnız ezgi).
 % Sol el: bestecinin kendi düzeninden uyarlandı: F. Körling, "En glad trall", erkek korosu için, 1905; yeni baskısı Levande Musikarv
 % (Kungl. Musikaliska akademien, Stockholm 2017, no. 1649, "Public domain"), https://www.swedishmusicalheritage.com/composers/korling-felix/SMH-W5146-En_glad_trall
 % Bas partilerinin yürüyüşü ve akorları alındı, tek ele sığacak kadar sadeleştirildi; nakaratın 5-8. ve 13-14. ölçülerinde Türkçe ezgi
-% İsveç'tekinden ayrıldığı için bas BlokFlüt için yazıldı.
+% İsveç'tekinden ayrıldığı için bas Nota Akışı için yazıldı.
 % Telif: Körling 8 Ocak 1937'de öldü; ezgi ve koro düzeni serbest. Türkçe söz (A. U. Elöve, ö. 1975) serbest değil, yazılmadı.
 % Ton: kitaplıkta sol majör; burada bir tam ton pes, bestecinin kendi tonu fa majör.
 % Koro notası büyütülmüş görüntüsünden okundu.
@@ -156,11 +156,11 @@ Q:1/4=100
 V:RH clef=treble
 V:LH clef=bass
 K:Am
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Ceddin Deden" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Eski Ordu Marşı, Beste:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Ceddin Deden" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Eski Ordu Marşı, Beste:
 % Ali Rıza Şengel", MEB, Müzik Dersi 9. Sınıf Öğretmen Kılavuz Kitabı, s. 24 (yalnız ezgi okundu),
 % https://tymm.meb.gov.tr/assets/pdf/muzik-dersi-9sinif-ogretmen-kilavuz-kitabi_20260930_183933_988.pdf
 % Telif: Ali Rıza Şengel 28 Eylül 1953'te öldü, koruma 2023 sonunda bitti; ezgi serbest. Kaynakta eşlik yok.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, karar sesi La; iki el de yalnız beyaz tuşlarda çalar.
 % Armoni: ezgide yeden (Sol diyez) olmadığı için eşlikte de kullanılmadı; mehterin kös vuruşları gibi açık beşli ve oktav. Bölüm sonlarında
 % bas Mi'den La'ya iner.
@@ -195,10 +195,10 @@ Q:1/4=100
 V:RH clef=treble
 V:LH clef=bass
 K:C
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Ey Şanlı Ordu" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: A. Kılıç, Yegah Musicology
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Ey Şanlı Ordu" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: A. Kılıç, Yegah Musicology
 % Journal 7/4 (2024), s. 954, Nota 1 (tek sesli), https://dergipark.org.tr/tr/download/article-file/4358420
 % Telif: Muallim İsmail Hakkı Bey 1927'de öldü; ezgi serbest. Kaynakta eşlik yok.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, karar sesi Do; iki el de yalnız beyaz tuşlarda çalar.
 % Armoni: makam rast. Yedili dominant akoru kullanılmadı; eşlik açık beşli, oktav ve üç ana akordur, yeden (Si) sol elde çalınmaz.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -251,11 +251,11 @@ Q:3/8=112
 V:RH clef=treble
 V:LH clef=bass
 K:C
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Hoş Gelişler Ola" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Hoş Gelişler Ola,
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Hoş Gelişler Ola" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Hoş Gelişler Ola,
 % yöresi Kars, kimden alındığı Kars Folklor Ekibi"; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 159-160, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: notada besteci adı yok, ezgi anonim sayıldı (ayrıntısı flüt sürümünde). Kaynakta eşlik yok.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, karar sesi Do; iki el de yalnız beyaz tuşlarda çalar.
 % Armoni: Do, Fa ve Sol; yedili akor kullanılmadı.
 % Belirsiz: hız kaynakta yazmıyor, noktalı dörtlük = 112 varsayımdır.
@@ -296,11 +296,11 @@ Q:1/4=96
 V:RH clef=treble
 V:LH clef=bass
 K:G
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Sancak Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: elle yazılmış tek sesli
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Sancak Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: elle yazılmış tek sesli
 % nota, "Rast, Sancak Marşı, Müzik: İzzettin Bey"; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 152, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: İzzettin Hümayi Elçioğlu 1950'de öldü; ezgi 2021'den beri serbest. Kaynakta eşlik yok.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, karar sesi Sol.
 % Armoni: ezgide Fa doğal olduğunda eşlik Re minördür (Re–La); öteki yerlerde Sol, Do ve Re.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -346,10 +346,10 @@ Q:1/4=96
 V:RH clef=treble
 V:LH clef=bass
 K:Gm
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Ordunun Duası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Ordunun Duası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Ordunun Duası, nihavend marş", elle çizilmiş tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 163
 % Telif: besteci 1935'te öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, sol minör.
 % Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -383,10 +383,10 @@ Q:1/4=96
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Cihad-ı Ekber Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Cihad-ı Ekber Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Acemaşiran Cihadı Ekber Marşı", elle yazılmış tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 146
 % Telif: besteci 1927'de öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, Fa majör.
 % Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -423,10 +423,10 @@ Q:1/4=92
 V:RH clef=treble
 V:LH clef=bass
 K:G
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Gafil Ne Bilir" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Gafil Ne Bilir" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Mehterhâne-i Hâkanî Marşı, makamı mahur, usulü sofyan, Muallim İsmail Hakkı Bey", basılı tek sesli nota; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 157
 % Telif: besteci 1927'de öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, Sol majör.
 % Belirsiz: hız kaynakta yazmıyor, 92 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -472,11 +472,11 @@ Q:1/4=92
 V:RH clef=treble
 V:LH clef=bass
 K:Am
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Genç Osman" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Genç Osman, müstear,
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Genç Osman" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Genç Osman, müstear,
 % nim sofyan, anonim", el yazısı; B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020),
 % Ek 1, s. 158, https://openaccess.hacettepe.edu.tr/bitstreams/fcde70a1-a5f9-4e61-8518-0d151c36e446/download
 % Telif: ezgi kaynakta "anonim"; başka bir besteci adı bulunamadı. Kaynakta eşlik yok.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: kitaplıkta karar sesi Re; burada tam dörtlü pes, karar sesi La. Böylece ellerin çoğu notası beyaz tuşlardadır.
 % Armoni: La minör, Re minör ve Fa majör; ezgide Mi bemol geldiğinde eşlik Do–Sol açık beşlisidir.
 % Belirsiz: hız kaynakta yazmıyor, 92 varsayımdır.
@@ -520,11 +520,11 @@ Q:1/4=114
 V:RH clef=treble
 V:LH clef=bass
 K:Gm
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "İzmir Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: Mehmet Ali Bey'in el yazması 1. si
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "İzmir Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: Mehmet Ali Bey'in el yazması 1. si
 % bemol klarnet partisi (MSBMA 40); E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal 9/1 (2026),
 % s. 85-108, Nota 2.
 % Telif: Mehmet Ali Bey 1895'te öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı (bandonun eşliği alınmadı). Ezginin sustuğu ölçülerde eşlik sürer.
+% Sol el: Düzenleme: Nota Akışı için yazıldı (bandonun eşliği alınmadı). Ezginin sustuğu ölçülerde eşlik sürer.
 % Ton: aktarım yok, sol minör.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
 % İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
@@ -607,10 +607,10 @@ Q:1/4=70
 V:RH clef=treble
 V:LH clef=bass
 K:D phr
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Âmâlimiz Efkârımız" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Âmâlimiz Efkârımız" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % Rıfat Bey'in 1. si bemol trompet (kornet) partisi (MSBMA 55); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 4
 % Telif: Rıfat Bey 1888'de öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok; makam hicaz ailesinden, karar sesi Re.
 % Hızlı son bölüm kitaplıktaki gibi yarı sürelerle yazılıdır. Bandonun eşliği alınmadı.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -669,11 +669,11 @@ Q:1/4=96
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "İstiklal Marşı · ilk beste" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Müzik: Ali Rifat
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "İstiklal Marşı · ilk beste" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: "Müzik: Ali Rifat
 % Çağatay", eski el yazısı baskı; İ. Çakıroğlu, Osmanlı Bilimi Araştırmaları 27/1 (2026), s. 226-227,
 % https://dergipark.org.tr/tr/download/article-file/5142279
 % Telif: Ali Rıfat Çağatay 1935'te öldü; ezgi serbest. O baskıdaki piyano eşliğini kimin yazdığı belli olmadığı için eşlik oradan alınmadı.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, Fa majör. Bugünkü marş (O. Zeki Üngör) bu beste değildir.
 % Belirsiz: hız kaynakta yazmıyor, 96 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -723,10 +723,10 @@ Q:1/4=83
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Neşide-i Zafer Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Neşide-i Zafer Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % Leyla Saz'ın el yazması 1. si bemol klarnet partisi (MSBMA 53); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 3
 % Telif: Leyla Saz 1936'da öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok; makam hicazkâr, karar sesi Fa.
 % Armoni: makamın Fa, Sol♭, La, Si♭, Do, Re♭, Mi sesleri; karara çoğu yerde Si♭ minörden, yer yer Do basından gelinir.
 % Bandonun eşliği alınmadı.
@@ -846,10 +846,10 @@ Q:1/4=116
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Alay Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: Rıfat Bey'in 1. si bemol trompet
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Alay Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota: Rıfat Bey'in 1. si bemol trompet
 % partisi (MSBMA 149); E. Demirtaş ve S. Okçu, "Türk Askerî Marşlarında Makamsal Öğeler", Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 5.
 % Telif: Rıfat Bey 1888'de öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı (bandonun eşliği alınmadı).
+% Sol el: Düzenleme: Nota Akışı için yazıldı (bandonun eşliği alınmadı).
 % Ton: aktarım yok, Fa majör.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
 % İki elin birlikte verdiği sesler vuruş vuruş listelenip okundu.
@@ -953,10 +953,10 @@ Q:1/4=108
 V:RH clef=treble
 V:LH clef=bass
 K:F
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Mahmudiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Mahmudiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Sultan's March, composed by Donizetti", Londra, Lewis & Co., 1853, https://archive.org/details/sultansmarch00doni ; oktav yeri "Marş-ı Sultanî" baskısından, https://nationalanthems.info/ote.htm
 % Telif: Donizetti 1856'da öldü, baskı 1853; ezgi serbest. Baskıların arp ve piyano eşlikleri alınmadı.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, Fa majör.
 % Belirsiz: hız sayı olarak yazmıyor ("Marziale"), 108 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -1054,10 +1054,10 @@ Q:1/4=108
 V:RH clef=treble
 V:LH clef=bass
 K:Cm
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Mecidiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Mecidiye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % eski bir el yazması notanın tıpkıbasımı, E. Üngör, Türk Marşları, s. 86-87, https://nationalanthems.info/ote-61.htm
 % Telif: Donizetti 1856'da öldü, beste 1839; ezgi serbest. Kaynaktaki eşlik alınmadı, çünkü yazanı belli değil.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: kitaplıktaki gibi do minör ve do majör (kaynakta tam beşli pes).
 % Belirsiz: hız sayı olarak yazmıyor ("Tempo di Marcia"), 108 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -1101,10 +1101,10 @@ Q:1/4=160
 V:RH clef=treble
 V:LH clef=bass
 K:Cm
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Aziziye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Aziziye Marşı" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % S. Okçu ve M. Yanar, "Callisto Guatelli'nin Sultan Abdülaziz'in Müzikal Kimliği Üzerindeki Etkileri", Yegah Musicology Journal 7/3 (2024), s. 409-411, Nota 4.
 % Telif: Guatelli 1899'da öldü; ezgi serbest. Kaynaktaki eşlik alınmadı, çünkü yazanı belli değil.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok, do minör. Kitaplıktaki gibi giriş, 1. ve 2. bölüm (kaynakta "Fine"ye kadar).
 % Belirsiz: hız sayı olarak yazmıyor ("Tempo di marcia"), 160 varsayımdır.
 % Kontrol: sağ el arac/denetle.py ile kitaplıktaki ezgiye karşı, bir kez ve tekrarlarıyla: nota nota aynı.
@@ -1150,10 +1150,10 @@ Q:1/4=112
 V:RH clef=treble
 V:LH clef=bass
 K:Bbm
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Kaçanik Marşı (kısa)" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Kaçanik Marşı (kısa)" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % İbrahim Mehmet Ali'nin el yazması mi bemol klarnet partisi ve trompet partisinin girişi (MSBMA 233); E. Demirtaş ve S. Okçu, Yegah Musicology Journal 9/1 (2026), s. 85-108, Nota 7 ve 8
 % Telif: besteci 1936'da öldü; ezgi serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok; si bemol minör, trio mi bemol majör.
 % Kısa sürüm: giriş, 1. bölüm ve trio (kitaplıktaki gibi).
 % Belirsiz: marşın kaydı bulunamadı, hız varsayımdır.
@@ -1222,10 +1222,10 @@ Q:1/4=76
 V:RH clef=treble
 V:LH clef=bass
 K:Em
-% Kaynak (sağ el): BlokFlüt kitaplığındaki "Estergon Kal'ası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
+% Kaynak (sağ el): Nota Akışı kitaplığındaki "Estergon Kal'ası" ezgisi, nota nota ve tekrarlarıyla. Dayandığı nota:
 % "Estergon Kal'ası, hicaz serhat türküsü, aksak", el yazısı tek sesli nota (yazan: "Everes"); B. Usta, "Mehter Musikisi, Bestekar Mehterler ve Türk Müziğine Katkıları" (yüksek lisans tezi, Hacettepe Üniversitesi, 2020), Ek 1, s. 153
 % Telif: söz ve ezgi anonim (M. Güneş, Türkbilig 21, 2011, s. 184; F. Bayram, Avrasya Etüdleri 56, 2019, s. 205); serbest.
-% Sol el: Düzenleme: BlokFlüt için yazıldı.
+% Sol el: Düzenleme: Nota Akışı için yazıldı.
 % Ton: aktarım yok; makam hicaz, karar sesi Si.
 % Kaynakta "Davul" yazılı 4., 18. ve 29. ölçülerde ezgi susar; burada davulun yerine sol el kalın Si'yi vurur.
 % Belirsiz: hız kaynakta yazmıyor, 76 varsayımdır.

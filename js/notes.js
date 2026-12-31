@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — note naming (Turkish solfège) and recorder fingerings, by the notes of the alto recorder. A soprano takes
+ * Nota Akışı — note naming (Turkish solfège) and recorder fingerings, by the notes of the alto recorder. A soprano takes
  * the same fingers for the notes a fourth lower (instruments.js).
  *
  * Fingerings are for an alto (treble) recorder in F with baroque (English) fingering, which is what

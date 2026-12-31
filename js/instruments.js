@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the instruments the app can be used with, and everything about them that needs no drawing: their range,
+ * Nota Akışı — the instruments the app can be used with, and everything about them that needs no drawing: their range,
  * how their written notes relate to what sounds, which fingers a note takes, the words and advice shown with it, and
  * how a song is moved so that it suits them.
  *

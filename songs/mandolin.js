@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — pieces for the mandolin.
+ * Nota Akışı — pieces for the mandolin.
  *
  * Only works whose composers and arrangers died in or before 1955, or old folk tunes; where the notes come from, who set
  * them and under which licence stands in each piece's "% Kaynak" lines and in songs/LICENSES.md. They are written as the
@@ -846,11 +846,14 @@ K:Dm
     'caykovski-italyan-sarkisi', 'boccherini-menuet', 'mozart-nachtmusik', 'dede-efendi-gulnihal',
     'londonderry-air', 'verdi-va-pensiero', 'grieg-solveig', 'strauss-mavi-tuna', 'smetana-moldau',
     'borodin-polovec-dansi', 'martini-plaisir-damour', 'schubert-serenat', 'verdi-brindisi', 'beethoven-marmotte',
-    'petzold-menuet', 'bach-bourree', 'bach-jesu-joy', 'caykovski-napoli-dansi', 'delibes-cicek-dueti',
-    'dvorak-humoresk', 'caykovski-eski-fransiz-sarkisi', 'caykovski-kucuk-kugular', 'bizet-habanera',
-    'offenbach-cancan', 'rossini-william-tell', 'vivaldi-ilkbahar', 'vivaldi-kis-largo', 'beethoven-turk-marsi',
-    'mozart-papageno', 'gossec-gavot', 'radetzky-marsi', 'mozart-alla-turca', 'brahms-macar-dansi-5',
-    'bach-badinerie', 'joplin-entertainer', 'grieg-dag-krali', 'mozart-40-senfoni', 'pachelbel-kanon',
-    'caykovski-ciceklerin-valsi'
+    'amazing-grace', 'when-the-saints', 'auld-lang-syne', 'gruber-sessiz-gece', 'schubert-yaban-gulu',
+    'larionov-kalinka', 'bishop-home-sweet-home', 'giordani-caro-mio-ben', 'charpentier-te-deum', 'petzold-menuet',
+    'bach-bourree', 'bach-jesu-joy', 'caykovski-napoli-dansi', 'delibes-cicek-dueti', 'dvorak-humoresk',
+    'caykovski-eski-fransiz-sarkisi', 'caykovski-kucuk-kugular', 'bizet-habanera', 'offenbach-cancan',
+    'rossini-william-tell', 'vivaldi-ilkbahar', 'vivaldi-kis-largo', 'beethoven-turk-marsi', 'mozart-papageno',
+    'gossec-gavot', 'radetzky-marsi', 'bach-gounod-ave-maria', 'satie-gnossienne-1', 'leoncavallo-mattinata',
+    'donizetti-una-furtiva-lagrima', 'tanburi-cemil-cecen-kizi', 'hoffstetter-serenat', 'mozart-alla-turca',
+    'brahms-macar-dansi-5', 'bach-badinerie', 'joplin-entertainer', 'grieg-dag-krali', 'mozart-40-senfoni',
+    'pachelbel-kanon', 'caykovski-ciceklerin-valsi'
   ]);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — transport: plays the timeline, keeps the beat and reports which note is sounding.
+ * Nota Akışı — transport: plays the timeline, keeps the beat and reports which note is sounding.
  *
  * Musical time is kept in whole notes ("W"), independent of the tempo written in the score:
  * seconds = W × msPerWhole / 1000 / speed. Notes and metronome ticks are scheduled LOOKAHEAD seconds

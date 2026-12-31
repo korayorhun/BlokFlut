@@ -9,8 +9,8 @@
 <meta name="description" content="Alto ve soprano blok flüt, piyano, klasik gitar, mandolin, trompet, bariton ve okarina için nota, parmak ve hız ayarıyla adım adım çalışma uygulaması.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BlokFlüt">
-<title>BlokFlüt</title>
+<meta name="apple-mobile-web-app-title" content="Nota Akışı">
+<title>Nota Akışı</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -97,7 +97,7 @@
 
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="./" title="BlokFlüt"><img src="img/icon.svg" alt="" width="30" height="30"><span>BlokFlüt</span></a>
+    <a class="brand" href="./" title="Nota Akışı"><img src="img/icon.svg" alt="" width="30" height="30"><span>Nota Akışı</span></a>
     <button class="inst-btn" id="btnInstrument" type="button" aria-haspopup="dialog"><svg id="instIcon" aria-hidden="true"><use href="#inst-alto"/></svg><span id="instName">Alto blok flüt</span><svg class="inst-arrow" aria-hidden="true"><use href="#i-down"/></svg></button>
     <div class="song-pick">
       <label for="songSelect" class="sr-only">Şarkı</label>
@@ -110,7 +110,7 @@
     </div>
     <div class="update-note" id="updateNote" role="status" hidden>
       <span>Yeni sürüm hazır</span>
-      <button class="btn btn-accent small" id="btnUpdate" type="button" title="BlokFlüt'ün yeni sürümüne geç">Yenile</button>
+      <button class="btn btn-accent small" id="btnUpdate" type="button" title="Nota Akışı'nın yeni sürümüne geç">Yenile</button>
     </div>
     <nav class="top-actions" aria-label="Araçlar">
       <button class="btn" id="btnAdd" type="button" title="Yeni nota ekle: ABC, MusicXML, MIDI ya da Do-Re-Mi"><svg><use href="#i-plus"/></svg><span>Nota ekle</span></button>
@@ -254,7 +254,7 @@
       <label><input type="radio" name="theme" value="dark"><span>Koyu</span></label>
     </div>
   </div>
-  <div class="set-foot">BlokFlüt <span id="verOut"></span> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">GitHub</a> · MIT lisansı</div>
+  <div class="set-foot">Nota Akışı <span id="verOut"></span> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">GitHub</a> · MIT lisansı</div>
 </div>
 
 <dialog id="dlgAdd" class="dlg dlg-wide" aria-labelledby="addTitle">
@@ -414,7 +414,7 @@
 </dialog>
 
 <dialog id="dlgHelp" class="dlg dlg-wide" aria-labelledby="helpTitle">
-  <form method="dialog" class="dlg-head"><h2 id="helpTitle">BlokFlüt nasıl kullanılır?</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
+  <form method="dialog" class="dlg-head"><h2 id="helpTitle">Nota Akışı nasıl kullanılır?</h2><button class="icon-btn" value="close" aria-label="Kapat"><svg><use href="#i-close"/></svg></button></form>
   <div class="dlg-body help">
     <section>
       <h3>Çalışma düzeni</h3>
@@ -567,7 +567,7 @@
     <section id="helpInstall">
       <h3>Kurulum ve güncelleme</h3>
       <ul>
-        <li><b>Bilgisayar (Edge, Chrome):</b> üstteki <b>Yükle</b> düğmesine ya da adres çubuğundaki yükle simgesine bas. BlokFlüt Başlat menüsüne eklenir, kendi penceresinde açılır.</li>
+        <li><b>Bilgisayar (Edge, Chrome):</b> üstteki <b>Yükle</b> düğmesine ya da adres çubuğundaki yükle simgesine bas. Nota Akışı Başlat menüsüne eklenir, kendi penceresinde açılır.</li>
         <li><b>Android:</b> Chrome menüsü (⋮) → <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>.</li>
         <li><b>iPhone, iPad:</b> Safari'de Paylaş → <b>Ana Ekrana Ekle</b>.</li>
         <li>Yüklendikten sonra internetsiz de çalışır. Yeni sürümler açılışta kendiliğinden iner; bir şey yapman gerekmez.</li>
@@ -587,7 +587,7 @@
         <tr><td>Notaya tıkla</td><td>Oraya git (çalarken oradan devam eder)</td></tr>
       </table>
     </section>
-    <p class="muted small">BlokFlüt açık kaynaklıdır (MIT). Nota çizimi: abcjs (MIT). Piyano sesi: <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a>, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a>; kısaltıldı). <a href="https://github.com/korayorhun/BlokFlut/blob/main/audio/LICENSES.md" target="_blank" rel="noopener">Bütün seslerin kaynakları</a> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">github.com/korayorhun/BlokFlut</a></p>
+    <p class="muted small">Nota Akışı açık kaynaklıdır (MIT). Nota çizimi: abcjs (MIT). Piyano sesi: <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a>, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a>; kısaltıldı). <a href="https://github.com/korayorhun/BlokFlut/blob/main/audio/LICENSES.md" target="_blank" rel="noopener">Bütün seslerin kaynakları</a> · <a href="https://github.com/korayorhun/BlokFlut" target="_blank" rel="noopener">github.com/korayorhun/BlokFlut</a></p>
   </div>
 </dialog>
 

@@ -1,5 +1,5 @@
 /*
- * BlokFlüt tests. Open tests/index.html through a local web server (see tests/run.ps1); the report is
+ * Nota Akışı tests. Open tests/index.html through a local web server (see tests/run.ps1); the report is
  * written to <pre id="out"> and ends with "RESULT: PASS" or "RESULT: FAIL".
  */
 (async function () {
@@ -4046,6 +4046,8 @@
       const b = bar.getBoundingClientRect();
       const parts = [...bar.querySelectorAll('button, select, .seg-top')].filter((e) => e.getClientRects().length).map((e) => ({ id: e.id || e.className, r: e.getBoundingClientRect() }));
       const wrong = parts.filter((x) => x.r.left < b.left || x.r.right > b.right + 0.5 || x.r.bottom > b.bottom + 0.5).map((x) => x.id + ' outside');
+      const name = bar.querySelector('.brand span');
+      if (name.offsetHeight > 1.8 * parseFloat(w.getComputedStyle(name).fontSize)) wrong.push('the app\'s name on two lines');
       parts.forEach((x, i) => parts.slice(i + 1).forEach((y) => {
         if (x.r.left < y.r.right - 0.5 && y.r.left < x.r.right - 0.5 && x.r.top < y.r.bottom - 0.5 && y.r.top < x.r.bottom - 0.5) wrong.push(x.id + ' over ' + y.id);
       }));
@@ -4545,7 +4547,7 @@
         if (text[0].map(toneDown).join() !== text[1].join()) say('speaks of ' + text[0] + ', in the bass clef of ' + text[1]);
       }
     }
-    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [118, []]);
+    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [140, []]);
 
     // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
     app.setChoice('clef', 'bass');

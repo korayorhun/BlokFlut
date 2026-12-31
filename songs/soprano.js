@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the soprano recorder's songs: all of the alto's (library.js), each a fourth lower on paper. There every note
+ * Nota Akışı — the soprano recorder's songs: all of the alto's (library.js), each a fourth lower on paper. There every note
  * takes the very fingers it has on the alto, so that what suits the one suits the other, and what the advice says of
  * fingers and holes stays true; only the notes in it get other names. The first steps are in lessons.js.
  */

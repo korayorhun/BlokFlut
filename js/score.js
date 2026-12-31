@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — score: ABC parsing, transposition, note-name labels and rendering with abcjs, and the
+ * Nota Akışı — score: ABC parsing, transposition, note-name labels and rendering with abcjs, and the
  * timeline (events in whole-note units) that the player and the fingering view share.
  *
  * Facts about abcjs 6.7 this file relies on (checked in the browser, see tests/):

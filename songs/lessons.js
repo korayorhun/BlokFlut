@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the first steps on the instruments other than the alto recorder (whose own are in library.js): a short course for
+ * Nota Akışı — the first steps on the instruments other than the alto recorder (whose own are in library.js): a short course for
  * each, from the first sound to the first part of the İzmir Marşı. Exercises written for the app, and old folk tunes
  * whose copyright has long run out.
  *

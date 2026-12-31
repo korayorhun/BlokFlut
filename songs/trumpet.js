@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — pieces for the trumpet in B♭, written a tone above the sound.
+ * Nota Akışı — pieces for the trumpet in B♭, written a tone above the sound.
  *
  * Only works whose composers and arrangers died in or before 1955, or old folk tunes; where the notes come from, who set
  * them and under which licence stands in each piece's "% Kaynak" lines and in songs/LICENSES.md. They are written as the
@@ -23,7 +23,7 @@ L:1/8
 Q:1/2=112
 K:C
 % Kaynak: Colonel Bogey, March; piyano baskısı, Hawkes & Son, London 1916 (H. & S. 5399; kamu malı); archive.org/details/CSM_00034.
-% Baskıdan BlokFlüt için yazıldı: ezgi si♭ çalgılar için aktarıldı, ana ezginin ikinci yarısı ile trionun sonu bir oktav aşağıda. "D.C. al Fine" (baştan "Fine" yazan yere) yazılmadı.
+% Baskıdan Nota Akışı için yazıldı: ezgi si♭ çalgılar için aktarıldı, ana ezginin ikinci yarısı ile trionun sonu bir oktav aşağıda. "D.C. al Fine" (baştan "Fine" yazan yere) yazılmadı.
 !ff!c2 z2 !>!B3 A | G2 E2 C2 E2 | G2 GA G2 GA | !>!G8 ||
 !p!!>!G2 E z z4 | z2 E2 F2 G2 | e2 z2 e2 z2 | !>!c8 |
 !>!G2 E z z4 | z2 E2 F2 E2 | G2 z2 G2 z2 | !>!F8 |
@@ -70,7 +70,7 @@ Q:1/4=120
 K:C
 % Kaynak: Le régiment de Sambre et Meuse (French National Defile March); bando notası, 1. kornet partisi (düzenleme J. S. Seredy, 1946'da öldü, ve L. P. Laurendeau, 1916'da öldü).
 % Nota dizgisi: Maurice van Ploeg (MuseScore 2357331), PDMX veri kümesi, CC0 1.0 (kamu malına bırakılmış): zenodo.org/records/15571083.
-% BlokFlüt için: son bölümde ezgi trombon ve baritonda olduğundan, oradaki partiden yazıldı.
+% Nota Akışı için: son bölümde ezgi trombon ve baritonda olduğundan, oradaki partiden yazıldı.
 % 78. ölçünün ikinci vuruşundaki Sol, kaynağın kornet partisinde diyezsizdir; klarnet, pikolo ve flüt partilerindeki ve şarkının kendisindeki gibi diyezli yazıldı.
 !ff!!>!c3 (d/e/) | c(d/e/) c(d/e/) | cc/c/ cd | !>!(e2 c) z |
 !>!A3 (B/c/) | A(B/c/) A(B/c/) | AA/A/ AB | !>!(c2 A) z |
@@ -113,7 +113,7 @@ L:1/16
 Q:1/4=112
 K:C
 % Kaynak: Under the Double Eagle (Unter dem Doppeladler), March, op. 159; piyano baskısı, Whaley, Royce & Co., Toronto 1904 (W. R. & Co. 1070; kamu malı); archive.org/details/CSM_002169.
-% Baskıdan BlokFlüt için yazıldı: si♭ çalgıların rahat aralığına aktarıldı; ikinci bölüm sol eldeki bas ezgisidir. Baskıda trionun ardından marş baştan bir kez daha yazılıdır, burada yazılmadı.
+% Baskıdan Nota Akışı için yazıldı: si♭ çalgıların rahat aralığına aktarıldı; ikinci bölüm sol eldeki bas ezgisidir. Baskıda trionun ardından marş baştan bir kez daha yazılıdır, burada yazılmadı.
 !f!G2GG !>!G4 | G2GG !>!G4 | c2cc c2c2 | B2GG !>!G4 |
 _e2ee !>!e4 | d2dd !>!d4 | .A,.B,.^C.D .E2.^F2 | D2 z2 !>!d2 z2 |
 G2GG !>!G4 | G2GG !>!G4 | c2cc c2c2 | B2GG !>!G4 |
@@ -147,7 +147,7 @@ L:1/8
 Q:3/8=120
 K:G
 % Kaynak: The Washington Post, March; piyano baskısı, Bosworth & Co., Leipzig 1895 (B. & Co. 3037; kamu malı); archive.org/details/washingtonpostma00john.
-% Baskıdan BlokFlüt için yazıldı: sağ elin üst sesi, oktavla çift yazılan yerlerin alt oktavı. Sol elin cevapları trioda ve sonrasında es olarak bırakıldı.
+% Baskıdan Nota Akışı için yazıldı: sağ elin üst sesi, oktavla çift yazılan yerlerin alt oktavı. Sol elin cevapları trioda ve sonrasında es olarak bırakıldı.
 !ff!d2 ^d !>!e3- | e2 _e d2 ^c | d2 ^d !>!e3- | e2 _e d2 ^c |
 d2 ^d e2 _e | d2 ^c =c2 B | A2 z !>!d2 z | z2 !mf!d (d^cd) |:
 e z z (!>!e3 | f) z z (!>!f3 | a) z z g3- | g2 !p!g gfe |
@@ -184,7 +184,7 @@ L:1/4
 Q:1/2=120
 K:G
 % Kaynak: The Thunderer, March; bando partileri, Solo B♭ Cornet, Carl Fischer, New York 1889 (kamu malı); archive.org/details/imslp-thunderer-sousa-john-philip, s. 15.
-% Baskıdan BlokFlüt için yazıldı; ikinci kaynakla nota nota karşılaştırıldı (MuseScore 1955181, PDMX arşivi). Baskıda öbür çalgıların küçük yazılmış girişleri de çalınır; trillerin bitiş notaları yazılmadı.
+% Baskıdan Nota Akışı için yazıldı; ikinci kaynakla nota nota karşılaştırıldı (MuseScore 1955181, PDMX arşivi). Baskıda öbür çalgıların küçük yazılmış girişleri de çalınır; trillerin bitiş notaları yazılmadı.
 !ff!D3 E | F3 G | A B c ^c | d z z2 |:
 !trill!d4 | B z A z | G z E z | D4 |
 !trill!c4 | a z a z | !trill!B4 | g z g z |
@@ -222,7 +222,7 @@ L:1/8
 Q:3/8=120
 K:D
 % Kaynak: Semper Fidelis March; bando partileri, Solo B♭ Cornet, Carl Fischer, New York 1888 (kamu malı); archive.org/details/imslp-fidelis-sousa-john-philip, s. 10-11.
-% Baskıdan BlokFlüt için yazıldı. Trio öncesindeki 8 ölçülük davul solosunun yalnız son ölçüsü yazıldı; triodaki ezgi baskıda üç kez, burada iki kez çalınır.
+% Baskıdan Nota Akışı için yazıldı. Trio öncesindeki 8 ölçülük davul solosunun yalnız son ölçüsü yazıldı; triodaki ezgi baskıda üç kez, burada iki kez çalınır.
 !ff!!>!A z z !>!a2 (f/^d/ | e2) .c .A2 z | !>!A z z !>!a2 (f/^d/ | e2) .c .A2 B |
 c2 d e2 f | g2 f e2 d | c2 d c2 B | A2 ^G A2 B |:
 !f!!>!c2 z !>!c3- | cBA GAB | F z F B z B | A z A F z F |
@@ -258,7 +258,7 @@ L:1/8
 Q:1/2=112
 K:F
 % Kaynak: Alte Kameraden, Marsch; piyano baskısı, Friedrich Mörike Nachf., Stettin (kamu malı); archive.org/details/imslp-kameraden-teike-carl.
-% Baskıdan BlokFlüt için yazıldı: ezgi si♭ çalgılar için aktarıldı; ikinci bölümün ilk yarısı sol eldeki bas ezgisidir. "D.C. al Fine" (baştan "Fine" yazan yere) yazılmadı.
+% Baskıdan Nota Akışı için yazıldı: ezgi si♭ çalgılar için aktarıldı; ikinci bölümün ilk yarısı sol eldeki bas ezgisidir. "D.C. al Fine" (baştan "Fine" yazan yere) yazılmadı.
 !f!F2 z2 C=B,CF | A2 z2 FEFA | c2 cc c2 c2 | c2 z2 z4 |:
 !p!A2 z2 A2 z2 | A2 z2 A^GAB | c2 z2 c2 z2 | c2 z2 c=Bce |
 f2 z2 e2 z2 | d2 z c =B2 z c | e8- | e2 z2 z4 |
@@ -309,7 +309,7 @@ L:1/8
 Q:3/8=120
 K:G
 % Kaynak: The Liberty Bell, March; piyano baskısı, The John Church Company, Cincinnati 1893 (kamu malı); archive.org/details/imslp-bell-sousa-john-philip.
-% Baskıdan BlokFlüt için yazıldı: ezgi si♭ çalgılar için aktarıldı, "8va" işaretleri ve son bölümün oktavı aşağı alındı. Triodan sonraki ara bölümde basların cevabı ile üstteki ezgi tek seste birleşir.
+% Baskıdan Nota Akışı için yazıldı: ezgi si♭ çalgılar için aktarıldı, "8va" işaretleri ve son bölümün oktavı aşağı alındı. Triodan sonraki ara bölümde basların cevabı ile üstteki ezgi tek seste birleşir.
 !ff!(g2 f e2 _e | d2 ^c =c2 B) | .A.B.c B2 A | D2 z z2 d |:
 !p!B z B B^AB | g z d d z B | c2 c c2 d | e3- e2 c |
 !p!A z A A^GA | f z e e z c | B z B B z c | d3- d2 d |
@@ -357,7 +357,7 @@ L:1/8
 Q:1/2=112
 K:C
 % Kaynak: Entry of the Gladiators, March of Triumph; piyano baskısı, Hawkes & Son, London 1903 (H. & S. 3742; kamu malı); archive.org/details/IMSLP139233PMLP86290FUCIKEntryOfTheGladiatorsMarch.
-% Baskıdan BlokFlüt için yazıldı: marşın ilk bölümü bir oktav aşağıda; girişteki inişler, ikinci bölüm ve trionun ara bölümü sol eldeki ezgidir. Baskıdaki Fa majör triodan sonra başa dönülmez.
+% Baskıdan Nota Akışı için yazıldı: marşın ilk bölümü bir oktav aşağıda; girişteki inişler, ikinci bölüm ve trionun ara bölümü sol eldeki ezgidir. Baskıdaki Fa majör triodan sonra başa dönülmez.
 !f!!>!e6 ee | !>!e6 ee | (e_ed_d c=B_BA | _AG_GF E_ED^C) |
 !>!^f6 ff | !>!^f6 ff | (^f=fe_e d_dc=B | _BA_AG ^F=F=E^D) |
 !ff!!>!g6 gg | !>!g6 gg | !mf!(G,^G,A,^A, B,C^CD | ^DEF^F G^GAB) |:
@@ -633,7 +633,7 @@ L:1/8
 Q:3/8=112
 K:G
 % Kaynak: "Faust, a lyric drama in five acts", ses ve piyano, G. Schirmer, New York 1902, baskı no. 16100, s. 213-216
-% (https://archive.org/details/faustlyricdramai1902goun); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Koronun kendi içinde
+% (https://archive.org/details/faustlyricdramai1902goun); telif süresi dolmuş baskıdan Nota Akışı için yazıldı. Koronun kendi içinde
 % kapanan ana bölümü: tema, ara bölüm ve temanın dönüşü (1. tenor sesi); "Vers nos foyers" ile başlayan orta kesim ve son alınmadı.
 % Baskıda si bemol majör; burada trompetin rahat aralığı için sol majör okunur, fa majör duyulur.
 % Ayrı bir dizgiyle (MuseScore 5745717, kamu malı işareti, PDMX arşivi) nota nota karşılaştırıldı: 127 notanın hepsi aynı, yalnız
@@ -710,7 +710,7 @@ Q:1/4=132
 K:C
 % Kaynak: Nathan C. Lombard, "The Trumpeters' Manual, for the use of trumpeters in the military and naval forces of the United
 % States", 2. baskı, John Worley Company, Boston 1910, s. 86, No. 26 "Reveille, Army & Navy"
-% (https://archive.org/details/trumpetersmanual00lomb); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Borunun tamamı; baştan
+% (https://archive.org/details/trumpetersmanual00lomb); telif süresi dolmuş baskıdan Nota Akışı için yazıldı. Borunun tamamı; baştan
 % tekrar (D.C., "End" işaretine kadar) açık yazıldı.
 % Ayrı bir dizgiyle (MuseScore 5848311, Amerikan boru çağrıları kitapçığı, CC0, PDMX arşivi) nota nota karşılaştırıldı: aynı.
 G | c(e/c/) Ge | c(e/c/) Ge | c(e/c/) Gc | (e2 c)G |
@@ -792,7 +792,7 @@ L:1/8
 Q:1/4=100
 K:Bb
 % Kaynak: John Stanley, "Ten Voluntaries for the Organ or Harpsichord", Op. VI, No. 5, s. 12, eski Londra baskısı (tarama 1785 diye
-% kayıtlı, https://archive.org/details/tenvoluntariesfo00stan); telif süresi dolmuş baskıdan BlokFlüt için yazıldı. Orgun trompet
+% kayıtlı, https://archive.org/details/tenvoluntariesfo00stan); telif süresi dolmuş baskıdan Nota Akışı için yazıldı. Orgun trompet
 % sesiyle çalınan "Andante Largo" bölümünün başından ilk tam kapanışa kadar; ardından gelen yankılı bölüm ve son alınmadı. Çift
 % notalarda üstteki ses alındı. Baskıda re majör; burada si bemol majör okunur, la bemol majör duyulur.
 % İki ayrı dizgiyle nota nota karşılaştırıldı: orgun kendisi (MuseScore 1814311, kamu malı işareti) aynı; trompet uyarlaması
@@ -1146,10 +1146,14 @@ gg ff | g/a/b/g/ e/f/g/e/ | f2 z2 |]
     'handel-largo', 'handel-lascia', 'londonderry-air', 'verdi-va-pensiero', 'verdi-la-donna-e-mobile', 'katibim',
     'puccini-nessun-dorma', 'mozart-nachtmusik', 'beethoven-7-senfoni', 'caykovski-kugu-golu',
     'caykovski-uyuyan-guzel-valsi', 'strauss-mavi-tuna', 'smetana-moldau', 'borodin-polovec-dansi', 'greensleeves',
-    'offenbach-barcarolle', 'schubert-serenat', 'verdi-aida-zafer-marsi', 'caykovski-napoli-dansi',
-    'verdi-brindisi', 'rossini-william-tell', 'bizet-toreador', 'offenbach-cancan', 'mendelssohn-dugun-marsi',
-    'radetzky-marsi', 'sousa-yildizlar', 'bach-jesu-joy', 'bach-wachet-auf', 'ravel-bolero', 'beethoven-turk-marsi',
-    'vivaldi-ilkbahar', 'caykovski-findikkiran-mars', 'brahms-macar-dansi-5', 'joplin-entertainer',
-    'grieg-dag-krali'
+    'offenbach-barcarolle', 'schubert-serenat', 'auld-lang-syne', 'gruber-sessiz-gece', 'cottrau-santa-lucia',
+    'bishop-home-sweet-home', 'holst-thaxted', 'larionov-kalinka', 'giordani-caro-mio-ben',
+    'dvorak-annemin-ogrettigi', 'verdi-aida-zafer-marsi', 'caykovski-napoli-dansi', 'verdi-brindisi',
+    'rossini-william-tell', 'bizet-toreador', 'offenbach-cancan', 'mendelssohn-dugun-marsi', 'radetzky-marsi',
+    'sousa-yildizlar', 'bach-jesu-joy', 'bach-wachet-auf', 'ravel-bolero', 'beethoven-turk-marsi',
+    'vivaldi-ilkbahar', 'grieg-asenin-olumu', 'de-curtis-torna-a-surriento', 'denza-funiculi-funicula',
+    'kara-gozler', 'iradier-la-paloma', 'rosas-sobre-las-olas', 'elgar-nimrod', 'mozart-ave-verum',
+    'liszt-ask-dusu', 'bach-gounod-ave-maria', 'donizetti-una-furtiva-lagrima', 'leoncavallo-mattinata',
+    'caykovski-findikkiran-mars', 'brahms-macar-dansi-5', 'joplin-entertainer', 'grieg-dag-krali'
   ]);
 })(typeof window !== 'undefined' ? window : globalThis);

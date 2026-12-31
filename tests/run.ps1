@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Opens a BlokFlut page in headless Edge (or Chrome) and prints the result.
+  Opens a page of the app in headless Edge (or Chrome) and prints the result.
 
 .DESCRIPTION
   Start the local server first (service workers and fetch need http, not file://):

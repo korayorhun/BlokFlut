@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the 12-hole ocarina in alto C: its drawing beside the score, its small pictures in lists, and its flow, in
+ * Nota Akışı — the 12-hole ocarina in alto C: its drawing beside the score, its small pictures in lists, and its flow, in
  * which the notes come from the right into its holes.
  *
  * An ocarina's holes lie all over its body, so that the flow cannot run into a picture of it as it does into the

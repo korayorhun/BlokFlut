@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the sounds of the instruments other than the recorder (that one is made in audio.js).
+ * Nota Akışı — the sounds of the instruments other than the recorder (that one is made in audio.js).
  *
  * Each has a few short recordings, one for every three or four notes (audio/<sound>/<midi>.mp3; where they come from and
  * under which licence: audio/LICENSES.md). A note plays the nearest one a little faster or slower. What is struck or

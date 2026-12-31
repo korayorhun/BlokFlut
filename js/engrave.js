@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — engrave: a score as abcjs draws it, with what it leaves lying on each other put right.
+ * Nota Akışı — engrave: a score as abcjs draws it, with what it leaves lying on each other put right.
  *
  * abcjs 6.7.3 sets one voice well. It does not look from one voice to another, nor at the note names and finger numbers
  * that this app adds, and it breaks lines without carrying on what has begun. What the parsed tune tells wrongly is put
