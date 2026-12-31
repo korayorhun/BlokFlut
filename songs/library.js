@@ -4357,6 +4357,8 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   const OWN_GROUPS = ['Adım adım', 'Marşlar', 'Dünya marşları', 'Kolay parçalar', 'Orta parçalar', 'Zor parçalar', 'Ünlü ezgiler'];
   // Which of the songs above suit another instrument as well: ids by the instrument's (its own song file says them).
   const shared = {};
+  // For an instrument that takes over every one of them, how each stands in its list: a function of the song.
+  const whole = {};
 
   // Sentences that hold for the recorder only: its fingers and holes, the steps of its course, and notes by the names they
   // have in its key.
@@ -4377,12 +4379,14 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
   /**
    * The songs for an instrument, in the order of its list. The melodies of this file are the recorder's; another
    * instrument has its own pieces and takes over the marches and tunes that suit it. The piano and the guitar, which
-   * play more than a melody, have a version of their own of every march and take over nothing.
+   * play more than a melody, have a version of their own of every march and take over nothing. The soprano recorder has
+   * all of the alto's.
    */
   function songsFor(instrument) {
     const mine = songs.filter((s) => s.instrument === instrument);
     const common = songs.filter((s) => !s.instrument);
     if (instrument === 'alto') return songs.filter((s) => !s.instrument || s.instrument === instrument);
+    if (whole[instrument]) return mine.concat(common.map(whole[instrument]));
     if (!shared[instrument]) return mine.concat(common);
     const taken = shared[instrument].map((id) => common.find((s) => s.id === id)).filter(Boolean)
       .map((s) => Object.assign({}, s, { group: s.group === 'Marşlar' ? 'Marşlar' : 'Ünlü ezgiler', tip: adviceFor(instrument, s) }));
@@ -4394,5 +4398,13 @@ g/a/g/f/ e c | g/a/g/f/ e c | c G c2 | c G c2 |]
     shared[instrument] = ids;
   }
 
-  BF.library = { songs, add, songsFor, shared, share, groups: GROUPS, ownGroups: OWN_GROUPS };
+  function shareAll(instrument, forIt) {
+    const made = new Map();
+    whole[instrument] = (s) => {
+      if (!made.has(s)) made.set(s, forIt(s));
+      return made.get(s);
+    };
+  }
+
+  BF.library = { songs, add, songsFor, shared, share, shareAll, groups: GROUPS, ownGroups: OWN_GROUPS };
 })(typeof window !== 'undefined' ? window : globalThis);

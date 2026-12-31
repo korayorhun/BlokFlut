@@ -1030,10 +1030,10 @@
    * With an `instrument` other than the recorder (BF.instruments) the song, which is written at the pitch it sounds,
    * goes where that instrument's player reads it and then, with autoOctave, to the key and octave that suit it best
    * (`move`, in semitones). A song made for the instrument (`written`: its own lessons) stands as it should already, or
-   * always equally far from it (instrument.ownShift).
+   * always equally far from it: instrument.ownShift, and `placed` for one that has a place of its own (song.placed).
    */
   function prepare(abc, options) {
-    const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false }, options);
+    const o = Object.assign({ transpose: 0, autoOctave: true, names: true, instrument: null, written: false, placed: 0 }, options);
     const poly = !!(o.instrument && o.instrument.poly);
     const clef = o.instrument && o.instrument.clef;
     const source = oneTempo(clef ? dropClefs(abc) : abc);
@@ -1049,10 +1049,11 @@
     const user = o.transpose | 0;
     const inst = o.instrument && o.instrument.fit ? o.instrument : null;
     const midis = base.events.filter((e) => e.kind === 'note').flatMap((e) => (e.notes || [e]).map((n) => n.midi + (inst ? -inst.concert : user)));
-    const auto = o.autoOctave && !inst ? bestOctave(midis) : 0;
+    // A song with a place of its own has it beside the alto's, so it follows it into the octave that suits the alto.
+    const auto = !o.autoOctave || (inst && !o.placed) ? 0 : bestOctave(inst ? midis.map((m) => m + inst.concert + user) : midis);
     let move = inst && o.autoOctave && !o.written ? inst.move(midis, songInfo.key) : 0;
     // The user's own shift comes on top of the move: taken into it, the best key would only undo it.
-    let shift = user + 12 * auto + (!inst ? 0 : o.written ? inst.ownShift : move - inst.concert);
+    let shift = user + 12 * auto + (!inst ? 0 : o.written ? inst.ownShift + o.placed : move - inst.concert);
     let text = abc;
     let warning = null;
     const several = tunes[0].lines.some((l) => l.staff && (l.staff.length > 1 || l.staff[0].voices.length > 1));

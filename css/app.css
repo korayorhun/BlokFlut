@@ -188,12 +188,14 @@ a { color: var(--accent); }
 dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 .dlg-inst .dlg-body { padding-bottom: 20px; }
 .inst-lead { margin: 0 0 14px; }
-.inst-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.inst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .inst-card {
   display: grid; justify-items: center; align-content: start; gap: 2px; padding: 16px 10px 14px; text-align: center;
   border-radius: 16px; border: 1px solid var(--line-strong); background: var(--raised); cursor: pointer;
   transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
+/* A left-handed player's instrument, whose text is turned back where it is drawn (js/fretboard.js, js/flow.js). */
+svg.is-left, .flow.is-left > canvas, .flow.is-left > .flow-stand { transform: scaleX(-1); }
 .inst-card svg { width: 96px; height: 96px; margin-bottom: 6px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28)); }
 .inst-card b { font-size: 16.5px; }
 .inst-card small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
@@ -212,7 +214,7 @@ dialog.dlg-inst { width: min(720px, calc(100vw - 20px)); }
 @media (max-height: 500px) {
   .inst-btn { height: 34px; }
   .inst-btn svg { width: 26px; height: 26px; }
-  .inst-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .inst-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .inst-card { padding: 10px 3px; }
   .inst-card svg { width: 52px; height: 52px; }
   .inst-card b { font-size: 13px; }
@@ -715,6 +717,7 @@ dialog::backdrop { background: var(--backdrop); }
 .mine-list li span { flex: 1; font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mine-list .empty { color: var(--muted); justify-content: center; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.chart-system { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .chart-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
 .chart-cell {

@@ -1,10 +1,12 @@
 /*
- * BlokFlüt — note naming (Turkish solfège) and alto recorder fingerings.
+ * BlokFlüt — note naming (Turkish solfège) and recorder fingerings, by the notes of the alto recorder. A soprano takes
+ * the same fingers for the notes a fourth lower (instruments.js).
  *
  * Fingerings are for an alto (treble) recorder in F with baroque (English) fingering, which is what
  * most alto recorders use (Yamaha YRA-28B / YRA-302B and similar). Data was cross-checked against the
  * Yamaha baroque fingering chart and the Dolmetsch text chart; the two agree everywhere except a few
- * notes above D6, where the Yamaha variant is used because it matches the most common school altos.
+ * notes above D6, where the Yamaha variant is used because it matches the most common school altos. Yamaha's chart for
+ * the soprano has the same fingers for all 27 notes.
  */
 (function (root) {
   'use strict';
@@ -88,6 +90,18 @@
     90: 'hxoxxxox', // F#6
     91: 'hxoxxoxo'  // G6
   };
+  /*
+   * The notes for which a recorder with German fingering takes other fingers: on a soprano Fa and Fa♯ in both octaves, the
+   * high Sol♯ and the highest Do♯. Yamaha's and Mollenhauer's charts for the German soprano agree on all of them.
+   */
+  const GERMAN_FINGERINGS = {
+    70: 'xxxxxooo', // Bb4
+    71: 'xxxxoxxx', // B4
+    82: 'hxxxxooo', // Bb5
+    83: 'hxxxoxox', // B5
+    85: 'hxxxoxxx', // C#6
+    90: 'hxoxxoxx'  // F#6
+  };
 
   const ALTO = { min: 65, max: 91, comfortMax: 86, name: 'Alto (Fa) blok flüt' };
 
@@ -108,9 +122,17 @@
     79: 'Başparmak açık; yalnız 2 kapalı.',
     80: 'Başparmak ve 1 açık; 2\'den 6\'ya kadar kapalı.'
   };
+  const GERMAN_TIPS = {
+    70: 'Sağ elde yalnız işaret parmağı kapalı.',
+    71: 'Çatal parmak: 4 açık; 5, 6 ve 7 kapalı.',
+    82: 'Sağ elde yalnız işaret parmağı kapalı.',
+    83: 'Çatal parmak: 4 ve 6 açık; 5 ve 7 kapalı.',
+    85: 'Çatal parmak: 4 açık; 5, 6 ve 7 kapalı.',
+    90: 'Çatal parmak: 2 ve 5 açık; 3, 4, 6 ve 7 kapalı.'
+  };
 
-  function fingering(midi) {
-    return ALTO_FINGERINGS[midi] || null;
+  function fingering(midi, german) {
+    return (german && GERMAN_FINGERINGS[midi]) || ALTO_FINGERINGS[midi] || null;
   }
 
   function inRange(midi) {
@@ -123,15 +145,16 @@
     return 'çok ince';
   }
 
-  function tips(midi) {
-    const f = fingering(midi);
+  function tips(midi, german) {
+    const f = fingering(midi, german);
     if (!f) {
       return [midi < ALTO.min
         ? 'Bu nota alto flüt için fazla kalın. "Ton" ayarından oktavı yükselt.'
         : 'Bu nota alto flüt için fazla ince. "Ton" ayarından oktavı düşür.'];
     }
     const out = [];
-    if (NOTE_TIPS[midi]) out.push(NOTE_TIPS[midi]);
+    const own = (german && GERMAN_TIPS[midi]) || NOTE_TIPS[midi];
+    if (own) out.push(own);
     if (f[0] === 'h') {
       out.push('Başparmak yarım: deliği tırnağınla kapat, üstte küçük bir aralık bırak.');
       out.push('İnce notalarda biraz daha hızlı üfle ama sertleşme.');
@@ -140,7 +163,7 @@
   }
 
   BF.notes = {
-    SOLFEGE, LETTERS, NATURAL_PC, ALTO, FINGER_NAMES, FINGERINGS: ALTO_FINGERINGS,
+    SOLFEGE, LETTERS, NATURAL_PC, ALTO, FINGER_NAMES, FINGERINGS: ALTO_FINGERINGS, GERMAN_FINGERINGS,
     spell, noteName, sciName, midiToFreq, fingering, inRange, registerLabel, tips
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,15 +1,16 @@
 # BlokFlüt
 
-Blok flüt, piyano, klasik gitar, mandolin, trompet, bariton ve okarina için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
+Alto ve soprano blok flüt, piyano, klasik gitar, mandolin, trompet, bariton ve okarina için adım adım çalışma uygulaması: nota, nereye basacağını gösteren enstrüman resmi, çalınacak yere doğru akan notalar ve ayarlanabilir hız. Enstrümanını en üstten seçersin; şarkılar, çalışmalar ve ses ona göre gelir.
 
 **Uygulamayı aç:** https://korayorhun.github.io/BlokFlut/
 
 | Enstrüman | Akışta notalar | Kendi notaları |
 |---|---|---|
 | **Alto (Fa) blok flüt** | sağdan sola akar, kapatacağın deliklere girer | 16 adım; 22 marş ve kolaydan zora 99 ünlü ezgi |
+| **Soprano (Do) blok flüt** | altodaki gibi; parmaklar aynı, notaların adı başka; barok ya da Alman parmak sistemi | 16 adım; altonun bütün marşları ve ezgileri, sopranoya göre yazılmış |
 | **Piyano** | yukarıdan düşer, üstünde parmak numarasıyla; süresi boyunca tuşunda yanar | 13 adım; iki elle çalınan 22 marş ve 44 piyano parçası |
-| **Klasik gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır | 12 adım; melodisi ve bası birlikte 22 marş ve 32 gitar parçası |
-| **Mandolin** | gitardaki gibi, dört çift telin üstünde | 11 adım; Napoli şarkılarından Csárdás'a, mandolin için yazılmış ya da ona yakışan 29 parça |
+| **Klasik gitar**, **solak gitar** | tellerin üstünde sağdan sola akar, sapta basılacak yere varır; solakta sap sağda durur, notalar soldan gelir | 12 adım; melodisi ve bası birlikte 22 marş ve 32 gitar parçası |
+| **Mandolin** | gitardaki gibi, dört çift telin üstünde; solak düzeni ayarlarda | 11 adım; Napoli şarkılarından Csárdás'a, mandolin için yazılmış ya da ona yakışan 29 parça |
 | **Trompet (Si♭)** | sağdan sola akar, basacağın pistonları içeri iter | 12 adım; 9 ünlü dünya marşı, trompetin bilinen ezgileri ve boru çağrılarından 28 parça |
 | **Bariton (Si♭)** | trompetteki gibi; parmaklar aynı, ses bir oktav kalın; sol ya da fa anahtarı | 12 adım; 9 ünlü dünya marşı, bando soloları ve şarkılardan 28 parça |
 | **Okarina (12 delikli, Alto Do)** | sağdan sola akar, kapatacağın deliklere girer; on parmağın sırası solda | 14 adım; okarinanın 21 notasına sığan 19 marş ve 68 ünlü ezgi |
@@ -28,7 +29,7 @@ Blok flüt, piyano, klasik gitar, mandolin, trompet, bariton ve okarina için ad
 
 Her enstrümanın listesi ayrıdır: önce kendi **Adım adım** yolu, sonra marşlar ve o enstrümanın kendi parçaları (kolay, orta, zor), en sonda ona yakışan ünlü ezgiler gelir. Her eserin başlığının altında kısa bir çalışma notu durur.
 
-- **Blok flüt:** Händel'in alto blok flüt için yazdığı sonatlardan sekiz bölüm; Bach, Mozart, Beethoven, Schubert, Chopin, Çaykovski, Dvořák, Grieg ve Brahms'ın sevilen ezgileri; Vivaldi'nin Mevsimler'i, Pachelbel'in Kanon'u, Saint-Saëns'ın Kuğu'su, Fauré'nin Pavane'ı, Smetana'nın Moldau'su, Borodin'in Poloveç Dansları, Ravel'in Boléro'su; operalardan Verdi, Puccini, Mascagni, Bizet, Delibes ve Offenbach; Kâtibim, Yine Bir Gülnihal, Londonderry Air ve Greensleeves.
+- **Blok flüt** (alto ve soprano)**:** Händel'in alto blok flüt için yazdığı sonatlardan sekiz bölüm; Bach, Mozart, Beethoven, Schubert, Chopin, Çaykovski, Dvořák, Grieg ve Brahms'ın sevilen ezgileri; Vivaldi'nin Mevsimler'i, Pachelbel'in Kanon'u, Saint-Saëns'ın Kuğu'su, Fauré'nin Pavane'ı, Smetana'nın Moldau'su, Borodin'in Poloveç Dansları, Ravel'in Boléro'su; operalardan Verdi, Puccini, Mascagni, Bizet, Delibes ve Offenbach; Kâtibim, Yine Bir Gülnihal, Londonderry Air ve Greensleeves.
 - **Piyano:** Anna Magdalena Defteri'nden üç Menuet, bir Marş ve Musette; Bach'ın Do majör Prelüd'ü ve ilk Envansiyon'u; Mozart'ın Alla Turca'sı, K. 545 Sonat'ı ve çocukken yazdığı Menuet; Beethoven'ın Für Elise'si, Ay Işığı ve Patetik Sonat'ının Adagio'su; Chopin'in üç Prelüd'ü, Mi bemol majör Noktürn'ü, La minör Vals'i ve Dakika Valsi; Schubert'in 3. Müzikal An'ı; Schumann'ın Gençlik Albümü'nden yedi parça ve Träumerei; Burgmüller'in Op. 100'ünden beş, Çaykovski'nin Çocuk Albümü'nden üç parça; Brahms'ın La bemol majör Vals'i, Debussy'nin Clair de lune'ü, Joplin'in The Entertainer'ı ve Maple Leaf Rag'i, Satie'nin Gymnopédie'si ve Gnossienne'i, Clementi'nin Sonatin'i, Streabbog'un Vals'i.
 - **Klasik gitar:** Tárrega'nın Recuerdos de la Alhambra'sı, Lágrima'sı, Adelita'sı, Marieta'sı ve Gran Vals'i; Albéniz'in Asturias'ından ana tema; İspanyol Romansı; Milán'ın 6. Pavana'sı ve Sanz'ın Canarios'u (eski tabulaturlardan); Bach'ın Re minör Prelüd'ü ve Mi minör Bourrée'si; Sor'dan yedi, Carcassi'den üç etüt; Giuliani, Carulli, Aguado, Mertz ve Coste'tan etütler, bir kapris, valsler ve kısa parçalar.
 - **Mandolin:** Monti'nin Csárdás'ı; Santa Lucia, Funiculì Funiculà, Torna a Surriento, Ciribiribin, La Paloma, Sobre las Olas, Kara Gözler, Korobeyniki, El Choclo ve Kâtibim; Vivaldi'nin Re majör konçertosundan Largo; Beethoven'ın mandolin için yazdığı Sonatin, Mozart'ın Komm, liebe Zither'i ve Don Giovanni'deki serenadın mandolin partisi; Gervasio, Barbella, Cocchi ve adı bilinmeyen bir bestecinin mandolin için yazdıklarından bölümler; halk ezgilerinden Tarantella napoletana, The Irish Washerwoman, Soldier's Joy, Arkansas Traveler, Fisher's Hornpipe ve Devil's Dream.
@@ -44,7 +45,7 @@ Bir enstrümanın kendi parçaları kendiliğinden kaydırılmaz; kimisi o enstr
 
 **Blok flütün klasikleri** kolay, orta ve zor diye üçe ayrılır: Bach (Air, Arioso, Jesu Joy, Wachet auf, Sheep May Safely Graze, Siciliano, Bourrée, Musette, Badinerie), Beethoven (5., 7. ve 9. Senfoni, Pastoral, Für Elise, Menuet, Patetik, Romans, Türk Marşı), Mozart (40. Senfoni, Alla Turca, Eine kleine Nachtmusik, Klarnet Konçertosu, Papageno, Voi che sapete, K. 545 sonatı), Çaykovski (Kuğu Gölü, Küçük Kuğular, Napoli Dansı, Fındıkkıran, Kamış Flütler, Şeker Perisi, Çiçeklerin Valsi, Eski Fransız Şarkısı, Tatlı Rüya, İtalyan Şarkısı, Uyuyan Güzel Valsi, 1. Piyano Konçertosu), Vivaldi'nin Dört Mevsim'i, Pachelbel'in Kanon'u, Schubert'in Serenat'ı, Ave Maria'sı ve Alabalık'ı, Chopin'in Noktürn'ü, Mendelssohn'un Düğün Marşı, Verdi'nin Aida'sı ve La donna è mobile'si, La Marseillaise, Gluck'un Kutsal Ruhların Dansı, Rossini'nin Guillaume Tell Uvertürü, Grieg'in Peer Gynt'ü, Bizet'nin Habanera'sı ve Toreador'u, Offenbach'ın Can-can'ı ve Barkarol'ü, Boccherini'nin Menuet'i, oğul Strauss'un Mavi Tuna'sı, baba Strauss'un Radetzky Marşı, Elgar'ın Pomp and Circumstance'ı, Sousa'nın The Stars and Stripes Forever'ı, Händel'in Largo'su ve Sarabande'ı, Dede Efendi'nin Gülnihal'i, Schumann, Dvořák, Brahms, Satie, Joplin; alto flüt için yazılanlardan da Händel'in blok flüt sonatları ve Marcello'nun Ciaccona'sı.
 
-Blok flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi ve başparmak deliği yarım açık çalınan ince seslerden geçerek İzmir Marşı'nın notalarına kadar gider.
+Alto flütün Adım adım yolu ilk sesten (Mi) başlar; sol el, sağ el, çatal parmak Si♭, Fa majör gamı, bağlı çalma, noktalı marş ritmi ve başparmak deliği yarım açık çalınan ince seslerden geçerek İzmir Marşı'nın notalarına kadar gider. Soprano flütünki aynı parmak sırasını izler: Si, La ve Sol ile başlar, çatal parmağı Fa'dır.
 
 ## Kurulum
 
@@ -83,6 +84,7 @@ Kendiliğinden gelir. Uygulama her açılışta ve açık kaldıkça birkaç saa
    - Yuvarlağın sırası teli, içindeki sayı perdeyi gösterir; **0** boş teldir. En üstteki en ince teldir.
    - Vardığı anda basılacak yer mavi olur ve tel titrer; boş telde telin adı mavi olur. İnce halka, sıradaki notanın yeridir.
    - Gitarda bas notaları turuncudur; melodi mavi kalır.
+   - Solaksan enstrüman seçerken **Solak gitar**'ı seç; mandolinde Ayarlar → **Çalış düzeni**. Sap aynadaki gibi sağda durur, notalar soldan sağa akar, çalışma notlarındaki sağ ve sol el yer değiştirir. Teller de ters takılı olmalıdır: en kalın tel yine üstte, yüzüne yakın.
 9. **Akış**, trompette ve baritonda: notalar sağdan sola akar ve çalınacağı anda pistonların düğmelerini içeri iter.
    - Her yuvarlak, basacağın bir pistondur; içindeki sayı pistonun numarasıdır, **1** ağızlığa en yakın olandır. Uzun boş halka (**0**) pistonsuz notadır.
    - Aynı pistonla birkaç nota çıkar: hangisi olduğunu altındaki ad söyler. Kalın seslerde adın üstünde küçük “kalın”, ince seslerde “ince” yazar.
@@ -120,7 +122,9 @@ Eşlik ettiğin kayıt başka bir tondaysa **Ayarlar → Ton** ile yarım ses ka
 | N | Nota adlarını göster / gizle |
 | ? | Yardım |
 
-Parmak tablosu **barok (İngiliz)** sistemdir; alto flütlerin çoğu böyledir. Flütünde "German" yazıyorsa bazı notaların parmak pozisyonu farklıdır.
+Alto flütün parmak tablosu **barok (İngiliz)** sistemdir; alto flütlerin çoğu böyledir. Flütünde "German" yazıyorsa bazı notaların parmak pozisyonu farklıdır.
+
+Soprano flütte iki sistem de vardır: önden 4. delik 5.'den küçükse flütün **barok**, büyükse **Alman** sistemidir. Ayarlar → **Parmak sistemi**'nden ya da parmak tablosunun üstünden seç; Fa, Fa♯ ve ince Sol♯ ona göre gösterilir.
 
 ## Yeni şarkı ekleme
 
@@ -167,6 +171,7 @@ python -m http.server 8765 --bind 127.0.0.1
 | `js/video.js` | Dinleyerek çalış: YouTube oynatıcısı, tekrar eden bölüm, duyulan notalar |
 | `js/app.js` | Arayüz |
 | `songs/library.js` | Blok flütün şarkıları, marşlar ve enstrümanların listeleri |
+| `songs/soprano.js` | Altonun şarkılarını soprano flüte yerleştirir, çalışma notlarındaki nota adlarını çevirir |
 | `songs/lessons.js` | Öteki enstrümanların Adım adım yolları |
 | `songs/piano.js`, `guitar.js`, `mandolin.js`, `trumpet.js`, `baritone.js`, `ocarina.js` | Her enstrümanın kendi parçaları ([kaynaklar](songs/LICENSES.md)) ve ortak listeden ona uyanlar |
 | `sw.js`, `manifest.webmanifest` | Kurulum, internetsiz çalışma, güncelleme |

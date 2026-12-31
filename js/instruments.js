@@ -394,6 +394,27 @@
     });
   }
 
+  // ------------------------------------------------------------------ left-handed players
+
+  /** Advice for a left-handed player: what it says of one hand goes for the other. */
+  function swapHands(text) {
+    return text.replace(/([Ss])(ol|ağ)(?= el(?:$|[^a-zçğıöşü]|i|le|de))/g, (_, s, side) => s + (side === 'ol' ? 'ağ' : 'ol'));
+  }
+
+  /**
+   * The same strings for a left-handed player, whose instrument is strung the other way round: the neck points to the
+   * right, the right hand presses and the left one plucks. The views draw everything in a mirror (`left`); the thinnest
+   * string stays on top, and so do the places and the fingers what they are.
+   */
+  function leftHanded(inst, name, full) {
+    return Object.assign({}, inst, {
+      left: true, hand: 'left', name, full, about: 'Sap sağda, notalar soldan akar',
+      tips(m, ev) { return inst.tips.call(this, m, ev).map(swapHands); },
+      tipsAll(ev) { return inst.tipsAll.call(this, ev).map(swapHands); },
+      advice: swapHands
+    });
+  }
+
   // ------------------------------------------------------------------ piano keys
 
   // Where each key lies among the black ones: that is how a pianist finds it.
@@ -497,6 +518,11 @@
     concert: 0,
     // Where a player can choose the clef, the one that is read here, 'treble' or 'bass'; null where the songs bring theirs.
     clef: null,
+    // The same for the two ways of a recorder's fingers, 'baroque' or 'german', and for the hand that plucks the strings,
+    // 'right' or 'left' (where that is the left one, `left` tells the views to draw it all in a mirror).
+    system: null,
+    hand: null,
+    left: false,
     // How far from the way they are written its own songs (song.instrument) stand for it, in semitones.
     ownShift: 0,
     comfortMin: 60, comfortMax: 84,
@@ -517,6 +543,8 @@
     /** The same for the several notes of a moment (`notes` and `held` of an event), on an instrument that can play them. */
     whereAll() { return ''; },
     tipsAll() { return []; },
+    /** A song's advice as it goes for this player. */
+    advice(tip) { return tip; },
     /** Gives the notes of a song what depends on their neighbours (a string's place on the neck). */
     prepare() {},
     move(midis, key) { return bestMove(this, midis, key); }
@@ -531,7 +559,7 @@
 
   define({
     id: 'alto', family: 'holes', sound: 'recorder',
-    name: 'Blok flüt', about: 'Notalar sağdan deliklere akar', full: 'Alto (Fa) blok flüt', of: 'alto flütün', to: 'alto flüte', mine: 'flütünü',
+    name: 'Alto blok flüt', about: 'Büyük flüt: en kalın nota Fa', full: 'Alto (Fa) blok flüt', of: 'alto flütün', to: 'alto flüte', mine: 'flütünü',
     chart: 'Alto blok flüt parmak tablosu', chartShort: 'Parmak tablosu', outText: 'alto aralığı dışında',
     min: N.ALTO.min, max: N.ALTO.max, comfortMax: N.ALTO.comfortMax,
     firstSong: 'izmir-marsi', lessons: 'Adım adım',
@@ -540,6 +568,29 @@
     where: N.registerLabel,
     tips: N.tips
   });
+
+  // A soprano's fingers give the note a fourth below the one that they give on an alto.
+  const TO_ALTO = 5;
+  const sopranoWith = (german) => ({
+    system: german ? 'german' : 'baroque',
+    fingering(m) { return N.fingering(m + TO_ALTO, german); },
+    tips(m) { return this.inRange(m) ? N.tips(m + TO_ALTO, german) : tooFar(this, m); }
+  });
+
+  define(Object.assign({
+    id: 'soprano', family: 'holes', sound: 'recorder',
+    name: 'Soprano blok flüt', about: 'Okullardaki flüt: en kalın nota Do', full: 'Soprano (Do) blok flüt', of: 'soprano flütün', to: 'soprano flüte', mine: 'flütünü',
+    chart: 'Soprano blok flüt parmak tablosu', chartShort: 'Parmak tablosu', outText: 'soprano aralığı dışında',
+    // It is written an octave lower than it sounds.
+    concert: 12,
+    min: N.ALTO.min - TO_ALTO, max: N.ALTO.max - TO_ALTO, comfortMax: N.ALTO.comfortMax - TO_ALTO,
+    // The player's own songs keep their notes and move by octaves only, as on the alto. The alto's songs stand where they
+    // take the alto's fingers (songs/soprano.js).
+    fit: { octaves: true, low: 1, high: 1 },
+    firstSong: 'soprano-01', lessons: 'Adım adım',
+    word(m) { const r = N.registerLabel(m + TO_ALTO); return r === 'kalın' ? '' : r; },
+    where(m) { return N.registerLabel(m + TO_ALTO); }
+  }, sopranoWith(false)));
 
   define({
     id: 'piano', family: 'keys', sound: 'piano',
@@ -691,6 +742,8 @@
     }
   });
 
+  for (const inst of list) if (inst.family === 'strings') inst.hand = 'right';
+
   function stringText(p) {
     return p ? (p.string + 1) + '. tel, ' + (p.fret ? p.fret + '. perde' : 'boş') : '';
   }
@@ -787,11 +840,25 @@
 
   const get = (id) => list.find((x) => x.id === id) || list[0];
 
-  const bassClef = { baritone: inBassClef(get('baritone')) };
-  /** The instrument as a player of this clef reads it, where there is a choice; else as it is. */
-  const inClef = (id, clef) => (clef === 'bass' && bassClef[id]) || get(id);
+  // The choices that a player has with an instrument, and the instrument with each that is not the usual one.
+  const CHOICES = ['clef', 'system', 'hand'];
+  const variants = {
+    baritone: { clef: { bass: inBassClef(get('baritone')) } },
+    soprano: { system: { german: Object.assign({}, get('soprano'), sopranoWith(true)) } },
+    guitar: { hand: { left: leftHanded(get('guitar'), 'Solak gitar', 'Klasik gitar (solak)') } },
+    mandolin: { hand: { left: leftHanded(get('mandolin'), 'Solak mandolin', 'Mandolin (solak)') } }
+  };
+  /** The instrument as this player has it: `own` are the choices made ({ clef, system, hand }), any of them or none. */
+  function as(id, own) {
+    const other = variants[id];
+    for (const key of CHOICES) {
+      const inst = other && own && other[key] && other[key][own[key]];
+      if (inst) return inst;
+    }
+    return get(id);
+  }
 
   // How each family is drawn; the files that draw them add themselves (see flow.js for what a view has to offer).
   BF.views = BF.views || {};
-  BF.instruments = { list, get, inClef, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, arrangeTogether, isBlack, clamp, VALVES };
+  BF.instruments = { list, get, as, CHOICES, swapHands, fifthsOf, movedFifths, movedKey, bestMove, arrangeStrings, arrangeTogether, isBlack, clamp, VALVES };
 })(typeof window !== 'undefined' ? window : globalThis);

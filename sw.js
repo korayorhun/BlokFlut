@@ -43,6 +43,7 @@ const ASSETS = [
   'js/app.js',
   'songs/library.js',
   'songs/lessons.js',
+  'songs/soprano.js',
   'songs/piano.js',
   'songs/guitar.js',
   'songs/mandolin.js',

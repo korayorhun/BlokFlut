@@ -1,7 +1,7 @@
 /*
- * BlokFlüt — alto recorder drawing.
+ * BlokFlüt — recorder drawing, the same for the alto and the soprano.
  *
- * Draws a front view of a baroque alto recorder as SVG and shows a fingering on it.
+ * Draws a front view of a recorder as SVG and shows a fingering on it.
  * Geometry is laid out on two axes: u runs along the instrument (0 = tip of the beak) and v runs across
  * it (negative = the player's left, where the back thumb hole is shown, unless a view asks for it on the
  * axis: see holesFor). Mapping (u, v) to screen coordinates once per orientation lets the same geometry be
@@ -125,7 +125,7 @@
    * their brackets.
    */
   function create(container, options) {
-    const opts = Object.assign({ orientation: 'vertical', hands: true, numbers: '', thumb: '', foot: '' }, options);
+    const opts = Object.assign({ orientation: 'vertical', hands: true, numbers: '', thumb: '', foot: '', label: 'Blok flüt parmak pozisyonu' }, options);
     const id = 'rec' + (++instanceCount);
     const spots = holesFor(opts);
     let orientation = opts.orientation;
@@ -141,7 +141,7 @@
         viewBox: layout.viewBox.join(' '),
         class: 'recorder recorder-' + orientation,
         role: 'img',
-        'aria-label': 'Alto blok flüt parmak pozisyonu'
+        'aria-label': opts.label
       }, container);
 
       const defs = el('defs', {}, svg);

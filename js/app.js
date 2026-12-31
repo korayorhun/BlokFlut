@@ -3,7 +3,8 @@
  * keeps settings in localStorage and makes the app installable and self-updating (service worker).
  *
  * URL parameters: #/<song id>/<note number> opens a song at a note; ?theme=light|dark forces a theme;
- * ?view=score|flow opens that view; ?inst=<instrument id> (see instruments.js) opens with that instrument;
+ * ?view=score|flow opens that view; ?inst=<instrument id> (see instruments.js) opens with that instrument, and
+ * ?hand=left with the one for left-handed players, where there is one;
  * ?nosw skips the service worker; ?test keeps settings in memory and skips the service worker (tests).
  */
 (function () {
@@ -28,8 +29,8 @@
   const DEFAULTS = {
     theme: 'auto', speed: 0.7, metronome: false, countIn: true, accel: false,
     names: true, autoOctave: true, melody: 0.8, click: 0.6, view: 'score', sparks: true, lastSong: 'izmir-marsi', songs: {},
-    // The instrument's id ('' until one is chosen), and what belongs to each one: { lastSong, songs }. The recorder's
-    // stay where they always were (lastSong and songs above).
+    // The instrument's id ('' until one is chosen), and what belongs to each one: { lastSong, songs } and the player's
+    // choices. The alto recorder's stay where they always were (lastSong and songs above).
     instrument: '', byInstrument: {}
   };
   const memoryStore = {};
@@ -63,13 +64,14 @@
   let inst = BF.instruments.get('alto');
   let view = BF.views[inst.family];
 
-  /** Where the last song and the songs' settings of the instrument are kept: { lastSong, songs }, with a choice of clefs also { clef }. */
-  function ownSettings() {
-    if (inst.id === 'alto') return settings;
+  /** What is kept for an instrument: { lastSong, songs }, and what was chosen for it (BF.instruments.CHOICES). */
+  function settingsOf(id) {
+    if (id === 'alto') return settings;
     const own = settings.byInstrument;
-    if (!own[inst.id]) own[inst.id] = { lastSong: '', songs: {} };
-    return own[inst.id];
+    if (!own[id]) own[id] = { lastSong: '', songs: {} };
+    return own[id];
   }
+  function ownSettings() { return settingsOf(inst.id); }
   function prefs(id) {
     const songs = ownSettings().songs;
     if (!songs[id]) songs[id] = { transpose: 0, loop: false, from: 0, to: 0 };
@@ -80,8 +82,12 @@
   function setUserSongs(list) { writeJson(SONGS_KEY, list); }
   /** The songs for the instrument: its own lessons and pieces, those of the others that suit it, and the user's. */
   function allSongs() {
-    // What a song's title and advice say of its notes may differ with the clef.
-    const own = BF.library.songsFor(inst.id).map((s) => (s.bass && inst.clef === 'bass' ? Object.assign({}, s, s.bass) : s));
+    // What a song's title and advice say may differ with the clef, a recorder's fingers and the player's hand.
+    const own = BF.library.songsFor(inst.id).map((s) => {
+      const other = s[inst.clef] || s[inst.system];
+      const tip = inst.advice((other || s).tip || '');
+      return other || tip !== (s.tip || '') ? Object.assign({}, s, other, { tip }) : s;
+    });
     return own.concat(userSongs().map((s) => Object.assign({}, s, { group: 'Benim notalarım', user: true })));
   }
   function findSong(id) { return allSongs().find((s) => s.id === id) || null; }
@@ -275,7 +281,7 @@
     try {
       state.prep = BF.score.prepare(state.song.abc, {
         transpose: p.transpose, autoOctave: settings.autoOctave, names: settings.names,
-        instrument: inst, written: state.song.instrument === inst.id
+        instrument: inst, written: state.song.instrument === inst.id || state.song.placed != null, placed: state.song.placed || 0
       });
     } catch (err) {
       state.prep = null;
@@ -614,12 +620,20 @@
 
   // ------------------------------------------------------------------ instrument
 
+  // The hand that the address asks for, until the player picks one.
+  let askedHand = params.get('hand');
+  /** An instrument as it is set for the player. */
+  function instrumentFor(id) {
+    const own = settings.byInstrument[id];
+    return BF.instruments.as(id, askedHand ? Object.assign({}, own, { hand: askedHand }) : own);
+  }
+
   /** Puts another instrument in place: its drawing, its flow, its sound, its songs. The caller opens a song next. */
   function setInstrument(id) {
     const shownFlow = !!(flow && flow.visible);
     if (player.playing) player.pause();
     stopListen();
-    inst = BF.instruments.inClef(id, (settings.byInstrument[id] || {}).clef);
+    inst = instrumentFor(id);
     view = BF.views[inst.family];
     const app = document.querySelector('.app');
     app.dataset.instrument = inst.id;
@@ -639,12 +653,14 @@
     $('btnInstrument').setAttribute('aria-label', 'Enstrüman: ' + inst.full);
     $('instName').textContent = inst.name;
     $('instIcon').querySelector('use').setAttribute('href', '#inst-' + inst.id);
+    $('instIcon').classList.toggle('is-left', inst.left);
     $('chartTitle').textContent = inst.chart;
     $('btnChart').querySelector('span').textContent = inst.chartShort;
     $('btnChart').title = inst.chart;
-    $('autoOctText').textContent = inst.id === 'alto' ? 'Alto flüt aralığına otomatik oktav uydur' : 'Şarkıyı ' + inst.to + ' otomatik uydur';
+    $('autoOctText').textContent = inst.family === 'holes' ? inst.name.split(' ')[0] + ' flüt aralığına otomatik oktav uydur' : 'Şarkıyı ' + inst.to + ' otomatik uydur';
     for (const x of document.querySelectorAll('[data-for]')) x.hidden = !x.dataset.for.split(' ').some((f) => f === inst.id || f === inst.family);
-    for (const r of document.querySelectorAll('input[name="clef"]')) r.checked = r.value === inst.clef;
+    for (const x of document.querySelectorAll('[data-hand-text]')) x.hidden = x.dataset.handText !== (inst.left ? 'left' : 'right');
+    for (const r of document.querySelectorAll('input[data-choice]')) r.checked = r.value === inst[r.dataset.choice];
     if (practice) practice.setInstrument(inst);
     if (shownFlow) flow.show(true);
   }
@@ -661,30 +677,53 @@
     openSong(o.song || ownSettings().lastSong || inst.firstSong, { noteNo: o.noteNo });
   }
 
-  /** Another clef for an instrument that has the choice: the same music at the same place, read differently. */
-  function setClef(clef) {
-    if (!inst.clef || clef === inst.clef) return;
-    ownSettings().clef = clef;
+  /**
+   * The player's choice for an instrument that has one (`key` of BF.instruments.CHOICES: the clef, the recorder's system
+   * of fingers, the hand): the same music at the same place, read or played differently.
+   */
+  function setChoice(key, value) {
+    if (!inst[key]) return;
+    const same = value === inst[key];
+    ownSettings()[key] = value;
+    if (key === 'hand') askedHand = null;
     saveSettings();
+    if (same) return;
     setInstrument(inst.id);
     state.song = findSong(state.song.id) || state.song;
     fillSongSelect();
     rebuild();
+    if ($('dlgChart').open) buildChart();
+  }
+
+  /** What can be picked: the instruments, and the guitar for left-handed players beside the other one, { inst, hand }. */
+  function instrumentCards() {
+    return BF.instruments.list.filter((x) => !x.soon)
+      .flatMap((x) => (x.id === 'guitar' ? ['right', 'left'].map((hand) => ({ inst: BF.instruments.as(x.id, { hand }), hand })) : [{ inst: x }]));
+  }
+
+  /** The instrument and the hand that a card stands for. */
+  function pickInstrument(id, hand) {
+    if (hand && id === inst.id) setChoice('hand', hand);
+    else if (hand) {
+      settingsOf(id).hand = hand;
+      askedHand = null;
+    }
+    useInstrument(id);
   }
 
   function openInstruments() {
     const grid = $('instGrid');
     grid.textContent = '';
-    for (const x of BF.instruments.list) {
-      if (x.soon) continue;
+    for (const { inst: x, hand } of instrumentCards()) {
       const b = el('button', 'inst-card');
       b.type = 'button';
       b.dataset.id = x.id;
-      b.setAttribute('aria-pressed', String(x.id === (settings.instrument || inst.id)));
-      b.innerHTML = '<svg aria-hidden="true"><use href="#inst-' + x.id + '"/></svg>';
+      if (hand) b.dataset.hand = hand;
+      b.setAttribute('aria-pressed', String(x.id === (settings.instrument || inst.id) && (!hand || hand === instrumentFor(x.id).hand)));
+      b.innerHTML = `<svg${x.left ? ' class="is-left"' : ''} aria-hidden="true"><use href="#inst-${x.id}"/></svg>`;
       b.appendChild(el('b', '', x.name));
       b.appendChild(el('small', '', x.about));
-      b.addEventListener('click', () => { $('dlgInstrument').close(); useInstrument(x.id); });
+      b.addEventListener('click', () => { $('dlgInstrument').close(); pickInstrument(x.id, hand); });
       grid.appendChild(b);
     }
     $('dlgInstrument').showModal();
@@ -932,7 +971,7 @@
       if (k) parts.push('Çalınan ton: ' + k + '.');
       // A transposing instrument reads another key than the one that sounds.
       if (k && inst.concert % 12) parts.push('Duyulan ton: ' + keyName(BF.instruments.movedKey(prep.info.key, inst.concert)) + '.');
-      if (prep.autoOctave) parts.push(`Alto aralığına sığsın diye ${prep.autoOctave > 0 ? 'bir oktav yukarı' : 'bir oktav aşağı'} alındı.`);
+      if (prep.autoOctave) parts.push(`${inst.name.split(' ')[0]} aralığına sığsın diye ${prep.autoOctave > 0 ? 'bir oktav yukarı' : 'bir oktav aşağı'} alındı.`);
       if (prep.move) {
         const n = Math.abs(prep.move);
         const far = n % 12 ? n + ' yarım ses' : n === 12 ? 'bir oktav' : n / 12 + ' oktav';
@@ -1502,7 +1541,7 @@
     for (const r of document.querySelectorAll('input[name="theme"]')) {
       r.addEventListener('change', () => { settings.theme = r.value; saveSettings(); applyTheme(); });
     }
-    for (const r of document.querySelectorAll('input[name="clef"]')) r.addEventListener('change', () => setClef(r.value));
+    for (const r of document.querySelectorAll('input[data-choice]')) r.addEventListener('change', () => setChoice(r.dataset.choice, r.value));
     for (const r of document.querySelectorAll(VIEW_RADIOS)) r.addEventListener('change', () => setView(r.value));
     mqDark.addEventListener('change', applyTheme);
     document.addEventListener('pointerdown', (e) => {
@@ -1733,7 +1772,7 @@
   BF.app = {
     player, state, settings, openSong, rebuild, renderScore, stepNote, togglePlay, rewind, setSpeedPct,
     toggleLoop, toggleMetro, nextPart, previewNote, userSongs, setUserSongs, openAdd, saveAdd, convertText, shiftTone,
-    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments, setClef, updateReady,
+    backupAbc, restoreAbc, importFiles, setView, useInstrument, openInstruments, setChoice, updateReady,
     get flow() { return flow; }, get practice() { return practice; }, get instrument() { return inst; }
   };
 })();

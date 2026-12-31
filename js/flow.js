@@ -603,7 +603,8 @@
       const from = L.cx + L.bodyRight + 8;
       const low = L.rowY[L.rowY.length - 1];
       const size = Math.round(clamp(Math.min((W - from) * 0.32, (low - L.rowY[0]) * 0.5), 56, 240));
-      ce.left = Math.round((from + W) / 2 - size / 2) + 'px';
+      const middle = this.inst.left ? (W - from) / 2 : (from + W) / 2;
+      ce.left = Math.round(middle - size / 2) + 'px';
       ce.top = Math.round(L.cy + (L.rowY[0] + low) / 2 - size / 2) + 'px';
       ce.width = ce.height = size + 'px';
       ce.fontSize = Math.round(size * 0.8) + 'px';
@@ -1469,7 +1470,8 @@
       const m = L.m;
       const right = this.width - m;
       const spots = this._chipSpots(CHIP_CLEAR);
-      st.right = m + 'px';
+      // Beside the notes' beginning, at the far end from the instrument.
+      st[this.inst.left ? 'left' : 'right'] = m + 'px';
       st.bottom = '';
       // Measured with about the widest note it shows, so that no heard note widens it (leftwards: it is pinned on
       // the right) into the recorder or past the rows' end.
@@ -1542,10 +1544,12 @@
       const g = a.getContext('2d');
       g.textBaseline = 'alphabetic';
       for (const j of jobs) {
-        g.setTransform(dpr, 0, 0, dpr, j.sx, j.sy);
         const lab = j.lab;
         const look = c.looks[j.v];
         const mid = PAD + j.hw;
+        // In a mirrored view (see _along) the names are written in a mirror, round their middle, to be read there.
+        if (this.inst.left) g.setTransform(-dpr, 0, 0, dpr, j.sx + 2 * mid * dpr, j.sy);
+        else g.setTransform(dpr, 0, 0, dpr, j.sx, j.sy);
         g.fillStyle = lab.out ? C.warn : lab.bass ? C.left : j.v === BOLD ? C.ink : C.muted;
         if (lab.reg) {
           g.font = look.reg;
@@ -2264,8 +2268,11 @@
       return best;
     }
 
-    /** The pointer's place along the notes' way: it grows against their movement. */
-    _along(e) { return e.clientX; }
+    /**
+     * The pointer's place along the notes' way: it grows against their movement. A left-handed player's strings are drawn
+     * as for everybody else and shown in a mirror (app.css, .is-left), where the notes come from the left.
+     */
+    _along(e) { return this.inst.left ? -e.clientX : e.clientX; }
 
     /** Dragging anywhere in the view, over the recorder too, moves the song; a tap on a column goes there. */
     _bindPointer() {
@@ -2310,7 +2317,7 @@
     _pickAt(e) {
       const L = this.L;
       const box = this.canvas.getBoundingClientRect();
-      const x = e.clientX - box.left;
+      const x = this.inst.left ? box.right - e.clientX : e.clientX - box.left;
       const y = e.clientY - box.top;
       if (y < 0 || x > Math.min(box.width, L.cutX) || y > box.height || x < L.bodyRight) return -1;
       let best = 28;
@@ -2430,7 +2437,13 @@
       g.textAlign = 'center';
       g.textBaseline = 'alphabetic';
       g.fillStyle = color;
-      g.fillText(text, x, y + (g.measureText('0').actualBoundingBoxAscent || size * 0.7) / 2);
+      const base = y + (g.measureText('0').actualBoundingBoxAscent || size * 0.7) / 2;
+      if (!this.inst.left) { g.fillText(text, x, base); return; }
+      g.save();
+      g.translate(x, 0);
+      g.scale(-1, 1);
+      g.fillText(text, 0, base);
+      g.restore();
     }
 
     /**
@@ -2531,7 +2544,7 @@
     Flow,
     /** The recorder beside the score. */
     panel(container, instrument, options) {
-      const rec = BF.recorder.create(container, options);
+      const rec = BF.recorder.create(container, Object.assign({ label: instrument.full + ' parmak pozisyonu' }, options));
       return {
         show(note, o) { rec.setFingering(note ? instrument.fingering(note.midi) : null, o); },
         setOrientation(x) { rec.setOrientation(x); },

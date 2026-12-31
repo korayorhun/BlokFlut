@@ -1,5 +1,5 @@
 /*
- * BlokFlüt — the first steps on the instruments other than the recorder (whose own are in library.js): a short course for
+ * BlokFlüt — the first steps on the instruments other than the alto recorder (whose own are in library.js): a short course for
  * each, from the first sound to the first part of the İzmir Marşı. Exercises written for the app, and old folk tunes
  * whose copyright has long run out.
  *
@@ -9,25 +9,27 @@
 (function (root) {
   'use strict';
   const BF = root.BF = root.BF || {};
-  const PREFIX = { piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton', ocarina: 'okarina' };
+  const PREFIX = { soprano: 'soprano', piano: 'piyano', guitar: 'gitar', mandolin: 'mandolin', trumpet: 'trompet', baritone: 'bariton', ocarina: 'okarina' };
 
   /**
-   * A course: every step is [title, tip, what it is, [meter, unit length, quarter notes a minute, key], bars]. `bass` has
-   * the same steps' [title, tip] for a player who reads the bass clef, where the notes have other names.
+   * A course: every step is [title, tip, what it is, [meter, unit length, quarter notes a minute, key], bars]. `others` has
+   * the steps' [title, tip], or null where they stay, for a player who has made another choice: { bass } reads the bass
+   * clef, where the notes have other names, { german } has a recorder with other fingers.
    */
-  function course(instrument, steps, bass) {
+  function course(instrument, steps, others) {
     const titleOf = (name, i) => `Adım ${i + 1} · ${name}`;
     steps.forEach(([name, tip, info, [M, L, Q, K], bars], i) => {
       const title = titleOf(name, i);
-      BF.library.add({
+      const other = {};
+      for (const key in others) if (others[key][i]) other[key] = { title: titleOf(others[key][i][0], i), tip: others[key][i][1] };
+      BF.library.add(Object.assign({
         id: PREFIX[instrument] + '-' + String(i + 1).padStart(2, '0'),
         group: 'Adım adım',
         instrument,
         title,
         tip,
-        bass: bass && { title: titleOf(bass[i][0], i), tip: bass[i][1] },
         abc: `X:1\nT:${title}\nC:${info}\nM:${M}\nL:${L}\nQ:1/4=${Q}\nK:${K}\n${bars}\n`
-      });
+      }, other));
     });
   }
 
@@ -43,6 +45,101 @@ A6 (3cdc | B6 e2 | (e3^d) (=dcBA) | B4 B4 | (B3d c3B) | (A^G)AB (cB)cA | B2 e2 !
 A3B c3d | e4 e4 | d3c B3A | G8 |
 d3d d3d | e4 d4 | c3c B3B | A8 |
 G3A B3c | d4 B4 | A3B c3A | G8 |]`;
+
+  // ------------------------------------------------------------------ soprano recorder
+
+  // The alto's course, a fourth lower on paper: the same fingers in the same order, and so the way schools begin, with Si,
+  // La and Sol.
+  course('soprano', [
+    ['İlk ses: Si', 'Flütü sol el üstte tut. Başparmakla arkadaki deliği, sol işaret parmağıyla 1. deliği kapat. Her notaya dilinle "tu" diyerek başla ve yumuşak üfle; ses cızlıyorsa daha az üfle.',
+      'Alıştırma · başparmak ve sol işaret parmağı · uzun sesler', ['4/4', '1/4', 60, 'C'],
+      `B4 | z4 | B4 | z4 |
+B2 B2 | B2 z2 | B2 B2 | B2 z2 |
+B B B z | B B B z | B B B B | B4 |]`],
+    ['Si ve La', 'La için sol orta parmağı da 2. deliğe koy. Parmaklarını deliklerin hemen üstünde tut; Si ile La arasında yalnız bir parmak oynar.',
+      'Alıştırma · sol elin iki parmağı', ['4/4', '1/4', 66, 'C'],
+      `A4 | z4 | A2 A2 | A2 z2 |
+B2 A2 | B2 A2 | A2 B2 | A4 |
+B A B A | B2 z2 | A B A B | A2 z2 |
+B B A A | B B A2 | A A B B | A4 |]`],
+    ['Si, La ve Sol', 'Sol için sol yüzük parmağını 3. deliğe koy: sol elin bütün delikleri kapalı. Ses cızlarsa bir delik tam kapanmıyordur; parmak ucuyla değil, parmağın yumuşak iç yüzüyle kapat.',
+      'Alıştırma · bütün sol el', ['4/4', '1/4', 72, 'C'],
+      `B4 | A4 | G4 | z4 |
+B2 A2 | G2 z2 | B2 A2 | G2 z2 |
+B A G z | B A G z | G A B z | B A G2 |]`],
+    ['İlk ezgi: Sıcak Çörekler', 'Sekizlik notalar dörtlüklerin yarısı kadar sürer; her birine ayrı "tu" de. Önce hızı düşür, rahat çalınca artır.',
+      BUNS, ['4/4', '1/8', 80, 'C'],
+      `B2 A2 G4 | B2 A2 G4 | GGGG AAAA | B2 A2 G4 |
+B2 A2 G4 | B2 A2 G4 | GGGG AAAA | B2 A2 G4 |]`],
+    ['İnce Do ve ince Re', 'İnce Do: başparmak ve sol orta parmak kapalı, işaret parmağı açık. İnce Re: başparmağı da kaldır, yalnız sol orta parmak kalsın; flütü sağ elinle ve dudaklarınla dengede tut.',
+      'Alıştırma · Sol\'den ince Re\'ye beş nota', ['4/4', '1/4', 72, 'C'],
+      `B2 c2 | B2 c2 | c2 d2 | c2 d2 |
+G A B c | d4 | d c B A | G4 |
+G2 B2 | d2 B2 | c2 A2 | G4 |
+B c d2 | c B A2 | G A B c | d B G2 |]`],
+    ['Küçük Hans', 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi dört ölçüde bir al.',
+      HANS, ['4/4', '1/4', 100, 'C'],
+      `d B B2 | c A A2 | G A B c | d d d2 |
+d B B2 | c A A2 | G B d d | G4 |
+A A A A | A B c2 | B B B B | B c d2 |
+d B B2 | c A A2 | G B d d | G4 |]`],
+    ['Sağ el: Mi, Re, Do', 'Sol el bütün deliklerde kalsın. Mi: sağ işaret ve orta parmak da kapatır; Re: sağ yüzük parmağı da; Do: serçe parmak da. Kalın notalarda çok az üfle.',
+      'Alıştırma · sağ el, kalın notalar', ['4/4', '1/4', 66, 'C'],
+      `G4 | E4 | G2 E2 | G4 |
+E2 D2 | E2 D2 | E D E G | E4 |
+D2 C2 | D2 C2 | C D E G | E D C2 |
+G E D C | D E G2 | G E D E | C4 |]`],
+    ['İki el: Mary\'nin Kuzusu', 'Sol\'den Mi\'ye inerken sağ işaret ve orta parmağı aynı anda indir; sol el yerinde kalır.',
+      'Amerikan çocuk şarkısı (Mary Had a Little Lamb) · Do majör', ['4/4', '1/4', 100, 'C'],
+      `E D C D | E E E2 | D D D2 | E G G2 |
+E D C D | E E E E | D D E D | C4 |]`],
+    ['Çatal parmak: Fa', 'Mi\'nin parmaklarından sağ orta parmağı kaldır, sağ yüzük ve serçe parmağı indir. Flütünde 4. delik 5.\'den büyükse o Alman sistemidir, Fa\'sı başkadır: Ayarlar → Parmak sistemi\'nden Alman\'ı seç.',
+      'Alıştırma · Do majörün Fa\'sı', ['4/4', '1/4', 66, 'C'],
+      `E4 | F4 | E4 | F4 |
+E2 F2 | E2 F2 | G2 F2 | E4 |
+E F G F | E D C2 | C D E F | G4 |
+G F E D | E F G2 | G F E D | C4 |]`],
+    ['Daha Dün Annemizin', 'Do\'dan Sol\'e sıçrarken sağ elin dört parmağını aynı anda kaldır; biri geç kalırsa arada başka bir ses duyulur.',
+      STAR + ' · Do majör', ['4/4', '1/4', 92, 'C'],
+      `C C G G | A A G2 | F F E E | D D C2 |
+G G F F | E E D2 | G G F F | E E D2 |
+C C G G | A A G2 | F F E E | D D C2 |]`],
+    ['Do majör gamı', 'Soprano flütün kendi gamı. Yukarı ve aşağı yavaşça çal; her notada ses aynı güçte ve aynı temizlikte kalsın.',
+      'Alıştırma · Do4\'ten Do5\'e gam ve arpej', ['4/4', '1/4', 72, 'C'],
+      `C D E F | G A B c | c B A G | F E D C |
+C E G c | c G E C | C D E F | G4 |
+G A B c | B A G F | E D E F | G4 |
+G F E D | C E G E | D F E D | C4 |]`],
+    ['Bağlı çalma', 'Yay işaretinin altındaki notalarda yalnız ilkine "tu" de, ötekilerde dili kullanma: nefes akarken yalnız parmaklar değişir.',
+      'Alıştırma · yay işareti (legato)', ['4/4', '1/4', 72, 'C'],
+      `(G A) (B c) | d4 | (d c) (B A) | G4 |
+(G B) (d B) | (c A) G2 | (B c d) z | (c B A) z |
+(G A B c) | (d c B A) | (B A G A) | G4 |]`],
+    ['Noktalı ritim: marş adımı', 'Noktalı sekizlik uzun, ardındaki onaltılık kısa: "tuuu-tu". Metronomu aç, vuruşu ayağınla say.',
+      'Alıştırma · noktalı sekizlik ve onaltılık', ['2/4', '1/16', 88, 'C'],
+      `C3D E3F | G4 G4 | A3G F3E | D8 |
+D3E F3G | A4 A4 | G3F E3D | C8 |
+G3G G3G | A4 G4 | F3F E3E | D8 |
+C3D E3F | G4 E4 | D3E F3D | C8 |]`],
+    ['İnce sesler: başparmak yarım', 'Mi, Sol ve La\'nın parmaklarını koru; yalnız başparmağı tırnağınla deliğe dayayıp üstte küçük bir aralık bırak, ses bir oktav incelir. Biraz daha hızlı üfle ama zorlama.',
+      'Alıştırma · Mi5, Sol5 ve La5', ['4/4', '1/4', 66, 'C'],
+      `E2 e2 | E2 e2 | E e E e | e4 |
+G2 g2 | G2 g2 | G g G g | g4 |
+A2 a2 | A2 a2 | A a A a | a4 |
+e g a g | e4 | g e d c | B2 A2 | G4 |]`],
+    ['Re minör: Do♯, Si♭ ve Sol♯', 'İzmir Marşı\'nın notaları. Kalın Do♯\'te 7. ikiz delikte yalnız büyük deliği kapat; ince Do♯\'te başparmak açık. Si♭ ve Sol♯ çatal parmaklıdır, soldaki resme bak.',
+      'Alıştırma · İzmir Marşı\'nın notaları', ['4/4', '1/4', 66, 'Dm'],
+      `D E F G | A B ^c d | d ^c B A | G F E D |
+^C D E F | E D ^C D | A2 ^G2 | A4 |
+A B ^c d | ^c B A G | F E ^C E | D4 |]`],
+    ['İzmir Marşı: 1. bölüm, yavaş', 'İzmir Marşı\'nın 1. bölümü yavaş hızda. Rahat çalınca hızı artır, sonra Marşlar\'daki tam marşa geç.',
+      IZMIR, ['2/4', '1/16', 72, 'Dm'],
+      `D4- D(EF^G | A8) | (BA^GF) (=GFED) | D6 (3DED | ^C6 D2 | (E6 G2) | (G3F) (F3E) | E4- E(A^CE) |
+D6 (3FGF | E6 A2 | (A3^G) (=GFED) | E4 E4 | (E3G F3E) | (D^C)DE (FE)FD | E2 A2 !>!^C3E | D2 D2 D2 z2 |]`]
+  ], {
+    // With German fingers Fa is no fork.
+    german: { 8: ['Fa', 'Mi\'nin parmaklarından yalnız sağ orta parmağı kaldır: sağ elde bir tek işaret parmağı kalır. Mi – Fa – Mi geçişlerini önce yavaş çal.'] }
+  });
 
   // ------------------------------------------------------------------ piano (the right hand)
 
@@ -284,7 +381,7 @@ G3G c3c | e4 c4 | e3c G3c | G8 |
 C3C G3G | c4 e4 | c3G G3G | c8 |]`],
       ['İzmir Marşı: 1. bölüm, yavaş', T.izmir,
         IZMIR, ['2/4', '1/16', 66, 'Am'], IZMIR_AM]
-    ], T.bass);
+    ], T.bass && { bass: T.bass });
   }
 
   brass('trumpet', {

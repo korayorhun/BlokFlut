@@ -14,6 +14,10 @@
  * a piece with a melody and a bass the melody is blue and the bass, which the thumb plays, orange; the name under the
  * strings is the melody's.
  *
+ * For a left-handed player (inst.left) all of it is a mirror image: the nut at the right, the notes from the left. It is
+ * made and measured as for everybody else and turned over as a whole (app.css, .is-left); only what is to be read is
+ * turned back where it is drawn (upright).
+ *
  * Cost: the neck and the strings are one SVG that stands still. A frame draws the discs from sprites, one string and
  * the names.
  */
@@ -38,6 +42,9 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+
+  /** The attribute that turns a text round x back where the drawing is a mirror image. */
+  const upright = (inst, x) => (inst.left ? { transform: `translate(${(2 * x).toFixed(1)} 0) scale(-1 1)` } : {});
 
   // ------------------------------------------------------------------ the neck
 
@@ -177,13 +184,13 @@
     S.names.forEach((name, i) => {
       const [w, h] = plateOf(o.name, G.gap);
       el('rect', { x: o.nameX - w / 2, y: G.y[i] - h / 2, width: w, height: h, rx: h / 2, class: 'fb-plate' }, svg);
-      const t = el('text', { x: o.nameX, y: G.y[i] + o.name * 0.35, 'text-anchor': 'middle', class: 'fb-name', 'font-size': o.name }, svg);
+      const t = el('text', Object.assign({ x: o.nameX, y: G.y[i] + o.name * 0.35, 'text-anchor': 'middle', class: 'fb-name', 'font-size': o.name }, upright(inst, o.nameX)), svg);
       t.textContent = name;
     });
     for (let i = 1; i <= G.frets; i++) {
       // Where the frets are too narrow for every number, those of the usual marks.
       if (G.wires[i] - G.wires[i - 1] < 14 && ![3, 5, 7, 9, 12, 15].includes(i)) continue;
-      el('text', { x: G.spots[i], y: G.top - 6, 'text-anchor': 'middle', class: 'fb-num', 'font-size': o.num }, svg).textContent = i;
+      el('text', Object.assign({ x: G.spots[i], y: G.top - 6, 'text-anchor': 'middle', class: 'fb-num', 'font-size': o.num }, upright(inst, G.spots[i])), svg).textContent = i;
     }
     return lines;
   }
@@ -212,7 +219,7 @@
       const name = low ? 10 : 11.5;
       G = layNeck(inst, { nut: 40, end: WIDE - 2, first: 16 + WOOD * gap, gap, frets });
       const h = G.bottom + 6;
-      const svg = el('svg', { viewBox: `0 0 ${WIDE} ${h.toFixed(1)}`, class: 'fb', role: 'img', 'aria-label': inst.name + ' sapı' }, container);
+      const svg = el('svg', { viewBox: `0 0 ${WIDE} ${h.toFixed(1)}`, class: inst.left ? 'fb is-left' : 'fb', role: 'img', 'aria-label': inst.name + ' sapı' }, container);
       const g = drawNeck(svg, inst, G, { left: 2, far: G.end, nameX: 18, name, num: 10 });
       const [w, tall] = plateOf(name, gap);
       const r = Math.min(10.5, gap * 0.56);
@@ -221,10 +228,10 @@
         .map((lines, i) => {
           const open = el('g', { class: 'fb-open', transform: `translate(18 ${G.y[i].toFixed(1)})` }, svg);
           el('rect', { x: -w / 2 - 1, y: -tall / 2 - 1, width: w + 2, height: tall + 2, rx: tall / 2 + 1 }, open);
-          el('text', { y: name * 0.35, 'text-anchor': 'middle', 'font-size': name }, open).textContent = inst.strings.names[i];
+          el('text', Object.assign({ y: name * 0.35, 'text-anchor': 'middle', 'font-size': name }, upright(inst, 0)), open).textContent = inst.strings.names[i];
           const spot = el('g', { class: 'fb-spot' }, svg);
           el('circle', { r }, spot);
-          return { lines, open, spot, number: el('text', { y: r * 0.42, 'text-anchor': 'middle', 'font-size': (r * 1.2).toFixed(1) }, spot) };
+          return { lines, open, spot, number: el('text', Object.assign({ y: r * 0.42, 'text-anchor': 'middle', 'font-size': (r * 1.2).toFixed(1) }, upright(inst, 0)), spot) };
         });
       apply();
     }
@@ -300,21 +307,22 @@
       const left = bass ? ' left' : '';
       if (p.fret) {
         const x = 9.5 + (Math.max(p.fret - from, 0.5) - 0.5) * 9.4;
-        out.push(`<circle cx="${x.toFixed(1)}" cy="${y(p.string).toFixed(1)}" r="${r}" class="m-spot${left}"/><text x="${x.toFixed(1)}" y="${(y(p.string) + r * 0.57).toFixed(1)}" class="m-num"${r < 6 ? ' style="font-size:7.6px"' : ''}>${p.fret}</text>`);
+        out.push(`<circle cx="${x.toFixed(1)}" cy="${y(p.string).toFixed(1)}" r="${r}" class="m-spot${left}"/><text x="${x.toFixed(1)}" y="${(y(p.string) + r * 0.57).toFixed(1)}" class="m-num"${inst.left ? ` transform="${upright(inst, x).transform}"` : ''}${r < 6 ? ' style="font-size:7.6px"' : ''}>${p.fret}</text>`);
       } else {
         out.push(`<path d="M9.5 ${y(p.string).toFixed(1)}H57" class="m-ring${left}"/><circle cx="4.4" cy="${y(p.string).toFixed(1)}" r="${r < 6 || places.length > 1 ? 2.4 : 3}" class="m-open${left}"/>`);
       }
     }
-    return `<svg class="mini-frets${places.length ? '' : ' mini-none'}" viewBox="0 0 58 36" aria-hidden="true">${out.join('')}</svg>`;
+    return `<svg class="mini-frets${inst.left ? ' is-left' : ''}${places.length ? '' : ' mini-none'}" viewBox="0 0 58 36" aria-hidden="true">${out.join('')}</svg>`;
   }
 
   // ------------------------------------------------------------------ the flow
 
   class StringsFlow extends SideFlow {
-    _says() { return 'Akış: notalar tellerin üstünde sağdan sola akar; sapta basılacak yere vardığı an çalınır'; }
+    _says() { return `Akış: notalar tellerin üstünde ${this.inst.left ? 'soldan sağa' : 'sağdan sola'} akar; sapta basılacak yere vardığı an çalınır`; }
 
     _makeStand() {
       super._makeStand();
+      this.box.classList.toggle('is-left', this.inst.left);
       this.discs = document.createElement('canvas');
       this.frets = this.inst.strings.shown;
       this.neck = null;
@@ -350,6 +358,11 @@
       this.longest = Math.max(0, ...bars.concat(this.pale).map((b) => b.w1 - b.w0));
       this.hands = voices ? 2 : 1;
       return bars;
+    }
+
+    destroy() {
+      super.destroy();
+      this.box.classList.remove('is-left');
     }
 
     load(tl, msPerWhole, names) {

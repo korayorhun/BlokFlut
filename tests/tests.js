@@ -426,7 +426,8 @@
     eq('lists: every piece has an id of its own', ids.filter((x, i) => ids.indexOf(x) !== i), []);
     eq('lists: the recorder keeps its own and everything shared', songsFor('alto').map((s) => s.id), songs.filter((s) => !s.instrument || s.instrument === 'alto').map((s) => s.id));
     const marches = songs.filter((s) => !s.instrument && s.group === 'Marşlar').map((s) => s.id);
-    for (const x of I.list.filter((y) => y.id !== 'alto')) {
+    // The soprano's list is the alto's (see 'soprano').
+    for (const x of I.list.filter((y) => y.family !== 'holes')) {
       const list = songsFor(x.id);
       const place = list.map((s) => ownGroups.indexOf(s.group));
       const own = songs.filter((s) => s.instrument === x.id);
@@ -449,14 +450,15 @@
 
   // ------------------------------------------------------------------ the instruments: ranges, keys, fingers
   await test('instruments', () => {
-    eq('instruments: the choice, the recorder first', I.list.map((x) => x.id), ['alto', 'piano', 'guitar', 'mandolin', 'trumpet', 'baritone', 'ocarina']);
+    eq('instruments: the choice, the recorder first', I.list.map((x) => x.id), ['alto', 'soprano', 'piano', 'guitar', 'mandolin', 'trumpet', 'baritone', 'ocarina']);
     eq('instruments: an unknown one is the recorder', I.get('kaval').id, 'alto');
     eq('instruments: key signatures', ['C', 'G', 'F', 'Gm', 'F#m', 'Ddor', 'Bb', 'C#', 'Ebm'].map(I.fifthsOf), [0, 1, -1, -2, 3, 0, -2, 7, -6]);
     eq('instruments: signatures after a move, in their simplest spelling', [I.movedFifths(-2, 2), I.movedFifths(0, 1), I.movedFifths(0, 6), I.movedFifths(1, -2)], [0, -5, 6, -1]);
     eq('instruments: the key that sounds', [['Am', -2], ['C', -14], ['G', -12], ['F#m', 2], ['Bb', -2]].map(([k, by]) => I.movedKey(k, by)), ['Gm', 'Bb', 'G', 'G#m', 'Ab']);
     const missing = [];
     for (const x of I.list) {
-      for (let m = x.min; m <= x.max; m++) if (!x.fingering(m) || (x.id !== 'alto' && (!x.tips(m).length || !x.where(m)))) missing.push(x.id + ' ' + m);
+      // A recorder's plain notes need no advice: the drawing says it all.
+      for (let m = x.min; m <= x.max; m++) if (!x.fingering(m) || !x.where(m) || (x.family !== 'holes' && !x.tips(m).length)) missing.push(x.id + ' ' + m);
       for (const m of [x.min - 1, x.max + 1]) if (x.fingering(m) || x.inRange(m)) missing.push(x.id + ' plays ' + m);
     }
     eq('instruments: a fingering, a place and advice for every note in range, none outside it', missing, []);
@@ -482,7 +484,8 @@
 
     // The songs everybody plays, moved to suit each instrument.
     const shared = BF.library.songs.filter((s) => !s.instrument).map((s) => { const tl = BF.score.parse(s.abc); return { id: s.id, midis: noteMidis(tl), key: tl.info.key }; });
-    for (const x of I.list.filter((y) => y.fit)) {
+    // The alto's songs have a place of their own on the soprano (see 'soprano').
+    for (const x of I.list.filter((y) => y.fit && y.family !== 'holes')) {
       const bad = [];
       let easy = 0;
       for (const s of shared) {
@@ -629,6 +632,77 @@
       check('lessons: a course for the ' + x.id, steps.length >= 10 && steps[0].id === x.firstSong, steps.length + ' steps from ' + (steps[0] || {}).id);
       eq('lessons: numbered, with advice, as written, and with full bars on the ' + x.id, bad, []);
     }
+  });
+
+  // ------------------------------------------------------------------ the soprano recorder: the alto's fingers and songs, a fourth lower
+  await test('soprano', () => {
+    const [alto, baroque, german] = [I.get('alto'), I.get('soprano'), I.as('soprano', { system: 'german' })];
+    // The holes that are closed, as Yamaha's charts for the soprano print them; h: the thumb's nail, or the larger hole of two.
+    const holes = (text) => { const on = text.split(' '); return Array.from({ length: 8 }, (_, i) => (on.includes(i + 'h') ? 'h' : on.includes(String(i)) ? 'x' : 'o')).join(''); };
+    const BAROQUE = ['0 1 2 3 4 5 6 7', '0 1 2 3 4 5 6 7h', '0 1 2 3 4 5 6', '0 1 2 3 4 5 6h', '0 1 2 3 4 5', '0 1 2 3 4 6 7', '0 1 2 3 5 6', '0 1 2 3', '0 1 2 4 5 6h', '0 1 2', '0 1 3 4', '0 1',
+      '0 2', '1 2', '2', '2 3 4 5 6', '0h 1 2 3 4 5', '0h 1 2 3 4 6', '0h 1 2 3 5', '0h 1 2 3', '0h 1 2 4', '0h 1 2', '0h 1 2 4 5 6', '0h 1 2 4 5', '0h 1 4 5', '0h 1 3 4 5 7', '0h 1 3 4 6'];
+    const GERMAN = Object.assign(BAROQUE.slice(), { 5: '0 1 2 3 4', 6: '0 1 2 3 5 6 7', 17: '0h 1 2 3 4', 18: '0h 1 2 3 5 7', 20: '0h 1 2 3 5 6 7', 25: '0h 1 3 4 6 7' });
+    eq('soprano: from Do4 to Re6, an octave higher in sound', [baroque.min, baroque.max, baroque.concert, BAROQUE.length], [60, 86, 12, 27]);
+    eq('soprano: the baroque fingers of the chart', BAROQUE.map((x, i) => baroque.fingering(60 + i) === holes(x) || 60 + i).filter((x) => x !== true), []);
+    eq('soprano: the German fingers of the chart', GERMAN.map((x, i) => german.fingering(60 + i) === holes(x) || 60 + i).filter((x) => x !== true), []);
+    eq('soprano: the advice for a forked note goes with the system', [baroque.tips(65), german.tips(65), baroque.tips(60)[0] === alto.tips(65)[0], /soprano/.test(baroque.tips(59)[0])], [['Çatal parmak: 5 açık, 6 ve 7 kapalı.'], ['Sağ elde yalnız işaret parmağı kapalı.'], true, true]);
+    // The advice for a note of the German chart names the holes that are open, or those that are closed.
+    const untrue = [];
+    for (let m = 60; m <= 86; m++) for (const x of [baroque, german]) {
+      const f = x.fingering(m);
+      for (const [, list, state] of x.tips(m).join(' ').matchAll(/((?:\d(?:, | ve ))*\d) (açık|kapalı)/g)) for (const h of list.match(/\d/g)) if ((f[h] === 'o') !== (state === 'açık')) untrue.push(m + ' ' + x.system + ' ' + h);
+    }
+    eq('soprano: the holes in the advice are those of the fingering', untrue, []);
+    eq('soprano: choices only where there are any', [I.as('alto', { system: 'german' }) === alto, I.as('soprano', { system: 'baroque' }) === baroque, I.as('soprano') === baroque, I.list.filter((x) => x.system).map((x) => x.id)], [true, true, true, ['soprano']]);
+
+    // Its list: its own steps, then all of the alto's songs, each with the alto's fingers.
+    const list = BF.library.songsFor('soprano');
+    const shared = BF.library.songs.filter((s) => !s.instrument);
+    const GROUPS = ['Adım adım'].concat(BF.library.groups.filter((g) => g !== 'Adım adım'));
+    const place = list.map((s) => GROUPS.indexOf(s.group));
+    eq('soprano: all of the alto\'s songs after its own steps, in their groups', [list.filter(isLesson).length, list.filter((s) => !isLesson(s)).map((s) => s.id).join() === shared.map((s) => s.id).join(), place.filter((g, i) => g < 0 || (i && g < place[i - 1]))], [16, true, []]);
+    const bad = [];
+    const SIGNS = '♯♭♮';
+    const NAME = /(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])((?:Do|Re|Mi|Fa|Sol(?! el)|La|Si)[♯♭♮]?)(?![A-Za-zÇĞİÖŞÜçğıöşü])(?:'([a-zçğıöşü]+))?/g;
+    // How a name's ending sounds: the vowels it may have after it.
+    const VOWELS = { Do: 'auo', Re: 'ei', Mi: 'ei', Fa: 'aı', Sol: 'eü', La: 'aı', Si: 'ei', '♯': 'ei', '♭': 'eü' };
+    const namesIn = (text) => [...text.matchAll(NAME)].map((x) => ({ name: x[1].replace('♮', ''), ending: x[2] || '' }));
+    const played = (tl) => new Set(tl.events.filter((e) => e.kind === 'note').map((e) => BF.notes.noteName(e.midi, e.letter)));
+    let named = 0;
+    for (const s of shared) {
+      const own = list.find((x) => x.id === s.id);
+      const a = BF.score.prepare(s.abc, { instrument: alto, names: false });
+      const b = BF.score.prepare(own.abc, { instrument: baroque, names: false, written: true, placed: own.placed });
+      const [ta, tb] = [a, b].map((p) => BF.score.parse(p.text));
+      const [ma, mb] = [ta, tb].map(noteMidis);
+      if (b.warning || mb.length !== ma.length || !mb.every((m, i) => m === ma[i] - 5 && baroque.fingering(m) === alto.fingering(ma[i]))) bad.push(s.id + ' takes other fingers');
+      if (!mb.every((m) => german.fingering(m))) bad.push(s.id + ' has a note without German fingers');
+      if (/(\^\^|__)[A-Ga-g]/.test(b.text.replace(/"[^"]*"|![^!]*!|%.*/g, '')) && !/(\^\^|__)[A-Ga-g]/.test(a.text.replace(/"[^"]*"|![^!]*!|%.*/g, ''))) bad.push(s.id + ' has a double sign');
+      // The advice names the same notes by their new names: each that the song has on the alto it has here too.
+      const [na, nb] = [s.tip, own.tip].map(namesIn);
+      const [pa, pb] = [ta, tb].map(played);
+      if (na.length !== nb.length) bad.push(s.id + ' names other notes');
+      nb.forEach(({ name, ending }, i) => {
+        named++;
+        if (pa.has(na[i].name) && !pb.has(name)) bad.push(s.id + ' speaks of ' + name + ' for ' + na[i].name);
+        const [vowel] = ending.replace(/[^aeıioöuü]/g, '');
+        const rule = VOWELS[name.slice(-1)] || VOWELS[name];
+        if ((vowel && !rule.includes(vowel)) || !ending !== !na[i].ending) bad.push(s.id + ' writes ' + name + "'" + ending);
+      });
+      if (own.tip.replace(NAME, '') !== s.tip.replace(NAME, '')) bad.push(s.id + ' has another advice');
+      const tip = (own.german || own).tip;
+      if (tip.length < 40) bad.push(s.id + ' has no advice for German fingers');
+      for (const part of tip.split(/[.;:]\s/)) if (/(?:^|[^A-Za-zÇĞİÖŞÜçğıöşü])Fa/.test(part) && /çatal|açık|kapalı|kapanır|kalk/.test(part)) bad.push(s.id + ' tells a German recorder: ' + part);
+    }
+    eq('soprano: every song with the alto\'s fingers, plainly written, its advice with the soprano\'s names', [shared.length > 100, named > 150, bad], [true, true, []]);
+    const low = list.find((s) => s.id === 'amalimiz-efkarimiz');
+    const lowOn = (options) => { const x = BF.score.prepare(low.abc, Object.assign({ instrument: baroque, written: true, placed: low.placed }, options)); return [x.shift, x.autoOctave]; };
+    eq('soprano: a song too low for the alto goes up with it, unless that is turned off', [lowOn({}), lowOn({ autoOctave: false }), lowOn({ transpose: 12 })], [[7, 1], [-5, 0], [7, 0]]);
+    eq('soprano: a step of its own for each system', BF.library.songs.filter((s) => s.instrument === 'soprano' && s.german).map((s) => [s.title, s.german.title]), [['Adım 9 · Çatal parmak: Fa', 'Adım 9 · Fa']]);
+    // What the player adds keeps its notes: it moves by octaves only, into the range.
+    const typed = BF.importers.fromText('Sol Sol La Sol | ince Do Si', { title: 'x', meter: '4/4', bpm: 90 }).abc;
+    const p = BF.score.prepare(typed, { instrument: baroque });
+    eq('soprano: a typed song keeps its notes', [p.shift % 12, [...played(BF.score.parse(p.text))], noteMidis(BF.score.parse(p.text)).every((m) => baroque.inRange(m))], [0, ['Sol', 'La', 'Do', 'Si'], true]);
   });
 
   // ------------------------------------------------------------------ the sounds of the instruments
@@ -2157,7 +2231,7 @@
     const app = w.BF.app;
     check('app: started', !!app, 'no BF.app');
     eq('app: no script errors', w.__bfErrors, []);
-    eq('app: the recorder at first, as before there were others', [app.instrument.id, d.querySelector('.app').dataset.family, d.getElementById('instName').textContent], ['alto', 'holes', 'Blok flüt']);
+    eq('app: the recorder at first, as before there were others', [app.instrument.id, d.querySelector('.app').dataset.family, d.getElementById('instName').textContent], ['alto', 'holes', 'Alto blok flüt']);
     eq('app: songs listed, without the other instruments\' lessons', d.querySelectorAll('#songSelect optgroup:not([label="Dinleyerek çalış"], [label="Yeni nota"]) option').length, BF.library.songs.filter((s) => !s.instrument || s.instrument === 'alto').length);
     {
       const sel = d.getElementById('songSelect');
@@ -3764,10 +3838,10 @@
     $('dlgChart').close();
     // The choice: what can be chosen, and there and back with each instrument's own song.
     $('btnInstrument').click();
-    eq('choice: every instrument that is ready', [...d.querySelectorAll('.inst-card')].map((c) => [c.dataset.id, c.getAttribute('aria-pressed')]), I.list.filter((x) => !x.soon).map((x) => [x.id, String(x.id === 'piano')]));
+    eq('choice: every instrument that is ready', [...d.querySelectorAll('.inst-card')].map((c) => [c.dataset.id, c.getAttribute('aria-pressed')]), I.list.filter((x) => !x.soon).flatMap((x) => (x.id === 'guitar' ? [x, x] : [x])).map((x) => [x.id, String(x.id === 'piano')]));
     d.querySelector('.inst-card[data-id="alto"]').click();
     eq('choice: the recorder with its own last song', [$('dlgInstrument').open, app.instrument.id, app.state.song.id, !!d.querySelector('#flute svg.recorder-vertical'), d.querySelectorAll('#flute .kbd').length], [false, 'alto', 'izmir-marsi', true, 0]);
-    check('choice: help speaks of the recorder only', helpFor().every((x) => x === 'alto'), helpFor().join(' | '));
+    check('choice: help speaks of the recorder only', helpFor().every((x) => x === 'alto' || x === 'holes') && helpFor().includes('alto'), helpFor().join(' | '));
     app.useInstrument('piano');
     eq('choice: and back to where the piano was', [app.instrument.id, app.state.song.id, app.settings.instrument], ['piano', 'piyano-04', 'piano']);
     // Listening, with the microphone's part played by the test. A piano's note rings on and fades: the same note once
@@ -4389,9 +4463,9 @@
     const app = w.BF.app;
     const $ = (id) => d.getElementById(id);
     const pick = (clef) => { d.querySelector('input[name="clef"][value="' + clef + '"]').click(); };
-    const [sol, fa] = ['treble', 'bass'].map((clef) => I.inClef('baritone', clef));
+    const [sol, fa] = ['treble', 'bass'].map((clef) => I.as('baritone', { clef }));
     eq('bass clef: nine notes lower, at the pitch that sounds', [fa.clef, fa.concert, fa.min, fa.max, sol.clef, sol.concert, sol.min, sol.max], ['bass', 0, 40, 70, 'treble', -14, 54, 84]);
-    eq('bass clef: only where there is a choice', [I.inClef('trumpet', 'bass') === I.get('trumpet'), I.inClef('baritone') === I.get('baritone'), I.list.filter((x) => x.clef).map((x) => x.id)], [true, true, ['baritone']]);
+    eq('bass clef: only where there is a choice', [I.as('trumpet', { clef: 'bass' }) === I.get('trumpet'), I.as('baritone') === I.get('baritone'), I.list.filter((x) => x.clef).map((x) => x.id)], [true, true, ['baritone']]);
     const same = (x, m) => [x.fingering(m), x.where(m), x.word(m), x.tips(m), x.inRange(m)];
     const differ = [];
     for (let m = 50; m <= 88; m++) if (JSON.stringify(same(sol, m)) !== JSON.stringify(same(fa, m - 14))) differ.push(m);
@@ -4421,7 +4495,7 @@
     try {
       const heard = [];
       for (const clef of ['treble', 'bass']) {
-        app.setClef(clef);
+        app.setChoice('clef', clef);
         app.player.seek(0);
         app.player.countIn = false;
         hand.eng.notes = [];
@@ -4469,7 +4543,7 @@
     eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [118, []]);
 
     // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
-    app.setClef('bass');
+    app.setChoice('clef', 'bass');
     const PLACE = { sharp: { f: 8, c: 5, g: 9, d: 6, a: 3, e: 7, b: 4 }, flat: { b: 4, e: 7, a: 3, d: 6, g: 2, c: 5, f: 1 } };
     const astray = [];
     let inner = 0;
@@ -4693,6 +4767,186 @@
       f.remove();
     });
   }
+
+  await test('app: soprano', async () => {
+    const inst = I.get('soprano');
+    const f = await loadFrame('../index.html?test&theme=light&inst=soprano#/soprano-09/2', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (x) => d.getElementById(x);
+    const shown = () => [...d.querySelectorAll('#flute .rec-hole')].sort((a, b) => a.dataset.hole - b.dataset.hole).map((g) => (g.classList.contains('is-half') ? 'h' : g.classList.contains('is-on') ? 'x' : 'o')).join('');
+    eq('soprano: started with its lesson', [w.__bfErrors, app.instrument.id, $('instName').textContent, $('chartTitle').textContent, d.querySelector('.app').dataset.family, $('songTitle').textContent], [[], 'soprano', inst.name, inst.chart, 'holes', 'Adım 9 · Çatal parmak: Fa']);
+    eq('soprano: the note in words and on the drawing', [$('nowName').textContent, $('nowSub').textContent, shown(), d.querySelector('#flute svg').getAttribute('aria-label')], ['Fa', 'Fa4 · kalın · 4 vuruş', 'xxxxxoxx', 'Soprano (Do) blok flüt parmak pozisyonu']);
+    const visible = (sel) => [...d.querySelectorAll(sel)].filter((x) => !x.closest('[hidden]:not(dialog):not(.popover)')).map((x) => x.dataset.for);
+    check('soprano: help speaks of the recorder and the soprano only', visible('#dlgHelp [data-for]').length >= 4 && visible('#dlgHelp [data-for]').every((x) => ['holes', 'soprano'].includes(x)), visible('#dlgHelp [data-for]').join(' | '));
+    // The other system, picked where the chart is looked at: the picture, the step, its advice and the settings follow.
+    $('btnChart').click();
+    const cell = (k) => d.querySelectorAll('.chart-cell')[k].innerHTML;
+    const [before, count] = [cell(5), d.querySelectorAll('.chart-cell').length];
+    d.querySelector('input[name="systemChart"][value="german"]').click();
+    eq('soprano: a chart of 27 notes, drawn anew for the other system', [count, d.querySelectorAll('.chart-cell').length, cell(5) === before, cell(4).includes('m-on'), $('dlgChart').open], [27, 27, false, true, true]);
+    $('dlgChart').close();
+    eq('soprano: German fingers for the same note, and what is said of it', [app.instrument.system, $('songTitle').textContent, app.player.notes.indexOf(app.state.cursor), shown(), $('nowTips').textContent, app.settings.byInstrument.soprano.system, d.querySelector('input[name="system"]:checked').value],
+      ['german', 'Adım 9 · Fa', 1, 'xxxxxooo', 'Sağ elde yalnız işaret parmağı kapalı.', 'german', 'german']);
+    check('soprano: its advice too', /bir tek işaret parmağı/.test($('songTip').textContent) && $('songSelect').selectedOptions[0].textContent === 'Adım 9 · Fa', $('songTip').textContent);
+    app.openSong('osman-pasa-marsi');
+    check('soprano: a march speaks of no fork for German fingers', !/çatal/.test($('songTip').textContent) && $('songTip').textContent.length > 40, $('songTip').textContent);
+    app.useInstrument('alto');
+    eq('soprano: the alto knows nothing of it', [app.instrument.system, shown().length, d.querySelector('[data-for="soprano"].set-block').hidden, $('autoOctText').textContent], [null, 8, true, 'Alto flüt aralığına otomatik oktav uydur']);
+    app.useInstrument('soprano');
+    eq('soprano: it comes back as it was left', [app.instrument.system, app.state.song.id, $('autoOctText').textContent], ['german', 'osman-pasa-marsi', 'Soprano flüt aralığına otomatik oktav uydur']);
+    app.setChoice('system', 'baroque');
+    app.openSong('izmir-marsi');
+    eq('soprano: the march stands a fourth lower, and its tone is not called moved', [$('songMeta').textContent.includes('Re minör'), $('toneBadge').hidden], [true, true]);
+    app.setView('flow');
+    const hand = inHand(w);
+    try {
+      hand.P.rewind();
+      hand.P.play({ countIn: false });
+      hand.vsync(60);
+      const first = app.flow.bars[0];
+      eq('soprano flow: it sounds an octave above what is written, with the fingers of the note', [hand.sounded[0], first.midi, first.fingering], [first.midi + 12, first.midi, inst.fingering(first.midi)]);
+      eq('soprano flow: no script errors', w.__bfErrors, []);
+    } finally {
+      hand.free();
+    }
+    f.remove();
+  });
+
+  await test('app: left-handed', async () => {
+    const f = await loadFrame('../index.html?test&theme=light&inst=guitar#/gitar-06/2', 1280, 800);
+    await wait(300);
+    const w = f.contentWindow;
+    const d = f.contentDocument;
+    const app = w.BF.app;
+    const $ = (x) => d.getElementById(x);
+    const advice = () => $('nowTips').textContent;
+    /** The share of dark or bright pixels in each column of a name's sprite, from left to right. */
+    const profile = (flow, name) => {
+      flow.draw();
+      const sp = flow.labels.find((l) => l.name === name).spr[1];
+      const p = flow.atlas.getContext('2d').getImageData(sp.sx, sp.sy, sp.sw, sp.sh).data;
+      return Array.from({ length: sp.sw }, (_, x) => { let s = 0; for (let y = 0; y < sp.sh; y++) s += p[(y * sp.sw + x) * 4 + 3]; return s; });
+    };
+    const unlike = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.reduce((s, v) => s + v, 1);
+    app.setView('flow');
+    const usual = profile(app.flow, 'Sol');
+    check('left-handed: a name is not the same from behind', unlike(usual, usual.slice().reverse()) > 0.2, String(unlike(usual, usual.slice().reverse())));
+    app.setView('score');
+    const right = advice();
+    $('btnInstrument').click();
+    eq('left-handed: a card of its own beside the guitar\'s', [...d.querySelectorAll('.inst-card')].filter((c) => c.dataset.id === 'guitar').map((c) => [c.dataset.hand, c.querySelector('b').textContent, c.getAttribute('aria-pressed')]), [['right', 'Klasik gitar', 'true'], ['left', 'Solak gitar', 'false']]);
+    d.querySelector('.inst-card[data-hand="left"]').click();
+    eq('left-handed: the same piece at the same note', [w.__bfErrors, app.instrument.id, app.instrument.left, $('instName').textContent, app.state.song.id, app.player.notes.indexOf(app.state.cursor), app.settings.byInstrument.guitar.hand], [[], 'guitar', true, 'Solak gitar', 'gitar-06', 1, 'left']);
+    check('left-handed: the left hand plucks', /Sağ el: işaret ve orta/.test(right) && /Sol el: işaret ve orta/.test(advice()) && I.swapHands(advice()) === right, right + ' | ' + advice());
+    // The neck beside the score: the nut at the right, the first string on top, everything to be read the right way round.
+    const middle = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const names = [...d.querySelectorAll('#flute .fb-name')].map((t) => [t.textContent, ...middle(t)]);
+    const frets = [...d.querySelectorAll('#flute .fb-num')].map(middle);
+    check('left-handed: the names of the strings at the right, the frets from there on to the left, the thinnest string on top',
+      names.every(([, x]) => x > frets[0][0]) && frets.every((p, i) => !i || p[0] < frets[i - 1][0]) && names[0][0] === 'Mi' && names[1][0] === 'Si' && names[0][2] < names[1][2], JSON.stringify([names, frets]));
+    const readable = (root) => [...d.querySelectorAll(root + ' text')].filter((t) => t.getScreenCTM().a <= 0).map((t) => t.textContent);
+    eq('left-handed: no letter or number in a mirror', [readable('#flute'), readable('#nextNotes'), readable('#songNotes')], [[], [], []]);
+    check('left-handed: the small pictures too have the nut at the right', [...d.querySelectorAll('#songNotes .m-nut')].length > 0 && [...d.querySelectorAll('#songNotes svg')].every((s) => { const n = s.querySelector('.m-nut'); const r = s.getBoundingClientRect(); return !n || n.getBoundingClientRect().left > r.left + r.width / 2; }), 'nut at the left');
+    const handTexts = () => [...d.querySelectorAll('#dlgHelp [data-hand-text]')].filter((x) => !x.hidden).map((x) => x.textContent);
+    check('left-handed: the help says it for this hand', handTexts().includes('soldan sağa') && !handTexts().includes('sağdan sola'), handTexts().join(' | '));
+
+    app.setView('flow');
+    const flow = app.flow;
+    const hand = inHand(w);
+    const { P, eng, sounded, vsync, pointer } = hand;
+    try {
+      vsync(40);
+      flow.draw();
+      const mirrored = profile(flow, 'Sol');
+      const [there, back] = [unlike(mirrored, usual), unlike(mirrored.slice().reverse(), usual)];
+      check('left-handed flow: the names are written to be read in the mirror', back < 0.15 && back < there / 3, back + ' ' + there);
+      eq('left-handed flow: no letter or number of the neck in a mirror', readable('#flow'), []);
+      const stage = flow.box.getBoundingClientRect();
+      const onScreen = (x) => stage.right - x;
+      const plate = d.querySelector('#flow .fb-name').getBoundingClientRect();
+      check('left-handed flow: the head of the neck at the right edge', plate.left > stage.right - flow.neck.nut && plate.right <= stage.right, JSON.stringify([plate.left, stage.right]));
+      // A disc on the screen: blue where the mirrored canvas shows it, the later ones further to the left.
+      const ahead = flow.hits.filter((h) => h.index > app.state.cursor);
+      const [near1, near2] = ahead;
+      check('left-handed flow: what comes later stands further to the left', ahead.length > 1 && onScreen(near2.x0) < onScreen(near1.x0), JSON.stringify(ahead));
+      const c = flow.canvas.getBoundingClientRect();
+      const x = c.right - (near1.x0 + near1.x1) / 2;
+      pointer('pointerdown', x - c.left, (near1.y0 + near1.y1) / 2);
+      pointer('pointerup', x - c.left, (near1.y0 + near1.y1) / 2);
+      eq('left-handed flow: a tapped disc is gone to', app.state.cursor, near1.index);
+      vsync(60);
+      const before = flow.target;
+      pointer('pointerdown', 300, 60);
+      pointer('pointermove', 600, 60);
+      const dragged = flow.drag.w;
+      pointer('pointerup', 600, 60);
+      check('left-handed flow: dragged to the right, the notes come nearer', Math.abs(dragged - before - 300 / flow.L.px) < 0.01, [before, dragged, 300 / flow.L.px].join(' '));
+      for (const [fw, fh] of STAGES) {
+        f.width = fw;
+        f.height = fh;
+        await wait(100);
+        flow._resize();
+        vsync(20);
+        flow.listen(true);
+        flow.hear('Sol♯ +50 sent', false, 61);
+        const chip = flow.chip.getBoundingClientRect();
+        const view = flow.box.getBoundingClientRect();
+        const N = flow.neck;
+        check('left-handed flow ' + fw + '×' + fh + ': the listening chip where the notes begin, clear of the neck', chip.left >= view.left && chip.left < view.left + view.width / 3 && chip.right <= view.right && (chip.right <= view.right - N.end || chip.top >= view.top + N.bottom),
+          JSON.stringify([chip.left - view.left, chip.right - view.left, view.width - N.end, chip.top - view.top, N.bottom]));
+        flow.listen(false);
+      }
+      f.width = 1280;
+      f.height = 800;
+      await wait(120);
+      flow._resize();
+      P.setEngine(eng);
+      P.rewind();
+      sounded.length = 0;
+      P.play({ countIn: true });
+      vsync(30);
+      const count = flow.countEl.getBoundingClientRect();
+      const now = flow.box.getBoundingClientRect();
+      check('left-handed flow: the count-in in the middle of the notes\' way', !flow.countEl.hidden && Math.abs(count.left + count.width / 2 - (now.left + now.right - flow.L.bodyRight) / 2) < 6, JSON.stringify([count.left, count.width, now.left, now.right, flow.L.bodyRight]));
+      vsync(400);
+      check('left-handed flow: it sounds like the other one', sounded.includes(flow.bars[0].midi + app.instrument.concert), sounded.join());
+      P.pause();
+      vsync(60);
+    } finally {
+      hand.free();
+    }
+    // Back again, and the mandolin, whose hand is chosen in the settings and is its own.
+    $('btnInstrument').click();
+    d.querySelector('.inst-card[data-id="guitar"][data-hand="right"]').click();
+    eq('left-handed: back to the usual guitar, nothing left of the mirror', [app.instrument.left, $('flow').classList.contains('is-left'), $('instIcon').classList.contains('is-left'), $('instName').textContent, app.settings.byInstrument.guitar.hand], [false, false, false, 'Klasik gitar', 'right']);
+    app.setView('score');
+    app.useInstrument('mandolin');
+    d.querySelector('input[name="hand"][value="left"]').click();
+    eq('left-handed: the mandolin by its setting', [app.instrument.left, $('instName').textContent, app.settings.byInstrument.guitar.hand, d.querySelectorAll('#flute svg.is-left').length], [true, 'Solak mandolin', 'right', 1]);
+    app.useInstrument('piano');
+    eq('left-handed: no such choice for the piano', [app.instrument.hand, $('instIcon').classList.contains('is-left'), w.__bfErrors], [null, false, []]);
+    f.remove();
+
+    const g = await loadFrame('../index.html?test&inst=guitar&hand=left', 1000, 700);
+    await wait(200);
+    eq('left-handed: by its address', [g.contentWindow.BF.app.instrument.left, g.contentWindow.BF.app.settings.byInstrument.guitar && g.contentWindow.BF.app.settings.byInstrument.guitar.hand], [true, undefined]);
+    g.remove();
+
+    // Every advice of the strings' songs that speaks of a hand speaks of the other one, and of nothing else.
+    const odd = [];
+    let hands = 0;
+    for (const id of ['guitar', 'mandolin']) for (const s of BF.library.songsFor(id)) {
+      const t = I.swapHands(s.tip || '');
+      if (I.swapHands(t) !== s.tip) odd.push(s.id + ' does not come back');
+      const word = (text) => (text.match(/[Ss](?:ol|ağ)(?= el(?:$|[^a-zçğıöşü]|i|le|de))/g) || []).map((x) => x.toLowerCase());
+      hands += word(s.tip).length;
+      if (word(s.tip).some((x, i) => word(t)[i] === x)) odd.push(s.id);
+    }
+    eq('left-handed: the hands in the advice change places', [hands > 15, odd], [true, []]);
+  });
 
   await test('app: ocarina', async () => {
     const inst = I.get('ocarina');
