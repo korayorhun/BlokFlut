@@ -618,6 +618,11 @@
 
   // ------------------------------------------------------------------ the lessons of the instruments
   await test('lessons', () => {
+    // One tune goes by one name in every course; the line under the title tells which tune it is.
+    const steps = BF.library.songs.filter(isLesson);
+    const named = (tune, title) => steps.filter((s) => s.abc.includes(tune)).map((s) => s.title.includes(title) || s.id + ' ' + s.title);
+    const hans = named('Hänschen klein', 'Küçük Hans');
+    eq('lessons: the same tune under the same name in every course', [hans.length >= 5, hans.filter((x) => x !== true)], [true, []]);
     for (const x of I.list.filter((y) => y.id !== 'alto')) {
       const steps = BF.library.songs.filter((s) => s.instrument === x.id && isLesson(s));
       const bad = [];

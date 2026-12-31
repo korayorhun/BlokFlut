@@ -449,7 +449,7 @@ e f g a | b a g2 | a g f e | e4 |]`],
 e2 d2 | c2 z2 | e2 d2 | c2 z2 |
 g f e d | c4 | c d e f | g4 |
 c e g e | f d c2 | g e d2 | c4 |]`],
-    ['Daha Dün Annemizin', 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi satır sonlarında al.',
+    ['Küçük Hans', 'Beş notayla bir şarkı. Yarımlık notaları sonuna kadar tut; nefesi satır sonlarında al.',
       'Alman halk ezgisi (Hänschen klein) · beş nota', ['4/4', '1/4', 100, 'C'],
       `g e e2 | f d d2 | c d e f | g g g2 |
 g e e2 | f d d2 | c e g g | c4 |
