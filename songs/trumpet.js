@@ -432,6 +432,56 @@ F4 (AF) | A4 G2 | F6- | F4 |]
   });
 
   add({
+    id: 'trompet-johnny',
+    group: 'Kolay parçalar',
+    title: 'Gilmore · When Johnny Comes Marching Home',
+    tip: 'Ölçüde iki geniş vuruş say, her vuruşta üç sekizlik var. 2 ve 6. ölçüler kalın Mi ile (1-2) başlar: oradaki üç sekizliği eşit çal, ilkini uzatma. Son dört ölçü iki kez çalınır; 16 ve 20. ölçülerde Sol♯ (2-3), öbür yerlerde Sol (0) gelir.',
+    abc: String.raw`X:1
+T:Gilmore · When Johnny Comes Marching Home
+C:Patrick S. Gilmore (1829–1892), "Louis Lambert" adıyla · 1863
+M:6/8
+L:1/8
+Q:3/8=104
+K:Am
+% Kaynak: "When Johnny Comes Marching Home", ilk baskı, Henry Tolman & Co., Boston 1863, Library of Congress
+% (https://archive.org/details/loc-civil-war-sheet-mu-2023783068-when-johnny-comes-marching-home); telif süresi dolmuş baskıdan
+% Nota Akışı için yazıldı. İlk kıtanın ezgisi ve baskıdaki gibi tekrarlanan son dört ölçü; piyanonun girişi ve ara ezgisi alınmadı.
+% Baskıda sol minör; burada la minör okunur, sol minör duyulur, yani asıl tonundadır. Tekrara dönerken ölçü dolsun diye uzun La bir
+% sekizlik kısaltıldı. Baskıda yalnız "With spirit" yazar, metronom sayısı bizim.
+% PDMX arşivindeki iki ayrı dizgiyle (MuseScore 4707799 ve 4572825, kamu malı işareti, https://zenodo.org/records/15571083) karşılaştırıldı.
+A | EAA A2 B | c2 B c2 A | G3- G2 E | G3- G2 A |
+EAA A2 B | c2 B c2 d | e3- e2 c | e3- e2 (c/d/) |
+e2 e (ed)c | d2 d d2 B | c2 c (cB)A | B2 B Bcd |
+|: e3 d3 | c3 B3 | EAA A2 ^G |1 A3- Acd :|2 A3- A2 z |]
+`
+  });
+
+  add({
+    id: 'trompet-battle-hymn',
+    group: 'Kolay parçalar',
+    title: 'Steffe · Battle Hymn of the Republic',
+    tip: 'Noktalı sekizliği dolu tut, ardındaki onaltılığı kısa ve hafif çal; ikisini eşitleme. Kıtada iki ölçüde bir gelen suslar nefes yerindir. 8. ölçüde ilk iki Re (1) bağlıdır, dilini yalnız üçüncüsünde yeniden vur. Nakarat 10. ölçüde başlar ve iki kez çalınır.',
+    abc: String.raw`X:1
+T:Steffe · Battle Hymn of the Republic
+C:William Steffe (1830–1890) · "John Brown's Body" ezgisi; Julia Ward Howe'un şiiriyle 1862
+M:4/4
+L:1/8
+Q:1/4=96
+K:C
+% Kaynak: "Battle Hymn of the Republic, adapted to the favorite melody of Glory, Hallelujah", ilk baskı, Oliver Ditson & Co., Boston 1862,
+% plaka 21454, Library of Congress (https://archive.org/details/loc-civil-war-sheet-mu-2023782802-battle-hymn-of-the-republic); telif
+% süresi dolmuş baskıdan Nota Akışı için yazıldı. Bir kıta ve iki kez söylenen nakarat; piyanonun girişi alınmadı. Baskıda si bemol majör;
+% burada do majör okunur, si bemol majör duyulur, yani asıl tonundadır. Baskıda hız yazmaz, metronom sayısı bizim.
+% PDMX arşivindeki ayrı bir dizgiyle (MuseScore 5372482, CC0, https://zenodo.org/records/15571083) nota nota karşılaştırıldı: ezgi aynı;
+% dizgi bazı noktalı ritimleri ters yazar, kıtanın ve nakaratın 3. ölçüsünde do-do-si-la yerine do-si-do-la verir.
+G | GG G>F E>G c>d | e>e e>d c2 z c/c/ | A>A A>B c>c B>A | G>A G>E G2 z G/G/ |
+G>G G>F E>G c>d | e>e e>d c2 z c | d2- d>d c2 B2 | c4 z4 |
+|: G3 F E>G c>d | e4 c2 z2 | A>A A>B c>c B>A | (G2 E2) G4 |
+G3 F E>G c>d | e4 c2 z c | d2 d2 c2 B2 | c4 z4 :|
+`
+  });
+
+  add({
     id: 'trompet-charpentier-te-deum',
     group: 'Kolay parçalar',
     title: 'Charpentier · Te Deum: Prelüdün nakaratı (H. 146)',
@@ -495,6 +545,32 @@ K:F
 F4 A2 F2 | E2 G2 c2 B2 | A2 d2 c2 =B2 | c2 _B2 A2 G2 |
 F4 A2 F2 | D4 B4 | A2 c2 F2 A2 | G4 C4 |
 F4 A2 F2 | c2 F2 A2 c2 | B2 E2 G2 C2 | F2 A2 F2 z2 |]
+`
+  });
+
+  add({
+    id: 'trompet-arban-marcia',
+    group: 'Kolay parçalar',
+    title: 'Arban · Noktalı Ritim Etüdü, No. 13: Tempo di marcia',
+    tip: 'Noktalı sekizliği dolu tut, onaltılığı bir sonraki vuruşa yakın ve kısa çal; her notada dilinle "tu" de. 3, 4 ve 9. ölçülerde Sol♯ (2-3), 5. ölçüde La♯ (1) gelir. 7 ve 12. ölçülerde kalın Re\'ye (1-3) inerken havanı kesme. 8. ölçünün sonundaki susta rahat bir nefes al.',
+    abc: String.raw`X:1
+T:Arban · Noktalı Ritim Etüdü, No. 13: Tempo di marcia
+C:Jean-Baptiste Arban (1825–1889) · Kornet Metodu, 1864
+M:4/4
+L:1/8
+Q:1/4=100
+K:G
+% Kaynak: J.-B. Arban, "Grande méthode complète de cornet à pistons", Paris, Léon Escudier, 1864 dolayları, s. 26: "Études pour exercer la
+% langue sur les valeurs de croches pointées suivies de doubles croches", No. 13 (Gallica taraması,
+% https://archive.org/details/grande-methode-complete-de-cornet-...-arban-jean-baptiste-bpt-6k-9625068z); telif süresi dolmuş baskıdan
+% Nota Akışı için yazıldı. Etüdün tamamı, metottaki tonda: sol majör okunur, fa majör duyulur. Baskıda bağ, vurgu ve nüans yoktur, yalnız
+% ilk notaların altında "tu" dil vuruşu yazılıdır. Hız yerinde "Tempo di marcia" yazar, metronom sayısı bizim.
+% J. W. Pepper'ın 1879 baskısıyla (orada No. 6, s. 10; https://archive.org/details/ArbansWorldRenownedMethodForTheCornet1879) ve 1893
+% tarihli Carl Fischer metodunun sonraki bir basımıyla (yalnız karşılaştırma için) nota nota gözle karşılaştırıldı: aynı.
+G>G G>G G>F G>A | B2 G>G F2 G2 | A>A A>A A>^G A>B | c2 A>A ^G2 A2 |
+B>B B>B B>^A B>c | d2 G>B d2 e2 | d>c B>A G>F E>D | G2 B>B G2 z2 |
+c2 A>A ^G2 A2 | B2 G>G F2 G2 | B>A G>F A>G F>E | D>F A>c B>d c>A |
+G>G G>G G>F G>A | B2 G>B d2 e2 | d>e d>c B>A G>F | G2 B>B G2 z2 |]
 `
   });
 
@@ -723,6 +799,32 @@ c(e/c/) Ge | c(e/c/) Ge | c(e/c/) GG | c3 |]
   });
 
   add({
+    id: 'trompet-ilk-cagri',
+    group: 'Orta parçalar',
+    title: 'Amerikan boruları · First Call ve Assembly',
+    tip: 'Hiç pistona basılmaz: Sol, Do, Mi ve tiz Sol yalnız dudağınla ve havanla değişir. Üçlemeleri önce çok yavaş ve tek dille çalış, her notanın aynı kısalıkta çıkmasına bak. 10. ölçüde susları say, sonra Assembly noktalı ritimle daha ağırbaşlı gelir.',
+    abc: String.raw`X:1
+T:Amerikan boruları · First Call ve Assembly
+C:Anonim · Amerikan ordusunun boru çağrıları, 19. yüzyıl
+M:3/8
+L:1/8
+Q:1/4=80
+K:C
+% Kaynak: "Infantry Drill Regulations, United States Army, 1911", Washington 1914 baskısı, "Manual of the Bugle", 1 ve 9 numaralı çağrılar,
+% s. 194 ve 196 (https://archive.org/details/infantrydrillreg00unit); telif süresi dolmuş devlet baskısından Nota Akışı için yazıldı.
+% Baskıdaki gibi do üzerinden, yalnız açık seslerle yazıldı; trompet bir ton pes duyurur. İki çağrı arka arkaya kondu: First Call'un
+% son ölçüsü bir sekizlik susla dolduruldu, Assembly'nin başına üç vuruş sus eklendi.
+% Baskıda First Call için "Quick", Assembly için "Moderate" yazar; uygulama tek tempo çaldığı için ortak bir hız seçildi (bizim).
+% N. C. Lombard'ın "The Trumpeters' Manual" kitabıyla (Boston 1910, s. 81) ve PDMX arşivindeki "Bugle Calls" dizgisiyle (MuseScore 5848311,
+% CC0, https://zenodo.org/records/15571083) nota nota karşılaştırıldı: aynı.
+(3G/c/e/ | g (3g/g/g/ g | e (3e/e/e/ e | cec | G z (3G/c/e/ |
+g (3g/g/g/ g | gec | G (3G/G/G/ G | !fermata!c z z |
+[M:4/4] z4 z2 G>G | c>G c>e c2 c>c | e>c e>g e2 c>e | g2 e>c G2 G>G |
+c2 c>c !fermata!c2 z2 |]
+`
+  });
+
+  add({
     id: 'trompet-suppe-hafif-suvari',
     group: 'Orta parçalar',
     title: 'Suppé · Hafif Süvari Alayı, Uvertür',
@@ -776,6 +878,98 @@ K:C
 e4 d2 cB c2 A2 | G2 FE F2 ED EF G2 | C2 A4 Bc ^F2 D2 | G2 B,2 A,2 ^F2 G4 :|
 |: !mf!d4 B2 AG c2 d2 | e2 E4 A2 ^G2 E2 | fe d2 ed c2 dc B2 | c2 A2 E2 D2 C2 A,2 |
 G4 ^CD E2 A,2 A2 | FG A2 D2 d2 B2 G2 | !f!d4 F4 E2 DC | D2 c2 G2 B2 c4 :|
+`
+  });
+
+  add({
+    id: 'trompet-wagner-gelin-korosu',
+    group: 'Orta parçalar',
+    title: 'Wagner · Lohengrin, Gelin Korosu (Treulich geführt)',
+    tip: 'Ana ezgide noktalı sekizlikten sonraki onaltılık geç ve hafif gelsin, uzun notaları sonuna kadar tut. Zor yer ortadadır: 27. ölçüdeki La-Sol♯-Sol-Fa♯ inişini (1-2, 2-3, 0, 2) ve 29. ölçüdeki Do♯\'i (1-2) önce yavaş çal. Ana ezgi 41. ölçüde geri döner.',
+    abc: String.raw`X:1
+T:Wagner · Lohengrin, Gelin Korosu (Treulich geführt)
+C:Richard Wagner (1813–1883) · "Lohengrin", 3. perde, 1850
+M:2/4
+L:1/8
+Q:1/4=72
+K:F
+% Kaynak: PDMX arşivi, "Treulich Geführt (Bridal Chorus from Lohengrin)", soprano partisi (MuseScore 43724), lisans: CC0;
+% https://zenodo.org/records/15571083. Koronun ilk söyleyişi, 5-61. ölçüler; dört ölçülük giriş, kapanıştan sonraki ek ve orta bölüm
+% alınmadı. Aslında si bemol majör; trompetin orta sesinde kalsın diye fa majör yazıldı, mi bemol majör duyulur.
+% Eski şan-piyano partisyonuyla (Novello, Ewer & Co., Londra, düzenleyen Berthold Tours, s. 197-199,
+% https://archive.org/details/lohengrinromantiwagn) ölçü ölçü karşılaştırıldı: notalar aynı. 6. ölçüdeki kısa sus ve nüanslar baskıya göredir;
+% bağlar sadeleştirildi, baskının uzun cümle bağları alınmadı. Baskıda "Con moto moderato" yazar, metronom sayısı bizim.
+!p!C2 F>F | F3 z | C2 G>E | F3 z |
+C2 F>B | B2 A z/G/ | F2 E>F | G3 z |
+C2 F>F | F3 z | C2 G>E | F3 z |
+C2 F>A | c2 A>F | !>!D2 G>A | F3 z |
+!>!B2 !>!A!>!G | !>!D2 !>!D2 | !mf!E2 F>G | G3 z |
+!p!(B2 AG | D2) D2 | D2 E>^F | ^F4 |
+A2 =BA | G2 ^F2 | (A^G) =G^F | (^F2 E2) |
+A2 =B^c | d2 ^F2 | ^F2 E>D | (=B2 A2) |
+!p!A2 AB | c3 A | (c=B) _BG | A4 |
+A2 A=B | c3 B | A2 (A/^G/)(^F/G/) | (A3 C) |
+!p!C2 F>F | F3 z | C2 G>E | F3 z |
+C2 F>B | B2 A z/G/ | F2 E>F | G3 z |
+C2 F>F | F3 z | C2 G>E | F3 z |
+!<(!C2 F>A | c2 A>F!<)! | !f!(d4 | cB) A>G |
+F3 z |]
+`
+  });
+
+  add({
+    id: 'trompet-arne-rule-britannia',
+    group: 'Orta parçalar',
+    title: 'Arne · Rule, Britannia!',
+    tip: '2 ve 4. ölçülerdeki onaltılıkları önce yavaş ve bağlı çal; pistonlar sırayla Do (0), Re (1), Mi (0), Fa (1). 6. ölçüde tiz Sol\'den inerken Fa♯ (2) gelir, öbür yerlerde Fa (1). Nakarat 12. ölçüde başlar ve iki kez çalınır: suslar kısa nefes yerindir.',
+    abc: String.raw`X:1
+T:Arne · Rule, Britannia!
+C:Thomas Augustine Arne (1710–1778) · "Alfred", 1740
+M:4/4
+L:1/8
+Q:1/4=92
+K:C
+% Kaynak: OpenScore Lieder Corpus, "Rule, Britannia!", solo ses, lisans: CC0 (https://github.com/OpenScore/Lieder).
+% İlk kıta ve iki kez söylenen nakarat; piyanonun dört ölçülük girişi alınmadı, bağlar kaynaktakilerdir. Kaynakta sol majör; burada
+% do majör okunur, si bemol majör duyulur.
+% Eski bir baskıyla (Wm. Dubois, New York 1817, do majör; https://archive.org/details/loc-early-american-she-2015560957-rule-britannia)
+% ölçü ölçü karşılaştırıldı. Bugün söylenen biçimi izleyen kaynak, o baskıdan şu yerlerde ayrılır: 3, 7 ve 13. ölçülerde birer noktalı ritim,
+% 10. ölçünün sonu ile 11. ölçünün başı (baskıda do, sol) ve nakaratın "Bri" hecesi (baskıda fa). Metronom sayısı bizim.
+!mp!G | c2 c2 (c/d/e/f/ g)c | d3 (e/f/) e2 z G | (c/d/c/d/ e/f/e/f/ g)d ed | (cd/e/ d)c B2 z G |
+(BG) (dB) (g(^f/e/) (d/c/))(B/A/) | G2 (A>G) G2 z2 | c2 c>G (AF) z c | (f>e) (dc) B2 z d |
+g2 f2 (e/c/f/d/ g)f | e2 d2 c4 |: !f!e2 z e ff z e | f>e dc B4 |
+g2 f2 (e/c/f/d/ g)f | e2 d2 c4 :|
+`
+  });
+
+  add({
+    id: 'trompet-purcell-rondeau',
+    group: 'Orta parçalar',
+    title: 'Purcell · Rondeau ("Abdelazer")',
+    tip: 'Ana bölüm üç kez gelir (1, 17 ve 33. ölçüler) ve her seferinde kalın La\'dan (1-2) yukarı açılır: havanı baştan geniş tut. 3. ölçüden sonra sekizlikler iki ses arasında atlar, önce yavaş ve eşit çal, uzun notalarda nefes al. 26 ve 28. ölçülerdeki Fa♯\'i (2) unutma.',
+    abc: String.raw`X:1
+T:Purcell · Rondeau ("Abdelazer")
+C:Henry Purcell (1659–1695) · "Abdelazer" oyununun müziği, 1695
+M:3/2
+L:1/8
+Q:1/2=88
+K:Am
+% Kaynak: PDMX arşivi, "Henry Purcell - Rondeau from Abdelazer" (MuseScore 4692142), kamu malı işareti; https://zenodo.org/records/15571083.
+% Oyun müziğinin ilk keman partisi, bir dörtlü pese alındı: la minör okunur, sol minör duyulur (aslı re minör, trompete tiz kalır).
+% İlk baskıyla ("A Collection of Ayres, compos'd for the Theatre", Londra 1697, 1. keman, s. 40;
+% https://archive.org/details/gb-lam-2022-1166) nota nota karşılaştırıldı. Tek ayrım üçüncü bölümün son ölçüsündedir: dizgide düz
+% yarım nota, baskıda noktalı dörtlük ile iki onaltılık vardır; baskı izlendi. Dönüşler açık yazıldı: ana bölüm, birinci ara bölüm, ana
+% bölüm, ikinci ara bölüm, ana bölüm. Baskıda hız ve nüans yoktur, metronom sayısı bizim.
+A,4 C4 E4 | A2 Bc dcBA ^G4 | e2 Ac ec A2 f4 | d2 GB dB G2 e4 |
+c2 FA cA F2 d4 | B2 E^G BG E2 c4 | BcBA ^G2 c2 BcBA | E2 A2 ^GABA A4 |
+C4 E4 G4 | c2 de fedc B4 | e2 fe d2 ed c2 CD | E2 FE D2 ED C2 cB |
+A2 BA G2 AG F2 dc | B2 cB A2 BA G2 ed | c2 dc B2 cB A2 d2 | G2 c2 Bcdc c4 |
+A,4 C4 E4 | A2 Bc dcBA ^G4 | e2 Ac ec A2 f4 | d2 GB dB G2 e4 |
+c2 FA cA F2 d4 | B2 E^G BG E2 c4 | BcBA ^G2 c2 BcBA | E2 A2 ^GABA A4 |
+G3 A GA B2 cBAG | ^F3 G FG A2 BAGF | G3 A GA B2 cB A2 | G6 ^F2 E4 |
+B3 c Bc d2 edcB | c3 d cd e2 fedc | B3 c Bc d2 edcB | c2 d2 (d3 c/d/) e4 |
+A,4 C4 E4 | A2 Bc dcBA ^G4 | e2 Ac ec A2 f4 | d2 GB dB G2 e4 |
+c2 FA cA F2 d4 | B2 E^G BG E2 c4 | BcBA ^G2 c2 BcBA | E2 A2 ^GABA A4 |]
 `
   });
 
@@ -944,6 +1138,32 @@ DFA !<(!def!<)! | gzf (edc) | Bg^d e^c=d | !>(!Bc^A BFG!>)! |
 !p!E=F^F G^GA | !<(!^ABc ^cd^d!<)! | !f!efg ^de^c | d^c=c BAG |
 !trill!A6{GA} | G2z !p!G,A,B, | CD_E =E=F^F | GdB GdB |
 G2z z3 | !pp!G,DB, G,DB, | G,2z z3 |]
+`
+  });
+
+  add({
+    id: 'trompet-bellini-casta-diva',
+    group: 'Orta parçalar',
+    title: 'Bellini · Norma, Casta diva',
+    tip: 'Ölçüde dört geniş vuruş say, her vuruş üç sekizliktir; onaltılıkları acele etmeden vuruşun içine yay. 12. ölçüde uzayan Mi\'leri (0) gittikçe aç, 13. ölçüde en tiz Fa\'ya (1) var, sonra inişi yumuşat. 11. ölçüden sonra sus yoktur: 14. ölçüde ilk vuruşun ardından kısa bir nefes al.',
+    abc: String.raw`X:1
+T:Bellini · Norma, Casta diva
+C:Vincenzo Bellini (1801–1835) · "Norma", 1. perde, 1831
+M:12/8
+L:1/8
+Q:3/8=44
+K:C
+% Kaynak: "Gentle Goddess! (Casta diva), cavatina from the opera of Norma", S. Brainard's Sons, Cleveland 1866, plaka 1459, s. 3-4
+% (https://archive.org/details/b10200745); telif süresi dolmuş baskıdan Nota Akışı için yazıldı. Yavaş bölümde solistin ilk kıtası;
+% orkestranın girişi, koro ve ikinci kıta alınmadı. Baskıda re majör; burada bir ton pese alındı: do majör okunur, si bemol majör duyulur.
+% Leipzig piyano baskısıyla (Friedlein & Hirsch, s. 19-20, fa majör; https://archive.org/details/imslp-bellini-vincenzo), yaylı dörtlü
+% dizgisiyle (MuseScore 5627130, CC0) ve bir şan dizgisiyle (MuseScore 1876101, yalnız karşılaştırma için) karşılaştırıldı.
+% Bu üçü 9. ölçünün Fa'sını noktalı dörtlük, 10. ölçünün son üç sekizliğini uzatılmış Sol ve onaltılık Sol olarak verir (Cleveland'da
+% dörtlük ve sus, dörtlük ve sekizlik); çoğunluğa uyuldu. Baskıda "Andante assai sostenuto" yazar, metronom sayısı bizim.
+!p!(E6- E3/2F/4E/4D/E/ G3/2F/E/D/) | (D3- D3/2C/E/D/ C) z z (C2- C/D/ | E3) (C2- C/D/ !turn!E3) (A2 G) | (A2- A/G/ GFE F3) z2 z |
+(F6- F3/2G/4F/4E/F/ A3/2G/F/E/) | (E3- E3/2G/F/^C/ D) z z (D2- D/E/ | F2) D A2 G (AG)F (FE)^D | (^D3 E) z z z2 z E2 A |
+{/B}(A^GB F3) z (^DE) (cB)A | {/B}(A^GB F3) z2 z =G2- G/G/ | A2 G A2 G ^F2 G (^F/G/A/B/c/d/ | e) !>!e2- e !>!e2- e !>!e2- e !>!e2 |
+!f!!>!f3/2(e/d/c/) !>!d3/2(c/B/A/) !>!B3/2(A/G/F/) !>!G3/2(F/E/D/) | !>!A3/2G/(^F/G/) !>!B3/2c/(G/E/) !>!E3/2D/(^C/D/) !>!^F3/2G/(=F/D/) | C2 z z3 z6 |]
 `
   });
 
@@ -1133,6 +1353,50 @@ gg ff | e/f/g/a/ g/f/e/d/ | c2 z2 | c3 f |
 d3 f | eg ce | f2 z f | eg ce |
 f2 z f | e/f/g/e/ c/d/e/c/ | f3 g/a/ | bb aa |
 gg ff | g/a/b/g/ e/f/g/e/ | f2 z2 |]
+`
+  });
+
+  add({
+    id: 'trompet-haydn-allegro',
+    group: 'Zor parçalar',
+    title: 'Haydn · Trompet Konçertosu, 1. bölüm: Allegro, solo (Hob. VIIe:1)',
+    tip: 'Cümleler suslarla ayrılır: susları say, nefesini yeni cümleden bir vuruş önce al. 18-21. ölçülerdeki Do♯\'i (1-2) ve 32. ölçüdeki yarım tonları önce yavaş çal. En tiz ses 42, 68 ve 70. ölçülerdeki Do\'dur (0). 70 ve 71. ölçülerin onaltılıklarını yavaştan başlayıp hızlandır.',
+    abc: String.raw`X:1
+T:Haydn · Trompet Konçertosu, 1. bölüm: Allegro, solo (Hob. VIIe:1)
+C:Joseph Haydn (1732–1809) · Mi bemol majör trompet konçertosu, 1796
+M:4/4
+L:1/8
+Q:1/4=120
+K:F
+% Kaynak: PDMX arşivi, "Haydn Trumpet Concerto - I" (MuseScore 6262316, si bemol trompet için), lisans: CC0;
+% https://zenodo.org/records/15571083. Dosyadaki notalar anahtarına göre bir ton tiz duruyordu, bir ton indirildi:
+% uygulamadaki final bölümü gibi fa majör okunur, mi bemol majör duyulur.
+% Solo partinin iki bölmesi: ilk giriş (serim, konçertonun 37-83. ölçüleri) ve temanın dönüşünden kadanstan önceki kapanışa kadar olan yer
+% (yeniden serim, 117-153. ölçüler). Aradaki gelişme bölmesi (tiz mi bemole çıkar), kadans ve orkestranın yalnız çaldığı ölçüler alınmadı;
+% içlerinden yalnız sus olan yedi ölçü (51, 72, 135, 142, 143, 147, 148) çıkarıldı.
+% Kaynak 2: Ayrı bir dizgi (S. S. Ellis, serbestçe dağıtılır, https://archive.org/details/imslp-concerto-hobviie1-haydn-joseph) ile orkestra
+% partisyonundaki solo parti (MuseScore 2397276, yalnız karşılaştırma için) nota nota karşılaştırıldı: perdeler aynı. 12. ölçünün ikinci
+% Do'su ikisinde de sekizliktir, öyle yazıldı. Nüanslar ve 73-75. ölçülerin bağı Ellis dizgisindendir.
+!f!F4 G4 | A2 z C FG AB | c4 (de fd | c2) z2 z4 |
+z2 z c (de fd | c2) (d/e/f/g/ a)f ed | c4 !trill!B4 | A2 z2 z4 |
+z2 z f (ef) dB | Ac f2 z4 | z2 z f e_e d_d | cA c z z4 |
+z4 CC/C/ CC | F2 z2 z4 | (a4 g4) | f2 z2 z4 |
+(f4 e4) | d6 ^c2 | (d2 ^c2 d2) z2 | z4 z2 ^c2 |
+(d2 ^c2 d2) =c2 | =B2 z2 z4 | c4 (!trill!d3 c/d/ | e4) (!trill!f3 e/f/ |
+g8-) | g2 z (d/e/) fe fg | e2 z2 z4 | z2 z (d/e/) fe fg |
+e2 (a4 g2) | (^f4 g2) z2 | c2 (f4 e2) | (^d2 e2) (^c2 =d2) |
+(=B2 c2) (f2 e2) | d2 z2 z4 | g8- | g4 ^f4 |
+=f4 e4 | d>e fd c2 =B2 | c2 z2 z4 | z2 c2 c2 c2 |
+c3 (d/e/) fg a=b | c'2 z2 z4 | g6 (f/e/d/c/) | !trill!d8 |
+c2 z2 z4 | !p!F4 G4 | A2 z C FG AB | c4 de fd |
+c2 z2 z4 | z2 z c de fd | c2 d/e/f/g/ a2 g/f/e/d/ | c4 !trill!B4 |
+A2 z2 z4 | z2 z !f!f ef dB | Ac f2 z4 | z2 z f ef ga |
+b4 a4 | g2 z2 z4 | F4 a4 | C4 b4 |
+a2 z2 z4 | z4 CC/C/ CC | F2 z2 z4 | F2 a2 F2 a2 |
+C2 (3bge (3cdc (3BAG | F2 z2 z4 | f4 g4 | (3ac'a (3faf (3cfc (3AcA |
+F2 z2 z4 | (f/g/)f/e/ (f/g/)a/b/ (c'/a/)g/f/ (c'/a/)g/f/ | (e/f/)g/f/ (e/f/)g/a/ (b/g/)f/e/ (b/g/)f/e/ | f2 z2 z4 |
+(f4 e4 | _e4 d4 | _d4 c4) | =d3 g f2 e2 |
+f2 z2 z4 |]
 `
   });
 

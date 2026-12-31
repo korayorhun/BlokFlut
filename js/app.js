@@ -139,11 +139,18 @@
     const word = inst.inRange(m) ? inst.word(m) : '';
     return (word ? word + ' ' : '') + N.noteName(m, letter);
   }
-  function beats(w) {
-    const b = Math.round((w / (state.tl ? state.tl.beatW : 0.25)) * 4) / 4;
-    const whole = Math.floor(b);
-    const frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((b - whole) * 100) / 100] || '';
-    return (whole ? whole : '') + frac || '0';
+  const FRACTIONS = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/6': '⅙', '5/6': '⅚', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞' };
+  /**
+   * A length in beats, in words. The smallest denominator that says it exactly: a quaver of 6/8 is a third of the
+   * beat, and the notes of a quick triplet are not nothing, as they would be if all were rounded to quarters.
+   */
+  function beats(w, beatW) {
+    const b = w / beatW;
+    const den = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 24, 32, 48].find((d) => Math.round(b * d) > 0 && Math.abs(b * d - Math.round(b * d)) < 0.02) || 4;
+    const n = Math.max(1, Math.round(b * den));
+    const whole = Math.floor(n / den);
+    const part = n % den ? n % den + '/' + den : '';
+    return (whole || '') + (FRACTIONS[part] || (whole && part ? ' ' : '') + part);
   }
   function keyName(k) {
     const m = /^([A-G])([#b]?)\s*([A-Za-z]*)/.exec(k || '');
@@ -472,7 +479,7 @@
     }
     state.nowEv = nowEv;
     if (shown) {
-      renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null });
+      renderNow(nowEv, { label, ghost, dur: e && e.kind === 'note' ? e.durW : null, beatW: e && ((tl.measures[e.measure - 1] || {}).beatW || tl.beatW) });
       renderNext(nowEv ? nowEv.index : i);
     }
     updatePos(e);
@@ -510,7 +517,7 @@
     $('nowName').textContent = N.noteName(ev.midi, ev.letter);
     $('nowName').classList.toggle('out', !f);
     const sub = [solOct(ev.midi, ev.letter), f ? inst.where(ev.midi, ev) : inst.outText];
-    if (o.dur) sub.push(beats(o.dur) + ' vuruş');
+    if (o.dur) sub.push(beats(o.dur, o.beatW) + ' vuruş');
     $('nowSub').textContent = sub.join(' · ');
     for (const t of inst.tips(ev.midi, ev)) tips.appendChild(el('li', '', t));
     markSongNote([ev.midi]);

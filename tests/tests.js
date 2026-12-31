@@ -1561,6 +1561,21 @@
     eq('aksak: counts shown', c.log.counts, [4, 3, 2, 1]);
     eq('aksak: usual meters keep even beats', BF.score.parse(SIMPLE).uneven, null);
 
+    // A meter that changes on the way: every bar goes in its own beats, wherever it is started from.
+    const SHOWN = [[0, true], [0.25, false], [0.5, false], [0.75, false]];
+    const TURNS = 'X:1\nM:4/4\nL:1/8\nQ:1/4=60\nK:C\nc4 d4 | [M:6/16] c3/2d3/2 |\n[M:6/8] e3 f3 | [M:5/8] g5 | [M:4/4] c8 |]\n';
+    c = makePlayer(TURNS);
+    eq('changing meter: the beats of every bar', c.p.beats.map((b) => [b.w, b.accent]), SHOWN.concat([[1, true], [1.1875, false], [1.375, true], [1.75, false],
+      [2.125, true], [2.375, false], [2.625, false]], SHOWN.map(([w, x]) => [w + 2.75, x])));
+    const counted = (w) => { const { barW, beats: b } = c.p.countBar(w); return [barW, b.length]; };
+    eq('changing meter: counted in as the bar goes that follows', [0, 1, 1.1875, 1.375, 2.75].map(counted), [[1, 4], [0.375, 2], [0.375, 2], [0.75, 2], [1, 4]]);
+    c.p.countIn = true;
+    c.p.seek(2);
+    c.p.play();
+    runUntil(c, 2);
+    eq('changing meter: the count-in heard before the 6/16', [c.eng.clicks.slice(0, 2).map((k) => [Math.round(k.start * 1000) / 1000, k.accent]), c.log.counts.slice(0, 2), Math.round(c.eng.notes[0].start * 1000) / 1000], [[[0.08, true], [0.83, false]], [2, 1], 1.58]);
+    eq('changing meter: one that stays the same says nothing of its bars', BF.score.parse(SIMPLE).measures.some((m) => 'beatW' in m || 'barW' in m), false);
+
     eq('beats: pickup counted from the bar line', beats.map((b) => [b.w, b.accent]), [[0, false], [0.25, true], [0.5, false], [0.75, false], [1, true], [1.25, false], [1.5, false]]);
   });
 
@@ -4556,7 +4571,7 @@
         if (text[0].map(toneDown).join() !== text[1].join()) say('speaks of ' + text[0] + ', in the bass clef of ' + text[1]);
       }
     }
-    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [140, []]);
+    eq('bass clef: every song sounds as in the treble clef, plainly written, its advice with the names of that clef', [songs.length, bad], [149, []]);
 
     // Drawn: the clef on every line, the notes and the signs of the keys, also of those inside a piece, at its places.
     app.setChoice('clef', 'bass');
@@ -4634,6 +4649,15 @@
       $('btnChart').click();
       eq(id + ': a chart of every note, each with its picture', [d.querySelectorAll('.chart-cell').length, d.querySelectorAll('.chart-cell svg.mini-valves').length], [inst.max - inst.min + 1, inst.max - inst.min + 1]);
       $('dlgChart').close();
+      if (id === 'trumpet') {
+        // How long a note is, in beats: a quaver of 6/8 is a third of the dotted beat, a quick triplet's note not nothing.
+        const said = (song, w) => {
+          app.openSong(song);
+          app.player.seek(app.state.tl.events.find((e) => e.kind === 'note' && Math.abs(e.durW - w) < 1e-6).index);
+          return $('nowSub').textContent.split(' · ').pop();
+        };
+        eq('trumpet: lengths in words', [said('trompet-johnny', 1 / 8), said('trompet-johnny', 1 / 4), said('trompet-johnny', 3 / 8), said('trompet-ilk-cagri', 1 / 24), said('trompet-battle-hymn', 3 / 16)], ['⅓ vuruş', '⅔ vuruş', '1 vuruş', '1/9 vuruş', '¾ vuruş']);
+      }
       app.openSong('izmir-marsi');
       // The same valves give the low La and the one above it: only the word tells them apart.
       const at = app.state.tl.events.find((e, i, all) => e.kind === 'note' && e.midi === 59 && all.slice(i + 1).find((x) => x.kind === 'note').midi === 57);

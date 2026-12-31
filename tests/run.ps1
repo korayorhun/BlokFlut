@@ -50,6 +50,9 @@ function Invoke-HeadlessBrowser([string]$browser) {
   $browserArgs = @(
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--hide-scrollbars', '--mute-audio',
+    # A window nobody sees counts as background work: a laptop then keeps the browser on its few slow cores, and when
+    # those are busy its processes wait there for minutes, even to end.
+    '--disable-features=UseEcoQoSForBackgroundProcess', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
     '--autoplay-policy=no-user-gesture-required',
     "--user-data-dir=`"$profileDir`"",
     "--virtual-time-budget=$Budget",

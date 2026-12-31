@@ -123,6 +123,34 @@ dcABcA | B2 B4 | edcdec | d2 d4 |
   });
 
   add({
+    id: 'mandolin-venedik-karnavali',
+    group: 'Kolay parçalar',
+    title: 'Venedik halk ezgisi · Venedik Karnavalı',
+    tip: 'İlk 17 ölçü yalın ezgidir. 18. ölçüden sonra aynı ezgi iki tele birden vurularak gelir; çoğu yerde alttaki ses boş La telidir, sen yalnız Mi telindeki ezgiyi basarsın. En tiz nota Si\'ye serçe parmakla uzan (Mi teli, 7. perde). 27. ölçüde Do♯ La telinin 4., Mi ise Re telinin 2. perdesindedir.',
+    abc: String.raw`X:1
+T:Venedik halk ezgisi · Venedik Karnavalı
+C:Venedik halk ezgisi (Il carnevale di Venezia)
+M:6/8
+L:1/8
+Q:3/8=58
+K:D
+% Kaynak: "Smith's Two Hundred Old Favorites for Mandolin", New York 1926, s. 30, "Carnival of Venice" (archive.org: smiths200oldfavorites);
+% telif süresi dolmuş baskı. Baskı do majördür; burada bir ses tiz, re majörde yazıldı.
+% İlk 16 ölçü ezginin kendisidir. Aynı ezginin çift sesli ikinci çalınışı Nota Akışı için yazılmış kendi düzenlememizdir: üst ses hep ezgidir,
+% altına boş La teli, boş Re teli ya da ilk konumda basılan tek bir ses eklenir.
+% Ezgi PDMX arşivindeki üç dizgiyle (4990612, 1027611, 4606324) nota nota karşılaştırıldı.
+!mf!a | b2a g2f | ge2- eef | g2a b2a | f3- f2a |
+b2a g2f | ge2- eef | g2a b2a | d3- d2a |
+agf fed | dc2- cef | g2a b2a | f3- f2a |
+agf fef | ge2- eef | g2a b2a | d3- d2a |
+[Ab]2a [Ag]2f | g[Ae]2- [Ae]ef | [Ag]2a [Ab]2a | [Af]3- [Af]2a |
+[Ab]2a [Ag]2f | g[Ae]2- [Ae]ef | [Ag]2a [Ab]2a | [Dd]3- [Dd]2a |
+[Aa]gf [Af]ed | d[Ec]2- [Ec]ef | [cg]2a [Ab]2a | [df]3- [df]2a |
+[Aa]gf [Af]ef | g[ce]2- [ce]ef | [cg]2a [Ab]2a | [Fd]3- [Fd]2 |]
+`
+  });
+
+  add({
     id: 'mandolin-katibim',
     group: 'Kolay parçalar',
     title: 'Türk halk ezgisi · Kâtibim (Üsküdar\'a Gider İken)',
@@ -172,6 +200,29 @@ D2 z a2 d | ^c2 A g2 e | f2 z a2 d | ^c2 A gec |
 d2 z A2 D | ^C2 A, G2 E | F2 z A2 D | ^C2 A, GEC |
 D3 _BBB | AAA ^ccc | d3 _BBB | AAA ^CDE |
 D3 z2 !fermata!z |]
+`
+  });
+
+  add({
+    id: 'mandolin-swallowtail-jig',
+    group: 'Kolay parçalar',
+    title: 'Geleneksel · Swallowtail Jig',
+    tip: 'Altı sekizliği üçer üçer, iki vuruş olarak say. 2. ölçüde Sol ile Mi Re telinin 5. ve 2., Si La telinin 2. perdesindedir. 20. ölçüde Si, Do♯, Re♯ ile tırmanırsın (La teli 2, 4 ve 6. perde), sonra boş Mi teli gelir. Notalar 1903 baskısındaki gibidir; bugün birkaç yeri başka çalınır.',
+    abc: String.raw`X:1
+T:Geleneksel · Swallowtail Jig
+C:İrlanda halk dansı
+M:6/8
+L:1/8
+Q:3/8=96
+K:Em
+% Kaynak: "O'Neill's Music of Ireland", Chicago 1903 (Internet Archive'daki tarama: oneills-1850), 960 numara; ezgi orada "The Dancingmaster"
+% adıyla basılmıştır, telif süresi dolmuş baskı.
+% Baskı la minördür; burada bir dörtlü pes, bugün çalınan ton olan mi minörde yazıldı.
+% PDMX arşivindeki üç dizgiyle (5074211, 5040530, 90647) nota nota karşılaştırıldı; bugünkü çalınışla ayrılan yerlerde baskıya uyuldu.
+|: (E/F/) | GEE BEE | GFE BEE | FDD ADD | dcB AGF |
+GEE BEE | GFE B2^c | d=cB AGF | GEE E2 ::
+A | B^c^d e2f | e2f edB | B^c^d e2f | edB d2A |
+B^c^d e2f | e2f edB | dcB AGF | GEE E2 :|
 `
   });
 
@@ -660,6 +711,129 @@ BGDG BGdB | AFDF AFdA | BdcB AGFE | D2 D2 D2 :|
   });
 
   add({
+    id: 'mandolin-red-haired-boy',
+    group: 'Orta parçalar',
+    title: 'Geleneksel · The Red-Haired Boy',
+    tip: 'Sol bu parçada iki türlüdür. 5. ölçüde önce Sol♯ (Re teli, 6. perde), hemen ardından Sol (5. perde) gelir; ikinci bölümün başında, 20. ve 21. ölçülerde tiz Sol bekardır (Mi teli, 3. perde). 8. ölçüde La ile Si için Mi telinde 5. ve 7. perdeye çıkarsın: serçe parmağını önceden hazırla.',
+    abc: String.raw`X:1
+T:Geleneksel · The Red-Haired Boy
+C:İrlanda halk dansı
+M:2/4
+L:1/16
+Q:1/4=92
+K:A
+% Kaynak: "O'Neill's Music of Ireland", Chicago 1903 (Internet Archive'daki tarama: oneills-1850), 1748 numara, "The Redhaired Boy"; telif süresi
+% dolmuş baskı.
+% Kaynak 2: "Popular Selections from O'Neill's Dance Music of Ireland", Chicago 1910, 39 numara (archive.org: popularselection00onei). İlk baskıda
+% unutulan Sol bekar işaretleri (5, 14, 20, 21 ve 23. ölçüler) buradan alındı; bu baskının yay bağları ve piyano eşliği alınmadı.
+% PDMX arşivindeki iki dizgiyle (4976215 ve 4972408) nota nota karşılaştırıldı.
+|: (AG) | EAAG ABcd | efec d2(cd) | edcB ABcA | BGEF =G2(ED) |
+EAAG ABcd | efec d2(cd) | eaab aged | c2A2 A2 ::
+(ef) | =gfga g2(ef) | =gfec d2(cd) | edcB ABcA | BGEF =G2(ED) |
+EAAG ABcd | efec d2(cd) | eaab aged | c2A2 A2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-sailors-hornpipe',
+    group: 'Orta parçalar',
+    title: 'Geleneksel · Sailor\'s Hornpipe (College Hornpipe)',
+    tip: 'Parça ilk konumda kalır ama dört teli de kullanır. 2. ölçüde Sol\'den (Re teli, 5. perde) boş Sol teline, 4. ölçüde boş La\'dan Sol telinin 2. perdesine atlarsın: pena önce ağır ağır atlasın. 22. ölçüdeki pes Do♯ Sol telinin 6. perdesidir, onu serçe parmakla bas.',
+    abc: String.raw`X:1
+T:Geleneksel · Sailor's Hornpipe (College Hornpipe)
+C:İngiliz halk dansı
+M:2/4
+L:1/16
+Q:1/4=88
+K:G
+% Kaynak: "The Violin Made Easy", Oliver Ditson, Boston 1851, s. 42, "College Hornpipe"; Toronto Üniversitesi taraması (archive.org:
+% violinmadeeasybe00bost), telif süresi dolmuş baskı.
+% Baskı do majördür; burada bir dörtlü pes, sol majörde yazıldı: parça böylece ilk konumda kalır ve dört teli de kullanır. Kemana özgü yay bağları
+% alınmadı. 8. ölçünün beşinci notası baskıda bir ses tizdir (aktarılmış haliyle La); ikinci bölümün aynı ölçüsüne ve öbür kaynaklara göre Sol yazıldı.
+% PDMX arşivindeki 67952, 4802677 ve 4666704 ile ve "O'Neill's Music of Ireland" (Chicago 1903), 1737 numara ile karşılaştırıldı.
+|: {/A}GF | G2G,2 G,2DC | B,DG2 G2{/B}AG | A2A,2 A,2AG | FAd2 d2ef |
+gfed edcB | cBAG GFED | EGFA GBAc | B2G2 G2 ::
+DC | B,DGD B,DGD | E2C2 C2ED | ^CEAE CEAE | F2D2 D2GF |
+G2e2 edcB | cBAG GFED | EGFA GBAc | B2G2 G2 :|
+`
+  });
+
+  add({
+    id: 'mandolin-gervasio-allegro-sol-major',
+    group: 'Orta parçalar',
+    title: 'Gervasio · Allegro con molto spirito, Sol majör (mandolin sonatı, 3. bölüm)',
+    tip: 'Ölçüyü iki vuruş say, her vuruşa üç sekizlik düşer. 19. ölçüde iki tele birden vurulur: Sol Mi telinin 3., Mi ise La telinin 7. perdesindedir; 20. ölçüde el Fa♯ ile Re\'ye geçer (2. ve 5. perde). Önce bu iki basışı ağır ağır değiştir, sonra f ile p farkını ekle.',
+    abc: String.raw`X:1
+T:Gervasio · Allegro con molto spirito, Sol majör (mandolin sonatı, 3. bölüm)
+C:Giovanni Battista Gervasio (yaklaşık 1725–1785)
+M:6/8
+L:1/8
+Q:3/8=88
+K:G
+% Kaynak: Mutopia Project, "Sonata per Mandolino e Basso" (Gimo 145), 3. bölüm "Allegro con molto Spirito", mandolin partisi;
+% dizgi Erik Sandberg, CC0 1.0 (Mutopia-2013/04/10-329). Dayandığı el yazması: Gimo koleksiyonu, Uppsala, yaklaşık 1760.
+% Mandolin partisinin tamamı; bas yok. Alt sesin üstü çizgili (tekrarlanan) noktalı dörtlükleri sekizlik olarak açık yazıldı.
+% Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
+|: g3 d3 | BAG ABc | Bcd cBA | g3 d3 |
+BAG ABc | Bcd cBA | G2z Bcd | dBG dBG |
+AFD AFD | ABc cBA | dBG dBG | AFD AFD |
+ABc cBA | cAF cAF | G3 ddd | ^ccc ggg |
+fff aaa | ggg fff | e3 !f![eg][eg][eg] | !p![df][df][df] !f![eg][eg][eg] |
+!p![df][df][df] !f![eg][eg][eg] | !p![df][df][df] !f![^ce][ce][ce] | !f![Fd]3 [B,G][B,G][B,G] | [A,F][A,F][A,F] [B,G][B,G][B,G] |
+[A,F][A,F][A,F] [B,G][B,G][B,G] | [A,F][A,F][A,F] [^CE][CE][CE] | DFA dfa | DFA dfa |
+D3- D3 :: d3 A3 | FED EFG | FGA GFE |
+d3 A3 | FED EFG | FGA GFE | D>ED CB,A, |
+g3 d3 | BAG ABc | Bcd cBA | g3 d3 |
+_BAG A=Bc | Bcd cBA | G3 GBd | dBG dB=F |
+{=F}E3 A^ce | e^cA ecG | F3 z2A | DFA cBA |
+Bcd ddd | DFA cBA | Bcd efg | BcA GAF |
+Bcd efg | BcA GAF | G3 [GB][GB][GB] | [FA][FA][FA] [Ac][Ac][Ac] |
+[GB][GB][GB] [Ac][Ac][Ac] | [GB][GB][GB] [FA][FA][FA] | [B,G]3 [GB][GB][GB] | [FA][FA][FA] [Ac][Ac][Ac] |
+[GB][GB][GB] [Ac][Ac][Ac] | [GB][GB][GB] [FA][FA][FA] | G,B,D GBd | G,B,D GBd |
+G3- G3 :|
+`
+  });
+
+  add({
+    id: 'mandolin-rossini-la-danza',
+    group: 'Orta parçalar',
+    title: 'Rossini · La Danza (Tarantella napoletana), 1. kıta',
+    tip: 'Tarantella hızı ister, ama önce ağır çal: ölçüyü iki vuruş say, her vuruş pena aşağı ile başlasın. 53. ve 59. ölçülerdeki uzun Mi\'yi tremolo ile tut. 62. ölçüde boş La\'dan önce tiz La gelir (Mi teli, 5. perde) ve araya kısa suslar girer: sayı durmasın.',
+    abc: String.raw`X:1
+T:Rossini · La Danza (Tarantella napoletana), 1. kıta
+C:Gioachino Rossini (1792–1868)
+M:6/8
+L:1/8
+Q:3/8=138
+K:Am
+% Kaynak: "Soirées musicales", 8 numara "La Danza", B. Schott, plaka 4267.8, yaklaşık 1835, s. 24-27 (archive.org:
+% imslp-musicales-rossini-gioacchino); telif süresi dolmuş baskı. Şarkıcının partisi, birinci kıtanın tamamı, özgün tonunda (la minör).
+% Şarkıcının sustuğu 17-19. ölçülerde piyanonun üst sesi yazıldı (La Mi Fa diyez … Mi Re diyez Mi). Piyanonun girişi, eşliği ve ikinci kıta alınmadı.
+% PDMX arşivindeki 182364 (S. Rahbari, CC0 1.0) ile nota nota karşılaştırıldı.
+!f!!>!e2d | (cd).c (Bc).B | (AB).A (GA).G | F2f F2F | E3 e2d |
+(cd).c (Bc).B | (AB).A (Bc).B | E2e (E^F)^G | A2z !f!!>!e2d |
+(cd).c (Bc).B | (AB).A (GA).G | F2f F2F | E3 e2d |
+(cd).c (Bc).B | (AB).A (Bc).B | E2e (E^F)^G | A2z ae^f |
+gde =fcd | e^de (Bc).=d | (cB).A (^GA).B | A6 |
+G3 F3 | E2z (Bc)d | (cB)A (^GA)B | A2z !f!c2c |
+c2c c2c | c2c c2c | e2e edc | g3 d2d |
+d2d d2d | f2f f2f | G2G (GA)B | c2z !f!c2c |
+c2c c2c | c2c c2c | e2e edc | g3 d2d |
+d2d d2d | f2f f2f | G2G (GA)B | c2z _B2B |
+f3 _B2B | f3 (A_B).A | (^G=B)d (fe)d | (cB)A _B2B |
+f3 _B2B | f3 (A_B)A | (^Gf)e (dc)B | A2z A2A |
+A2A A2A | A2A A2A | A2A A2A | e6- |
+edc BcB | A2z A2A | A2A A2A | A2A A2A |
+A2A A2A | e6- | edc BcB |
+[K:A] A6 | !f!.azA .Az.A | e6- | e.d.c (df)e |
+e3 czz | {/e}azA Az.A | e6- | e.f.e (^d^B).G |
+!>!c3 !>!e3 | !f!.az.A .Az.A | e6- | edc (df).e |
+e3 czz | {/e}.az.A .Az.A | e6- | e.d.c .B.d.c |
+[K:Am] A2z z3 |]
+`
+  });
+
+  add({
     id: 'mandolin-mozart-komm-liebe-zither',
     group: 'Orta parçalar',
     title: 'Mozart · Komm, liebe Zither, komm (K. 351), mandolin partisi',
@@ -808,6 +982,31 @@ DFAd DFAd | DdcB AGFE | [DAf]4 !fermata!z4 |]
   });
 
   add({
+    id: 'mandolin-giuliano-largo-do-minor',
+    group: 'Zor parçalar',
+    title: 'Giuliano · Largo, Do minör (mandolin sonatı, 2. bölüm)',
+    tip: 'Önce süs notalarını atlayarak çal ve her vuruşu dörde bölerek say. 11. ölçüde notaların arasına onaltılık suslar girer: sayı durmasın, tel sus yerinde sussun. En tiz nota 21. ölçüdeki Do\'dur (Mi teli, 8. perde): elini o ölçüden önce yukarı kaydır.',
+    abc: String.raw`X:1
+T:Giuliano · Largo, Do minör (mandolin sonatı, 2. bölüm)
+C:Giuseppe Giuliano (18. yüzyıl)
+M:4/4
+L:1/16
+Q:1/4=48
+K:Cm
+% Kaynak: Mutopia Project, "Sonata Per Mandolino, e Basso" (mi bemol majör), 2. bölüm "Largo", mandolin partisi; dizgi Erik Sandberg,
+% CC0 1.0 (Mutopia-2014/03/24-363). Dayandığı el yazması: İsveç Müzik Kütüphanesi'nin tıpkıbasımı, 18. yüzyıl.
+% Mandolin partisinin tamamı; bas yok. Kaynağın MIDI dosyasıyla nota nota karşılaştırıldı.
+|: g2 | c3/2d/c2 z2g2 d3/2e/d2 z2g2 | d3/2e/d2 z3/2a/g3/2f/ edc2 z2G2 | {d}c2=Bc d2d2 {e}d2c2 g4- |
+g2fe d2c2 .=B(^fg)d .e(de).c | .=B(^fg).d .e(de).c [G,DB]4 z2B2 | {d}e2E2 (6:4:6BGABcd e2E2 z2bg | e2e2 zefg =e2f2 z2af |
+ddze fgaf b3/2g/e2 z2B/A/G/F/ | E2E2 zEFG E2F2 z2A/G/F/E/ | DFzA zFzD B3G E2a/g/f/e/ | dfza zfzd {d}e2E2 z2bg |
+egzb zbzg {b}ag/f/f2- f2_dB | {B}A2GF =E/F/G/F/{A}GF/E/ F2C2 A,2af | dfza zgzf {a}gf/e/e2- e2cA | {A}G2FE D/E/F/E/{G}FE/D/ E2B,2 G,2ge |
+d2d2- ddec =B2G2- GABc | defg {fg}a2gf {f}ed/c/cc c2ge | d2d2- ddec =B2G2- GABc | defg {fg}a2g=B c2C2 z2g2 |
+c'c'zg c'bag aazf bagf | ggze agfe ffza gfed | eezg fedc ddzf edc=B | c2zc {d}c=B/c/{d}cB/c/ a2g2 a2gB |
+{d}c=B/c/Cc {d}cB/c/{d}cB/c/ a2g2 a2gB | !fermata!c4 z2 :|
+`
+  });
+
+  add({
     id: 'mandolin-monti-csardas-allegro',
     group: 'Zor parçalar',
     title: 'Monti · Csárdás: Allegro vivace',
@@ -833,6 +1032,53 @@ K:Dm
 !p!{B}.A.^G.A.^c .e.=g.e.c | {B}.A.^G.A.^c .e.=g.e.c | {B}.A.^G.A.=B .^c.d.e.d | f4- f2z2 |
 !pp!.b.a.g.a .b.a.g.a | .b.a.g.a .b.a.g.b | .a.g.f.g .a.g.f.g | .a.g.f.g .a.g.f.a |
 .A.=B.^c.d .e.f.g.a | ._b.a.g.f .e.d.^c.e | .e2!>!d4.^c2 | !f!d4 z4 :|
+`
+  });
+
+  add({
+    id: 'mandolin-bach-gavot-bwv-1006',
+    group: 'Zor parçalar',
+    title: 'Bach · Gavotte en rondeau (Mi majör partita, BWV 1006)',
+    tip: 'Önce yalnız ana ezgiyi öğren: 1. ölçüde başlar, 27, 51, 75 ve 103. ölçülerde geri gelir, böylece parçanın yarısına yakını bitmiş olur. 93. ölçüde Mi La telinin 7., üstündeki Sol♯ ise Mi telinin 4. perdesindedir. En tiz nota 70. ölçüdeki Re\'dir (Mi teli, 10. perde).',
+    abc: String.raw`X:1
+T:Bach · Gavotte en rondeau (Mi majör partita, BWV 1006)
+C:Johann Sebastian Bach (1685–1750)
+M:2/2
+L:1/8
+Q:1/2=66
+K:E
+% Kaynak: Keman için 3. partita, BWV 1006, 3. bölüm; PDMX arşivi, MuseScore 5654326 ("Solo Violin Partita No. 3 in E Major"), CC0 1.0.
+% Kaynak 2: Bach'ın el yazması, 1720 (Berlin Devlet Kütüphanesi, Mus. ms. Bach P 967; archive.org:
+% imslp-violin-sonatas-and-partitas-bwv-1001-1006-bach-johann-sebastian).
+% Bölümün tamamı, özgün tonunda. İki sesli yerler tek satırda çift ses olarak yazıldı: altta ya da üstte uzayan nota, öbür ses yürürken kısa yazıldı.
+% Kemana özgü yay bağları alınmadı.
+% Mutopia dizgisinin MIDI dosyası ve PDMX 1566711 ile nota nota karşılaştırıldı; ayrıldıkları her yere el yazmasında bakıldı.
+|: [EB]2g2 | !trill![Ag]2fe f2a2 | [Ba]4 bgaf | Bf/g/af gefd | eBGE GBeg |
+Agfe fgaf | [Ba]4 [EB]2g2 | [Ac]2f2 [B,F]2d2 | [Ee]4 :|
+[EB]2g2 | [Ac]2c^B [Gc]edB | [F^B]2c2 [Ec]deg | [Fc]dea dfec |
+^BdGF EGce | gabc ^Ecgb | bgaf A^Bdf | fdec G2^B2 |
+C4 [EB]2g2 | !trill![Ag]2fe f2a2 | [Ba]4 bgaf | Bf/g/af gefd |
+eBGE GBeg | Agfe fgaf | [Ba]4 [EB]2g2 | [Ac]2f2 [B,F]2d2 |
+[Ee]4 EFGA | B2[EB]F [GB]F[Ge]F | [GB]FGE cAde | BGde AFde |
+GFEF GBeg | f2[Bf]c [df]c[db]c | [df]cdB ge^ab | fd^ab ecab |
+edcB [ce]ded | [ce]B^AB [ce]dec | [Fe]4 ^aec'e | Fe^ae aec'e |
+[Fe]4 [B,F]2d2 | !trill![Ed]2cB c2e2 | [Fe]2dc defd | BGEe [Fc]3B |
+[B,FB]4 [EB]2g2 | !trill![Ag]2fe f2a2 | [Ba]4 bgaf | Bf/g/af gefd |
+eBGE GBeg | Agfe fgaf | [Ba]4 [EB]2g2 | [Ac]2f2 [B,F]2d2 |
+[Ee]4 EGBe | Fe=dc dFGd | cBAG Fcfa | Bagf g^ef^B |
+cf^ef gabg | acFG ABce | =dFB,C =DEFA | GBEF GAB=d |
+cBAc f^efc | ^Ace=g fe=dc | =dcBf b^abd | ^Ecb=d' c'bag |
+agfa B=dag | Acgf GBfe | FAe=d ^EdcB | Acfg [cg]3f |
+[Fcf]4 [GBe]2g2 | !trill![Ag]2fe f2a2 | [Ba]4 bgaf | Bf/g/af gefd |
+eBGE GBeg | Agfe fgaf | [Ba]4 [EB]2g2 | [Ac]2f2 [B,F]2d2 |
+[Ee]4 [eg][df][eg]2 | [Ac][G^B][Ac]2 [df][ce][df]2 | [G^B]4 EGce | FAdf GB^eg |
+[Ag]2f2 [^Ae]dec | dB[Ge]2 [Ed]c[Fcf]2 | [B,FBe]dcB [B,Fd]cd2 | [Edg]^^fg2 [Ec]^Bc2 |
+[Dc^a]4 [Bg]^^fgb | [cg]^^fgb [dg]fgb | [eg]cec Gc[eg]c | [dg]BdB GB[dg]B |
+[eg]cec Gc[eg]c | [dg]BdB GB[dg]B | [de]BdB cBcB | ^AcAc ^^FAFA |
+D^E^^FG ^ABcd | ed^^cd edcd | ^^F^Ace d^^f^ac' | b^a/g/^^fg (3Bcd (3cB^A |
+G4 [EB]2g2 | !trill![Ag]2fe f2a2 | [Ba]4 bgaf | Bf/g/af gefd |
+eBGE GBeg | Agfe fgaf | [Ba]4 [EB]2g2 | [Ac]2f2 [B,F]2d2 |
+!fermata![Ee]4 |]
 `
   });
 

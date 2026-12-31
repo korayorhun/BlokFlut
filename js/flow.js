@@ -331,8 +331,6 @@
       this.active = null;
       this.hits = [];
       this.hitPool = [];
-      this.countBeats = null;
-      this.countBarW = 0;
       this.flashBar = null;
       this.flashAge = 0;
       this.okBar = null;
@@ -432,9 +430,6 @@
       this.endW = tl.endW;
       this.msPerWhole = msPerWhole;
       this.names = names;
-      // The count-in bar as the player clicks it (see Player.play), to number it.
-      this.countBarW = tl.uneven ? tl.uneven.barW : Math.max(1, tl.beatsPerMeasure || 4) * tl.beatW;
-      this.countBeats = BF.player.beatsOf({ startW: 0, endW: this.countBarW }, tl.beatW, tl.uneven).map((b) => b.w);
       this.looped = null;
       this.flashBar = null;
       this.okBar = null;
@@ -2240,14 +2235,15 @@
      */
     _drawCount() {
       const h = this.heard;
-      const beats = this.countBeats;
       let digit = 0;
-      if (h && this.counting && this.player.playing && beats && beats.length) {
+      if (h && this.counting && this.player.playing) {
         const d = h.startW - h.w;
         if (d > 0) {
-          const elapsed = this.countBarW - d;
+          // The bar as the player clicks it.
+          const { barW, beats } = this.player.countBar(h.startW);
+          const elapsed = barW - d;
           let k = 0;
-          while (k + 1 < beats.length && beats[k + 1] <= elapsed + EPS) k++;
+          while (k + 1 < beats.length && beats[k + 1].w <= elapsed + EPS) k++;
           digit = beats.length - k;
         }
       }

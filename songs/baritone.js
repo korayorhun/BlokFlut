@@ -457,6 +457,33 @@ c8 | !>(!(B4 G4)!>)! | !wedge!F4 !wedge!G4 | A4- A2 c2 |
   });
 
   add({
+    id: 'bariton-swing-low',
+    group: 'Kolay parçalar',
+    title: 'Geleneksel · Swing Low, Sweet Chariot',
+    tip: 'Uzatma işaretli uzun notalarda (1 ve 5. ölçü) biraz bekle, sonra yürü. 2. ölçüde Mi (1-2) kısa, bağlı Re (1-3) uzundur; Re için havanı yavaşlat ama kesme. Nefesini 4. ve 8. ölçüdeki uzun notalardan sonra al.',
+    bass: { tip: 'Uzatma işaretli uzun notalarda (1 ve 5. ölçü) biraz bekle, sonra yürü. 2. ölçüde Re (1-2) kısa, bağlı Do (1-3) uzundur; Do için havanı yavaşlat ama kesme. Nefesini 4. ve 8. ölçüdeki uzun notalardan sonra al.' },
+    abc: String.raw`X:1
+T:Geleneksel · Swing Low, Sweet Chariot
+C:Siyah Amerikalıların dinî halk ezgisi (spiritual) · ilk baskısı 1872
+M:4/4
+L:1/8
+Q:1/4=72
+K:G
+% Kaynak: Jubilee Songs: Complete, Theodore F. Seward'ın (1835–1902) notaya aldığı biçim, Biglow & Main, New York 1872, s. 29
+% (https://archive.org/details/jubileesongscomp00sewa; telif süresi dolmuş). Üst ses baskıdan Nota Akışı için yazıldı.
+% Baskı 2/4'lüktür ve onaltılıklarla yazılıdır; burada bütün süreler iki katına çıkarıldı, ölçü 4/4 oldu. Asıl ton fa majör;
+% burada sol majör okunur, fa majör duyulur. Kıtaya birinci sözlerin ritmi alındı. Baştan çalınan nakarat açık yazıldı.
+% Kaynak 2 (karşılaştırma): MuseScore 4849885 ve 5614569 (PDMX arşivi); ayrıldıkları yerlerde 1872 baskısı izlendi.
+|: B2 !fermata!G4 B2 | G3 G (E D3) | GG GG Bd d2 | d8 |
+d2 !fermata!B4 d2 | G3 G (E D3) | GG GG BB A2 | G6 B2 |
+d G2 E G2 GG | GG G2 (E D3) | GG GG Bd d2 | d6 d2 |
+(ed) B2 B2 G2 | GG GG (E D3) | GG GG BB A2 | G8 :|
+B2 !fermata!G4 B2 | G3 G (E D3) | GG GG Bd d2 | d8 |
+d2 !fermata!B4 d2 | G3 G (E D3) | GG GG BB A2 | G6 z2 |]
+`
+  });
+
+  add({
     id: 'bariton-giordani-caro-mio-ben',
     group: 'Kolay parçalar',
     title: 'Giordani · Caro mio ben',
@@ -638,6 +665,37 @@ c6 |]
   });
 
   add({
+    id: 'bariton-burleigh-go-down-moses',
+    group: 'Kolay parçalar',
+    title: 'Burleigh · Go Down, Moses',
+    tip: '4. ölçüdeki Sol♯ (2-3) önce kısa, sonra uzun gelir; vuruşu ayağınla say. 13 ve 14. ölçülerde onaltılık Do (0) çok kısadır, ağırlığı ardından gelen La\'ya (1-2) ver. 18. ölçüden sonra aynı ezgiyi daha güçlü çal, son La\'yı sonuna kadar tut.',
+    bass: { tip: '4. ölçüdeki Fa♯ (2-3) önce kısa, sonra uzun gelir; vuruşu ayağınla say. 13 ve 14. ölçülerde onaltılık Si♭ (0) çok kısadır, ağırlığı ardından gelen Sol\'e (1-2) ver. 18. ölçüden sonra aynı ezgiyi daha güçlü çal, son Sol\'ü sonuna kadar tut.' },
+    abc: String.raw`X:1
+T:Burleigh · Go Down, Moses
+C:Siyah Amerikalıların dinî halk ezgisi · düzenleyen Harry T. Burleigh (1866–1949), 1917
+M:4/4
+L:1/8
+Q:1/4=66
+K:Am
+% Kaynak: OpenScore Lieder Corpus, "Go down, Moses (Let my people go!)", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Burleigh%2C_Harry_Thacker). Notalar, bağlar ve nüanslar için eski baskıyla
+% ölçü ölçü karşılaştırıldı: The Celebrated Negro Spirituals, pes ses, G. Ricordi & Co., New York 1917, plaka 122335, s. 21–24
+% (https://archive.org/details/celebratednegros01unse; telif süresi dolmuş): perdeler aynı, 17. ölçünün süresi baskıdan.
+% Ses partisinin tamamı; piyanonun üç ölçülük girişi yok, iki kıta arasındaki üç sus ölçüsü çıkarıldı. Pes ses baskısı gibi sol
+% minör duyulur, burada la minör okunur.
+!p!E2 | c2 c2 B2 B2 | c2 c2 A4 | E2 E2 ^G G3 | A6 E2 |
+c2 c2 B2 B2 | c2 c2 A4 | E2 E2 ^G G3 | A6 z2 |
+!mf!A2 A6 | d2 !<(!d6!<)! | e4 e3 d | e2 (e3/2d/) (c/A3/2-) A2 |
+(c/A3/2) (A4 c2) | (AG) !fermata!E4 z E | !p!E2 E2 ^G G3 | A6 z2 |
+z4 z2 !f!E2 | c2 c2 B2 B2 | c2 c2 A4 | E2 E2 ^G G3 | A6 E2 |
+c2 c2 B2 B2 | c2 c2 A4 | E2 E2 ^G G3 | A6 z2 |
+A2 A6 | d2 !<(!d6!<)! | !ff!e4 e3 d | e2 (e3/2d/) (c/A3/2-) A2 |
+(c/A3/2) (A4 c2) | (AG) !fermata!E4 z !f!E | E2 E2 ^G G3 !breath!| !ff!!^!A8- |
+A6 z2 |]
+`
+  });
+
+  add({
     id: 'bariton-schubert-an-die-musik',
     group: 'Kolay parçalar',
     title: 'Schubert · An die Musik (D 547)',
@@ -804,6 +862,103 @@ G3 G GG | A3/2B/ c2 z c | (f2 c)A BG | c4 z c |
   });
 
   add({
+    id: 'bariton-schubert-am-meer',
+    group: 'Orta parçalar',
+    title: 'Schubert · Am Meer (Deniz Kıyısında, D. 957 No. 12)',
+    tip: 'Çok hafif ve bağlı çal, her ölçüde dört yavaş dörtlük say. 5 ve 25. ölçülerde Sol\'ü (0) ikinci vuruşun içine dek uzat; Si (2) ile La (1-2) o vuruşun en sonunda, çok kısa gelir. 13 ve 33. ölçülerdeki Do♯\'i (1-2) tam yerinde duymaya çalış. Son ölçüdeki süslemeyi önce iki kat yavaş çalış.',
+    bass: { tip: 'Çok hafif ve bağlı çal, her ölçüde dört yavaş dörtlük say. 5 ve 25. ölçülerde Fa\'yı (0) ikinci vuruşun içine dek uzat; La (2) ile Sol (1-2) o vuruşun en sonunda, çok kısa gelir. 13 ve 33. ölçülerdeki Si\'yi (1-2) tam yerinde duymaya çalış. Son ölçüdeki süslemeyi önce iki kat yavaş çalış.' },
+    abc: String.raw`X:1
+T:Schubert · Am Meer (Deniz Kıyısında, D. 957 No. 12)
+C:Franz Schubert (1797–1828) · Schwanengesang, 1828 · söz Heinrich Heine
+M:2/2
+L:1/8
+Q:1/4=48
+K:C
+% Kaynak: OpenScore Lieder Corpus, "Am Meer", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Schubert%2C_Franz/Schwanengesang%2C_D.957). Ses partisi eski baskıyla ölçü ölçü
+% karşılaştırıldı: Schubert-Album, cilt I (Max Friedlaender), C. F. Peters, Leipzig, 1890 dolayları, plaka 9023, s. 162–163
+% (https://archive.org/details/schubertalbumsam00schu_0; telif süresi dolmuş): perdeler ve süreler aynı.
+% Ses partisinin tamamı; piyanonun girişi ve son iki ölçüsü yok, dizeler arasındaki iki boş ölçü (baskının 11 ve 32. ölçüsü) çıkarıldı.
+% Nüans işaretleri piyano partisindendir. Asıl ton do majör; burada do majör okunur, si bemol majör duyulur.
+!pp!c | c3 c e2 (dc) | B3 d c3 c | f3 f e2 (dc) |
+(G7/2 B/4A/4) G2 z c | c2 cc e2 dc | B3 d c3 c | f3 f e2 Bc |
+d4 c2 z2 | z4 z2 z !pp!G | G3 G d4 | z2 z d !<(!d3 d |
+^c4 z2 c2!<)! | !>(!f2 e3/2e/ d2 ^c2!>)! | !p!d4 D2 z2 | z4 z2 z _A |
+!pp!G3 B (dB)(Gd) | d3 c c2 z2 | !>!e2 dA !>!e2 (dA) | c4 B2 z2 |
+z4 z2 z !pp!c | c3 c e2 dc | B3 d c3 c | f3 f e2 (dc) |
+(G7/2 B/4A/4) G2 z c | c3 c e2 (dc) | B3 d c3 c | f3 f e2 (Bc) |
+d4 c2 z2 | z4 z2 z !pp!G | G3 G d2 d2 | z2 z d !<(!d2 de |
+^c4 z2 c2!<)! | !>(!f2 e2 d2 ^c2!>)! | !p!d4 D2 z2 | z4 z2 z _A |
+!pp!G3 G Gd e3/2f/ | (f2 e2) z2 z e | !>!e2 dA !>!e2 (dA) | (c2 B3/4c/8B/8A/B/) c2 z2 |]
+`
+  });
+
+  add({
+    id: 'bariton-beethoven-ehre-gottes',
+    group: 'Orta parçalar',
+    title: 'Beethoven · Die Ehre Gottes aus der Natur (Op. 48 No. 4)',
+    tip: 'Geniş ve ağırbaşlı çal, ikilikleri sonuna kadar tut. 3. ölçüde kalın Si♭\'den (1) Re\'ye (1) aynı parmakla onlu sıçrarsın: önce ikisini tek başına çalış. 20 ve 21. ölçülerdeki Re♭ (1-2) sessiz çalınır. En tiz nota sondan ikinci ölçüdeki Fa\'dır (1).',
+    bass: { tip: 'Geniş ve ağırbaşlı çal, ikilikleri sonuna kadar tut. 3. ölçüde kalın La♭\'den (1) Do\'ya (1) aynı parmakla onlu sıçrarsın: önce ikisini tek başına çalış. 20 ve 21. ölçülerdeki Do♭ (1-2) sessiz çalınır. En tiz nota sondan ikinci ölçüdeki Mi♭\'dür (1).' },
+    abc: String.raw`X:1
+T:Beethoven · Die Ehre Gottes aus der Natur (Op. 48 No. 4)
+C:Ludwig van Beethoven (1770–1827) · Gellert'in sözleri üzerine altı şarkı, 1803
+M:2/2
+L:1/8
+Q:1/2=44
+K:Bb
+% Kaynak: OpenScore Lieder Corpus, "Die Ehre Gottes aus der Natur", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Beethoven%2C_Ludwig_van). Ses partisi, kalın sesler için eski bir baskıyla
+% ölçü ölçü karşılaştırıldı: "Nature's Adoration", Famous Songs, cilt IV (Baritone and Bass), The John Church Company, 1902, s. 10–11
+% (https://archive.org/details/famoussongsstand0000hekr; telif süresi dolmuş): perdeler ve süreler aynı.
+% Ses partisinin tamamı; piyanonun iki ölçülük girişi ve son iki ölçüsü yok, nüans işaretleri piyano partisindendir.
+% Asıl ton do majör; burada si bemol majör okunur, eski bariton baskısındaki gibi la bemol majör duyulur.
+!f!F2 | B4 F4 | D4 B,2 d2 | !sfz!d4 !>(!c2 B2!>)! |
+!p!!fermata!B4 !fermata!A2 !f!F2 | e4 c4 | A4 F4 | !sfz!B4 (c3 A) |
+!fermata!B6 !p!D2 | D6 D2 | D4 D2 D2 | E4 E2 E2 |
+E4 E2 E2 | !f!=E4 !sfz!G4 | !sfz!_A6 F2 | !sfz!B4 !sfz!c4 |
+!sfz!!fermata!F6 z2 | z8 | z4 z2 !pp!_A2 | _d6 d2 |
+_d2 dd d2 cB | B2 A2 z4 | z4 z2 F2 | B6 B2 |
+B3 B A3 B | !pp!c4 z4 | z4 z2 !f!F2 | B4 F4 |
+D4 B,2 d2 | !sfz!d4 !>(!c2 B2!>)! | !p!!fermata!B4 !fermata!A2 !f!F2 | e4 c4 |
+A6 F2 | !f!B4 c4 | d6 d2 | !ff!d6 d2 |
+!sfz!e6 c2 | !sfz!f4 !sfz!F4 | B4 z4 |]
+`
+  });
+
+  add({
+    id: 'bariton-franck-panis-angelicus',
+    group: 'Orta parçalar',
+    title: 'Franck · Panis angelicus',
+    tip: 'Uzun notaları yavaş havayla doldur, her cümleden sonra gelen susta rahatça nefes al. 11, 12 ve 19. ölçülerde Do♯ (1-2) gelir, öbür yerlerde Do (0). 34–36 ve 38–41. ölçülerde sus yoktur: 33 ve 37. ölçülerdeki suslarda derin nefes al.',
+    bass: { tip: 'Uzun notaları yavaş havayla doldur, her cümleden sonra gelen susta rahatça nefes al. 11, 12 ve 19. ölçülerde Si (1-2) gelir, öbür yerlerde Si♭ (0). 34–36 ve 38–41. ölçülerde sus yoktur: 33 ve 37. ölçülerdeki suslarda derin nefes al.' },
+    abc: String.raw`X:1
+T:Franck · Panis angelicus
+C:César Franck (1822–1890) · Üç sesli Missa'dan, 1872
+M:4/4
+L:1/8
+Q:1/4=60
+K:G
+% Kaynak: "Panis angelicus", bariton ya da mezzosoprano için baskı, O. Bornemann, Paris, plaka O. B. 3962, s. 1–4
+% (https://archive.org/details/panisangelicuspo112fran; telif süresi dolmuş). Ses partisi baskıdan Nota Akışı için yazıldı.
+% Kaynak 2: MuseScore, "Franck - Panis Angelicus for Voice and Flute" (MuseScore 5035817), lisans: CC0; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083. Ses partisiyle nota nota karşılaştırıldı: aynı.
+% Ses partisinin tamamı; orgun ve viyolonselin 12 ölçülük girişi ile son dört ölçü yok, ortadaki dört sus ölçüsünden biri bırakıldı.
+% Asıl ton la majör, baritonun baskısı sol majör; burada notalar bariton baskısındaki gibi sol majör okunur, fa majör duyulur.
+!p!B4 B2 A2 | A3/2G/ G2 z4 | B4 B2 A2 | A3/2G/ G2 z4 |
+e4 e2 d2 | c3 c c2 B2 | A3 A A2 G2 | d8 |
+B4 B2 A2 | A3/2G/ G2 z4 | d4 d2 ^c2 | ^c3/2B/ B2 z4 |
+B4 A2 z2 | !<(!d4 A2!<)! z2 | !f!e2 GA B3 G | F4 z4 |
+!p!B4 F2 z2 | !<(!(c3 A) G2!<)! z2 | !f!^c2 de B3 c | d4 z4 |
+z8 | !p!B4 B2 A2 | A3/2G/ G2 z4 | B4 B2 A2 |
+A3/2G/ G2 z4 | !f!e4 e2 d2 | c3 c c2 B2 | A3 A A2 G2 |
+d4 z4 | d4 c2 B2 | !<(!B3/2A/ A2 z4 | d4 e2 c2 |
+B3/2A/ A2!<)! z4 | !f!(d4- dB) AG | (c3 A) B2 B2- | B2 AG A3 B |
+G4 z4 | !ff!(e4- ec) BA | (d3 B) c2 c2- | !>(!c2 Ac B2 AG |
+A4- A3 G!>)! | G4 z4 |]
+`
+  });
+
+  add({
     id: 'bariton-handel-whereer-you-walk',
     group: 'Orta parçalar',
     title: 'Handel · Where\'er You Walk (Semele)',
@@ -965,6 +1120,42 @@ E2 FC (E2 F)C | B4 A2 z2 | z4 f2 _e2 | [M:3/2] _d2 c2 =B2 c_A (B2 c)A |
 A2 F2 C2 A2 | c2 FG A2 F2 | (C2 G2) F2 z2 | B2 A2 G2 F2 |
 E2 FC (^G2 A)F | d4 c2 z2 | z4 f2 _e2 | [M:3/2] _d2 c2 =B2 c_A (G2 A)F |
 [M:2/2] D4 C2 z2 | [M:3/2] (F4 ^F4 A2) GD | [M:2/2] (=F4 E2 {FE}DE) | F2 z2 z4 |]
+`
+  });
+
+  add({
+    id: 'bariton-wagner-aksam-yildizi',
+    group: 'Orta parçalar',
+    title: 'Wagner · O du mein holder Abendstern (Tannhäuser, Akşam Yıldızı)',
+    tip: 'İlk üç ölçüde ezgi yarım ton yarım ton iner: Do♯ (1-2), Do (0), Si (2), Si♭ (1), La (1-2). Bunları önce yavaş ve bağsız çal, sonra tek nefeste bağla. 29–31. ölçülerde aynı adımlarla çıkarsın. 8. ölçüdeki kalın Si\'yi (2) sonuna kadar tut, nefesini hemen ardından gelen susta al.',
+    bass: { tip: 'İlk üç ölçüde ezgi yarım ton yarım ton iner: Si (1-2), Si♭ (0), La (2), La♭ (1), Sol (1-2). Bunları önce yavaş ve bağsız çal, sonra tek nefeste bağla. 29–31. ölçülerde aynı adımlarla çıkarsın. 8. ölçüdeki kalın La\'yı (2) sonuna kadar tut, nefesini hemen ardından gelen susta al.' },
+    abc: String.raw`X:1
+T:Wagner · O du mein holder Abendstern (Tannhäuser, Akşam Yıldızı)
+C:Richard Wagner (1813–1883) · Tannhäuser, 3. perde, 1845
+M:6/8
+L:1/8
+Q:3/8=46
+K:G
+% Kaynak: Tannhäuser, şan-piyano partisyonu, A. Fürstner, Berlin 1909, plaka A. 5645 F., s. 310–311
+% (https://archive.org/details/tannhuserundders00wagn_1; telif süresi dolmuş). Wolfram'ın partisi baskıdan Nota Akışı için yazıldı.
+% Kaynak 2: O Thou Sublime Sweet Evening Star, Theodore Presser Co., Philadelphia, No. 15825, s. 5–7
+% (https://archive.org/details/othousublimeswee00wagn; telif süresi dolmuş): ses partisi ölçü ölçü karşılaştırıldı, aynı.
+% Şarkının ses partisinin tamamı (1–33. ölçüler), ardından viyolonsellerin sürdürdüğü ezgi (34–49. ölçüler). Bu ek, operada
+% sonraki sahneye açılır; burada Presser baskısının konser bitişi alındı. Baştaki serbest söyleyiş (resitatif) ve arpın girişi yok.
+% Viyolonsel cümlelerinin dörder ölçülük bağları yazılmadı: hepsi bağlı çalınır. Asıl ton sol majör; burada da sol majör
+% okunur, fa majör duyulur.
+!p!G3 d2 ^c | !>(!=c3- c2 B!>)! | !pp!_B3- B2 A | G6 |
+G3 F2 G | =B3- B2 G | D3- D2 C | B,6 |
+z2 z G3 | !>!!>(!c2 c c2 B!>)! | !p!!>!_B3- B2 A | G6 |
+G3 F2 E | D3 ^C2 D | B3- B2 A | G3 z2 z |
+!<(!E3 G2 B!<)! | e3 d3 | c3- c2 B | B3 A2 A |
+!p!G3 A3 | (!turn!B3 d2) c | B3- B2 A | A3 G2 z |
+!p!G3 F2 E | ^D3 D3 | !p!^G3- G2 F | F3 E2 E |
+!<(!F3 =G3 | ^G3 (A2 _B)!<)! | !>!!>(!=B3- B2 G!>)! | !pp!B3- (!fermata!B2 A) |
+G2 z z2 z | !p!G3 d2 ^c | =c3- c2 B | !>(!_B3- B2 A!>)! | G6 |
+!p!G3 F2 G | =B3- B2 G | D3- D2 C | B,6 |
+!p!G3 d2 ^c | =c3- c2 B | !>(!_B3- B2 A!>)! | G6 |
+!pp!G3 F2 E | D3 ^C2 D | B3- B2 A | G6 |]
 `
   });
 
@@ -1181,6 +1372,37 @@ B2 B ABc!<)! | d3 !f!!>!f!>!e>B | B2 c dc>^F | A2 G c_Ac |
   });
 
   add({
+    id: 'bariton-tosti-ideale',
+    group: 'Orta parçalar',
+    title: 'Tosti · Ideale',
+    tip: 'Aynı notada yinelenen sekizlikleri dille hafifçe ayır, aralarında havayı kesme. 3, 5, 6 ve 16. ölçülerde üçlemeler düz sekizliklerle yan yanadır: bir vuruşa üç eşit nota say. 27. ölçüdeki uzun Mi (0) doruktur; nefesini 26. ölçüdeki virgülde al.',
+    bass: { tip: 'Aynı notada yinelenen sekizlikleri dille hafifçe ayır, aralarında havayı kesme. 3, 5, 6 ve 16. ölçülerde üçlemeler düz sekizliklerle yan yanadır: bir vuruşa üç eşit nota say. 27. ölçüdeki uzun Re (0) doruktur; nefesini 26. ölçüdeki virgülde al.' },
+    abc: String.raw`X:1
+T:Tosti · Ideale
+C:Francesco Paolo Tosti (1846–1916) · Salon şarkısı, 1882 · söz Carmelo Errico
+M:4/4
+L:1/8
+Q:1/4=58
+K:G
+% Kaynak: OpenScore Lieder Corpus, "Ideale", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Tosti%2C_Francesco_Paolo/_/Ideale). Notalar, bağlar ve nüanslar için eski
+% baskıyla ölçü ölçü karşılaştırıldı: G. Ricordi & C., Milano, plaka 48404, s. 3–7 (https://archive.org/details/otufm-01-9-4_202406;
+% telif süresi dolmuş): aynı. Virgül biçimindeki nefes işaretleri de bu baskıdandır.
+% Ses partisinin tamamı; piyanonun girişi ve son ölçüsü yok, iki kıtanın arasındaki üç sus ölçüsü çıkarıldı.
+% Asıl ton la majör; burada sol majör okunur, fa majör duyulur.
+z4 !p!z !tenuto!B !tenuto!B!tenuto!A | G2- G!tenuto!G !tenuto!G!tenuto!G !tenuto!F!tenuto!G | !tenuto!c2 c z (3FFF E3/2D/ | G2 G2 z !tenuto!B !tenuto!B!tenuto!A |
+G4 (3GGG !tenuto!F!tenuto!G | !tenuto!B2 A2 (3zEF (3GFE | D2 D2 z !<(!!tenuto!D !tenuto!D!tenuto!E | F2- FF/G/ A2 G!<)! z/ F/ |
+B2 B!breath!A/B/ c2 !tenuto!B!tenuto!A | d2 d2 z2 d3/2^d/ | e2 !tenuto!G!tenuto!G !tenuto!G!tenuto!G !tenuto!F!tenuto!G | d2 d!breath!B GE E3/2D/ |
+G2 G2 z4 | z4 !p!z !tenuto!B !tenuto!B!tenuto!A | G2 G!breath!!tenuto!G !tenuto!G!tenuto!G !tenuto!F!tenuto!G | c2 c2 !pp!(3zFF (3FED |
+G2- G z z !<(!!tenuto!B !tenuto!B!tenuto!A | G2 G!<)!G/G/ !tenuto!G!tenuto!G!breath! !pp!!tenuto!F!tenuto!G | B2 A2 (3zEF (3GFE | D2- D z z4 |
+!pp!c4 A z (3A^GA | B4- B2 z2 | !p!c2 cc (3cAA (3A^GA | B4 B z BB |
+.B.A .A.A .A!breath!!>!A !>!B!>!c | !<(!d2 d2!breath! (3GGG !>!G!>!G!<)! | !f!e4 e!breath!!tenuto!G !tenuto!F!tenuto!G | B2 d!breath!B ({B}A3 G) |
+G2 z2 z4 | z8 | !p!G4 GG GG | D2 z2 z4 |
+!pp!D4 D2 z2 | !ppp!D6 D2 |]
+`
+  });
+
+  add({
     id: 'bariton-faure-apres-un-reve',
     group: 'Orta parçalar',
     title: 'Fauré · Après un rêve (Op. 7 No. 1)',
@@ -1271,6 +1493,78 @@ K:G
 |: d4- (d3{ed^cd}e) =f2d2B2A2 | ^GEFG ABcd e4 !trill!d4{cd} |
 c4 {dc}(Bcdc) B(Ac)(B d)c (3(ecA) | (G6AG) F4 z4 | {G,}!p!G4- (G3{AGFG}A) (B3c/B/) A2G2 | d4 {ed}(^cded) A4 !trill!B4{AB} |
 c2E2B2A2 (GA/G/FG) !<(!ABcd!<)! | !f!c2B2g2^d2 e2B2 (cEBA) | !turn!G3A !turn!B3c (^cd!>(!ed) =cAEF!>)! | !p!G3D B3A G4 z4 :|
+`
+  });
+
+  add({
+    id: 'bariton-rahmaninov-vocalise',
+    group: 'Zor parçalar',
+    title: 'Rahmaninov · Vocalise (Op. 34 No. 14)',
+    tip: 'Tek bir uzun şarkı gibi, dilini az kullanarak çal; 7, 18, 22 ve 31. ölçülerdeki suslarda derin nefes al. 2, 17, 30, 32 ve 38. ölçüler 2/4\'lüktür: orada iki vuruş say. En kalın nota 31. ölçüdeki La (1-2), en tiz nota 35. ölçüdeki La\'dır (1-2).',
+    bass: { tip: 'Tek bir uzun şarkı gibi, dilini az kullanarak çal; 7, 18, 22 ve 31. ölçülerdeki suslarda derin nefes al. 2, 17, 30, 32 ve 38. ölçüler 2/4\'lüktür: orada iki vuruş say. En kalın nota 31. ölçüdeki Sol (1-2), en tiz nota 35. ölçüdeki Sol\'dür (1-2).' },
+    abc: String.raw`X:1
+T:Rahmaninov · Vocalise (Op. 34 No. 14)
+C:Sergey Rahmaninov (1873–1943) · Sözsüz şarkı, 1915
+M:4/4
+L:1/8
+Q:1/4=52
+K:Am
+% Kaynak: Vocalise, soprano ya da tenor ve piyano için asıl biçim, Boosey & Hawkes (Edition A. Gutheil), Londra, H. 15654, s. 2–5
+% (https://archive.org/details/vocaliseop34no1400rach). Ses partisi bu baskıya göre yazıldı; yayına hazırlayan adı yok, notalar
+% bestecinindir. Kaynak 2: MuseScore, "Rachmaninoff Vocalise Op. 34 n. 14" (MuseScore 6212249), lisans: CC0; dosya PDMX arşivinden:
+% https://zenodo.org/records/15571083. Nota nota karşılaştırıldı. İki bölümün tekrarı yazılmadı, her bölüm bir kez çalınır.
+% Asıl ton do diyez minör; burada la minör okunur, sol minör duyulur. Piyanonun son ölçüsü yok.
+z2 z !p!(c/B/ c3) (A/!<(!B/ | [M:2/4]c!<)!B/A/ !>(!B!>)!G/A/ | [M:4/4]B4-) B(!<(!A/G/ A!<)!!>(!F/G/)!>)! | A4- A(G/F/ !<(!E3/2D/!<)! |
+!>(!E3/2F/!>)! E2-) E/(!<(!F/A/c/!<)! !>(!d3/2e/!>)! | c3) (_B A2 ^G2 | A4) z !mf!!<(!(A2 G!<)! | ^F4-) F!<(!(F GA!<)! |
+A!>(!G/A/!>)! B2-) B(!<(!E/^F/ GA/B/!<)! | ^c4-) c!<(!(^A Bc!<)! | !f!^cB/c/ d2-) !>(!d(c BA!>)! | !mf!B3) (A/^G/ A3) !p!(E/^F/ |
+!<(!^GA/B/!<)! !f!c2-) c!>(!(B A=G!>)! | G^F/G/ !mf!A2-) A(G/F/ GD/E/ | !<(!^FG/A/!<)! !f!_B2-) B!>(!(A G=F!>)! | E4 ^D3) (A |
+[M:2/4]!p!B3/2A/ G/A/^F | [M:4/4]E4) z !mf!(B2 A | ^G2 B2-) B !<(!(B2 A!<)! | ^G2 B2-) B!f!(c B!>(!A |
+GA BG!>)! E2-) E/!<(!(^F/^G/d/!<)! | !p!c4) z !mf!(c2 B | A2 c2-) c!<(!(c BA/G/!<)! | A2 !<(!c2-) c!<)!!f!(d cB |
+AB !>(!cA!>)! F2-) F/!<(!(G/A/c/!<)! | d4 !>(!E3)!>)! !<(!(d!<)! | !ff!e6 d2 | ^cB/c/ d2-) !>(!d(=c BA!>)! |
+^G=G/^G/ A2-) A(=G2 F | [M:2/4]!p!E3/2D/ C/D/B, | [M:4/4]A,4) z2 !p!(CD | [M:2/4]ED/E/ FE/F/ |
+[M:4/4]G3) (F/G/ A2 B2 | c3) (d !<(!e4-) | e(f ga!<)! !>(!fe dc/d/!>)! | e3) (d c2 B2 |
+A8-) | [M:2/4]!fermata!A4 |]
+`
+  });
+
+  add({
+    id: 'bariton-flegier-le-cor',
+    group: 'Zor parçalar',
+    title: 'Flégier · Le Cor (Av Borusu)',
+    tip: '6/16\'lık av bölümlerinde ölçüde iki vuruş vardır, her vuruşa üç onaltılık say. 60. ölçüdeki tiz Fa\'yı (1) tut, sonra Si (2), Sol♯ (2-3), Fa (1), Re (1-3), Si (2) ile kalın Sol♯\'e (2-3) in; bu inişi önce ağır çalış. 23, 57 ve 71. ölçülerdeki kalın La (1-2) için bol hava ver.',
+    bass: { tip: '6/16\'lık av bölümlerinde ölçüde iki vuruş vardır, her vuruşa üç onaltılık say. 60. ölçüdeki tiz Mi♭\'ü (1) tut, sonra La (2), Fa♯ (2-3), Mi♭ (1), Do (1-3), La (2) ile kalın Fa♯\'e (2-3) in; bu inişi önce ağır çalış. 23, 57 ve 71. ölçülerdeki kalın Sol (1-2) için bol hava ver.' },
+    abc: String.raw`X:1
+T:Flégier · Le Cor (Av Borusu)
+C:Ange Flégier (1846–1927) · söz Alfred de Vigny
+M:4/4
+L:1/8
+Q:1/4=60
+K:F
+% Kaynak: Le Cor (The Horn), orta ses için baskı, G. Schirmer, New York 1898, plaka 13872, s. 2–7
+% (https://archive.org/details/lecorhornmedvoic00flgi; telif süresi dolmuş). Ses partisi baskıdan Nota Akışı için yazıldı.
+% Kaynak 2: OpenScore Lieder Corpus, "Le cor", CC0, dizen OpenScore gönüllüleri
+% (https://github.com/OpenScore/Lieder/tree/main/scores/Fl%C3%A9gier%2C_Ange); pes ses, re majör. Nota nota karşılaştırıldı.
+% Baskıda iki seçenekli yerlerde bestecinin pes sesi alındı. Hızlı av bölümleri baskıda 6/8'liktir; uygulama tek hızla çaldığı için
+% yarı değerlerle, 6/16 yazıldı. Piyanonun girişi, ara ölçüleri ve son ölçüsü yok. Fa majör okunur, mi bemol majör duyulur.
+!mf!c4 GG E3/2G/ | C4- C2 z3/2 G/ | c4- cc d3/2e/ | c4- c2 z2 |
+[M:6/16]z z/ z/ !f!C/C/ | F3/2 AA/ | c3/2- cc/ | BA/ GF/ |
+G3/2 GG/ | G3/2 cB/ | AG/ FG/ | A3/2 G3/2 |
+F3/2 F/ z | z z/ z !f!c/ | cc/ cc/ | c3- |
+c3/2- c/ z | z z/ !p!C3/2 | CC/ CC/ | !fermata!F3/2 F/ z |
+[M:4/4]!f!f4 cc A3/2c/ | F4- F2 z3/2 C/ | F4 C2 A,3/2C/ | [M:6/16]yF3- |
+F3- | F3- | F3- | !fermata!F3 |
+[M:4/4]z4 z2 !p!A3/2A/ | A4 A2- A z/ A/ | B6!breath! BA | G6 FG |
+A6 A3/2A/ | !<(!(c2 d2)!breath! e2 f2!<)! | (B4 B)!breath!G AG | !>(!c6 C2!>)! |
+F4 z4 | !mf!!<(!A4 AE A3/2c/!<)! | e6 !>(!=B3/2^G/ | E4 E3!>)! E |
+=G4 G4 | !<(!G4 GD G3/2B/!<)! | d4- !>(!dA FG!>)! | !p!A6 A2 |
+A4 A2 !pp!A3/2A/ | A4 A2- A z/ A/ | B6!breath! BA | G6 FG |
+A6 A3/2A/ | !<(!(c2 d2)!breath! e2 f2!<)! | (B4 B)!breath!G AG | !>(!c6 C2!>)! |
+F4 z4 | !p!(3:2:2A2A (3GAB A2 (3:2:3F!<(!A3/2d/!<)! | !f!f3 e d2 !p!A3/2A/ | B2 A3/2G/ d!tenuto!.A !tenuto!.F!tenuto!.G |
+A3 A A,4 | z4 (3:2:3zD3/2F/ A2 | z4 (3:2:3zF3/2A/ d2 | z !f!!fermata!!>!f2 =B (^GF) D=B, |
+^G,4 G,2 z2 | !ff!(3zA,D (3:2:3FA3/2d/ f4- | (3fed (3AFG !>(!A4!>)! | [M:6/16]D3/2- D/ z |
+[M:4/4]!f!c4 GG E3/2G/ | C4- C2 z3/2 G/ | c4- cc d3/2e/ | c4- c2 z2 |
+!f!f4 cc A3/2c/ | F4- F2 z3/2 C/ | F4 C2 A,3/2C/ | [M:6/16]yF3- |
+F3- | F3- | F3- | F3- | F3 |]
 `
   });
 

@@ -46,9 +46,10 @@
     return beats;
   }
 
+  /** The beats of a whole tune; a measure in another meter than the first has a `beatW` of its own. */
   function buildBeats(measures, beatW, pickupW, uneven) {
     const isPickup = (m, i) => i === 0 && pickupW > EPS && Math.abs(m.endW - m.startW - pickupW) < 1e-3;
-    return measures.flatMap((m, i) => beatsOf(m, beatW, uneven, isPickup(m, i))).sort((a, b) => a.w - b.w);
+    return measures.flatMap((m, i) => beatsOf(m, m.beatW || beatW, uneven, isPickup(m, i))).sort((a, b) => a.w - b.w);
   }
 
   class Player {
@@ -110,6 +111,14 @@
       this.beats = buildBeats(tl.measures, tl.beatW, tl.pickupW, tl.uneven);
       this.pos = 0;
       this.cursor = -1;
+    }
+
+    /** The bar that is counted before the music starts at a position, in the meter of that place: how long it is, and its beats. */
+    countBar(w) {
+      const m = this.measures.find((x) => w < x.endW - EPS) || {};
+      const beatW = m.beatW || this.beatW;
+      const barW = this.uneven ? this.uneven.barW : m.barW || Math.max(1, this.beatsPerMeasure) * this.beatW;
+      return { barW, beats: beatsOf({ startW: 0, endW: barW }, beatW, this.uneven) };
     }
 
     _spw(speed) { return this.msPerWhole / 1000 / (speed || this.speed); }
@@ -187,8 +196,7 @@
       this._queue = [];
       this.withCountIn = this.countIn && o.countIn !== false;
       if (this.withCountIn) {
-        const barW = this.uneven ? this.uneven.barW : Math.max(1, this.beatsPerMeasure) * this.beatW;
-        const bar = beatsOf({ startW: 0, endW: barW }, this.beatW, this.uneven);
+        const { barW, beats: bar } = this.countBar(startW);
         bar.forEach((b, k) => {
           const t = t0 + b.w * this._spw();
           eng.click(t, b.accent);

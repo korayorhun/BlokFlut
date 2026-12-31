@@ -80,6 +80,34 @@
   }
 
   /**
+   * The meter in force where a note stands, by its place in the text (startChar), for a tune whose meter changes on its
+   * way; null for one that keeps it. abcjs counts the whole tune in the beats of its first meter.
+   */
+  function metersAt(tune) {
+    const at = new Map();
+    const now = new Map(); // per voice
+    const seen = new Set();
+    for (const line of tune.lines) {
+      (line.staff || []).forEach((staff, s) => staff.voices.forEach((voice, v) => {
+        const id = s + ':' + v;
+        const set = (x) => {
+          const top = x && x.type === 'specified' && x.value && x.value[0];
+          const m = top ? { num: Number(top.num), den: Number(top.den) } : x && x.type === 'common_time' ? { num: 4, den: 4 } : x && x.type === 'cut_time' ? { num: 2, den: 2 } : null;
+          if (!m || !(m.num > 0 && m.den > 0)) return;
+          seen.add(m.num + '/' + m.den);
+          now.set(id, m);
+        };
+        set(staff.meter);
+        for (const x of voice) {
+          if (x.el_type === 'timeSignature') set(x);
+          else if (x.el_type === 'note' && now.has(id)) at.set(x.startChar, now.get(id));
+        }
+      }));
+    }
+    return seen.size > 1 ? at : null;
+  }
+
+  /**
    * abcjs rounds event times to whole milliseconds. Timing the tune at one beat per minute makes that
    * rounding a few millionths of a whole note, so snapping to this grid gives exact note values back
    * (it holds every duplet, triplet, quintuplet and septuplet down to 1/256).
@@ -380,6 +408,18 @@
     }
     for (let i = 0; i + 1 < measures.length; i++) measures[i].endW = measures[i + 1].startW;
     const uneven = unevenBeats(tune);
+    const meters = uneven ? null : metersAt(tune);
+    if (meters) {
+      const first = tune.getMeterFraction();
+      for (const m of measures) {
+        const now = meters.get(events[m.first].startChar);
+        if (!now || (now.num === first.num && now.den === first.den)) continue;
+        m.barW = now.num / now.den;
+        // 6/8 goes in dotted beats; a single bar of 5/8 or 11/8 among others stays with the beat of the piece.
+        if (now.den < 8) m.beatW = 1 / now.den;
+        else if (now.num % 3 === 0) m.beatW = 3 / now.den;
+      }
+    }
     return {
       tune,
       events,
